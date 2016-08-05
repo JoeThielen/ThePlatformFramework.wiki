@@ -87,6 +87,12 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * `qvm-create tpf-firewall --proxy --label gray`
 * Then link our new firewall VM to the system net VM.
   * `qvm-prefs -s tpf-firewall netvm sys-net`
+* Get the IP address for the firewall VM:
+  * `qvm-ls -n tpf-firewall`
+    * The firewall IP address is in the *ip* column
+      * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the *TPF-FIREWALLVM-IP* setting value.
+    * The IP address in the *ip_back* column is the one which all other TPF VMs will use as a gateway
+      * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the *TPF-NETWORK-GW* setting value.
 
 [Return to TOC](#toc)
 
