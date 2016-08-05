@@ -6,8 +6,11 @@ This is the overview of the steps required to set up a track0 install.  Too see 
 
 This install requires a dedicated hardware computer.  You can not use a VM, since the primary system OS is a VM hypervisor itself.
 
+* Before starting...
+* Server hardware selection
 * Install QubesOS
-* Create *stock CentOS HVM*.
+* Create TPF Firewall VM
+* Create stock CentOS HVM.
   * *This will cloned to start all other CentOS-based HVMs.*
   * Install CentOS 7 (1511) Minimum
   * Install updates
