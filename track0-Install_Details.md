@@ -64,9 +64,9 @@ Since there will be more than a few VMs running on this machine, it should be as
 * **_??? - need information here_** *(more information specific to **TPF**...)*
 * [Qubes Install Guide](https://www.qubes-os.org/doc/installation-guide/)
 * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the following:
-** **_QUBES-ENC_** - Qubes encryption password
-** **_QUBES-USERNAME_** - Qubes user name
-** **_QUBES-USERPASS_** - Qubes user password
+  * **_QUBES-ENC_** - Qubes encryption password
+  * **_QUBES-USERNAME_** - Qubes user name
+  * **_QUBES-USERPASS_** - Qubes user password
 
 
 [Return to TOC](#toc)
