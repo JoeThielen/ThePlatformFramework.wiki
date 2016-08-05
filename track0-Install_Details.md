@@ -63,6 +63,11 @@ Since there will be more than a few VMs running on this machine, it should be as
 ## Install QubesOS
 * **_??? - need information here_** *(more information specific to **TPF**...)*
 * [Qubes Install Guide](https://www.qubes-os.org/doc/installation-guide/)
+* If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the following:
+** **_QUBES-ENC_** - Qubes encryption password
+** **_QUBES-USERNAME_** - Qubes user name
+** **_QUBES-USERPASS_** - Qubes user password
+
 
 [Return to TOC](#toc)
 
@@ -90,9 +95,9 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 * Get the IP address for the firewall VM:
   * `qvm-ls -n tpf-firewall`
     * The firewall IP address is in the *ip* column
-      * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the *TPF-FIREWALLVM-IP* setting value.
+      * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-FIREWALLVM-IP_** setting value.
     * The IP address in the *ip_back* column is the one which all other TPF VMs will use as a gateway
-      * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the *TPF-NETWORK-GW* setting value.
+      * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-NETWORK-GW_** setting value.
 
 [Return to TOC](#toc)
 
