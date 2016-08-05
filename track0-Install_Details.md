@@ -134,8 +134,9 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * Get the IP addresses assigned to this HVM (*assigned by Qubes regardless of if OS is loaded yet*)
     * `qvm-ls -n tpf-stock_centos_7`
       * The IP is in the *ip* column
-      * The gateway (and DNS IP) is in the *gateway/DNS* column
-      * **WRITE THESE DOWN!**
+        * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-IP_** setting value.
+      * The gateway (and DNS IP) in the *gateway/DNS* column should match the value we wrote down for **_TPF-NETWORK-GW_**
+
 
 ### Install CentOS 7 Minimal
 * Start the HVM using the CentOS 7 ISO as a virtual CDROM drive (from *dom0* terminal):
@@ -161,5 +162,16 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * Click the *IPv4 Settings* tab near the top.
       *Screenshot 08*
       * From the *Method* drop-down, select the *Manual* option.
+      * Click the *Add* button to the right of the *Addresses* section.
+        * Enter the IP address assigned by Qubes.
+          * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-STOCKVM-IP_** setting value.
+        * Enter the *Netmask* value of *255.255.255.255*
+          * DO NOT USE **_255.255.255.0_**!
+        * Enter the Gateway value, which is from the TPF Firewall VM
+          * *Not the external IP from the firewall, but the **ip_back** value*
+            * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
+      * In the *DNS servers:* field, enter the same IP we just entered for *Gateway*.
+          * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
+
 
 [Return to TOC](#toc)
