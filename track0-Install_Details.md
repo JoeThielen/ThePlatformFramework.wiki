@@ -40,13 +40,13 @@ Since there will be more than a few VMs running on this machine, it should be as
     * [Intel VT-d/IOMMU](https://en.wikipedia.org/wiki/X86_virtualization#Intel-VT-d)
     * **It may be necessary to enable these settings in the system BIOS / setup before they can be used by the OS!**
   * For Intel, this means a Core i5 or Core i7.
-  * For AMD, this means (**_??? - need information here_**)
+  * For AMD, this means **_??? - need information here_**
   * Additionally, due to multiple VMs running simultaneously, **it's recommend *at least* to use a quad-core CPU.**
 * RAM
   * The more memory the better.  **It's recommended *at least* to use 16GB of RAM**
 * Storage
-  * (**_??? - need information here_**)
+  * ??? - **_need information here_**
 * Networking
-  * (**_??? - need information here_**)
+  * ??? - **_need information here_**
 
 * [Return to TOC](#toc)
