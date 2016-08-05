@@ -136,7 +136,30 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * The IP is in the *ip* column
       * The gateway (and DNS IP) is in the *gateway/DNS* column
       * **WRITE THESE DOWN!**
-  * Start the HVM using the CentOS 7 ISO as a virtual CDROM drive
-    * 
+
+### Install CentOS 7 Minimal
+* Start the HVM using the CentOS 7 ISO as a virtual CDROM drive (from *dom0* terminal):
+  * `qvm-start tpf-stock_centos_7 --cdrom=work:/home/user/Downloads/CentOS-7-x86_64-Minimal-1511.iso`
+* By default, the first screen for CentOS 7 asks you if you wish to test the media.  Since we already did a sha256 checksum/hash it's not likely there is an issue.  Of course, you can choose to do this if you wish.  
+  * Choose *Install CentOS 7*
+  * *Screenshot 01*
+* Choose your language
+  * *Screenshot 02*
+* You should now see the *INSTALLATION SUMMARY* screen.  
+  * *Screenshot 03*
+  * Depending upon your screen resolution, there may be a vertical scroll bar leading to additional items (especially *NETWORK & HOST NAME*)
+    * *Screenshot 04*
+* Configure Networking
+  * Click on *NETWORK & HOSTNAME*, near the bottom of the *INSTALLATION SUMMARY* screen.  
+  * *Screenshot 05*
+  * Enter the hostname *stock.theplatformframework.com* in the *Host name:* field in the bottom-left hand corner of the screen.
+    * *Screenshot 06*
+  * Click the *Configure* button in the lower-right hand corner of the screen.
+    * Click the *General* tab near the top.
+      * Check the checkbox which reads *Automatically connect to this network when it is available*
+      * *Screenshot 07*
+    * Click the *IPv4 Settings* tab near the top.
+      *Screenshot 08*
+      * From the *Method* drop-down, select the *Manual* option.
 
 [Return to TOC](#toc)
