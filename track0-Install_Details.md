@@ -7,6 +7,7 @@ These are the detailed steps required to set up a track0 install.
 
 <a name="toc"/>
 ## Table of Contents (TOC)
+* [Before starting...](#beforestarting)
 * [Server hardware selection](#hardware)
 * [Install QubesOS](#qubesinstall)
 * [Create TPF Firewall VM](#tpffirewall)
@@ -18,6 +19,15 @@ These are the detailed steps required to set up a track0 install.
   * Set up FreeIPA
 * Clone stock CentOS HVM to new TestProjectTargetVM
 * Configure networking
+
+<a name="beforestarting"/>
+## Before starting...
+Installing *TPF* is not a simple process.  There are many, many steps.  And they must be done mostly in order.  Therefore it may be advisable to print out the following two documents:
+* [Track0-Install Overview](track0-Install_Overview) - This can be used to *check off* items as you accomplish them.  Also for taking notes.
+* [Track0-Settings Cheat Sheet](track0-settings_cheat_sheet) - This can be used to write down important information about your install:
+  * Passwords - There are more than a few!
+  * IP addresses - There are more than a few of these too!
+
 
 <a name="hardware"/>
 ## Server hardware selection
@@ -110,6 +120,12 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * `qvm-create tpf-stock_centos_7 --hvm --label gray`
   * Link the new HVM to Net VM *tpf-firewall* 
     * `qvm-prefs -s tpf-stock_centos_7 netvm tpf-firewall`
-  
+  * Get the IP addresses assigned to this HVM (*assigned by Qubes regardless of if OS is loaded yet*)
+    * `qvm-ls -n tpf-stock_centos_7`
+      * The IP is in the *ip* column
+      * The gateway (and DNS IP) is in the *gateway/DNS* column
+      * **WRITE THESE DOWN!**
+  * Start the HVM using the CentOS 7 ISO as a virtual CDROM drive
+    * 
 
 [Return to TOC](#toc)
