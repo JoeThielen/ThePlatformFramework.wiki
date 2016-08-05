@@ -24,7 +24,7 @@ These are the detailed steps required to set up a track0 install.
 ## Before starting...
 Installing *TPF* is not a simple process.  There are many, many steps.  And they must be done mostly in order.  Therefore it may be advisable to print out the following two documents:
 * [Track0-Install Overview](track0-Install_Overview) - This can be used to *check off* items as you accomplish them.  Also for taking notes.
-* [Track0-Settings Cheat Sheet](track0-settings_cheat_sheet) - This can be used to write down important information about your install.  **_PLEASE CONSIDER PRINTING THIS BEFORE STARTING!_**
+* [Track0-Settings Cheat Sheet](track0-settings_cheat_sheet) - This can be used to write down important information about your install.  **_PLEASE CONSIDER PRINTING THIS BEFORE STARTING IF YOU ARE NEW TO Qubes!_**
   * Passwords - There are more than a few!
   * IP addresses - There are more than a few of these too!
 
