@@ -1,4 +1,4 @@
-This is the overview of the steps required to set up a track0 install:
+This is the overview of the steps required to set up a track0 install.  Too see the full list of details, refer to the [track0-Install_Details](track0-Install_Details) wiki article.
 
 This install requires a dedicated hardware computer.  You can not use a VM, since the primary system OS is a VM hypervisor itself.
 
