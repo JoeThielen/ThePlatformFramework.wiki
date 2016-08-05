@@ -1,5 +1,9 @@
 This is the overview of the steps required to set up a track0 install.  Too see the full list of details, refer to the [track0-Install_Details](track0-Install_Details) wiki article.
 
+***
+**_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.  _Track0 will never be meant for production use!_**
+***
+
 This install requires a dedicated hardware computer.  You can not use a VM, since the primary system OS is a VM hypervisor itself.
 
 * Install QubesOS
