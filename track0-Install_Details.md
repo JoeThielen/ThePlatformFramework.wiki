@@ -187,6 +187,34 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * Click the *Done* button in the upper-left hand corner of the screen.
 * Configure Date/Time
   * Click on *DATE & TIME*, near the bottom of the *INSTALLATION SUMMARY* screen.
-
+    * *Screenshot 11*
+    * Ensure the *Network Time* in the upper-right hand corner of the screen is set to *ON*. 
+      * If it is not, you can NOT change it manually, there is something wrong with the networking setup, you must go back and fix the networking, then come back to this step! 
+      * **DO NOT SKIP THIS STEP!  ENSURING COORDINATED TIME BETWEEN ALL VMs IS EXTREMELY IMPORTANT AND MAY CAUSE SERIOUS PROBLEMS AND HEADACHES DOWN THE ROAD IF IGNORED HERE!**
+    * Choose the timezone you selected at the start of the project.
+  * Click the *Done* button in the upper-left hand corner of the screen.
+* Configure storage
+  * Click on *INSTALLATION DESTINATION*, near the bottom of the *INSTALLATION SUMMARY* screen.
+    * *Screenshot 12*
+    * In the *Local Standard Disks* section there should be two drives.
+      * The first one should be something like *20GiB* in size.
+      * The second one will be much smaller, something like *2048 MiB* (2GiB).
+    * Click on the *20 GiB* drive.  
+      * After doing so a checkmark should appear on it.
+    * *Other Storage Options* section, check the *I will configure partitioning* option.
+    * *Screenshot 13*
+    * Click the *Done* button in the upper-left hand corner of the screen.
+    * You will now see a screen for *MANUAL PARTITIONING*
+      * *Screenshot 14*
+    * In the section labeled *New CentOS 7 Installation*:
+    * In the middle there is a drop-down that usually defaults to *LVM*.  
+      * Change this, select *Standard Partition* from the drop-down list.
+    * Click the link for *Click here to create them automatically*
+    * It should now have created three entries:
+      * */boot*
+      * */*
+      * *swap*
+    * *Screenshot 15*
+    * Click the *Done* button in the upper-left hand corner of the screen.
 
 [Return to TOC](#toc)
