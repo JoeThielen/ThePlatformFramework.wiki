@@ -192,6 +192,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * If it is not, you can NOT change it manually, there is something wrong with the networking setup, you must go back and fix the networking, then come back to this step! 
       * **DO NOT SKIP THIS STEP!  ENSURING COORDINATED TIME BETWEEN ALL VMs IS EXTREMELY IMPORTANT AND MAY CAUSE SERIOUS PROBLEMS AND HEADACHES DOWN THE ROAD IF IGNORED HERE!**
     * Choose the timezone you selected at the start of the project.
+      * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-TZ_** setting value.
   * Click the *Done* button in the upper-left hand corner of the screen.
 * Configure storage
   * Click on *INSTALLATION DESTINATION*, near the bottom of the *INSTALLATION SUMMARY* screen.
@@ -216,5 +217,24 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * *swap*
     * *Screenshot 15*
     * Click the *Done* button in the upper-left hand corner of the screen.
+    * A window labeled *SUMMARY OF CHANGES* will pop up.  Click the *Accept Changes* button.
+* At this point we should be ready to continue with the installation.  Click the *Begin Installation* in the bottom-right hand corner of the screen.
+  * *Screenshot 16*
+  * Now we need to set up two users.
+  * First we need to set up the *root* admin user.
+    * Click on *ROOT PASSWORD*
+      * *Screenshot 17*
+      * Enter a password for the root user.
+      * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-ROOTPASS_** setting value.
+      * Click the *Done* button in the upper-left hand corner of the screen.
+    * Click on *USER CREATION*
+      * **DO NOT SKIP THIS STEP** - We will be disabling network root access to our HVMs!
+        * Therefore we will require a secondary user.
+      * *Screenshot 18*
+      * Enter *tpf* in the *Full Name* field.
+      * Enter a password for this user.
+      * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-USERPASS_** setting value.
+      * Click the *Done* button in the upper-left hand corner of the screen.
+
 
 [Return to TOC](#toc)
