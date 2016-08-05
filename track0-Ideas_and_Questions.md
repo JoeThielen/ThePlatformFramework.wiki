@@ -7,3 +7,8 @@ This page lists ideas for *track0* future exploration as well as questions which
 
 
 ## Questions
+* What to do about the CentOS HVM boot and CPU lockup issues?  
+  * [GitHub thread](https://github.com/QubesOS/qubes-issues/issues/1943)
+
+
+
