@@ -1,4 +1,4 @@
-Remember, *track0* is considered a *research/experimental* test.  *Track0* will never be meant for production use!  So writing them down on this cheat sheet should not compromise any security.  
+It deserves to be said that writing down passwords can create a security issue.  **Ensure you keep this information in a safe place!**
 
 | Setting Name | Description | Setting Value |
 | ------------ | ----------- | ---------------------------------------------------- |
