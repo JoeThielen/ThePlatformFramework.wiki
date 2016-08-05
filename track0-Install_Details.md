@@ -1,14 +1,15 @@
-These are the steps required to set up a track0 install.
+These are the detailed steps required to set up a track0 install.
 
 
 ***
 **_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.  _Track0 will never be meant for production use!_**
 ***
 
-<a name="#toc"/>
+<a name="toc"/>
 ## Table of Contents (TOC)
 * [Server hardware selection](#hardware)
 * [Install QubesOS](#qubesinstall)
+* [Create TPF Firewall VM](#tpffirewall)
 * Create stock CentOS HVM.
   * This will cloned to start all other CentOS-based HVMs.
   * Install CentOS 7 (1511) Minimum
@@ -22,7 +23,7 @@ These are the steps required to set up a track0 install.
 * Clone stock CentOS HVM to new TestProjectTargetVM
 * Configure networking
 
-<a name="#hardware"/>
+<a name="hardware"/>
 ## Server hardware selection
 This install requires a dedicated hardware computer. You can not use a VM, since the primary system OS is a VM hypervisor itself.
 
@@ -51,9 +52,27 @@ Since there will be more than a few VMs running on this machine, it should be as
 
 [Return to TOC](#toc)
 
-<a name="#qubesinstall"/>
+<a name="qubesinstall"/>
 ## Install QubesOS
 * **_??? - need information here_** *(more information specific to **TPF**...)*
 * [Qubes Install Guide](https://www.qubes-os.org/doc/installation-guide/)
+
+[Return to TOC](#toc)
+
+### Updating Qubes
+* **_??? - need information here_**
+* See the [Common Tasks](https://www.qubes-os.org/doc/) section of the Qubes documentation
+  * Specifically:
+    * [Updating Software in dom0](https://www.qubes-os.org/doc/software-update-dom0/)
+    * [Updating and Installing Software in VMs](https://www.qubes-os.org/doc/software-update-vm/)
+
+[Return to TOC](#toc)
+
+<a name="tpffirewall"/>
+## Create TPF Firewall VM
+After installing and updating Qubes, we're going to create a new firewall VM which is specific to *TPF*.
+
+But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, it sure does.  However, *especially during **track0** research and development*, it's likely that you will wish to explore Qubes and it's functionality.  Since Qubes can automatically come with other VMs (*work, personal, vault, etc...*), we want to separate and compartment/isolate them from *TPF*.  
+
 
 [Return to TOC](#toc)
