@@ -10,11 +10,7 @@ These are the detailed steps required to set up a track0 install.
 * [Server hardware selection](#hardware)
 * [Install QubesOS](#qubesinstall)
 * [Create TPF Firewall VM](#tpffirewall)
-* Create stock CentOS HVM.
-  * This will cloned to start all other CentOS-based HVMs.
-  * Install CentOS 7 (1511) Minimum
-  * Install updates
-  * Install additional recommended software by this project
+* [Create stock CentOS HVM](#stockcentos)
 * Clone stock CentOS HVM to new ProxyVM
   * Set up ModSecurity
   * Set up mod_proxy
@@ -81,6 +77,31 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * `qvm-create tpf-firewall --proxy --label gray`
 * Then link our new firewall VM to the system net VM.
   * `qvm-prefs -s tpf-firewall netvm sys-net`
+
+[Return to TOC](#toc)
+
+
+<a name="stockcentos"/>
+## Create stock CentOS HVM
+
+### Obtain CentOS 7 Minimal ISO and put on *work VM*.
+
+* Direct method (via wget)
+  * Start terminal from the work VM
+    * Start Menu -> Domain: work -> work: Terminal
+    * Issue these commands:
+      * `cd ~/Downloads`
+      * `wget http://mirrors.kernel.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1511.iso`
+    * Verify the SHA256 checksum/hash (from the [CentOS 7 ISOs checksum page](http://buildlogs.centos.org/rolling/7/isos/x86_64/sha256sum.txt.asc):
+      * `wget http://buildlogs.centos.org/rolling/7/isos/x86_64/sha256sum.txt.asc`
+      * `sha256sum -c sha256sum.txt.asc 2>/dev/null | grep CentOS-7-x86_64-Minimal-1511.iso`
+* Manual method
+  * Start Firefox from the work VM
+    * Start Menu -> Domain: work -> work: Firefox
+  * [List of mirrors for CentOS 7 (1511) Minimal[(http://isoredirect.centos.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1511.iso)
+    * Choose a mirror and download to */home/user/Downloads* (*~/Downloads*)
+  * Alternatively: [CentOS download page](https://www.centos.org/download/)
+
 
 
 [Return to TOC](#toc)
