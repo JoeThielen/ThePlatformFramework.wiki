@@ -49,6 +49,7 @@ Since there will be more than a few VMs running on this machine, it should be as
   * **_??? - need information here_**
 * Networking
   * **_??? - need information here_**
+  * Multiple networking adapters may enable the complete separation of TPF network traffic within qubes.  i.e., creating a totally separate *net VM*.  [See Track0-Ideas and Questions wiki page for more information](track0-Ideas_and_Questions#multiple-network-adapters)
 
 [Return to TOC](#toc)
 
@@ -73,6 +74,13 @@ Since there will be more than a few VMs running on this machine, it should be as
 After installing and updating Qubes, we're going to create a new firewall VM which is specific to *TPF*.
 
 But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, it sure does.  However, *especially during **track0** research and development*, it's likely that you will wish to explore Qubes and it's functionality.  Since Qubes can automatically come with other VMs (*work, personal, vault, etc...*), we want to separate and compartment/isolate them from *TPF*.  
+
+* Open a terminal in Dom0
+  * Start menu -> System Tools -> Konsole
+* Create the firewall VM as a proxy VM:
+  * `qvm-create tpf-firewall --proxy --label gray`
+* Then link our new firewall VM to the system net VM.
+  * `qvm-prefs -s tpf-firewall netvm sys-net`
 
 
 [Return to TOC](#toc)
