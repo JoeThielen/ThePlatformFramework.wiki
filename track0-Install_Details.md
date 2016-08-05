@@ -172,6 +172,12 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
             * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
       * In the *DNS servers:* field, enter the same IP we just entered for *Gateway*.
           * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
+      * *Screenshot 09*
+      * Click the *Save* button.
+  * The network interface should now show as *ON* and *Connected*, using the details we just set up.
+    * *Screenshot 10*
+  * Click the *Done* button in the upper-left hand corner of the screen.
+* Configure Date/Time
 
 
 [Return to TOC](#toc)
