@@ -1,3 +1,5 @@
+Remember, *track0* is considered a *research/experimental* test.  *Track0* will never be meant for production use!  So writing them down on this cheat sheet should not compromise any security.  
+
 | Setting Name | Description | Setting Value |
 | ------------ | ----------- | ---------------------------------------------------- |
 | **QUBES-ENC** | Qubes disk encryption password | |
