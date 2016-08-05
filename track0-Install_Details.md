@@ -95,6 +95,8 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * Verify the SHA256 checksum/hash (from the [CentOS 7 ISOs checksum page](http://buildlogs.centos.org/rolling/7/isos/x86_64/sha256sum.txt.asc):
       * `wget http://buildlogs.centos.org/rolling/7/isos/x86_64/sha256sum.txt.asc`
       * `sha256sum -c sha256sum.txt.asc 2>/dev/null | grep CentOS-7-x86_64-Minimal-1511.iso`
+        * This should return:
+          * `CentOS-7-x86_64-Minimal-1511.iso: OK`
 * Manual method
   * Start Firefox from the work VM
     * Start Menu -> Domain: work -> work: Firefox
@@ -102,6 +104,12 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * Choose a mirror and download to */home/user/Downloads* (*~/Downloads*)
   * Alternatively: [CentOS download page](https://www.centos.org/download/)
 
-
+## Create the HVM
+* From a terminal in *Dom0*:
+  * Create the new HVM named *tpf-stock_centos_7*
+    * `qvm-create tpf-stock_centos_7 --hvm --label gray`
+  * Link the new HVM to Net VM *tpf-firewall* 
+    * `qvm-prefs -s tpf-stock_centos_7 netvm tpf-firewall`
+  
 
 [Return to TOC](#toc)
