@@ -8,7 +8,7 @@ These are the steps required to set up a track0 install.
 <a name="#toc"/>
 ## Table of Contents (TOC)
 * [Server hardware selection](#hardware)
-* Install QubesOS
+* [Install QubesOS](#qubesinstall)
 * Create stock CentOS HVM.
   * This will cloned to start all other CentOS-based HVMs.
   * Install CentOS 7 (1511) Minimum
@@ -45,8 +45,15 @@ Since there will be more than a few VMs running on this machine, it should be as
 * RAM
   * The more memory the better.  **It's recommended *at least* to use 16GB of RAM**
 * Storage
-  * ??? - **_need information here_**
+  * **_??? - need information here_**
 * Networking
-  * ??? - **_need information here_**
+  * **_??? - need information here_**
+
+[Return to TOC](#toc)
+
+<a name="#qubesinstall"/>
+## Install QubesOS
+* **_??? - need information here_** *(more information specific to **TPF**...)*
+* [Qubes Install Guide](https://www.qubes-os.org/doc/installation-guide/)
 
 [Return to TOC](#toc)
