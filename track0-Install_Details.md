@@ -236,6 +236,25 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-USERPASS_** setting value.
       * Click the *Done* button in the upper-left hand corner of the screen.
 * NOW WE WAIT - Until CentOS 7 is finished installing.
+* When it's finished press the *Reboot* button in the lower-right hand corner of the screen.
+  * *Screenshot 19*
+  * **NOTE:**  Qubes will not actually allow the HVM to reboot, it will just shutdown and disappear.
 
+### Fix an issue with Qubes and CentOS HVMs
+* There is an issue with Qubes and CentOS HVMs which may prevent the CentOS HVM from booting every time.
+  * [Issue documentation on GitHub](https://github.com/QubesOS/qubes-issues/issues/1943)
+* The temporary fix is to edit the */usr/share/qubes/vm-template-hvm.xml* file and do the following
+  * Near the bottom, change this line:
+    * <input type='tablet' bus='usb'/>
+  * To
+    * `<input type='mouse' bus='ps2' />`
+* **NOTE:** This file is reported to get replaced on a Qubes update.  
+  * Issue to be followed up [here](https://github.com/JoeThielen/ThePlatformFramework/wiki/track0-Ideas_and_Questions#questions)
+
+
+### Install updates
+* Start the *tpf-stock_centos_7* VM
+
+### Install additional recommended software by this project
 
 [Return to TOC](#toc)
