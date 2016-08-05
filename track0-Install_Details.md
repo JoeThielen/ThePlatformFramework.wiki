@@ -235,6 +235,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * Enter a password for this user.
       * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-USERPASS_** setting value.
       * Click the *Done* button in the upper-left hand corner of the screen.
+* NOW WE WAIT - Until CentOS 7 is finished installing.
 
 
 [Return to TOC](#toc)
