@@ -28,6 +28,12 @@ This install requires a dedicated hardware computer. You can not use a VM, since
 
 Since there will be more than a few VMs running on this machine, it should be as fast a system as you can get, with as much memory as you can pack into it.
 
+* Qubes Compatibility
+  * Because the system will be based around the Qubes OS, it's extremely important to try and ensure the hardware you select is known to be compatible with it.  The Qubes project maintains it's own *Hardware Compatibility List (HCL)* which is a great reference.
+    * [Qubes System Requirements](https://www.qubes-os.org/doc/system-requirements/)
+    * [Qubes Hardware Compatibility List](https://www.qubes-os.org/hcl/)
+  * It is very helpful to the Qubes project and other Qubes users to know about working (and non-working) hardware configurations!  **This will also benefit other *The Platform Framework* users.**
+    * [Qubes: How do I Submit a Report to the Hardware Compatibility List?](https://www.qubes-os.org/doc/hcl/#generating-and-submitting-new-reports)
 * CPU
   * In order to use the hardware VM features, you'll need to get a CPU with:
     * [Intel VT-x or AMD-V](https://en.wikipedia.org/wiki/X86_virtualization#Intel_virtualization_.28VT-x.29) 
@@ -37,5 +43,10 @@ Since there will be more than a few VMs running on this machine, it should be as
   * For AMD, this means (**_??? - need information here_**)
   * Additionally, due to multiple VMs running simultaneously, **it's recommend *at least* to use a quad-core CPU.**
 * RAM
+  * The more memory the better.  **It's recommended *at least* to use 16GB of RAM**
+* Storage
+  * (**_??? - need information here_**)
+* Networking
+  * (**_??? - need information here_**)
 
 * [Return to TOC](#toc)
