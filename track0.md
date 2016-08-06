@@ -5,7 +5,7 @@ This page contains the most current information relating to *track0*.
   * An overview of the *track0* system components.
 * [Track0-Install Overview](track0-Install_Overview)
   * A brief outline of the process necessary to get *track0* up and running.
-* [Track0-Install_Details](Track0-Install_Details)
+* [Track0-Install Details](Track0-Install_Details)
   * The fully-detailed installation process to get *track0* up and running.
 * [Track0-Settings Cheat Sheet](track0-settings_cheat_sheet)
   * There are a lot of different important settings, IP addresses, and passwords involved in a *track0* setup.  This *cheat sheet* offers a helpful way to keep track of it.
