@@ -196,7 +196,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
         * Enter the IP address assigned by Qubes.
           * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-STOCKVM-IP_** setting value.
         * Enter the *Netmask* value of *255.255.255.255*
-          * DO NOT USE **_255.255.255.0_**!
+          * ⛔ DO NOT USE **_255.255.255.0_**!
         * Enter the Gateway value, which is from the TPF Firewall VM
           * _Not the external IP from the firewall, but the **ip_back** value_
             * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
@@ -212,7 +212,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * *Screenshot 11*
     * Ensure the *Network Time* in the upper-right hand corner of the screen is set to *ON*. 
       * If it is not, you can NOT change it manually, there is something wrong with the networking setup, you must go back and fix the networking, then come back to this step! 
-      * **DO NOT SKIP THIS STEP!  ENSURING COORDINATED TIME BETWEEN ALL VMs IS EXTREMELY IMPORTANT AND MAY CAUSE SERIOUS PROBLEMS AND HEADACHES DOWN THE ROAD IF IGNORED HERE!**
+      * ⛔ **DO NOT SKIP THIS STEP!  ENSURING COORDINATED TIME BETWEEN ALL VMs IS EXTREMELY IMPORTANT AND MAY CAUSE SERIOUS PROBLEMS AND HEADACHES DOWN THE ROAD IF IGNORED HERE!**
     * Choose the timezone you selected at the start of the project.
       * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-TZ_** setting value.
   * Click the *Done* button in the upper-left hand corner of the screen.
@@ -250,7 +250,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-ROOTPASS_** setting value.
       * Click the *Done* button in the upper-left hand corner of the screen.
     * Click on *USER CREATION*
-      * **DO NOT SKIP THIS STEP** - We will be disabling network root access to our HVMs!
+      * ⛔ **DO NOT SKIP THIS STEP** - We will be disabling network root access to our HVMs!
         * Therefore we will require a secondary user.
       * *Screenshot 18*
       * Enter *tpf* in the *Full Name* field.
@@ -307,7 +307,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * **NOTE:**  It may not be 100% necessary to install all of these packages.  This is just a list of extra packages which the project author has found helpful from time to time.  **_It is assumed in all TPF instructions that these packages will be installed.  If you choose not to install these packages, you may need to do so manually at some point in the future if functionality is missing!_**
   * `yum install -y nmap lynx xorg-x11-xauth vim-enhanced bzip2 smartmontools policycoreutils-python deltarpm zip unzip rsync lftp gvim htop cabextract ntfs-3g ntfsprogs  setroubleshoot-server sshpass net-tools wget bc ctags`
 * **If you have any other software you personally use, you may install it here.**  However, please take the following considerations into mind:
-  * **DO NOT INSTALL Apache, mod_ssl, any database (MySQL, MariaDB, etc...)** - Doing so will cause problems when we clone this stock VM for other purposes!
+  * ⛔ **DO NOT INSTALL Apache, mod_ssl, any database (MySQL, MariaDB, etc...)** - Doing so will cause problems when we clone this stock VM for other purposes!
   * Consider the security ramifications of the particular software you are installing!
   * Examples of things you would add here:
     * Text editors!  *vim & gvim* are installed via the commands above.
