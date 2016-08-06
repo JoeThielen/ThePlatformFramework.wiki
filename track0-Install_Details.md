@@ -292,7 +292,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this would be the **_TPF-STOCKVM-ROOTPASS_** setting value.
 * Verify networking works
   * ping -c 4 www.google.com
-    * **IF NETWORKING IS NOT WORKING, YOU MUST RESOLVE THIS ISSUE BEFORE CONTINUING!**
+    * ⛔ **IF NETWORKING IS NOT WORKING, YOU MUST RESOLVE THIS ISSUE BEFORE CONTINUING!**
 * Do a system update
   * `yum -y update`
     * *This may take awhile*
