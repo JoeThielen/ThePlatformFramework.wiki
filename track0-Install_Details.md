@@ -100,6 +100,8 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * `qvm-create tpf-firewall --proxy --label gray`
 * Then link our new firewall VM to the system net VM.
   * `qvm-prefs -s tpf-firewall netvm sys-net`
+* Set the firewall to automatically start when Qubes boots up
+  * `qvm-prefs -s tpf-firewall autostart true`
 * Get the IP address for the firewall VM:
   * `qvm-ls -n tpf-firewall`
     * The firewall IP address is in the *ip* column
@@ -245,7 +247,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * [Issue documentation on GitHub](https://github.com/QubesOS/qubes-issues/issues/1943)
 * The temporary fix is to edit the */usr/share/qubes/vm-template-hvm.xml* file and do the following
   * Near the bottom, change this line:
-    * <input type='tablet' bus='usb'/>
+    * `<input type='tablet' bus='usb'/>`
   * To
     * `<input type='mouse' bus='ps2' />`
 * **NOTE:** This file is reported to get replaced on a Qubes update.  
