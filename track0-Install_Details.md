@@ -13,13 +13,13 @@ These are the detailed steps required to set up a track0 install.
 * [Create TPF Firewall VM](#tpffirewall)
 * [Create stock CentOS HVM](#stockcentos)
   * [Obtain CentOS 7 Minimal ISO and put on work VM.](#stockcentos_obtain)
-  * Create a blank Qubes HVM
-  * Install CentOS 7 Minimal on blank HVM
-  * Fix an issue with Qubes and CentOS HVMs
-  * Install updates
-  * Install additional recommended software by this project
-  * Further setup
-  * Wrapping up
+  * [Create a blank Qubes HVM](#stockcentos_createhvm)
+  * [Install CentOS 7 Minimal on blank HVM](#stockcentos_installonhvm)
+  * [Fix an issue with Qubes and CentOS HVMs](#stockcentos_fixqubesissue)
+  * [Install updates](#stockcentos_updates)
+  * [Install additional recommended software by this project](#stockcentos_addlsw)
+  * [Further setup](#stockcentos_furthersetup)
+  * [Wrapping up](#stockcentos_wrappingup)
 * Clone stock CentOS HVM to new ProxyVM
   * Set up ModSecurity
   * Set up mod_proxy
@@ -144,6 +144,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * Choose a mirror and download to */home/user/Downloads* (*~/Downloads*)
   * Alternatively: [CentOS download page](https://www.centos.org/download/)
 
+  * [Create a blank Qubes HVM](#stockcentos_createhvm)
 ## Create a blank Qubes HVM
 * From a terminal in *Dom0*:
   * Create the new HVM named *tpf-stock_centos_7*
@@ -156,7 +157,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
         * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-IP_** setting value.
       * The gateway (and DNS IP) in the *gateway/DNS* column should match the value we wrote down for **_TPF-NETWORK-GW_**
 
-
+<a name="stockcentos_installonhvm"/>
 ### Install CentOS 7 Minimal on blank HVM
 * Start the HVM using the CentOS 7 ISO as a virtual CDROM drive (from *dom0* terminal):
   * `qvm-start tpf-stock_centos_7 --cdrom=work:/home/user/Downloads/CentOS-7-x86_64-Minimal-1511.iso`
@@ -251,6 +252,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * *Screenshot 19*
   * **NOTE:**  Qubes will not actually allow the HVM to reboot, it will just shutdown and disappear.
 
+<a name="stockcentos_fixqubesissue"/>
 ### Fix an issue with Qubes and CentOS HVMs
 * There is an issue with Qubes and CentOS HVMs which may prevent the CentOS HVM from booting every time.
   * [Issue documentation on GitHub](https://github.com/QubesOS/qubes-issues/issues/1943)
@@ -262,7 +264,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 * **NOTE:** This file is reported to get replaced on a Qubes update.  
   * Issue to be followed up [here](https://github.com/JoeThielen/ThePlatformFramework/wiki/track0-Ideas_and_Questions#questions)
 
-
+<a name="stockcentos_updates"/>
 ### Install updates
 * Start the *tpf-stock_centos_7* HVM
   * This can be done either from a terminal in *dom0* **OR**, more easily, from the *Qubes VM Manager* in the Qubes GUI.
@@ -283,6 +285,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 * Add the [*Extra Packages for Enterprise Linux (or EPEL)*](https://fedoraproject.org/wiki/EPEL) software repository.  This gives us access to certain additional packages not available in the Fedora stock repo.
   * `yum install -y epel-release`
 
+<a name="stockcentos_addlsw"/>
 ### Install additional recommended software by this project
 * Install additional packages which provide additional possibly helpful functionality
   * **NOTE:**  It may not be 100% necessary to install all of these packages.  This is just a list of extra packages which the project author has found helpful from time to time.  **_It is assumed in all TPF instructions that these packages will be installed.  If you choose not to install these packages, you may need to do so manually at some point in the future if functionality is missing!_**
@@ -293,6 +296,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * Examples of things you would add here:
     * Text editors!  *vim & gvim* are installed via the commands above.
 
+<a name="stockcentos_furthersetup"/>
 ### Further setup
 * **FIREWALLD** - The minimal version of CentOS does not install firewalld by default!
   * `yum -y install firewalld`
@@ -319,6 +323,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * `systemctl start sysstat`
   * `systemctl enable sysstat`
 
+<a name="stockcentos_wrappingup"/>
 ### Wrapping up
 * Finally, perform the following actions to ensure we have a good solid stock HVM:
   * Shutdown the HVM
