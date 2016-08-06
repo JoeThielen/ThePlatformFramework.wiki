@@ -69,7 +69,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 
 <a name="qubesinstall"/>
 ## Install QubesOS
-* **_??? - need information here_** *(more information specific to **TPF**...)*
+* **_??? - need information here_** _(more information specific to **TPF**...)_
 * [Qubes Install Guide](https://www.qubes-os.org/doc/installation-guide/)
 * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the following:
   * **_QUBES-ENC_** - Qubes encryption password
@@ -92,7 +92,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 ## Create TPF Firewall VM
 After installing and updating Qubes, we're going to create a new firewall VM which is specific to *TPF*.
 
-But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, it sure does.  However, *especially during **track0** research and development*, it's likely that you will wish to explore Qubes and it's functionality.  Since Qubes can automatically come with other VMs (*work, personal, vault, etc...*), we want to separate and compartment/isolate them from *TPF*.  
+But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, it sure does.  However, _especially during **track0** research and development_, it's likely that you will wish to explore Qubes and it's functionality.  Since Qubes can automatically come with other VMs (*work, personal, vault, etc...*), we want to separate and compartment/isolate them from *TPF*.  
 
 * Open a terminal in Dom0
   * Start menu -> System Tools -> Konsole
@@ -178,7 +178,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
         * Enter the *Netmask* value of *255.255.255.255*
           * DO NOT USE **_255.255.255.0_**!
         * Enter the Gateway value, which is from the TPF Firewall VM
-          * *Not the external IP from the firewall, but the **ip_back** value*
+          * _Not the external IP from the firewall, but the **ip_back** value_
             * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
       * In the *DNS servers:* field, enter the same IP we just entered for *Gateway*.
           * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
