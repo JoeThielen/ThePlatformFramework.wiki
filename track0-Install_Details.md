@@ -271,7 +271,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 * Do a system update
   * `yum -y update`
     * *This may take awhile*
-* Add the *Extra Packages for Enterprise Linux (or EPEL)* software repository.  This gives us access to certain additional packages not available in the Fedora stock repo.
+* Add the [*Extra Packages for Enterprise Linux (or EPEL)*](https://fedoraproject.org/wiki/EPEL) software repository.  This gives us access to certain additional packages not available in the Fedora stock repo.
   * `yum -y epel-release`
 * Install additional packages which provide additional possibly helpful functionality
   * **NOTE:**  It may not be 100% necessary to install all of these packages.  This is just a list of extra packages which the project author has found helpful from time to time.  **_It is assumed in all TPF instructions that these packages will be installed.  If you choose not to install these packages, you may need to do so manually at some point in the future if functionality is missing!_**
