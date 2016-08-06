@@ -2,7 +2,7 @@ track0 is currently planned to make use of the following components:
 
 * [QubesOS](https://www.qubes-os.org/) is the system OS.
 * [CentOS 7](https://www.centos.org/) will be the HVM OS for the HVMs on QubesOS.
-* HVMs (*Hardware VM*):
+* HVMs (*Hardware VMs*)
   * Proxy VM - CentOS HVM set up as a reverse proxy.
     * Loaded with:
       * [ModSecurity](https://www.modsecurity.org/)
@@ -11,4 +11,5 @@ track0 is currently planned to make use of the following components:
     * Loaded with:
       * [FreeIPA](https://www.freeipa.org)
 
- 
+* A diagram showing the *track0* platform components:
+  * ![A diagram showing the platform components.](https://github.com/JoeThielen/ThePlatformFramework/raw/master/Platform-With_Your_Project.png)
