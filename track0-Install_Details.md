@@ -68,21 +68,21 @@ Since there will be more than a few VMs running on this machine, it should be as
     * [Intel VT-d/IOMMU](https://en.wikipedia.org/wiki/X86_virtualization#Intel-VT-d)
     * **It may be necessary to enable these settings in the system BIOS / setup before they can be used by the OS!**
   * For Intel, this means a Core i5 or Core i7.
-  * For AMD, this means **_??? - need information here_**
+  * For AMD, this means 📌 **_??? - need information here_**
   * Additionally, due to multiple VMs running simultaneously, **it's recommend *at least* to use a quad-core CPU.**
 * RAM
   * The more memory the better.  **It's recommended *at least* to use 16GB of RAM**
 * Storage
-  * **_??? - need information here_**
+  * 📌 **_??? - need information here_**
 * Networking
-  * **_??? - need information here_**
+  * 📌 **_??? - need information here_**
   * Multiple networking adapters may enable the complete separation of TPF network traffic within qubes.  i.e., creating a totally separate *net VM*.  [See Track0-Ideas and Questions wiki page for more information](track0-Ideas_and_Questions#multiple-network-adapters)
 
 [Return to TOC](#toc)
 
 <a name="qubesinstall"/>
 ## Install QubesOS
-* **_??? - need information here_** _(more information specific to **TPF**...)_
+* 📌 **_??? - need information here_** _(more information specific to **TPF**...)_
 * [Qubes Install Guide](https://www.qubes-os.org/doc/installation-guide/)
 * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the following:
   * **_QUBES-ENC_** - Qubes encryption password
@@ -94,7 +94,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 
 <a name="qubesinstall_updating"/>
 ### Updating Qubes
-* **_??? - need information here_**
+* 📌 **_??? - need information here_**
 * See the [Common Tasks](https://www.qubes-os.org/doc/) section of the Qubes documentation
   * Specifically:
     * [Updating Software in dom0](https://www.qubes-os.org/doc/software-update-dom0/)
