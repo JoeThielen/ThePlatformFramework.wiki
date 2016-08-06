@@ -272,12 +272,49 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * `yum -y update`
     * *This may take awhile*
 * Add the [*Extra Packages for Enterprise Linux (or EPEL)*](https://fedoraproject.org/wiki/EPEL) software repository.  This gives us access to certain additional packages not available in the Fedora stock repo.
-  * `yum -y epel-release`
-* Install additional packages which provide additional possibly helpful functionality
-  * **NOTE:**  It may not be 100% necessary to install all of these packages.  This is just a list of extra packages which the project author has found helpful from time to time.  **_It is assumed in all TPF instructions that these packages will be installed.  If you choose not to install these packages, you may need to do so manually at some point in the future if functionality is missing!_**
-
-
+  * `yum install -y epel-release`
 
 ### Install additional recommended software by this project
+* Install additional packages which provide additional possibly helpful functionality
+  * **NOTE:**  It may not be 100% necessary to install all of these packages.  This is just a list of extra packages which the project author has found helpful from time to time.  **_It is assumed in all TPF instructions that these packages will be installed.  If you choose not to install these packages, you may need to do so manually at some point in the future if functionality is missing!_**
+  * `yum install -y nmap lynx xorg-x11-xauth vim-enhanced bzip2 smartmontools policycoreutils-python deltarpm zip unzip rsync lftp gvim htop cabextract ntfs-3g ntfsprogs  setroubleshoot-server sshpass net-tools wget bc ctags`
+* **If you have any other software you personally use, you may install it here.**  However, please take the following considerations into mind:
+  * **DO NOT INSTALL Apache, mod_ssl, any database (MySQL, MariaDB, etc...)** - Doing so will cause problems when we clone this stock VM for other purposes!
+  * Consider the security ramifications of the particular software you are installing!
+  * Examples of things you would add here:
+    * Text editors!  *vim & gvim* are installed via the commands above.
+
+### Further setup
+* **FIREWALLD** - The minimal version of CentOS does not install firewalld by default!
+  * `yum -y install firewalld`
+  * `systemctl start firewalld`
+  * `systemctl enable firewalld`
+* SSH
+  * Turn off *root* user access
+    * Edit /etc/ssh/sshd_config
+    * Find this line:
+      * `#PermitRootLogin yes`
+    * Change it to:
+      * `PermitRootLogin no`
+  * Start & enable SSHD
+    * `systemctl restart sshd`
+    * `systemctl enable sshd`
+  * Open SSH port in firewall
+    * `firewall-cmd --add-service ssh`
+    * `firewall-cmd --add-service ssh --permanent`
+* Disable other unnecessary services
+  * `systemctl stop postfix`
+  * `systemctl disable postfix`
+* Install & enable [sysstat - Performance monitoring tools for Linux](https://github.com/sysstat/sysstat)
+  * `yum install -y sysstat`
+  * `systemctl start sysstat`
+  * `systemctl enable sysstat`
+
+### Wrapping up
+* Finally, perform the following actions to ensure we have a good solid stock HVM:
+  * Shutdown the HVM
+  * Start the HVM
+  * Ensure networking is functional
+  * ping -c 4 www.google.com
 
 [Return to TOC](#toc)
