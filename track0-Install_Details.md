@@ -36,6 +36,8 @@ Installing *TPF* is not a simple process.  There are many, many steps.  And they
   * Passwords - There are more than a few!
   * IP addresses - There are more than a few of these too!
 
+[Return to TOC](#toc)
+
 ### Timezone considerations
 Before starting this project you should think about what timezone you wish to use.  It's recommended for uniformity that you use [https://en.wikipedia.org/wiki/Coordinated_Universal_Time](*UTC (Universal Coordinated Time)*), especially if your project is going to be used by people from outside of your local area.  In the USA, too often, we tend to think very locally within our own timezone and not realize others live in different timezones, as well the fact that when dealing with computers and data it's good to have and use a standard.  So, if you're project is only ever going to be used by one organization / business and all it's employees are local, it may be fine to choose your local timezone.  However, it's recommended, especially for a new project starting from scratch, to use *UTC* for all internal functions, then when displaying or reporting a date to transform that into whatever the current users local/preferred timezone is.
 
@@ -157,6 +159,8 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
         * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-IP_** setting value.
       * The gateway (and DNS IP) in the *gateway/DNS* column should match the value we wrote down for **_TPF-NETWORK-GW_**
 
+[Return to TOC](#toc)
+
 <a name="stockcentos_installonhvm"/>
 ### Install CentOS 7 Minimal on blank HVM
 * Start the HVM using the CentOS 7 ISO as a virtual CDROM drive (from *dom0* terminal):
@@ -252,6 +256,8 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * *Screenshot 19*
   * **NOTE:**  Qubes will not actually allow the HVM to reboot, it will just shutdown and disappear.
 
+[Return to TOC](#toc)
+
 <a name="stockcentos_fixqubesissue"/>
 ### Fix an issue with Qubes and CentOS HVMs
 * There is an issue with Qubes and CentOS HVMs which may prevent the CentOS HVM from booting every time.
@@ -263,6 +269,8 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * `<input type='mouse' bus='ps2' />`
 * **NOTE:** This file is reported to get replaced on a Qubes update.  
   * Issue to be followed up [here](https://github.com/JoeThielen/ThePlatformFramework/wiki/track0-Ideas_and_Questions#questions)
+
+[Return to TOC](#toc)
 
 <a name="stockcentos_updates"/>
 ### Install updates
@@ -285,6 +293,8 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 * Add the [*Extra Packages for Enterprise Linux (or EPEL)*](https://fedoraproject.org/wiki/EPEL) software repository.  This gives us access to certain additional packages not available in the Fedora stock repo.
   * `yum install -y epel-release`
 
+[Return to TOC](#toc)
+
 <a name="stockcentos_addlsw"/>
 ### Install additional recommended software by this project
 * Install additional packages which provide additional possibly helpful functionality
@@ -295,6 +305,8 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * Consider the security ramifications of the particular software you are installing!
   * Examples of things you would add here:
     * Text editors!  *vim & gvim* are installed via the commands above.
+
+[Return to TOC](#toc)
 
 <a name="stockcentos_furthersetup"/>
 ### Further setup
@@ -322,6 +334,8 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * `yum install -y sysstat`
   * `systemctl start sysstat`
   * `systemctl enable sysstat`
+
+[Return to TOC](#toc)
 
 <a name="stockcentos_wrappingup"/>
 ### Wrapping up
