@@ -17,11 +17,17 @@ This install requires a dedicated hardware computer.  You can not use a VM, sinc
   * Install CentOS 7 (1511) Minimum
   * Install updates
   * Install additional recommended software by this project
-* Clone *stock CentOS HVM* to new *ProxyVM*
-  * Set up *ModSecurity*
-  * Set up *mod_proxy*
-* Clone *stock CentOS HVM* to new *IPAServerVM*
-  * Set up *FreeIPA*
-* Clone *stock CentOS HVM* to new *TestProjectTargetVM*
-* Configure networking
+* Create TPF Proxy VM
+  * Clone stock CentOS HVM to new TPF Proxy VM
+  * Configure networking / hostname / hosts
+  * Set up _ModSecurity_
+  * Set up _mod_proxy_
+* Create TPF IPA Server VM
+  * Clone stock CentOS HVM to new TPF IPA Server VM
+  * Configure networking / hostname / hosts
+  * Set up _FreeIPA_
+* Create TPF Test Project VM
+  * Clone stock CentOS HVM to new Test Project VM
+  * Configure networking / hostname / hosts
+* Configure networking / port forwarding
 
