@@ -2,7 +2,7 @@ These are the detailed steps required to set up a track0 install.
 
 
 ***
-**_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.  _Track0 will never be meant for production use!_**
+⚠ **_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.  _Track0 will never be meant for production use!_**
 ***
 
 <a name="toc"/>
@@ -260,7 +260,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 * NOW WE WAIT - Until CentOS 7 is finished installing.
 * When it's finished press the *Reboot* button in the lower-right hand corner of the screen.
   * *Screenshot 19*
-  * **NOTE:**  Qubes will not actually allow the HVM to reboot, it will just shutdown and disappear.
+  * ⚠ **NOTE:**  Qubes will not actually allow the HVM to reboot, it will just shutdown and disappear.
 
 [Return to TOC](#toc)
 
@@ -273,7 +273,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * `<input type='tablet' bus='usb'/>`
   * To
     * `<input type='mouse' bus='ps2' />`
-* **NOTE:** This file is reported to get replaced on a Qubes update.  
+* ⚠ **NOTE:** This file is reported to get replaced on a Qubes update.  
   * Issue to be followed up [here](https://github.com/JoeThielen/ThePlatformFramework/wiki/track0-Ideas_and_Questions#questions)
 
 [Return to TOC](#toc)
@@ -304,7 +304,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 <a name="stockcentos_addlsw"/>
 ### Install additional recommended software by this project
 * Install additional packages which provide additional possibly helpful functionality
-  * **NOTE:**  It may not be 100% necessary to install all of these packages.  This is just a list of extra packages which the project author has found helpful from time to time.  **_It is assumed in all TPF instructions that these packages will be installed.  If you choose not to install these packages, you may need to do so manually at some point in the future if functionality is missing!_**
+  * ⚠ **NOTE:**  It may not be 100% necessary to install all of these packages.  This is just a list of extra packages which the project author has found helpful from time to time.  **_It is assumed in all TPF instructions that these packages will be installed.  If you choose not to install these packages, you may need to do so manually at some point in the future if functionality is missing!_**
   * `yum install -y nmap lynx xorg-x11-xauth vim-enhanced bzip2 smartmontools policycoreutils-python deltarpm zip unzip rsync lftp gvim htop cabextract ntfs-3g ntfsprogs  setroubleshoot-server sshpass net-tools wget bc ctags`
 * **If you have any other software you personally use, you may install it here.**  However, please take the following considerations into mind:
   * ⛔ **DO NOT INSTALL Apache, mod_ssl, any database (MySQL, MariaDB, etc...)** - Doing so will cause problems when we clone this stock VM for other purposes!
