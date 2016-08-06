@@ -11,6 +11,7 @@ These are the detailed steps required to set up a track0 install.
   * [Timezone considerations](#beforestarting_tz)
 * [Server hardware selection](#hardware)
 * [Install QubesOS](#qubesinstall)
+  * [Updating Qubes](#qubesinstall_updating)
 * [Create TPF Firewall VM](#tpffirewall)
 * [Create stock CentOS HVM](#stockcentos)
   * [Obtain CentOS 7 Minimal ISO and put on work VM.](#stockcentos_obtain)
@@ -91,6 +92,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 
 [Return to TOC](#toc)
 
+<a name="qubesinstall_updating"/>
 ### Updating Qubes
 * **_??? - need information here_**
 * See the [Common Tasks](https://www.qubes-os.org/doc/) section of the Qubes documentation
