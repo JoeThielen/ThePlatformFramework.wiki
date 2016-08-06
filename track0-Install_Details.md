@@ -12,6 +12,14 @@ These are the detailed steps required to set up a track0 install.
 * [Install QubesOS](#qubesinstall)
 * [Create TPF Firewall VM](#tpffirewall)
 * [Create stock CentOS HVM](#stockcentos)
+  * [Obtain CentOS 7 Minimal ISO and put on work VM.](#stockcentos_obtain)
+  * Create a blank Qubes HVM
+  * Install CentOS 7 Minimal on blank HVM
+  * Fix an issue with Qubes and CentOS HVMs
+  * Install updates
+  * Install additional recommended software by this project
+  * Further setup
+  * Wrapping up
 * Clone stock CentOS HVM to new ProxyVM
   * Set up ModSecurity
   * Set up mod_proxy
@@ -115,6 +123,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 <a name="stockcentos"/>
 ## Create stock CentOS HVM
 
+<a name="stockcentos_obtain"/>
 ### Obtain CentOS 7 Minimal ISO and put on *work VM*.
 
 * Direct method (via wget)
@@ -135,7 +144,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * Choose a mirror and download to */home/user/Downloads* (*~/Downloads*)
   * Alternatively: [CentOS download page](https://www.centos.org/download/)
 
-## Create the HVM
+## Create a blank Qubes HVM
 * From a terminal in *Dom0*:
   * Create the new HVM named *tpf-stock_centos_7*
     * `qvm-create tpf-stock_centos_7 --hvm --label gray`
@@ -148,7 +157,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * The gateway (and DNS IP) in the *gateway/DNS* column should match the value we wrote down for **_TPF-NETWORK-GW_**
 
 
-### Install CentOS 7 Minimal
+### Install CentOS 7 Minimal on blank HVM
 * Start the HVM using the CentOS 7 ISO as a virtual CDROM drive (from *dom0* terminal):
   * `qvm-start tpf-stock_centos_7 --cdrom=work:/home/user/Downloads/CentOS-7-x86_64-Minimal-1511.iso`
 * By default, the first screen for CentOS 7 asks you if you wish to test the media.  Since we already did a sha256 checksum/hash it's not likely there is an issue.  Of course, you can choose to do this if you wish.  
