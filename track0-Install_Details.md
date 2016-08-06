@@ -146,6 +146,8 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * Choose a mirror and download to */home/user/Downloads* (*~/Downloads*)
   * Alternatively: [CentOS download page](https://www.centos.org/download/)
 
+[Return to TOC](#toc)
+
 <a name="stockcentos_createhvm"/>
 ## Create a blank Qubes HVM
 * From a terminal in *Dom0*:
