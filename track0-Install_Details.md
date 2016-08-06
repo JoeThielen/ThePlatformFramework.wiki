@@ -34,7 +34,7 @@ These are the detailed steps required to set up a track0 install.
 ## Before starting...
 Installing *TPF* is not a simple process.  There are many, many steps.  And they must be done mostly in order.  Therefore it may be advisable to print out the following two documents:
 * [Track0-Install Overview](track0-Install_Overview) - This can be used to *check off* items as you accomplish them.  Also for taking notes.
-* [Track0-Settings Cheat Sheet](track0-settings_cheat_sheet) - This can be used to write down important information about your install.  **_PLEASE CONSIDER PRINTING THIS BEFORE STARTING IF YOU ARE NEW TO Qubes!_**
+* 📝 [Track0-Settings Cheat Sheet](track0-settings_cheat_sheet) - This can be used to write down important information about your install.  **_PLEASE CONSIDER PRINTING THIS BEFORE STARTING IF YOU ARE NEW TO Qubes!_**
   * Passwords - There are more than a few!
   * IP addresses - There are more than a few of these too!
 
@@ -47,7 +47,7 @@ Before starting this project you should think about what timezone you wish to us
 * Find the name and offset for your timezone from the [Wikipedia list of timezones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
   * Note the values in the *TZ* and *UTC offset* fiends (not *UTC DST offset*).
     * If you're going to use UTC, the TZ value is *Etc/UTC* and the offset is *+00:00*
-  * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write these down for the **_TPF-TZ_** and **_TPF-TZ-OFFSET_** setting values.
+  * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write these down for the **_TPF-TZ_** and **_TPF-TZ-OFFSET_** setting values.
 
 
 <a name="hardware"/>
@@ -84,7 +84,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 ## Install QubesOS
 * **_??? - need information here_** _(more information specific to **TPF**...)_
 * [Qubes Install Guide](https://www.qubes-os.org/doc/installation-guide/)
-* If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the following:
+* 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the following:
   * **_QUBES-ENC_** - Qubes encryption password
   * **_QUBES-USERNAME_** - Qubes user name
   * **_QUBES-USERPASS_** - Qubes user password
@@ -119,9 +119,9 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 * Get the IP address for the firewall VM:
   * `qvm-ls -n tpf-firewall`
     * The firewall IP address is in the *ip* column
-      * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-FIREWALLVM-IP_** setting value.
+      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-FIREWALLVM-IP_** setting value.
     * The IP address in the *ip_back* column is the one which all other TPF VMs will use as a gateway
-      * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-NETWORK-GW_** setting value.
+      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-NETWORK-GW_** setting value.
 
 [Return to TOC](#toc)
 
@@ -162,7 +162,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * Get the IP addresses assigned to this HVM (*assigned by Qubes regardless of if OS is loaded yet*)
     * `qvm-ls -n tpf-stock_centos_7`
       * The IP is in the *ip* column
-        * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-IP_** setting value.
+        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-IP_** setting value.
       * The gateway (and DNS IP) in the *gateway/DNS* column should match the value we wrote down for **_TPF-NETWORK-GW_**
 
 [Return to TOC](#toc)
@@ -194,14 +194,14 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * From the *Method* drop-down, select the *Manual* option.
       * Click the *Add* button to the right of the *Addresses* section.
         * Enter the IP address assigned by Qubes.
-          * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-STOCKVM-IP_** setting value.
+          * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-STOCKVM-IP_** setting value.
         * Enter the *Netmask* value of *255.255.255.255*
           * ⛔ DO NOT USE **_255.255.255.0_**!
         * Enter the Gateway value, which is from the TPF Firewall VM
           * _Not the external IP from the firewall, but the **ip_back** value_
-            * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
+            * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
       * In the *DNS servers:* field, enter the same IP we just entered for *Gateway*.
-          * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
+          * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
       * *Screenshot 09*
       * Click the *Save* button.
   * The network interface should now show as *ON* and *Connected*, using the details we just set up.
@@ -214,7 +214,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * If it is not, you can NOT change it manually, there is something wrong with the networking setup, you must go back and fix the networking, then come back to this step! 
       * ⛔ **DO NOT SKIP THIS STEP!  ENSURING COORDINATED TIME BETWEEN ALL VMs IS EXTREMELY IMPORTANT AND MAY CAUSE SERIOUS PROBLEMS AND HEADACHES DOWN THE ROAD IF IGNORED HERE!**
     * Choose the timezone you selected at the start of the project.
-      * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-TZ_** setting value.
+      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-TZ_** setting value.
   * Click the *Done* button in the upper-left hand corner of the screen.
 * Configure storage
   * Click on *INSTALLATION DESTINATION*, near the bottom of the *INSTALLATION SUMMARY* screen.
@@ -247,7 +247,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * Click on *ROOT PASSWORD*
       * *Screenshot 17*
       * Enter a password for the root user.
-      * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-ROOTPASS_** setting value.
+      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-ROOTPASS_** setting value.
       * Click the *Done* button in the upper-left hand corner of the screen.
     * Click on *USER CREATION*
       * ⛔ **DO NOT SKIP THIS STEP** - We will be disabling network root access to our HVMs!
@@ -255,7 +255,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * *Screenshot 18*
       * Enter *tpf* in the *Full Name* field.
       * Enter a password for this user.
-      * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-USERPASS_** setting value.
+      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-USERPASS_** setting value.
       * Click the *Done* button in the upper-left hand corner of the screen.
 * NOW WE WAIT - Until CentOS 7 is finished installing.
 * When it's finished press the *Reboot* button in the lower-right hand corner of the screen.
@@ -289,7 +289,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * Right-click on the entry for *tpf-stock_centos_7* 
       * Click *Start/Resume VM*
 * Log in as the *root* user using the password you set up during the stock CentOS 7 install.
-  * If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this would be the **_TPF-STOCKVM-ROOTPASS_** setting value.
+  * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this would be the **_TPF-STOCKVM-ROOTPASS_** setting value.
 * Verify networking works
   * ping -c 4 www.google.com
     * ⛔ **IF NETWORKING IS NOT WORKING, YOU MUST RESOLVE THIS ISSUE BEFORE CONTINUING!**
