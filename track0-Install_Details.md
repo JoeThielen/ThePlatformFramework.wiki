@@ -255,7 +255,14 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 
 
 ### Install updates
-* Start the *tpf-stock_centos_7* VM
+* Start the *tpf-stock_centos_7* HVM
+  * This can be done either from a terminal in *dom0* **OR**, more easily, from the *Qubes VM Manager* in the Qubes GUI.
+    * Via terminal:
+      * `qvm-start tpf-stock_centos_7`
+    * Via *Qubes VM Manager*:
+      * Open the *Qubes VM Manager*
+      * Right-click on the entry for *tpf-stock_centos_7* 
+      * Click *Start/Resume VM*
 
 ### Install additional recommended software by this project
 
