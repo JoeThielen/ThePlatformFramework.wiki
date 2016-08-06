@@ -4,7 +4,11 @@ This page lists some helpful Qubes commands.  This is simply for reference.
   * `qvm-create VMNAME --proxy --label COLOR`
 * Link a VM to a Net VM (from dom0):
   * `qvm-prefs -s VMNAME netvm NETVMNAME`
+* Set a VM to automatically boot on startup:
+  * `qvm-prefs -s VMNAME autostart true`
 * Show information about VMs (from dom0):
+  * Show preferences/settings:
+    * `qvm-prefs -l VMNAME`
   * Show basic info:
     * `qvm-ls VMNAME`
   * Show network info (IPs):
