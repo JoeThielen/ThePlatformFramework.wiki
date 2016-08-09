@@ -346,6 +346,8 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * `yum install -y sysstat`
   * `systemctl start sysstat`
   * `systemctl enable sysstat`
+* Enable *rc.local* functionality
+  * `chmod +x /etc/rc.d/rc.local`
 
 [Return to TOC](#toc)
 
