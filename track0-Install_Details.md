@@ -12,7 +12,7 @@ These are the detailed steps required to set up a track0 install.
 * [Server hardware selection](#hardware)
 * [Install QubesOS](#qubesinstall)
   * [Updating Qubes](#qubesinstall_updating)
-  * [Determine Network Info][#qubesnetworkinfo]
+  * [Determine Network Info](#qubesnetworkinfo)
 * [Create TPF Firewall VM](#tpffirewall)
   * [Set up SSH port forwarding from outside world](#tpffirewallssh)
 * [Create TPF Work VM](#tpfwork)
