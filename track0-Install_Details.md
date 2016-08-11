@@ -157,18 +157,18 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 
 **NOTE**: This step is not strictly necessary.  This step is also **not to be done** if you are setting up a production environment.  However, especially during *track0* being able to SSH into the TPF environment of your Qubes server from outside the machine can be very helpful for developing, as otherwise you're limited to doing everything within the Qubes GUI.  
 
-**NOTE**: So why not do this in a *TPF Work VM*?   That's a great question.  This can certainly be done.  However, by default, a VM is not allowed to have network connectivity with other VMs, outside of it's own *Net VM*.  So in order for us to be able to do anything in the *TPF Work VM*, we'd have to modify the network rules on it's *Net VM*, which is *tpf-firewall*, whenever we added or changed VMs.  By default the *tpf-firewall* will have direct access to all VMs in the TPF environment.
+**NOTE**: So why not do this in a *TPF Work VM*?   That's a great question.  This can certainly be done, and probably is a safer way to do it.  However, by default, a VM is not allowed to have network connectivity with other VMs, except for networking with it's own *Net VM*.  So in order for us to be able to do anything in the *TPF Work VM*, we'd have to modify the network rules on it's *Net VM*, which is *tpf-firewall*, whenever we added or changed VMs.  By default the *tpf-firewall* will have direct access to all VMs in the TPF environment, so we're going to go with that. 
 
 * Open up a terminal session to the *sys-net VM*.
   * Edit /rw/config/rc.local
     * Add the following to the end of the file
-    * You will need to replace the appropriate values below for THE BOLDED ITEMS!
+    * You will need to replace the appropriate values for **TPF-FIREWALLVM-IP**, **QUBES-SYSNET-IFNAME**, and **QUBES-EXTIP**.  *That [track0 Settings Cheat Sheet](track0-settings_cheat_sheet) might come in real handy right now, huh?*
       * `iptables -t nat -N TPF-SSH`
       * `iptables -t nat -A TPF-SSH -j DNAT --to-destination TPF-FIREWALLVM-IP`
-      * `iptables -t nat -A PREROUTING -i SYS-NET-IFNAME -p tcp --dport PORT-NUM -d SYS-NET-IP -j TPF-SSH`
+      * `iptables -t nat -A PREROUTING -i QUBES-SYSNET-IFNAME -p tcp --dport 22 -d QUBES-EXTIP -j TPF-SSH`
       * `iptables -N TPF-SSH`
       * `iptables -A TPF-SSH -j ACCEPT`
-      * `iptables -I FORWARD 2 -d SYS-FIREWALL-IP -p tcp --dport PORT-NUM -m conntrack --ctstate NEW -j TPF-SSH`
+      * `iptables -I FORWARD 2 -d TPF-FIREWALLVM-IP -p tcp --dport 22 -m conntrack --ctstate NEW -j TPF-SSH`
   * Make sure rc.local is executable
     * chmod a+x /rw/config/rc.local
 
