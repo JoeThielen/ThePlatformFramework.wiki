@@ -186,7 +186,10 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * `useradd USERNAME`
     * `passwd USERNAME`
       * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write these down for the **_TPF-FIREWALLVM-SSHUSER_** and **_TPF-FIREWALLVM-SSHPASS_** setting values.
-
+  * Start and enable the SSHd service!
+    * `systemctl start sshd`
+    * `systemctl enable sshd`
+* You should now reboot Qubes to get a clean start using the new rules.  Assuming all goes well, and the external IP hasn't changed due to DHCP (**QUBES-EXTIP**), you should now be able to SSH into the Qubes server on standard port 22 using the username (**_TPF-FIREWALLVM-SSHUSER_**) and password (**_TPF-FIREWALLVM-SSHPASS_**) you created above!
 
 [Return to TOC](#toc)
 
