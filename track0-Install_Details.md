@@ -135,13 +135,14 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 <a name="tpfwork"/>
 ## Create TPF Work VM
 
-**NOTE**: This step is not strictly necessary.  However, creating a *work* VM for use strictly within the TPF environment can aid you when doing development.  It can provide you with a method to use Firefox and other programs.
+**NOTE**: This step is not strictly necessary.  This step is also not recommended if you are setting up a production environment.  However, especially during *track0* creating a *work* VM for use strictly within the TPF environment can aid you when doing development.  It can provide you with a method to use Firefox and other programs.
 
-* Clone the system *fedora-23 VM*
+* Clone the system *fedora-23 VM* and set netvm to *tpf-firewall*
   * From *dom0* console:
     * `qvm-clone fedora-23 tpf-work`
     * `qvm-prefs -s tpf-work netvm tpf-firewall`
-  * Get the IP address for the firewall VM:
+    * `qvm-prefs -s tpf-work label gray`
+  * Get the IP address for the new VM:
     * `qvm-ls -n tpf-work`
     * The IP address is in the *ip* column
       * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-WORKVM-IP_** setting value.
