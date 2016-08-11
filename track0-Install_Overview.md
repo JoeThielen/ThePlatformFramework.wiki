@@ -12,6 +12,7 @@ This install requires a dedicated hardware computer.  You can not use a VM, sinc
 * Install QubesOS
   * Updating Qubes
 * Create TPF Firewall VM
+* Create TPF Work VM
 * Create stock CentOS HVM.
   * *This will cloned to start all other CentOS-based HVMs.*
   * Install CentOS 7 (1511) Minimum
