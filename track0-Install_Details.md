@@ -162,7 +162,8 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 * Open up a terminal session to the *sys-net VM*.
   * Edit /rw/config/rc.local
     * Add the following to the end of the file
-    * You will need to replace the appropriate values for **TPF-FIREWALLVM-IP**, **QUBES-SYSNET-IFNAME**, and **QUBES-EXTIP**.  *That [track0 Settings Cheat Sheet](track0-settings_cheat_sheet) might come in real handy right now, huh?*
+    * You will need to replace the appropriate values for **TPF-FIREWALLVM-IP**, **QUBES-SYSNET-IFNAME**, and **QUBES-EXTIP** below (The text **TPF-SSH** is to be added as-is).  *That [track0 Settings Cheat Sheet](track0-settings_cheat_sheet) might come in real handy right now, huh?*
+      * `# FOR TPF-Firewall VM SSH`
       * `iptables -t nat -N TPF-SSH`
       * `iptables -t nat -A TPF-SSH -j DNAT --to-destination TPF-FIREWALLVM-IP`
       * `iptables -t nat -A PREROUTING -i QUBES-SYSNET-IFNAME -p tcp --dport 22 -d QUBES-EXTIP -j TPF-SSH`
@@ -170,7 +171,21 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * `iptables -A TPF-SSH -j ACCEPT`
       * `iptables -I FORWARD 2 -d TPF-FIREWALLVM-IP -p tcp --dport 22 -m conntrack --ctstate NEW -j TPF-SSH`
   * Make sure rc.local is executable
-    * chmod a+x /rw/config/rc.local
+    * `chmod a+x /rw/config/rc.local`
+* Open up a terminal session to the *tpf-firewall VM*.
+  * Edit /rw/config/qubes-firewall-user-script
+    * Add the following to the end of the file
+    * You will need to replace the appropriate values for **TPF-FIREWALLVM-IP** below (The text **TPF-SSH** is to be added as-is).
+      * `# FOR TPF-Firewall VM SSH`
+      * `iptables -N TPF-SSH`
+      * `iptables -A TPF-SSH -j ACCEPT
+      * `iptables -I INPUT 5 -d TPF-FIREWALLVM-IP -p tcp --dport 22 -m conntrack --ctstate NEW -j TPF-SSH`
+  * Make sure qubes-firewall-user-script is executable
+    * `chmod a+x /rw/config/qubes-firewall-user-script`
+  * Create a new user which will be used when SSHing into the tpf-firewall VM.  You may not SSH as root directly, therefore you need to create a new user and give it a password.
+    * `useradd USERNAME`
+    * `passwd USERNAME`
+      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write these down for the **_TPF-FIREWALLVM-SSHUSER_** and **_TPF-FIREWALLVM-SSHPASS_** setting values.
 
 
 [Return to TOC](#toc)
