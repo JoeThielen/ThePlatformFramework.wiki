@@ -12,7 +12,9 @@ These are the detailed steps required to set up a track0 install.
 * [Server hardware selection](#hardware)
 * [Install QubesOS](#qubesinstall)
   * [Updating Qubes](#qubesinstall_updating)
+  * [Determine Network Info][#qubesnetworkinfo]
 * [Create TPF Firewall VM](#tpffirewall)
+  * [Set up SSH port forwarding from outside world](#tpffirewallssh)
 * [Create TPF Work VM](#tpfwork)
 * [Create stock CentOS HVM](#stockcentos)
   * [Obtain CentOS 7 Minimal ISO and put on work VM.](#stockcentos_obtain)
@@ -109,6 +111,23 @@ Since there will be more than a few VMs running on this machine, it should be as
 
 [Return to TOC](#toc)
 
+
+<a name="qubesnetworkinfo"/>
+## Determine Network Info 
+
+Before you get too far along, it will be helpful to know the following network-related info.
+
+* Open up a terminal in the sys-net VM
+  * Run this command to get a list of network interfaces and their IP addresses...
+    * `ipconfig | grep -i cast`
+  * Find the interface which has the machines IP address and note it's name and IP address.  
+    * This may or may not be DHCP assigned.  
+    * This is the outermost IP which gets you out of the machine and onto your physical network.
+    * Example: Interface name: **enp0s1** - IP address: **10.0.1.104**
+      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the interface name for the **_QUBES-SYSNET-IFNAME_** setting value and the IP address for the **_QUBES-EXTIP_** setting value.
+
+[Return to TOC](#toc)
+
 <a name="tpffirewall"/>
 ## Create TPF Firewall VM
 After installing and updating Qubes, we're going to create a new firewall VM which is specific to *TPF*.
@@ -131,6 +150,31 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-NETWORK-GW_** setting value.
 
 [Return to TOC](#toc)
+
+
+<a name="tpffirewallssh"/>
+### Set up SSH port forwarding from outside world
+
+**NOTE**: This step is not strictly necessary.  This step is also **not to be done** if you are setting up a production environment.  However, especially during *track0* being able to SSH into the TPF environment of your Qubes server from outside the machine can be very helpful for developing, as otherwise you're limited to doing everything within the Qubes GUI.  
+
+**NOTE**: So why not do this in a *TPF Work VM*?   That's a great question.  This can certainly be done.  However, by default, a VM is not allowed to have network connectivity with other VMs, outside of it's own *Net VM*.  So in order for us to be able to do anything in the *TPF Work VM*, we'd have to modify the network rules on it's *Net VM*, which is *tpf-firewall*, whenever we added or changed VMs.  By default the *tpf-firewall* will have direct access to all VMs in the TPF environment.
+
+* Open up a terminal session to the *sys-net VM*.
+  * Edit /rw/config/rc.local
+    * Add the following to the end of the file
+    * You will need to replace the appropriate values below for THE BOLDED ITEMS!
+      * `iptables -t nat -N TPF-SSH`
+      * `iptables -t nat -A TPF-SSH -j DNAT --to-destination TPF-FIREWALLVM-IP`
+      * `iptables -t nat -A PREROUTING -i SYS-NET-IFNAME -p tcp --dport PORT-NUM -d SYS-NET-IP -j TPF-SSH`
+      * `iptables -N TPF-SSH`
+      * `iptables -A TPF-SSH -j ACCEPT`
+      * `iptables -I FORWARD 2 -d SYS-FIREWALL-IP -p tcp --dport PORT-NUM -m conntrack --ctstate NEW -j TPF-SSH`
+  * Make sure rc.local is executable
+    * chmod a+x /rw/config/rc.local
+
+
+[Return to TOC](#toc)
+
 
 <a name="tpfwork"/>
 ## Create TPF Work VM
