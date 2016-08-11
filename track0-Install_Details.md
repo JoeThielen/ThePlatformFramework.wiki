@@ -119,7 +119,7 @@ Before you get too far along, it will be helpful to know the following network-r
 
 * Open up a terminal in the sys-net VM
   * Run this command to get a list of network interfaces and their IP addresses...
-    * `ipconfig | grep -i cast`
+    * `sudo ifconfig | grep -i cast`
   * Find the interface which has the machines IP address and note it's name and IP address.  
     * This may or may not be DHCP assigned.  
     * This is the outermost IP which gets you out of the machine and onto your physical network.
