@@ -10,6 +10,7 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **QUBES-EXTIP** | Qubes machine external IP ||
 | **TPF-FIREWALLVM-IP** | TPF Firewall VM IP ||
 | **TPF-NETWORK-GW** | TPF Firewall VM IP used by TPF VMs ||
+| **TPF-WORKVM-IP** | TPF Work VM IP ||
 | **TPF-STOCKVM-IP** | TPF Stock CentOS 7 VM IP ||
 | **TPF-STOCKVM-ROOTPASS** | TPF Stock CentOS 7 VM Root Password ||
 | **TPF-STOCKVM-TPFPASS** | TPF Stock CentOS 7 VM TPF User Password ||
