@@ -13,6 +13,7 @@ These are the detailed steps required to set up a track0 install.
 * [Install QubesOS](#qubesinstall)
   * [Updating Qubes](#qubesinstall_updating)
 * [Create TPF Firewall VM](#tpffirewall)
+* [Create TPF Work VM](#tpfwork)
 * [Create stock CentOS HVM](#stockcentos)
   * [Obtain CentOS 7 Minimal ISO and put on work VM.](#stockcentos_obtain)
   * [Create a blank Qubes HVM](#stockcentos_createhvm)
@@ -128,6 +129,23 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-FIREWALLVM-IP_** setting value.
     * The IP address in the *ip_back* column is the one which all other TPF VMs will use as a gateway
       * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-NETWORK-GW_** setting value.
+
+[Return to TOC](#toc)
+
+<a name="tpfwork"/>
+## Create TPF Work VM
+
+**NOTE**: This step is not strictly necessary.  However, creating a *work* VM for use strictly within the TPF environment can aid you when doing development.  It can provide you with a method to use Firefox and other programs.
+
+* Clone the system *fedora-23 VM*
+  * From *dom0* console:
+    * `qvm-clone fedora-23 tpf-work`
+    * `qvm-prefs -s tpf-work netvm tpf-firewall`
+  * Get the IP address for the firewall VM:
+    * `qvm-ls -n tpf-work`
+    * The IP address is in the *ip* column
+      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-WORKVM-IP_** setting value.
+
 
 [Return to TOC](#toc)
 
