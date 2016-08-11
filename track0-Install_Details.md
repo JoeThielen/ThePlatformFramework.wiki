@@ -113,7 +113,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 
 
 <a name="qubesnetworkinfo"/>
-## Determine Network Info 
+### Determine Network Info 
 
 Before you get too far along, it will be helpful to know the following network-related info.
 
