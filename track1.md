@@ -1,4 +1,4 @@
-*track1* is the first step, for research and *trial and error*.
+*track1* is similar to *track0*, except this will use Keycloak instead of FreeIPA for Identity Management (IdM) and access control.
 This page contains the most current information relating to *track1*.
 
 * [Track1-Overview](track1-Overview)
