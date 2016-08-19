@@ -18,3 +18,6 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-STOCKVM-ROOTPASS** | TPF Stock CentOS 7 VM Root Password ||
 | **TPF-STOCKVM-TPFPASS** | TPF Stock CentOS 7 VM TPF User Password ||
 | **TPF-KCIP** | TPF Keycloak server IP ||
+| **TPF-PROXYVM-IP** | TPF Proxy VM IP ||
+| **TPF-PROXYVM-ROOTPASS** | TPF Proxy VM Root Password ||
+| **TPF-PROXYVM-TPFPASS** | TPF Proxy VM TPF User Password ||
