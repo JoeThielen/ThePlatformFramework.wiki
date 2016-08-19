@@ -261,7 +261,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 [Return to TOC](#toc)
 
 <a name="stockcentos_createhvm"/>
-## Create a blank Qubes HVM
+### Create a blank Qubes HVM
 * From a terminal in *Dom0*:
   * Create the new HVM named *tpf-stock_centos_7*
     * `qvm-create tpf-stock_centos_7 --hvm --label gray`
