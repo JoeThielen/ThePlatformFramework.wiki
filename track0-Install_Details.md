@@ -92,6 +92,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 <a name="qubesinstall"/>
 ## Install QubesOS
 * 📌 **_??? - need information here_** _(more information specific to **TPF**...)_
+* **Set up for static IP address!!!**
 * [Qubes Install Guide](https://www.qubes-os.org/doc/installation-guide/)
 * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the following:
   * **_QUBES-ENC_** - Qubes encryption password
@@ -155,7 +156,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 <a name="tpffirewallssh"/>
 ### Set up SSH port forwarding from outside world
 
-**NOTE**: This step is not strictly necessary.  This step is also **not to be done** if you are setting up a production environment.  However, especially during *track0* being able to SSH into the TPF environment of your Qubes server from outside the machine can be very helpful for developing, as otherwise you're limited to doing everything within the Qubes GUI.  
+⚠ **IMPORTANT NOTE**: This step is not strictly necessary.  This step is also **not to be done** if you are setting up a production environment.  However, especially during *track0* being able to SSH into the TPF environment of your Qubes server from outside the machine can be very helpful for developing, as otherwise you're limited to doing everything within the Qubes GUI.  
 
 **NOTE**: So why not do this in a *TPF Work VM*?   That's a great question.  This can certainly be done, and probably is a safer way to do it.  However, by default, a VM is not allowed to have network connectivity with other VMs, except for networking with it's own *Net VM*.  So in order for us to be able to do anything in the *TPF Work VM*, we'd have to modify the network rules on it's *Net VM*, which is *tpf-firewall*, whenever we added or changed VMs.  By default the *tpf-firewall* will have direct access to all VMs in the TPF environment, so we're going to go with that. 
 
@@ -177,18 +178,22 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * Add the following to the end of the file
     * You will need to replace the appropriate values for **TPF-FIREWALLVM-IP** below (The text **TPF-SSH** is to be added as-is).
       * `# FOR TPF-Firewall VM SSH`
-      * `iptables -N TPF-SSH`
-      * `iptables -A TPF-SSH -j ACCEPT
-      * `iptables -I INPUT 5 -d TPF-FIREWALLVM-IP -p tcp --dport 22 -m conntrack --ctstate NEW -j TPF-SSH`
-  * Make sure qubes-firewall-user-script is executable
+      * `sudo iptables -N TPF-SSH`
+      * `sudo iptables -A TPF-SSH -j ACCEPT
+      * `sudo iptables -I INPUT 5 -d TPF-FIREWALLVM-IP -p tcp --dport 22 -m conntrack --ctstate NEW -j TPF-SSH`
+  * Make sure qubes-firewall-user-script script gets executed & *sshd* service gets started on tpf-firewall VM boot.
+    * Edit /rw/config/rc.local, add these lines:
+      * `sudo /rw/config/qubes-firewall-user-script`
+      * `sudo systemctl --no-block start sshd`
+  * Make sure qubes-firewall-user-script and rc.local scripts are executable
     * `chmod a+x /rw/config/qubes-firewall-user-script`
+    * `chmod a+x /rw/config/rc.local`
   * Create a new user which will be used when SSHing into the tpf-firewall VM.  You may not SSH as root directly, therefore you need to create a new user and give it a password.
-    * `useradd USERNAME`
-    * `passwd USERNAME`
+    * ⚠ **_NOTE:_**  Just creating a user and giving it a password (via *useradd* & *passwd*) does not work, as this information will not survive a reboot of the Qubes OS.  Therefore, at least for the time being, we need to have this also added to */rw/config/rc.local*
+      * Edit /rw/config/rc.local, add these lines:
+        * `sudo useradd USERNAME`
+        * `passwd USERNAME`
       * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write these down for the **_TPF-FIREWALLVM-SSHUSER_** and **_TPF-FIREWALLVM-SSHPASS_** setting values.
-  * Start and enable the SSHd service!
-    * `systemctl start sshd`
-    * `systemctl enable sshd`
 * You should now reboot Qubes to get a clean start using the new rules.  Assuming all goes well, and the external IP hasn't changed due to DHCP (**QUBES-EXTIP**), you should now be able to SSH into the Qubes server on standard port 22 using the username (**_TPF-FIREWALLVM-SSHUSER_**) and password (**_TPF-FIREWALLVM-SSHPASS_**) you created above!
 
 [Return to TOC](#toc)
