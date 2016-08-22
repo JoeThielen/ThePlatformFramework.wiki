@@ -204,6 +204,7 @@ Before starting this project you should think about what timezone you wish to us
 
   * Remove extra *MySQL* root users and change root user password:
     * Replace *TPF-KCVM-MYSQLPASS* below with the new password you want.
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-MYSQLPASS_** setting value.
 
         ```sh
         mysql mysql
@@ -215,8 +216,8 @@ Before starting this project you should think about what timezone you wish to us
         quit
         ```
 
-    * When you want to access MySQL in the future, you must do so like this:
-      * When it asks for the password you must enter the NEWPASSWORD you set up above.
+    * ⚠ NOTE: When you want to access MySQL in the future, you must do so like this:
+      * When it asks for the password you must enter the *TPF-KCVM-MYSQLPASS* you set up above.
 
           ```sh
           mysql -u tpfadmin -p
@@ -306,6 +307,7 @@ Before starting this project you should think about what timezone you wish to us
 
       * Immediately under that there is a <security> section then two lines for user-name and password.
         * Modify these to reflect our modified MySQL user/password:
+          * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-KCVM-MYSQLPASS_** setting.
 
             ```xml
             <user-name>tpfadmin</user-name>
@@ -321,6 +323,7 @@ Before starting this project you should think about what timezone you wish to us
           ```
 
       * And change 127.0.0.1 to the network IP of the macine.
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-KCVM-IP_** setting.
   * Set up SSL for HTTPS
     * Generate the self-signed certificate:
       * Do this from the Keycloak distribution top directory.
@@ -331,7 +334,7 @@ Before starting this project you should think about what timezone you wish to us
 
           * Answer the questions with the following data:
             * For the keystore password, create a password.  Then enter it again.
-              * We will refer to this as NEWKEYSTOREPASS
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCKEYSTOREPASS_** setting value.
             * What is your first and last name?
               * This is the FQDN of the machine, i.e.,: keycloak.theplatformframework.com
             * What is the name of your organizational unit?
@@ -350,13 +353,14 @@ Before starting this project you should think about what timezone you wish to us
 
     * Edit the file */opt/keycloak/standalone/configuration/standalone.xml*
       * Search for the first instance of `<security-realms>` and add the following directly below it (above whatever line was under it):
-        * Ensure to replace NEWKEYSTOREPASS below with the key store pass set up above when we generated the keystore.
+        * Ensure to replace *TPF-KCVM-KCKEYSTOREPASS* below with the key store pass set up above when we generated the keystore.
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-KCVM-KCKEYSTOREPASS_** setting.
 
             ```xml
             <security-realm name="UndertowRealm">
                 <server-identities>
                     <ssl>
-                        <keystore path="keycloak.jks" relative-to="jboss.server.config.dir" keystore-password="NEWKEYSTOREPASS" />
+                        <keystore path="keycloak.jks" relative-to="jboss.server.config.dir" keystore-password="TPF-KCVM-KCKEYSTOREPASS" />
                     </ssl>
                 </server-identities>
             </security-realm>
@@ -372,12 +376,13 @@ Before starting this project you should think about what timezone you wish to us
       * Find the section `connectionsHttpClient` and add the following lines under the default line:
         * ⚠ NOTE:  You must also add a comma at the end of the default line since this is a **JSON-formatted** file and we're adding stuff to an existing item.
         * ⚠ NOTE:  The final line (client-key-password) does NOT have a comma!
-        * ⚠ NOTE:  Ensure to replace the value of NEWKEYSTOREPASS!
+        * ⚠ NOTE:  Ensure to replace the value of TPF-KCVM-KCKEYSTOREPASS!
+          * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-KCVM-KCKEYSTOREPASS_** setting.
 
             ```json
             "client-keystore": "${jboss.home.dir}/standalone/configuration/keycloak.jks",
-            "client-keystore-password": "NEWKEYSTOREPASS",
-            "client-key-password": "NEWKEYSTOREPASS"
+            "client-keystore-password": "TPF-KCVM-KCKEYSTOREPASS",
+            "client-key-password": "TPF-KCVM-KCKEYSTOREPASS"
             ```
   * Add firewall rules for Keycloak HTTPS interface (8443)
 
