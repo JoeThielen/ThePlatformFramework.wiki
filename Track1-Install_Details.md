@@ -20,8 +20,8 @@ These are the detailed steps required to set up a track0 install.
 * [Create TPF Firewall VM](#tpffirewall)
 * [Create TPF Work VM](#tpfwork)
 * [Create stock CentOS HVM](#stockcentos)
-* Create TPF Proxy VM
-* Create TPF Keycloak Server VM
+* [Create TPF Proxy VM](#tpfproxy)
+* [Create TPF Keycloak Server VM](#tpfkc)
   * Clone stock CentOS HVM to new TPF Keycloak Server VM
   * Configure networking / hostname / hosts
   * Set up Keycloak
@@ -86,3 +86,10 @@ Before starting this project you should think about what timezone you wish to us
 
 [Return to TOC](#toc)
 
+
+<a name="tpfproxy"/>
+## Create TPF Proxy VM
+
+** Please refer to this same section in the [track0 - Install Details](track0-Install_Details#tpfproxy) document.**
+
+[Return to TOC](#toc)
