@@ -786,11 +786,8 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     systemctl enable sssd
     ```
 
-* REBOOT!
-
-    ```sh
-    shutdown -r now
-    ```
+* Now reboot the FreeIPA HVM.  
+  * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
 
 * TEST IT!
   * Using a browser, try to access the FreeIPA server.  
