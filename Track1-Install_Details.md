@@ -22,9 +22,9 @@ These are the detailed steps required to set up a track0 install.
 * [Create stock CentOS HVM](#stockcentos)
 * [Create TPF Proxy VM](#tpfproxy)
 * [Create TPF Keycloak VM](#tpfkc)
-  * Clone stock CentOS HVM to new TPF Keycloak VM
-  * Configure networking / hostname / hosts
-  * Set up Keycloak
+  * [Clone stock CentOS HVM to new TPF Keycloak VM](#tpfkc_clone)
+  * [Configure networking / hostname / hosts](#tpfkc_net)
+  * [Set up Keycloak](#tpfkc_kc)
 * Create TPF Test Project VM
 * Configure networking / port forwarding
 
@@ -161,5 +161,13 @@ Before starting this project you should think about what timezone you wish to us
         * Change the IP address to what we just set up.
 * Now reboot the keycloak HVM.  
   * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfkc_kc"/>
+### Set up Keycloak
+
+📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Keycloak VM_), are not yet complete!**
 
 [Return to TOC](#toc)
