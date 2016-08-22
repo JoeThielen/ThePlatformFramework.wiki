@@ -21,8 +21,8 @@ These are the detailed steps required to set up a track0 install.
 * [Create TPF Work VM](#tpfwork)
 * [Create stock CentOS HVM](#stockcentos)
 * [Create TPF Proxy VM](#tpfproxy)
-* [Create TPF Keycloak Server VM](#tpfkc)
-  * Clone stock CentOS HVM to new TPF Keycloak Server VM
+* [Create TPF Keycloak VM](#tpfkc)
+  * Clone stock CentOS HVM to new TPF Keycloak VM
   * Configure networking / hostname / hosts
   * Set up Keycloak
 * Create TPF Test Project VM
@@ -91,5 +91,75 @@ Before starting this project you should think about what timezone you wish to us
 ## Create TPF Proxy VM
 
 ** Please refer to this same section in the [track0 - Install Details](track0-Install_Details#tpfproxy) document.**
+
+[Return to TOC](#toc)
+
+
+<a name="tpfkc"/>
+## Create TPF Keycloak VM
+
+📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Keycloak VM_), are not yet complete!**
+
+[Return to TOC](#toc)
+
+
+<a name="tpfkc_clone"/>
+### Clone stock CentOS HVM to new TPF Keycloak VM
+
+📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Keycloak VM_), are not yet complete!**
+
+* From a terminal in *Dom0*:
+  * Clone the new HVM named *tpf-keycloak* from *tpf-stock_centos_7*
+    * `qvm-clone tpf-stock_centos_7 tpf-keycloak`
+  * Set the HVM's firewall to *tpf-firewall* and set the HVM label.
+    * `qvm-prefs -s tpf-keycloak netvm tpf-firewall`
+    * `qvm-prefs -s tpf-keycloak label gray`
+  * Set the HVM to automatically start when Qubes boots up
+    * `qvm-prefs -s tpf-keycloak autostart true`
+  * Get the IP address for the new VM:
+    * `qvm-ls -n tpf-keycloak`
+    * The IP address is in the *ip* column
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-IP_** setting value.
+  * Start the HVM manually (unless you are going to reboot)
+    * `qvm-start tpf-keycloak`
+
+[Return to TOC](#toc)
+
+
+<a name="tpfkc_net"/>
+### Configure networking / hostname / hosts
+
+📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Keycloak VM_), are not yet complete!**
+
+* From within the HVM, log in as the *root* user and perform the following operations.
+  * Change the user passwords
+    * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same.
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
+    * Change these passwords:
+      * `passwd root`
+        * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-ROOTPASS_** setting value.
+      * `passwd tpf`
+        * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-TPFPASS_** setting value.
+  * Change the hostname
+    * Run the `nmtui` command.  Choose the option to *Set system hostname*.
+      * Set the hostname to *keycloak.theplatformframework.com*
+  * Change the IP address
+    * Run the `nmtui` command again.  Choose the option to *Edit a connection*. 
+      * Choose the connection *eth0* and then *Edit...*.
+      * Change the IP address to the address we found above.  
+        * In *IPv4 CONFIGURATION* in *Addresses*
+          * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-KCVM-IP_** setting.
+          * ⚠ *Ensure to append `/32` to the end of the IP Address!*
+            * ⛔ NOT `/24`, otherwise Qubes networking will have issues!
+        * The other information should remain the same.
+  * Update the */etc/hosts* file
+    * Edit the */etc/hosts* file
+      * Change the line for *stock.theplatformframework.com*
+        * Change the hostname from *stock* to *keycloak* (should be done twice on that line, for each instance of the hostname *stock*).
+        * Change the IP address to what we just set up.
+* Now reboot the keycloak HVM.  
+  * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
 
 [Return to TOC](#toc)
