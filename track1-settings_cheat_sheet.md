@@ -26,3 +26,4 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-KCVM-MYSQLPASS** | TPF Keycloak VM MySQL TPF Admin User Password ||
 | **TPF-KCVM-KCKEYSTOREPASS** | TPF Keycloak VM Keycloak Keystore password ||
 | **TPF-KCVM-KCADMINPASS** | TPF Keycloak VM Keycloak Admin password ||
+| **TPF-KCVM-KCREALM** | TPF Keycloak VM Keycloak Realm name ||
