@@ -361,6 +361,11 @@ Before starting this project you should think about what timezone you wish to us
   * You should now be able to go to the URL `https://HOSTNAME:8443` again, and it should no longer complain about the admin user.
   * Click on the Administrative Console link.
     * Log in using the admin user and NEWKCADMINPASSWORD we just created.
+  * Click on Events under Manage on the left-hand side menu.
+    * Click the Config tab near the top.
+      * Under Login Events Settings set Save Events to ON.
+      * Under Admin Events Settings set Save Events to ON.
+      * Click the Save button in the lower-right hand corner
   * Add a new realm / initial setup.
     * In the admin console, hover the mouse over the left-most instance of the word Master (in the left-hand side gray section, not on the right-hand side white section).
     * A button should pop up which reads Add realm.  Click it.
@@ -394,6 +399,11 @@ Before starting this project you should think about what timezone you wish to us
         * Enter username (Gmail e-mail address, again)
         * Enter password (Gmail password for this Gmail e-mail)
         * Click the Save button.
+    * Click on Events under Manage on the left-hand side menu.
+      * Click the Config tab near the top.
+        * Under Login Events Settings set Save Events to ON.
+        * Under Admin Events Settings set Save Events to ON.
+        * Click the Save button in the lower-right hand corner
 * Back in the Keycloak HVM command-line terminal...
   * Restart the Keycloak server
     * Press CTRL-C on the terminal in the HVM from which the server was launched.
@@ -425,279 +435,26 @@ Before starting this project you should think about what timezone you wish to us
 
           ```sh
           mkdir /etc/keycloak
-          cp /opt/keycloak/docs/contrib/scripts/systemd/wildfly.conf > /etc/keycloak/keycloak.conf
-          sed 's/wildfly/keycloak/g' /opt/keycloak/docs/contrib/scripts/systemd/wildfly.service /etc/systemd/system/keycloak.service
+          cp /opt/keycloak/docs/contrib/scripts/systemd/wildfly.conf /etc/keycloak/keycloak.conf
+          sed 's/wildfly/keycloak/g' /opt/keycloak/docs/contrib/scripts/systemd/wildfly.service > /etc/systemd/system/keycloak.service
           sed 's/wildfly/keycloak/g' /opt/keycloak/docs/contrib/scripts/systemd/launch.sh > /opt/keycloak/bin/launch.sh
           chmod +x /opt/keycloak/bin/launch.sh
           ```
 
     * Enable & start the keycloak service
 
-
-systemctl enable keycloak.service
-systemctl start keycloak.service
-
-	* 
-		* Ensure keycloak is now running (i.e., access it via browser at the URL listed previously)
-		* If it is not running, try these troubleshooting tips:
-		* 
-			* run "journalctl -xe" to see if there is anything helpful in there.
-			* Edit /opt/keycloak/bin/launch.sh
-
-			* 
-				* On the line where standalone.sh is run append the following:
-				* 
-					* 1>/tmp/keycloak1.txt 2>/tmp/keycloak2.txt
-
-
-				* Then restart the service.  The output of the Wildfly(Keycloak) server should be in the above two files.
-
-
-
-
-
-
-To enable persistent logging of events:
-
-By default, events like login/logout are not recorded permanently by Keycloak.  This can easily be done via this process:
-
-	* Log into the admin console via:
-	* 
-		* https://HOSTNAME:8443/auth
-
-	* Click on Events under Manage on the left-hand side menu.
-	* Click the Config tab near the top.
-
-	* Under Login Events Settings set Save Events to ON.
-	* Under Admin Events Settings set Save Events to ON.
-	* Click the Save button in the lower-right hand corner
-	* Keycloak will now save a history of these events.
-
-	* 
-		* The event record can be found by clicking Events under Manage on the left-hand side menu.
-		* 
-			* NOTE!  It will only save FUTURE events starting from the moment you clicked the Save button above!
-
-
-
-
-
-To enable self user registration and/or e-mail verification:
-
-	* Log into the admin console via:
-	* 
-		* https://HOSTNAME:8443/auth
-
-	* Click on the Login tab near the top
-	* 
-		* If you wish to have user self-registration, set User registrtion to ON.
-		* If you wish to enable e-mail verification of e-mail addresses, set Verify email to ON.
-
-
-
-Setting up a client which can be accessed via CURL ("Direct Grant API"):
-
-Helpful info from:
-https://github.com/wpic/sample-keycloak-getting-token
-http://www.apiman.io/blog/gateway/security/oauth2/keycloak/authentication/authorization/1.2.x/2016/01/22/keycloak-oauth2-redux.html
-
-	* Log into the admin console via:
-	* 
-		* https://HOSTNAME:8443/auth
-
-	* On the left-hand side click Clients
-	* On the right-hand side click the Create button
-	* 
-		* Set Client ID to kctest1
-		* Ensure Client Protocol is set to openid-connect
-		* Click the Save button
-		* Now you are shown the settings tab for the new client.
-		* 
-			* Ensure Enabled is ON
-
-			* Ensure Client Protocol is openid-connect
-			* Set Access Type to confidential.
-			* 
-				* This should change a number of settings.
-
-			* Set the Valid Redirect URIs field to some URL... can be Google for test purposes.
-
-			* Click the Save button.
-
-		* Get the secret
-		* 
-			* Click on the Credentials tab near the top
-			* The Secret is located in the Secret field.
-
-
-
-	* The following curl command should work as long as you have a valid user:
-	* 
-		* curl --insecure --data "grant_type=password&client_id=kctest1&username=USERNAME&password=PASSWORD&client_secret=SECRET" https://HOSTNAME:8443/auth/realms/REALMNAME/protocol/openid-connect/token
-		* This will work too:
-		* 
-			* curl --insecure -X POST https://HOSTNAME:8443/auth/realms/REALMNAME/protocol/openid-connect/token -H "Content-Type: application/x-www-form-urlencoded" -d "username=USERNAME" -d "password=PASSWORD" -d "grant_type=password" -d "client_id=kctest1" -d "client_secret=SECRET"
-
-		* NOTE:  The output of these is JSON and can be piped through the jq program to make the output easier to read!
-		* 
-			* i.e.:
-			* 
-				* curl .... | jq
-
-
-
-		* Either of the above will return a JSON string.  The access_token is a signed OpenID Connect JSON Web Token (JWT).  You can decode this via the jwt.io website, in the Debugger section.  Copy and paste the value of the access_token string there.  It will show the payload data, which includes roles and whatnot.
-
-
-
-Using Keycloak OpenID-Connect "Authorization Flow":
-
-Helpful info from:
-http://connect2id.com/learn/openid-connect
-http://openid.net/specs/openid-connect-core-1_0.html
-
-
-	* Create a client named demotest in Keycloak.  
-	* 
-		* Ensure the Client Protocol is openid-connect.
-		* Ensure Access Type is confidential.
-		* Ensure Standard Flow Enabled is ON.
-		* 
-			* As opposed to Implicit Flow which is a little different.
-
-		* Set Valid Redirect URIs to https://HOSTNAME/demotest/index.php
-		* 
-			* Where HOSTNAME is the hostname of the server running the demo app.
-			* This is a security feature.  It limits someone from using your login form to redirect to a different site/page.
-			* We do not necessarily need to specify index.php here, we could just use an asterisk.  The asterisk means anything in/under the demotest directory is OK.  However, restricting it may help security in case a malicious script gets uploaded.
-
-		* Set Web Origins to https://HOSTNAME/demotest/index.php
-		* 
-			* This is also a security feature, as it requires all incoming requests for this client to come from a certain URL.
-			* We do not necessarily need to specify index.php here, we could just use an asterisk.  The asterisk means anything in/under the demotest directory is OK.  However, restricting it may help security in case a malicious script gets uploaded.
-
-
-	* On the server where the demo app will go, create the simple test page.
-	* 
-		* Create a directory in the web root folder named demotest.
-		* 
-			* This directory must be named the same thing we specified for Valid Redirect URIs and Web Origins above, otherwise the flow will not work.
-
-		* In the demotest directory create the demo page as an index file (index.php).
-		* 
-			* In the demo page, the first thing we want to test for is the presence of the "code" variable in the request URL.
-			* 
-				* In PHP this is $_REQUEST['code'].  
-
-			* If this does not exist, then we want to forward the user via meta refresh (???  what about header location specification?) to the following URL:
-
-
-
-https://HOSTNAME1:8443/auth/realms/REALMNAME/protocol/openid-connect/auth?response_type=code&scope=openid&client_id=CLIENTID&state=STATE&redirect_uri=REDIRECTURI
-
-	* 
-		* 
-			* 
-				* Where:
-				* 
-					* https://HOSTNAME1:8443/auth/realms/REALMNAME/protocol/openid-connect/auth  is the Authorization endpoint as specified by the OpenID-Connect provider (Keycloak, in this case). 
-					* HOSTNAME1 is the Keycloak server hostname.
-					* REALMNAME is the Keycloak realm name.
-					* CLIENTID is the Keycloak client ID.  
-					* 
-						* In this case it's demotest
-
-					* STATE is a unique ID which we invent and will be fed back to us after user login, simply as a way to verify that when the user gets redirected back to us, it actually was a request from us.
-					* 
-						* This can simply be a random number or string.
-						* Typically, we'd need a way to remember this value.  But for our demotest, we're just going to send it in this request, but not check it after login.
-
-					* REDIRECTURI this is where we want to go after we log in on the Keycloak server.
-					* 
-						* This should be the same as Valid Redirect URIs above.
-						* 
-							* NOTE:  Since we used an asterisk in Valid Redirect URIs above, it can be anything in/under the demotest directory.  
-
-						* In our case, this should be the URL of our demo page (https://HOSTNAME2/demotest)
-
-
-				* This should look something like:
-
-
-
-
-https://HOSTNAME1:8443/auth/realms/REALMNAME/protocol/openid-connect/auth?response_type=code&scope=openid&client_id=demotest&state=STATE&redirect_uri=https://HOSTNAME2:8443/demotest/index.php
-
-	* 
-		* 
-			* 
-				* 
-					* Where:
-					* 
-						* HOSTNAME1 is the Keycloak server.
-						* REALMNAME is the Keycloak realm name.
-						* STATE is a random number/string.  This can be a UUID or anything.
-						* HOSTNAME2 is the server our demotest app is on.
-
-
-
-			* If the "code" variable DOES exist,
-			* 
-				* We need to double-check that "state" is also passed and is valid. 
-				* 
-					* If not, we need to error and stop/exit the process (flow).
-					* 
-						* i.e., display an error and/or re-start the process.
-						* 
-							* Keep in mind if there is a setup issue, this may cause an infinite loop!
-
-
-					* In this example we're not validating that "state" is what we actually sent, we just want to test for it's presence. 
-
-
-			* Next, we're going to do step 2 of the OpenID-Connect flow, which is to create a "back-channel" between the demotest app server and the Keycloak server, and exchange the code we just received for a token.  
-			* 
-				* This is done to both authenticate the client app (demotest) AND prevent the client (browser) from directly receiving the tokens / information.
-				* For the purposes of our demo, we can simply use curl via a PHP exec() call.  
-				* 
-					* THIS IS NOT SECURE, THIS IS ONLY USED TO DEMONSTRATE THE CONNECTION!
-
-				* The URL we need to access is the Keycloak OpenID-Connect token endpoint.
-				* The CURL call should look something like this:
-
-
-
-
-curl -s --insecure --data "client_id=CLIENTID&client_secret=CLIENTSECRET&grant_type=authorization_code&code=CODE&redirect_uri=REDIRECTURI" https://HOSTNAME1:8443/auth/realms/REALMNAME/protocol/openid-connect/token
-
-	* 
-		* 
-			* 
-				* 
-					* Where:
-					* 
-						* CLIENTID is the Keycloak client ID.  
-						* 
-							* In this case it's demotest
-
-						* CLIENTSECRET is the client secret.
-						* 
-							* This can be found in the Keycloak admin site under the Credentials tab for the client.
-
-						* CODE is the contents of the "code" variable that was passed back to us from the previous step.
-						* REDIRECTURI is only specified here for security.  Because we're making a curl call, we're not actually being redirected anywhere.  But this is required by the OpenID-Connect server, possibly as an additional security measure.
-						* HOSTNAME1 is the Keycloak server.
-						* REALMNAME is the Keycloak realm name.
-
-
-				* If the CURL call is completed successfully, then it should return a JSON Web Token (JWT) which contains the ID token, an access token and an optional refresh token.
-
-
-
-
-
-
-
+        ```sh
+        systemctl enable keycloak.service
+        systemctl start keycloak.service
+        ```
+
+    * Ensure keycloak is now running (i.e., access it via browser at the URL listed previously)
+      * If it is not running, try these troubleshooting tips:
+        * run "journalctl -xe" to see if there is anything helpful in there.
+        * Edit /opt/keycloak/bin/launch.sh
+          * On the line where standalone.sh is run append the following:
+            * `1>/tmp/keycloak1.txt 2>/tmp/keycloak2.txt`
+          * Then restart the service.  The output of the Wildfly(Keycloak) server should be in the above two files.
 
 
 [Return to TOC](#toc)
