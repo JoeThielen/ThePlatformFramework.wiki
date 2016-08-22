@@ -172,21 +172,33 @@ Before starting this project you should think about what timezone you wish to us
   * Make sure the system is updated
     * `yum update`
   * Install & configure mariadb (mysql) and the JDBC driver
-    * `yum install mariadb mariadb-server mysql-connector-java`
-    * `systemctl start mariadb`
-    * `systemctl enable mariadb`
+
+      ```sh
+      yum install mariadb mariadb-server mysql-connector-java
+      systemctl start mariadb
+      systemctl enable mariadb
+      ```
+
   * Remove extra *MySQL* root users and change root user password:
     * Replace *TPF-KCVM-MYSQLPASS* below with the new password you want.
-      * `mysql mysql`
-      * `DELETE FROM user WHERE user='root' AND host!='localhost';`
-      * `SET PASSWORD FOR 'root'@'localhost' = PASSWORD('TPF-KCVM-MYSQLPASS');`
-      * `UPDATE user SET user='tpfadmin' WHERE user='root' AND host='localhost';`
-      * `FLUSH PRIVILEGES;`
-      * `CREATE DATABASE keycloak;`
-      * `quit`
+
+        ```sh
+        mysql mysql
+        DELETE FROM user WHERE user='root' AND host!='localhost';
+        SET PASSWORD FOR 'root'@'localhost' = PASSWORD('TPF-KCVM-MYSQLPASS');
+        UPDATE user SET user='tpfadmin' WHERE user='root' AND host='localhost';
+        FLUSH PRIVILEGES;
+        CREATE DATABASE keycloak;
+        quit
+        ```
+
     * When you want to access MySQL in the future, you must do so like this:
       * When it asks for the password you must enter the NEWPASSWORD you set up above.
-        * `mysql -u tpfadmin -p`
+
+          ```sh
+          mysql -u tpfadmin -p
+          ```
+
   * Download and install Java JRE (from Oracle) x86
     * Testing done with did jre-8u101-linux-x64.rpm
     * 📌 **_??? - need information here_**
@@ -199,10 +211,14 @@ Before starting this project you should think about what timezone you wish to us
       * `cd /opt/keycloak`
   * Set up MySQL JDBC config
     * Make a new directory and copy the MySQL JDBC driver .jar file to it.
-      * `mkdir modules/system/layers/keycloak/org/mysql`
-      * `mkdir modules/system/layers/keycloak/org/mysql/main`
-      * `cd modules/system/layers/keycloak/org/mysql/main`
-      * `cp /usr/share/java/mysql-connector-java.jar .`
+
+        ```sh
+        mkdir modules/system/layers/keycloak/org/mysql
+        mkdir modules/system/layers/keycloak/org/mysql/main
+        cd modules/system/layers/keycloak/org/mysql/main
+        cp /usr/share/java/mysql-connector-java.jar .
+        ```
+
     * Create a file named module.xml in the mysql/main dir and add these contents:
         ```xml
         <?xml version="1.0" ?>
@@ -267,7 +283,11 @@ Before starting this project you should think about what timezone you wish to us
   * Set up SSL for HTTPS
     * Generate the self-signed certificate:
       * Do this from the Keycloak distribution top directory.
-        * `keytool -genkey -alias localhost -keyalg RSA -keystore keycloak.jks -validity 10950`
+
+          ```sh
+          keytool -genkey -alias localhost -keyalg RSA -keystore keycloak.jks -validity 10950
+          ```
+
           * Answer the questions with the following data:
             * For the keystore password, create a password.  Then enter it again.
               * We will refer to this as NEWKEYSTOREPASS
@@ -316,7 +336,7 @@ Before starting this project you should think about what timezone you wish to us
   * Boot the server
 
       ```sh
-      /opt/keycloak/bin/standalone.sh`
+      /opt/keycloak/bin/standalone.sh
       ```
 
       * This will show a bunch of items and finally should let you know on which IP and port it's listening.
@@ -333,7 +353,7 @@ Before starting this project you should think about what timezone you wish to us
   * Boot the server again
 
       ```sh
-      /opt/keycloak/bin/standalone.sh`
+      /opt/keycloak/bin/standalone.sh
       ```
 
 * Now, via a web browser...
@@ -380,7 +400,7 @@ Before starting this project you should think about what timezone you wish to us
   * Boot the server again
 
       ```sh
-      /opt/keycloak/bin/standalone.sh`
+      /opt/keycloak/bin/standalone.sh
       ```
 
   * ⚠ NOTE: You can now access the realm-specific login page via this URL:
