@@ -28,8 +28,8 @@ These are the detailed steps required to set up a track0 install.
 * [Create TPF Proxy VM](#tpfproxy)
   * [Clone stock CentOS HVM to new TPF Proxy VM](#tpfproxy_clone)
   * [Configure networking / hostname / hosts](#tpfproxy_net)
-  * Set up ModSecurity
-  * Set up mod_proxy
+  * [Set up ModSecurity](#tpfproxy_modsec)
+  * [Set up mod_proxy](#tpfproxy_modproxy)
 * Create TPF IPA Server VM
   * Clone stock CentOS HVM to new TPF IPA Server VM
   * Configure networking / hostname / hosts
@@ -539,8 +539,22 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 * Now reboot the proxy HVM.  
   * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
 
+[Return to TOC](#toc)
 
-  
 
+<a name="tpfproxy_modsec"/>
+### Set up ModSecurity
+
+📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
 
 [Return to TOC](#toc)
+
+
+<a name="tpfproxy_modproxy"/>
+### Set up mod_proxy
+
+📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
+
+[Return to TOC](#toc)
+
+
