@@ -707,22 +707,22 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 * Install freeipa-server packages:
   * This will install a TON of stuff!
 
-    '''sh
+    ```sh
     yum install ipa-server ipa-server-dns bind-dyndb-ldap
-    '''
+    ```
 
 * Configure FreeIPA!
 
-    '''sh
+    ```sh
     ipa-server-install --setup-dns
-    '''
+    ```
 
   * ⛔ IMPORTANT NOTE:  If this process fails at any point, you must UNINSTALL and then try the process again.  
     * To uninstall:
 
-        '''sh
+        ```sh
         ipa-server-install --uninstall
-        '''
+        ```
 
     * If this fails also, try to correct whatever the error is and run the UNINSTALL process again.  
   * First thing it asks is for server host name - If the local hostname has been set up correctly in */etc/hostname* & */etc/hosts*, this should be automatic and you should only have to press ENTER to accept the default
