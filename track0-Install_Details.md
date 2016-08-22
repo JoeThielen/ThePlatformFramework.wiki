@@ -570,8 +570,8 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * `cd owasp-modsecurity-crs`
     * `cp modsecurity_crs_10_setup.conf.example modsecurity_crs_10_setup.conf`
     * Disable the *OWASP_CRS/PROTOCOL_VIOLATION/IP_HOST* rule which prohibits accessing a server by it's IP...
-    * Edit */etc/httpd/crs/owasp-modsecurity-crs/base_rules/modsecurity_crs_21_protocol_anomalies.conf*
-	* Search for the rule OWASP_CRS/PROTOCOL_VIOLATION/IP_HOST and comment it out.
+      * Edit */etc/httpd/crs/owasp-modsecurity-crs/base_rules/modsecurity_crs_21_protocol_anomalies.conf*
+        * Search for the rule OWASP_CRS/PROTOCOL_VIOLATION/IP_HOST and comment it out.
     * Edit */etc/httpd/conf/httpd.conf*:
       * Add these lines at the end of the file:
         * `<IfModule security2_module>`
