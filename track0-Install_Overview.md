@@ -11,25 +11,29 @@ This install requires a dedicated hardware computer.  You can not use a VM, sinc
 * Server hardware selection
 * Install QubesOS
   * Updating Qubes
+  * Determine Network Info
 * Create TPF Firewall VM
   * Set up SSH port forwarding from outside world
 * Create TPF Work VM
 * Create stock CentOS HVM.
-  * *This will cloned to start all other CentOS-based HVMs.*
-  * Install CentOS 7 (1511) Minimum
+  * Obtain CentOS 7 Minimal ISO and put on work VM.
+  * Create a blank Qubes HVM
+  * Install CentOS 7 Minimal on blank HVM
+  * Fix an issue with Qubes and CentOS HVMs
   * Install updates
   * Install additional recommended software by this project
+  * Further setup
+  * Wrapping up
 * Create TPF Proxy VM
   * Clone stock CentOS HVM to new TPF Proxy VM
   * Configure networking / hostname / hosts
-  * Set up _ModSecurity_
-  * Set up _mod_proxy_
+  * Set up ModSecurity
+  * Set up mod_proxy
 * Create TPF IPA Server VM
   * Clone stock CentOS HVM to new TPF IPA Server VM
   * Configure networking / hostname / hosts
-  * Set up _FreeIPA_
+  * Set up FreeIPA
 * Create TPF Test Project VM
   * Clone stock CentOS HVM to new Test Project VM
   * Configure networking / hostname / hosts
 * Configure networking / port forwarding
-
