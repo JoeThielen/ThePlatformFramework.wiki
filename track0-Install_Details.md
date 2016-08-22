@@ -547,6 +547,41 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
 
+  * Make sure the system is updated
+    * `yum update`
+  * Make sure Apache is installed and enabled on 443 (HTTPS)
+    * `yum install httpd mod_ssl`
+    * `systemctl start httpd`
+    * `systemctl enable httpd`
+    * `firewall-cmd --add-service https`
+    * `firewall-cmd --add-service https --permanent`
+  * Install mod_security and mod_evasive
+    * `yum install mod_security mod_evasive`
+  * Edit */etc/httpd/conf.d/mod_security.conf*
+    * Add this at the top of the file:
+      * `LoadModule security2_module modules/mod_security2.so`
+  * Add *OWASP Core Rule Set* for mod_security
+    * `cd /etc/httpd`
+    * `mkdir crs`
+    * `cd crs`
+    * `wget https://github.com/SpiderLabs/owasp-modsecurity-crs/tarball/master`
+    * `tar xzf master`
+    * `mv SpiderLabs-owasp-modsecurity-crs-* owasp-modsecurity-crs`
+    * `cd owasp-modsecurity-crs`
+    * `cp modsecurity_crs_10_setup.conf.example modsecurity_crs_10_setup.conf`
+    * Disable the *OWASP_CRS/PROTOCOL_VIOLATION/IP_HOST* rule which prohibits accessing a server by it's IP...
+    * Edit */etc/httpd/crs/owasp-modsecurity-crs/base_rules/modsecurity_crs_21_protocol_anomalies.conf*
+	* Search for the rule OWASP_CRS/PROTOCOL_VIOLATION/IP_HOST and comment it out.
+    * Edit */etc/httpd/conf/httpd.conf*:
+      * Add these lines at the end of the file:
+        * `<IfModule security2_module>`
+        * `  Include crs/owasp-modsecurity-crs/modsecurity_crs_10_setup.conf`
+        * `  Include crs/owasp-modsecurity-crs/base_rules/*.conf`
+        * `</IfModule>`
+  * Restart Apache
+    * `systemctl restart httpd`
+
+
 [Return to TOC](#toc)
 
 
