@@ -407,10 +407,11 @@ Before starting this project you should think about what timezone you wish to us
   * Add the admin user
 
       ```sh
-      /opt/keycloak/bin/add-user-keycloak.sh -r master --user admin -p NEWKCADMINPASSWORD
+      /opt/keycloak/bin/add-user-keycloak.sh -r master --user admin -p TPF-KCVM-KCADMINPASS
       ```
 
-      * NEWKCADMINPASSWORD is the new admin user password.
+      * *TPF-KCVM-KCADMINPASS* is the new admin user password.
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCADMINPASS_** setting value.
         * ⚠ NOTE:  Do NOT use the add-user.sh script!
   * Boot the server again
 
@@ -421,51 +422,52 @@ Before starting this project you should think about what timezone you wish to us
 * Now, via a web browser...
   * 📌 This needs to be changed for Qubes, since it will not be accessible via the outside world...
   * You should now be able to go to the URL `https://HOSTNAME:8443` again, and it should no longer complain about the admin user.
-  * Click on the Administrative Console link.
-    * Log in using the admin user and NEWKCADMINPASSWORD we just created.
-  * Click on Events under Manage on the left-hand side menu.
-    * Click the Config tab near the top.
-      * Under Login Events Settings set Save Events to ON.
-      * Under Admin Events Settings set Save Events to ON.
-      * Click the Save button in the lower-right hand corner
+  * Click on the *Administrative Console* link.
+    * Log in using the `admin` user and *TPF-KCVM-KCADMINPASS* we just created.
+  * Click on *Events* under *Manage* on the left-hand side menu.
+    * Click the *Config* tab near the top.
+      * Under *Login Events Settings* set Save Events to ON.
+      * Under *Admin Events Settings* set Save Events to ON.
+      * Click the *Save* button in the lower-right hand corner
   * Add a new realm / initial setup.
-    * In the admin console, hover the mouse over the left-most instance of the word Master (in the left-hand side gray section, not on the right-hand side white section).
-    * A button should pop up which reads Add realm.  Click it.
+    * In the admin console, hover the mouse over the left-most instance of the word *Master* (in the left-hand side gray section, not on the right-hand side white section).
+    * A button should pop up which reads *Add realm*.  Click it.
       * This may ask you to log in again, for security.
-    * You should now be at a screen titled Add realm.
-    * In the Name field, enter a name for the realm.
-      * We will refer to this as REALMNAME
-      * This is a string.  It can be anything, not sure of length or case sensitivity.
-      * This is an extremely important setting.  Please give it some thought.
-      * Keep it short and to the point!
-    * Click the Create button.
+    * You should now be at a screen titled *Add realm*.
+    * In the *Name* field, enter a name for the realm.
+      * We will refer to this as TPF-KCVM-KCREALM
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCREALM_** setting value.
+      * ⚠ NOTE: This is an extremely important setting.  Please give it some thought.
+      * ⚠ NOTE: This is a string.  It can be anything, not sure of length or case sensitivity.
+      * ⚠ NOTE: Keep it *short* and *to the point*!
+    * Click the *Create* button.
     * You should now be at a screen which is titled after the name of your realm.
-    * Here you may enter values for Display name and HTML Display name, or you can leave them blank.  
+    * Here you may enter values for *Display name* and *HTML Display name*, or you can leave them blank.  
       * This is an opportunity to make the name a  little more descriptive.
-    * Click the Login tab near the top
-      * In the Require SSL drop-down box, select the all requests option.
-      * Click the Save button.
-    * Click the Keys tab near the top.
-      * Click the read Generate new keys button near the middle.
-      * When it asks if you are sure, select Generate Keys.
-    * Click the Cache tab near the top.
-      * For each of the items on this page click the Clear button to the right of them.
-    * Click the Email tab near the top.
+    * Click the *Login* tab near the top
+      * In the *Require SSL* drop-down box, select the *all requests* option.
+      * Click the *Save* button.
+    * Click the *Keys* tab near the top.
+      * Click the *Generate new keys* button near the middle.
+      * When it asks if you are sure, select *Generate Keys*.
+    * Click the *Cache* tab near the top.
+      * For each of the items on this page click the *Clear* button to the right of them.
+    * Click the *Email* tab near the top.
       * Set up the an e-mail address/login for this Keycloak server to use when sending e-mails.
-      * If using gmail:
-        * Host: smtp.gmail.com
-        * Port: 587
-        * From:  The Gmail e-mail address
-        * Enable StartTLS: ON
-        * Enable Authentication: ON
-        * Enter username (Gmail e-mail address, again)
-        * Enter password (Gmail password for this Gmail e-mail)
-        * Click the Save button.
+      * If using *GMail*:
+        * Host: `smtp.gmail.com`
+        * Port: `587`
+        * From:  The *GMail* e-mail address
+        * Enable StartTLS: `ON`
+        * Enable Authentication: `ON`
+        * Enter username (GMail e-mail address, again)
+        * Enter password (GMail password for this GMail e-mail)
+        * Click the *Save* button.
     * Click on Events under Manage on the left-hand side menu.
       * Click the Config tab near the top.
-        * Under Login Events Settings set Save Events to ON.
-        * Under Admin Events Settings set Save Events to ON.
-        * Click the Save button in the lower-right hand corner
+        * Under *Login Events Settings* set Save Events to `ON`.
+        * Under *Admin Events Settings* set Save Events to `ON`.
+        * Click the *Save* button in the lower-right hand corner
 * Back in the Keycloak HVM command-line terminal...
   * Restart the Keycloak server
     * Press CTRL-C on the terminal in the HVM from which the server was launched.
@@ -477,7 +479,8 @@ Before starting this project you should think about what timezone you wish to us
 
   * ⚠ NOTE: You can now access the realm-specific login page via this URL:
     * https://HOSTNAME:8443/auth/admin/REALMNAME/console
-  * Create SystemD control files so Keycloak starts as a service
+    * 📌 This needs to be changed for Qubes, since it will not be accessible via the outside world...
+  * Create *SystemD* control files so Keycloak starts as a service
     * Create keycloak user and group
 
         ```sh
@@ -485,14 +488,14 @@ Before starting this project you should think about what timezone you wish to us
         useradd -r -g keycloak -d /opt/keycloak -s /sbin/nologin keycloak
         ```
 
-    * Fix /etc/keycloak file ownership/group
+    * Fix */etc/keycloak* file ownership/group
 
         ```sh
         chown -R keycloak.keycloak /opt/keycloak*
         ```
 
-    * Configure systemd
-      * Two of these files need every instance of (lower-case ONLY) "wildfly" replaced with "keycloak"
+    * Configure *systemd*
+      * Two of these files need every instance of (lower-case ONLY) `wildfly` replaced with `keycloak`
         * This is to help differentiate a Keycloak server instance from another instance of an app using the WildFly server environment.
 
           ```sh
@@ -512,9 +515,9 @@ Before starting this project you should think about what timezone you wish to us
 
     * Ensure keycloak is now running (i.e., access it via browser at the URL listed previously)
       * If it is not running, try these troubleshooting tips:
-        * run "journalctl -xe" to see if there is anything helpful in there.
-        * Edit /opt/keycloak/bin/launch.sh
-          * On the line where standalone.sh is run append the following:
+        * run `journalctl -xe` to see if there is anything helpful in there.
+        * Edit */opt/keycloak/bin/launch.sh*
+          * On the line where *standalone.sh* is run append the following:
             * `1>/tmp/keycloak1.txt 2>/tmp/keycloak2.txt`
           * Then restart the service.  The output of the Wildfly(Keycloak) server should be in the above two files.
 
