@@ -509,6 +509,16 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
 
 * From within the HVM, log in as the *root* user and perform the following operations.
+  * Change the user passwords
+    * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same.
+      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
+    * Change these passwords:
+      * `passwd root`
+        * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
+        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-PROXYVM-ROOTPASS_** setting value.
+      * `passwd tpf`
+        * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
+        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-PROXYVM-TPFPASS_** setting value.
   * Change the hostname
     * Run the `nmtui` command.  Choose the option to *Set system hostname*.
       * Set the hostname to *proxy.theplatformframework.com*
