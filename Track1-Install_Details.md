@@ -108,14 +108,30 @@ Before starting this project you should think about what timezone you wish to us
 
 * From a terminal in *Dom0*:
   * Clone the new HVM named *tpf-keycloak* from *tpf-stock_centos_7*
-    * `qvm-clone tpf-stock_centos_7 tpf-keycloak`
+
+      ```sh
+      qvm-clone tpf-stock_centos_7 tpf-keycloak
+      ```
+
   * Set the HVM's firewall to *tpf-firewall* and set the HVM label.
-    * `qvm-prefs -s tpf-keycloak netvm tpf-firewall`
-    * `qvm-prefs -s tpf-keycloak label gray`
+
+      ```sh
+      qvm-prefs -s tpf-keycloak netvm tpf-firewall
+      qvm-prefs -s tpf-keycloak label gray
+      ```
+
   * Set the HVM to automatically start when Qubes boots up
-    * `qvm-prefs -s tpf-keycloak autostart true`
+
+      ```sh
+      qvm-prefs -s tpf-keycloak autostart true
+      ```
+
   * Get the IP address for the new VM:
-    * `qvm-ls -n tpf-keycloak`
+
+      ```sh
+      qvm-ls -n tpf-keycloak
+      ```
+
     * The IP address is in the *ip* column
       * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-IP_** setting value.
   * Start the HVM manually (unless you are going to reboot)
