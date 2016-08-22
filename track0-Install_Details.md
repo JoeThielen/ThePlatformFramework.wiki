@@ -751,6 +751,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * Continue to configure the system with these values? [no]: yes
     * IMPORTANT NOTE:  If the following question is asked:
       * 📌⛔⚠ _Need exact question wording here_
+        * 📌 Something about *cannot use IP network address*...
         * Then the following needs done:
           * Edit /usr/lib/python2.7/site-packages/ipapython/ipautil.py
           * Comment out the 4 lines (around 177) which look like (or similar to) (add the THREE double-quotes as noted below):
