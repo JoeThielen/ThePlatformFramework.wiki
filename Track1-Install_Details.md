@@ -135,7 +135,10 @@ Before starting this project you should think about what timezone you wish to us
     * The IP address is in the *ip* column
       * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-IP_** setting value.
   * Start the HVM manually (unless you are going to reboot)
-    * `qvm-start tpf-keycloak`
+
+      ```sh
+      qvm-start tpf-keycloak
+      ```
 
 [Return to TOC](#toc)
 
@@ -186,7 +189,11 @@ Before starting this project you should think about what timezone you wish to us
 
 * From within the HVM, log in as the *root* user and perform the following operations.
   * Make sure the system is updated
-    * `yum update`
+
+      ```sh
+      yum update
+      ```
+
   * Install & configure mariadb (mysql) and the JDBC driver
 
       ```sh
@@ -222,9 +229,17 @@ Before starting this project you should think about what timezone you wish to us
     * 📌 **_??? - need information here_**
   * Untar the distribution file into /opt
     * Create link to /opt/keycloak
-      * `ln -s /opt/keycloak* /opt/keycloak`
+
+        ```sh
+        ln -s /opt/keycloak* /opt/keycloak
+        ```
+
   * Go into the Keycloak distribution directory
-      * `cd /opt/keycloak`
+
+      ```sh
+      cd /opt/keycloak
+      ```
+
   * Set up MySQL JDBC config
     * Make a new directory and copy the MySQL JDBC driver .jar file to it.
 
@@ -236,6 +251,7 @@ Before starting this project you should think about what timezone you wish to us
         ```
 
     * Create a file named module.xml in the mysql/main dir and add these contents:
+
         ```xml
         <?xml version="1.0" ?>
         <module xmlns="urn:jboss:module:1.3" name="org.mysql">
@@ -250,8 +266,13 @@ Before starting this project you should think about what timezone you wish to us
              </dependencies>
         </module>
         ```
+
   * Go back to the main directory of the Keycloak distribution
-    * `cd /opt/keycloak`
+
+      ```sh
+      cd /opt/keycloak
+      ```
+
   * Edit the *file /opt/keycloak/standalone/configuration/standalone.xml*
     * Find this section:
 
@@ -294,7 +315,11 @@ Before starting this project you should think about what timezone you wish to us
   * Change the network address
     * Edit the file /opt/keycloak/standalone/configuration/standalone.xml
       * Find this line (NOT the management line!):
-        * `<inet-address value="${jboss.bind.address:127.0.0.1}"/>`
+
+          ```xml
+          <inet-address value="${jboss.bind.address:127.0.0.1}"/>
+          ```
+
       * And change 127.0.0.1 to the network IP of the macine.
   * Set up SSL for HTTPS
     * Generate the self-signed certificate:
@@ -318,7 +343,11 @@ Before starting this project you should think about what timezone you wish to us
             * It will then show you a string which includes your data and ask if this is correct, type yes and press ENTER.
             * Press ENTER when it asks for the key password.
     * Move the created keystore to the standalone/configuration directory of the Keycloak distribution.
-      * `mv keycloak.jks /opt/keycloak/standalone/configuration`
+
+        ```sh
+        mv keycloak.jks /opt/keycloak/standalone/configuration
+        ```
+
     * Edit the file */opt/keycloak/standalone/configuration/standalone.xml*
       * Search for the first instance of `<security-realms>` and add the following directly below it (above whatever line was under it):
         * Ensure to replace NEWKEYSTOREPASS below with the key store pass set up above when we generated the keystore.
@@ -334,7 +363,11 @@ Before starting this project you should think about what timezone you wish to us
             ```
 
       * Now search for `default-server`.  Directly below that line, above the `http-listener` line, add this line:
-        * `<https-listener name="https" socket-binding="https" security-realm="UndertowRealm"/>`
+
+          ```xml
+          <https-listener name="https" socket-binding="https" security-realm="UndertowRealm"/>
+          ```
+
     * Edit the file standalone/configuration/keycloak-server.json
       * Find the section `connectionsHttpClient` and add the following lines under the default line:
         * ⚠ NOTE:  You must also add a comma at the end of the default line since this is a **JSON-formatted** file and we're adding stuff to an existing item.
@@ -347,8 +380,12 @@ Before starting this project you should think about what timezone you wish to us
             "client-key-password": "NEWKEYSTOREPASS"
             ```
   * Add firewall rules for Keycloak HTTPS interface (8443)
-    * `firewall-cmd --add-port 8443/tcp`
-    * `firewall-cmd --add-port 8443/tcp --permanent`
+
+      ```sh
+      firewall-cmd --add-port 8443/tcp
+      firewall-cmd --add-port 8443/tcp --permanent
+      ```
+
   * Boot the server
 
       ```sh
@@ -363,7 +400,11 @@ Before starting this project you should think about what timezone you wish to us
   * Stop the server
     * Press CTRL-C on the terminal running the server and it will stop.
   * Add the admin user
-    * `/opt/keycloak/bin/add-user-keycloak.sh -r master --user admin -p NEWKCADMINPASSWORD`
+
+      ```sh
+      /opt/keycloak/bin/add-user-keycloak.sh -r master --user admin -p NEWKCADMINPASSWORD
+      ```
+
       * NEWKCADMINPASSWORD is the new admin user password.
         * ⚠ NOTE:  Do NOT use the add-user.sh script!
   * Boot the server again
