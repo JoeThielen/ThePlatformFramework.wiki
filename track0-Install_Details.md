@@ -533,7 +533,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
         * The other information should remain the same.
   * Update the */etc/hosts* file
     * Edit the */etc/hosts* file
-      * Change the line for *proxy.theplatformframework.com*
+      * Change the line for *stock.theplatformframework.com*
         * Change the hostname from *stock* to *proxy* (should be done twice on that line, for each instance of the hostname *stock*).
         * Change the IP address to what we just set up.
 * Now reboot the proxy HVM.  
