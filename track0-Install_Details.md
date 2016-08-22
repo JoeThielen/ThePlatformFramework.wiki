@@ -26,8 +26,8 @@ These are the detailed steps required to set up a track0 install.
   * [Further setup](#stockcentos_furthersetup)
   * [Wrapping up](#stockcentos_wrappingup)
 * [Create TPF Proxy VM](#tpfproxy)
-  * [Clone stock CentOS HVM to new TPF Proxy VM](tpfproxy_clone)
-  * [Configure networking / hostname / hosts](tpfproxy_net)
+  * [Clone stock CentOS HVM to new TPF Proxy VM](#tpfproxy_clone)
+  * [Configure networking / hostname / hosts](#tpfproxy_net)
   * Set up ModSecurity
   * Set up mod_proxy
 * Create TPF IPA Server VM
