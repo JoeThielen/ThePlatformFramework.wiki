@@ -266,90 +266,44 @@ Before starting this project you should think about what timezone you wish to us
       * And change 127.0.0.1 to the network IP of the macine.
   * Set up SSL for HTTPS
     * Generate the self-signed certificate:
-			* 
-				* Do this from the Keycloak distribution top directory.
+      * Do this from the Keycloak distribution top directory.
+        * `keytool -genkey -alias localhost -keyalg RSA -keystore keycloak.jks -validity 10950`
+          * Answer the questions with the following data:
+            * For the keystore password, create a password.  Then enter it again.
+              * We will refer to this as NEWKEYSTOREPASS
+            * What is your first and last name?
+              * This is the FQDN of the machine, i.e.,: keycloak.theplatformframework.com
+            * What is the name of your organizational unit?
+              * `Keycloak`
+            * What is the name of your organization?
+              * Your company name or your name if that is not applicable
+                * *This can, of course, be made up.*
+            * For City/State/Country either enter the address data for your company (or you) or make it up.
+            * It will then show you a string which includes your data and ask if this is correct, type yes and press ENTER.
+            * Press ENTER when it asks for the key password.
+    * Move the created keystore to the standalone/configuration directory of the Keycloak distribution.
+      * `mv keycloak.jks /opt/keycloak/standalone/configuration`
+    * Edit the file */opt/keycloak/standalone/configuration/standalone.xml*
+      * Search for the first instance of `<security-realms>` and add the following directly below it (above whatever line was under it):
+        * Ensure to replace NEWKEYSTOREPASS below with the key store pass set up above when we generated the keystore.
 
+            ```xml
+            <security-realm name="UndertowRealm">
+                <server-identities>
+                    <ssl>
+                        <keystore path="keycloak.jks" relative-to="jboss.server.config.dir" keystore-password="NEWKEYSTOREPASS" />
+                    </ssl>
+                </server-identities>
+            </security-realm>
+            ```
 
-
-
-
-keytool -genkey -alias localhost -keyalg RSA -keystore keycloak.jks -validity 10950
-
-	* 
-		* 
-			* 
-				* Answer the questions with the following data:
-				* 
-					* For the keystore password, create a password.  Then enter it again.
-					* 
-						* We will refer to this as NEWKEYSTOREPASS
-
-
-					* What is your first and last name?
-					* 
-						* This is the FQDN of the machine, i.e.,: keycloak.example.com
-						* 
-							* Or: keycloak.nuggetsofinfo.com
-
-
-					* What is the name of your organizational unit?
-					* 
-						* Keycloak
-
-					* What is the name of your organization?
-					* 
-						* Your company name or your name if that is not applicable
-						* 
-							* This can, of course, be made up.
-
-
-					* For City/State/Country either enter the address data for your company (or you) or make it up.
-					* It will then show you a string which includes your data and ask if this is correct, type yes and press ENTER.
-					* Press ENTER when it asks for the key password.
-
-
-			* Move the created keystore to the standalone/configuration directory of the Keycloak distribution.
-			* 
-				* mv keycloak.jks standalone/configuration
-
-			* Edit the file standalone/configuration/standalone.xml
-			* 
-				* Search for the first instance of <security-realms> and add the following directly below it (above whatever line was under it):
-				* 
-					* Ensure to replace NEWKEYSTOREPASS below with the key store pass set up above when we generated the keystore.
-
-
-
-
-
-
-<security-realm name="UndertowRealm">
-    <server-identities>
-        <ssl>
-            <keystore path="keycloak.jks" relative-to="jboss.server.config.dir" keystore-password="NEWKEYSTOREPASS" />
-        </ssl>
-    </server-identities>
-</security-realm>
-
-	* 
-		* 
-			* 
-				* Now search for default-server.  Directly below that line, above the http-listener line, add this line:
-
-
-
-
-<https-listener name="https" socket-binding="https" security-realm="UndertowRealm"/>
-
-	* 
-		* 
-			* Edit the file standalone/configuration/keycloak-server.json
-			* 
-				* Find the section connectionsHttpClient and add the following lines under the default line:
-				* 
-					* NOTE:  You must also add a comma at the end of the default line since this is a JSON-formatted file and we're adding stuff to an existing item.
-					* NOTE:  The final line (client-key-password) does NOT have a comma!
-					* NOTE:  Ensure to replace the value of NEWKEYSTOREPASS!
+      * Now search for `default-server`.  Directly below that line, above the `http-listener` line, add this line:
+        * `<https-listener name="https" socket-binding="https" security-realm="UndertowRealm"/>`
+    * Edit the file standalone/configuration/keycloak-server.json
+      * Find the section `connectionsHttpClient` and add the following lines under the default line:
+	* ⚠ NOTE:  You must also add a comma at the end of the default line since this is a **JSON-formatted** file and we're adding stuff to an existing item.
+        * ⚠ NOTE:  The final line (client-key-password) does NOT have a comma!
+        * ⚠ NOTE:  Ensure to replace the value of NEWKEYSTOREPASS!
 
 
 
