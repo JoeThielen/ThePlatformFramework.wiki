@@ -754,6 +754,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
         * Then the following needs done:
           * Edit /usr/lib/python2.7/site-packages/ipapython/ipautil.py
           * Comment out the 4 lines (around 177) which look like (or similar to) (add the THREE double-quotes as noted below):
+
               ```python  
                 """
                 if not allow_network and  addr == net.network:
@@ -762,6 +763,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
                        raise ValueError("cannot use broadcast IP address")
                 """
               ```
+
           * From: https://www.redhat.com/archives/freeipa-users/2012-February/msg00064.html
   * **NOW WAIT!**  This part may take a *long*, **long**, time! (30 minutes or more)
 * Open necessary ports on firewall:
