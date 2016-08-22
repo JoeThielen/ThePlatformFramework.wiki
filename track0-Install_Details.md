@@ -25,9 +25,9 @@ These are the detailed steps required to set up a track0 install.
   * [Install additional recommended software by this project](#stockcentos_addlsw)
   * [Further setup](#stockcentos_furthersetup)
   * [Wrapping up](#stockcentos_wrappingup)
-* Create TPF Proxy VM
-  * Clone stock CentOS HVM to new TPF Proxy VM
-  * Configure networking / hostname / hosts
+* [Create TPF Proxy VM](#tpfproxy)
+  * [Clone stock CentOS HVM to new TPF Proxy VM](tpfproxy_clone)
+  * [Configure networking / hostname / hosts](tpfproxy_net)
   * Set up ModSecurity
   * Set up mod_proxy
 * Create TPF IPA Server VM
@@ -460,5 +460,38 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * Start the HVM
   * Ensure networking is functional
   * ping -c 4 www.google.com
+
+[Return to TOC](#toc)
+
+
+<a name="tpfproxy"/>
+## Create TPF Proxy VM
+
+⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
+
+[Return to TOC](#toc)
+
+
+<a name="tpfproxy_clone"/>
+### Clone stock CentOS HVM to new TPF Proxy VM
+
+* From a terminal in *Dom0*:
+  * Clone the new HVM named *tpf-proxy* from *tpf-stock_centos_7*
+    * `qvm-clone tpf-stock_centos_7 tpf-proxy`
+  * Set the HVM's firewall to *tpf-firewall* and set the HVM label.
+    * `qvm-prefs -s tpf-proxy netvm tpf-firewall`
+    * `qvm-prefs -s tpf-proxy label gray`
+  * Get the IP address for the new VM:
+    * `qvm-ls -n tpf-proxy`
+    * The IP address is in the *ip* column
+      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-PROXYVM-IP_** setting value.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfproxy_net"/>
+### Configure networking / hostname / hosts
+
+
 
 [Return to TOC](#toc)
