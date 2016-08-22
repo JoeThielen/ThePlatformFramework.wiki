@@ -204,7 +204,7 @@ Before starting this project you should think about what timezone you wish to us
       * `cd modules/system/layers/keycloak/org/mysql/main`
       * `cp /usr/share/java/mysql-connector-java.jar .`
     * Create a file named module.xml in the mysql/main dir and add these contents:
-      *  `
+```
 <?xml version="1.0" ?>
 <module xmlns="urn:jboss:module:1.3" name="org.mysql">
 
@@ -216,7 +216,8 @@ Before starting this project you should think about what timezone you wish to us
         <module name="javax.api"/>
         <module name="javax.transaction.api"/>
     </dependencies>
-</module>`
+</module>
+```
   * Go back to the main directory of the Keycloak distribution
     * `cd /opt/keycloak`
   * Edit the *file /opt/keycloak/standalone/configuration/standalone.xml*
