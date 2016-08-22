@@ -204,45 +204,51 @@ Before starting this project you should think about what timezone you wish to us
       * `cd modules/system/layers/keycloak/org/mysql/main`
       * `cp /usr/share/java/mysql-connector-java.jar .`
     * Create a file named module.xml in the mysql/main dir and add these contents:
-```
-<?xml version="1.0" ?>
-<module xmlns="urn:jboss:module:1.3" name="org.mysql">
+        ```
+        <?xml version="1.0" ?>
+        <module xmlns="urn:jboss:module:1.3" name="org.mysql">
 
-    <resources>
-        <resource-root path="mysql-connector-java.jar"/>
-    </resources>
+            <resources>
+                <resource-root path="mysql-connector-java.jar"/>
+            </resources>
 
-    <dependencies>
-        <module name="javax.api"/>
-        <module name="javax.transaction.api"/>
-    </dependencies>
-</module>
-```
+            <dependencies>
+                <module name="javax.api"/>
+                <module name="javax.transaction.api"/>
+             </dependencies>
+        </module>
+        ```
   * Go back to the main directory of the Keycloak distribution
     * `cd /opt/keycloak`
   * Edit the *file /opt/keycloak/standalone/configuration/standalone.xml*
-    * Find this section: `
- <drivers>
-    <driver name="h2" module="com.h2database.h2">
-        <xa-datasource-class>org.h2.jdbcx.JdbcDataSource</xa-datasource-class>
-    </driver>`
-    * Between <drivers> and <driver... add this:
-      * `
-<driver name="mysql" module="org.mysql">
-    <xa-datasource-class>org.mysql.Driver</xa-datasource-class>
-</driver>`
+    * Find this section:
+        ```
+        <drivers>
+            <driver name="h2" module="com.h2database.h2">
+                <xa-datasource-class>org.h2.jdbcx.JdbcDataSource</xa-datasource-class>
+            </driver>
+        ```
+    * Between <drivers> and <driver>... add this:
+        ```
+        <driver name="mysql" module="org.mysql">
+            <xa-datasource-class>org.mysql.Driver</xa-datasource-class>
+        </driver>
+        ```
     * Next find this line (search for KeycloakDS):
-      * `
+```
 <datasource jndi-name="java:jboss/datasources/KeycloakDS" pool-name="KeycloakDS" enabled="true" use-java-context="true">`
+```
       * Modify the next two lines to read:
-        * `
+```
 <connection-url>jdbc:mysql://localhost/keycloak</connection-url>
 <driver>mysql</driver>`
+```
       * Immediately under that there is a <security> section then two lines for user-name and password.
         * Modify these to reflect our modified MySQL user/password:
-          * `
+```
 <user-name>tpfadmin</user-name>
-<password>NEWPASSWORD</password>`
+<password>NEWPASSWORD</password>
+```
   * Change the network address
     * Edit the file /opt/keycloak/standalone/configuration/standalone.xml
       * Find this line (NOT the management line!):
