@@ -314,7 +314,11 @@ Before starting this project you should think about what timezone you wish to us
     * `firewall-cmd --add-port 8443/tcp`
     * `firewall-cmd --add-port 8443/tcp --permanent`
   * Boot the server
-    * `/opt/keycloak/bin/standalone.sh`
+
+      ```sh
+      /opt/keycloak/bin/standalone.sh`
+      ```
+
       * This will show a bunch of items and finally should let you know on which IP and port it's listening.
         * ⛔ If you see any RED errors, they MUST be fixed before continuing!!!
       * If the server started successfully, you should be able to access it via the URL `https://HOSTNAME:8443`
@@ -327,7 +331,11 @@ Before starting this project you should think about what timezone you wish to us
       * NEWKCADMINPASSWORD is the new admin user password.
         * ⚠ NOTE:  Do NOT use the add-user.sh script!
   * Boot the server again
-    * `/opt/keycloak/bin/standalone.sh`
+
+      ```sh
+      /opt/keycloak/bin/standalone.sh`
+      ```
+
 * Now, via a web browser...
   * 📌 This needs to be changed for Qubes, since it will not be accessible via the outside world...
   * You should now be able to go to the URL `https://HOSTNAME:8443` again, and it should no longer complain about the admin user.
@@ -353,81 +361,57 @@ Before starting this project you should think about what timezone you wish to us
     * Click the Keys tab near the top.
       * Click the read Generate new keys button near the middle.
       * When it asks if you are sure, select Generate Keys.
+    * Click the Cache tab near the top.
+      * For each of the items on this page click the Clear button to the right of them.
+    * Click the Email tab near the top.
+      * Set up the an e-mail address/login for this Keycloak server to use when sending e-mails.
+      * If using gmail:
+        * Host: smtp.gmail.com
+        * Port: 587
+        * From:  The Gmail e-mail address
+        * Enable StartTLS: ON
+        * Enable Authentication: ON
+        * Enter username (Gmail e-mail address, again)
+        * Enter password (Gmail password for this Gmail e-mail)
+        * Click the Save button.
+* Back in the Keycloak HVM command-line terminal...
+  * Restart the Keycloak server
+    * Press CTRL-C on the terminal in the HVM from which the server was launched.
+  * Boot the server again
 
+      ```sh
+      /opt/keycloak/bin/standalone.sh`
+      ```
 
-		* Click the Cache tab near the top.
-		* 
-			* For each of the items on this page click the Clear button to the right of them.
+  * ⚠ NOTE: You can now access the realm-specific login page via this URL:
+    * https://HOSTNAME:8443/auth/admin/REALMNAME/console
+  * Create SystemD control files so Keycloak starts as a service
+    * Create keycloak user and group
 
-		* Click the Email tab near the top.
+        ```sh
+        groupadd -r keycloak
+        useradd -r -g keycloak -d /opt/keycloak -s /sbin/nologin keycloak
+        ```
 
-		* 
-			* Set up the an e-mail address/login for this Keycloak server to use when sending e-mails.
-			* 
-				* If using gmail:
-				* 
-					* Host: smtp.gmail.com
-					* Port: 587
-					* From:  The Gmail e-mail address
+    * Fix /etc/keycloak file ownership/group
 
-					* Enable StartTLS: ON
+        ```sh
+        chown -R keycloak.keycloak /opt/keycloak*
+        ```
 
-					* Enable Authentication: ON
-					* Enter username (Gmail e-mail address, again)
-					* Enter password (Gmail password for this Gmail e-mail)
-					* Click the Save button.
+    * Configure systemd
+      * Two of these files need every instance of (lower-case ONLY) "wildfly" replaced with "keycloak"
+        * This is to help differentiate a Keycloak server instance from another instance of an app using the WildFly server environment.
 
+          ```sh
+          mkdir /etc/keycloak
+          cp /opt/keycloak/docs/contrib/scripts/systemd/wildfly.conf > /etc/keycloak/keycloak.conf
+          sed 's/wildfly/keycloak/g' /opt/keycloak/docs/contrib/scripts/systemd/wildfly.service /etc/systemd/system/keycloak.service
+          sed 's/wildfly/keycloak/g' /opt/keycloak/docs/contrib/scripts/systemd/launch.sh > /opt/keycloak/bin/launch.sh
+          chmod +x /opt/keycloak/bin/launch.sh
+          ```
 
-
-
-
-	* Restart the Keycloak server
-	* 
-		* Press CTRL-C on the terminal from which the server was launched.
-		* Boot the server again
-
-		* 
-			* bin/standalone.sh
-
-
-	* You can now access the realm-specific login page via this URL:
-	* 
-		* https://HOSTNAME:8443/auth/admin/REALMNAME/console
-
-	* Create SystemD control files so Keycloak starts as a service
-	* 
-		* Create keycloak user and group
-
-
-groupadd -r keycloak
-useradd -r -g keycloak -d /opt/keycloak -s /sbin/nologin keycloak
-
-	* 
-		* Fix /etc/keycloak file ownership/group
-
-
-
-chown -R keycloak.keycloak /opt/keycloak*
-
-	* 
-		* Configure systemd
-		* 
-			* Two of these files need every instance of (lower-case ONLY) "wildfly" replaced with "keycloak"
-			* 
-				* This is to help differentiate a Keycloak server instance from another instance of an app using the WildFly server environment.
-
-
-
-
-
-mkdir /etc/keycloak
-cp /opt/keycloak/docs/contrib/scripts/systemd/wildfly.conf /etc/keycloak/keycloak.conf
-sed 's/wildfly/keycloak/g' /opt/keycloak/docs/contrib/scripts/systemd/wildfly.service /etc/systemd/system/keycloak.service
-sed 's/wildfly/keycloak/g' /opt/keycloak/docs/contrib/scripts/systemd/launch.sh > /opt/keycloak/bin/launch.sh
-chmod +x /opt/keycloak/bin/launch.sh
-
-	* 
-		* Enable & start the keycloak service
+    * Enable & start the keycloak service
 
 
 systemctl enable keycloak.service
