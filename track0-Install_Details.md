@@ -589,10 +589,11 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
 
-  * Install mod_ssl & mod_proxy_html
+  * Install *mod_ssl* & *mod_proxy_html*
     * `yum install mod_ssl mod_proxy_html`
   * Create a file named */etc/httpd/conf.d/reverse-proxy.conf* and add the following contents:
-    * ⚠ *NOTE:* The SSLProxyVerify & SSLProxyCheck* items are necessary if the proxy does not recognize the SSL cert of the target machine!
+    * ⚠ *NOTE:* The *SSLProxyVerify & SSLProxyCheck* items are necessary if the proxy does not recognize the SSL cert of the target machine!
+    * ⚠ *NOTE:* The *ProxyPass* and *ProxyPassReverse* entries will be set up later on in this install guide.
     * `ProxyRequests Off`
     * `SSLProxyEngine On`
     * `SSLProxyVerify none`
