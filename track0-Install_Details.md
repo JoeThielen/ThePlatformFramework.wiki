@@ -741,82 +741,62 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * Create a password for the admin user (IPA admin). This is the password you will use for most administrative tasks.  It MUST be a secure password!
     * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-IPAVM-IPAADMINPASS_** setting value.
   * Answer the following questions as directed below:
-	* 
-		* Existing BIND confirmation detected, overwrite? [no]: yes
-		* Do you want to configure DNS forwarders? [yes]: PRESS ENTER
-		* Enter an IP address for a DNS forwarder, or press Enter to skip: 8.8.8.8
-		* Enter an IP address for a DNS forwarder, or press Enter to skip: 8.8.4.4
-		* Enter an IP address for a DNS forwarder, or press Enter to skip: PRESS ENTER
-		* Do you want to configure the reverse zone? [yes]: PRESS ENTER
-		* Please specify the reverse zone name [...SOMETHING HERE...]: PRESS ENTER
-		* Continue to configure the system with these values? [no]: yes
-		* IMPORTANT NOTE:  If the following question is asked:
-		* 
-			* ...
-			* Then the following needs done:
-			* 
-				* Edit /usr/lib/python2.7/site-packages/ipapython/ipautil.py
-				* 
-					* Comment out the 4 lines (around 177) which look like (or similar to) (add the THREE double-quotes as noted below):
+    * Existing BIND confirmation detected, overwrite? [no]: yes
+    * Do you want to configure DNS forwarders? [yes]: PRESS ENTER
+    * Enter an IP address for a DNS forwarder, or press Enter to skip: 8.8.8.8
+    * Enter an IP address for a DNS forwarder, or press Enter to skip: 8.8.4.4
+    * Enter an IP address for a DNS forwarder, or press Enter to skip: PRESS ENTER
+    * Do you want to configure the reverse zone? [yes]: PRESS ENTER
+    * Please specify the reverse zone name [...SOMETHING HERE...]: PRESS ENTER
+    * Continue to configure the system with these values? [no]: yes
+    * IMPORTANT NOTE:  If the following question is asked:
+      * 📌⛔⚠ _Need exact question wording here_
+        * Then the following needs done:
+          * Edit /usr/lib/python2.7/site-packages/ipapython/ipautil.py
+          * Comment out the 4 lines (around 177) which look like (or similar to) (add the THREE double-quotes as noted below):
+              ```python  
+                """
+                if not allow_network and  addr == net.network:
+                       raise ValueError("cannot use IP network address")
+                if not allow_broadcast and addr.version == 4 and addr == net.broadcast:
+                       raise ValueError("cannot use broadcast IP address")
+                """
+              ```
+          * From: https://www.redhat.com/archives/freeipa-users/2012-February/msg00064.html
+  * **NOW WAIT!**  This part may take a *long*, **long**, time! (30 minutes or more)
+* Open necessary ports on firewall:
 
+    ```sh
+    firewall-cmd --permanent --add-service=ntp
+    firewall-cmd --permanent --add-service=http
+    firewall-cmd --permanent --add-service=https
+    firewall-cmd --permanent --add-service=ldap
+    firewall-cmd --permanent --add-service=ldaps
+    firewall-cmd --permanent --add-service=kerberos
+    firewall-cmd --permanent --add-service=kpasswd
+    ```
 
+* Use authconfig to ensure home directories are created and enable the *sssd* service.
 
+    ```sh
+    authconfig --enablemkhomedir --update
+    systemctl enable sssd
+    ```
 
+* REBOOT!
 
-  """
-  if not allow_network and  addr == net.network:
-         raise ValueError("cannot use IP network address")
-  if not allow_broadcast and addr.version == 4 and addr == net.broadcast:
-         raise ValueError("cannot use broadcast IP address")
-  """
+    ```sh
+    shutdown -r now
+    ```
 
-	* 
-		* 
-			* 
-				* From: https://www.redhat.com/archives/freeipa-users/2012-February/msg00064.html
-
-
-
-	* WAIT!  This part may take a long, long, time! (30 minutes or more)
-	* Open necessary ports on firewall:
-
-firewall-cmd --permanent --add-service=ntp
-firewall-cmd --permanent --add-service=http
-firewall-cmd --permanent --add-service=https
-firewall-cmd --permanent --add-service=ldap
-firewall-cmd --permanent --add-service=ldaps
-firewall-cmd --permanent --add-service=kerberos
-firewall-cmd --permanent --add-service=kpasswd
-
-	* Use authconfig to ensure home directories are created.
-
-authconfig --enablemkhomedir --update
-systemctl enable sssd
-
-	* REBOOT!
-
-shutdown -r now
-
-	* TEST IT!
-	* 
-		* Using a browser, try to access the FreeIPA server.  
-		* 
-			* i.e.: https://ipa.nuggetsofinfo.com/ipa/ui/
-			* NOTE!  You must have the IP of the FreeIPA server in your hosts file (or truly set up correctly in DNS)
-			* 
-				* This includes in Windows too!!!
-				* 
-					* Windows hosts file (NEED ADMIN PRIVS - START NOTEPAD AS ADMIN!): 
-					* 
-						* C:\Windows\System32\drivers\etc\hosts
-
-
-
-			* NOTE!  Chrome may present an Apache-like username/password box.  Entering the admin user/pass here does not seem to work, but if you CANCEL this, you will be sent to the IPA admin website.
-
-
-
-
-
+* TEST IT!
+  * Using a browser, try to access the FreeIPA server.  
+    * 📌 This needs to be changed for Qubes, since it will not be accessible via the outside world...
+  * i.e.: https://ipa.theplatformframework.com/ipa/ui/
+  * ⚠ NOTE!  You must have the IP of the FreeIPA server in your hosts file (or truly set up correctly in DNS)
+    * This includes in Windows too!!!
+      * Windows hosts file (NEED ADMIN PRIVS - START NOTEPAD AS ADMIN!): 
+        * `C:\Windows\System32\drivers\etc\hosts`
+  * ⚠ NOTE!  Chrome may present an Apache-like username/password box.  Entering the admin user/pass here does not seem to work, but if you CANCEL this, you will be sent to the IPA admin website.
 
 [Return to TOC](#toc)
