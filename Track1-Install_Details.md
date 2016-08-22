@@ -150,7 +150,7 @@ Before starting this project you should think about what timezone you wish to us
 
 * From within the HVM, log in as the *root* user and perform the following operations.
   * Change the user passwords
-    * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same.
+    * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same as those used in that HVM (*stock CentOS 7 HVM*).
       * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
     * Change these passwords:
       * `passwd root`
