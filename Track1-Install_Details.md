@@ -301,89 +301,58 @@ Before starting this project you should think about what timezone you wish to us
         * `<https-listener name="https" socket-binding="https" security-realm="UndertowRealm"/>`
     * Edit the file standalone/configuration/keycloak-server.json
       * Find the section `connectionsHttpClient` and add the following lines under the default line:
-	* ⚠ NOTE:  You must also add a comma at the end of the default line since this is a **JSON-formatted** file and we're adding stuff to an existing item.
+        * ⚠ NOTE:  You must also add a comma at the end of the default line since this is a **JSON-formatted** file and we're adding stuff to an existing item.
         * ⚠ NOTE:  The final line (client-key-password) does NOT have a comma!
         * ⚠ NOTE:  Ensure to replace the value of NEWKEYSTOREPASS!
 
-
-
-
-
-"client-keystore": "${jboss.home.dir}/standalone/configuration/keycloak.jks",
-"client-keystore-password": "NEWKEYSTOREPASS",
-"client-key-password": "NEWKEYSTOREPASS"
-
-	* Add firewall rules for Keycloak HTTPS interface (8443)
-	* 
-		* irewall-cmd --add-port 8443/tcp
-		* firewall-cmd --add-port 8443/tcp --permanent
-
-	* Boot the server
-
-	* 
-		* bin/standalone.sh
-		* 
-			* This will show a bunch of items and finally should let you know on which IP and port it's listening.
-			* If you see any RED errors, they MUST be fixed before continuing!!!
-
-		* If the server started successfully, you should be able to access it via the URL https://HOSTNAME:8443
-		* 
-			* If you get to the page and it complains about needing an admin user, THIS IS GOOD.  Continue reading instructions...
-
-
-	* Stop the server
-	* 
-		* Press CTRL-C on the terminal running the server and it will stop.
-
-	* Add the admin user
-	* 
-		* bin/add-user-keycloak.sh -r master --user admin -p NEWKCADMINPASSWORD
-		* 
-			* NEWKCADMINPASSWORD is the new admin user password.
-			* NOTE:  Do NOT use the add-user.sh script!
-
-
-	* Boot the server again
-
-	* 
-		* bin/standalone.sh
-
-	* You should now be able to go to the URL https://HOSTNAME:8443 again, and it should no longer complain about the admin user.
-	* Click on the Administrative Console link.
-	* Log in using the admin user and NEWKCADMINPASSWORD we just created.
-	* Add a new realm / initial setup.
-
-	* 
-		* In the admin console, hover the mouse over the left-most instance of the word Master (in the left-hand side gray section, not on the right-hand side white section).
-		* A button should pop up which reads Add realm.  Click it.
-		* 
-			* This may ask you to log in again, for security.
-
-		* You should now be at a screen titled Add realm.
-		* In the Name field, enter a name for the realm.
-		* 
-			* We will refer to this as REALMNAME
-
-			* This is a string.  It can be anything, not sure of length or case sensitivity.
-			* This is an extremely important setting.  Please give it some thought.
-			* Keep it short and to the point!
-
-
-		* Click the Create button.
-		* You should now be at a screen which is titled after the name of your realm.
-		* 
-			* Here you may enter values for Display name and HTML Display name, or you can leave them blank.  This is an opportunity to make the name a  little more descriptive.
-
-		* Click the Login tab near the top
-		* 
-			* In the Require SSL drop-down box, select the all requests option.
-			* Click the Save button.
-
-		* Click the Keys tab near the top.
-		* 
-			* Click the read Generate new keys button near the middle.
-			* 
-				* When it asks if you are sure, select Generate Keys.
+            ```json
+            "client-keystore": "${jboss.home.dir}/standalone/configuration/keycloak.jks",
+            "client-keystore-password": "NEWKEYSTOREPASS",
+            "client-key-password": "NEWKEYSTOREPASS"
+            ```
+  * Add firewall rules for Keycloak HTTPS interface (8443)
+    * `firewall-cmd --add-port 8443/tcp`
+    * `firewall-cmd --add-port 8443/tcp --permanent`
+  * Boot the server
+    * `/opt/keycloak/bin/standalone.sh`
+      * This will show a bunch of items and finally should let you know on which IP and port it's listening.
+        * ⛔ If you see any RED errors, they MUST be fixed before continuing!!!
+      * If the server started successfully, you should be able to access it via the URL `https://HOSTNAME:8443`
+        * 📌 This needs to be changed for Qubes, since it will not be accessible via the outside world...
+      * If you get to the page and it complains about needing an admin user, THIS IS GOOD.  Continue reading instructions...
+  * Stop the server
+    * Press CTRL-C on the terminal running the server and it will stop.
+  * Add the admin user
+    * `/opt/keycloak/bin/add-user-keycloak.sh -r master --user admin -p NEWKCADMINPASSWORD`
+      * NEWKCADMINPASSWORD is the new admin user password.
+        * ⚠ NOTE:  Do NOT use the add-user.sh script!
+  * Boot the server again
+    * `/opt/keycloak/bin/standalone.sh`
+* Now, via a web browser...
+  * 📌 This needs to be changed for Qubes, since it will not be accessible via the outside world...
+  * You should now be able to go to the URL `https://HOSTNAME:8443` again, and it should no longer complain about the admin user.
+  * Click on the Administrative Console link.
+    * Log in using the admin user and NEWKCADMINPASSWORD we just created.
+  * Add a new realm / initial setup.
+    * In the admin console, hover the mouse over the left-most instance of the word Master (in the left-hand side gray section, not on the right-hand side white section).
+    * A button should pop up which reads Add realm.  Click it.
+      * This may ask you to log in again, for security.
+    * You should now be at a screen titled Add realm.
+    * In the Name field, enter a name for the realm.
+      * We will refer to this as REALMNAME
+      * This is a string.  It can be anything, not sure of length or case sensitivity.
+      * This is an extremely important setting.  Please give it some thought.
+      * Keep it short and to the point!
+    * Click the Create button.
+    * You should now be at a screen which is titled after the name of your realm.
+    * Here you may enter values for Display name and HTML Display name, or you can leave them blank.  
+      * This is an opportunity to make the name a  little more descriptive.
+    * Click the Login tab near the top
+      * In the Require SSL drop-down box, select the all requests option.
+      * Click the Save button.
+    * Click the Keys tab near the top.
+      * Click the read Generate new keys button near the middle.
+      * When it asks if you are sure, select Generate Keys.
 
 
 		* Click the Cache tab near the top.
