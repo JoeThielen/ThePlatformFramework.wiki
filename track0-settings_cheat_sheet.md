@@ -20,3 +20,6 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-PROXYVM-IP** | TPF Proxy VM IP ||
 | **TPF-PROXYVM-ROOTPASS** | TPF Proxy VM Root Password ||
 | **TPF-PROXYVM-TPFPASS** | TPF Proxy VM TPF User Password ||
+| **TPF-IPAVM-IP** | TPF FreeIPA VM IP ||
+| **TPF-IPAVM-ROOTPASS** | TPF FreeIPA VM Root Password ||
+| **TPF-IPAVM-TPFPASS** | TPF FreeIPA VM TPF User Password ||
