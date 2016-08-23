@@ -296,7 +296,7 @@ Before starting this project you should think about what timezone you wish to us
             </driver>
         ```
 
-    * Between `<drivers>` and `<driver>` add this:
+    * Between `<drivers>` and `<driver...>` add this:
 
         ```xml
         <driver name="mysql" module="org.mysql">
