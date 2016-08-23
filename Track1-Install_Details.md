@@ -493,17 +493,8 @@ Before starting this project you should think about what timezone you wish to us
         * Under *Admin Events Settings* set Save Events to `ON`.
         * Click the *Save* button in the lower-right hand corner
 * Back in the Keycloak HVM command-line terminal...
-  * Restart the Keycloak server
+  * Stop the Keycloak server
     * Press CTRL-C on the terminal in the HVM from which the server was launched.
-  * Boot the server again
-
-      ```sh
-      /opt/keycloak/bin/standalone.sh
-      ```
-
-  * ⚠ NOTE: You can now access the realm-specific login page via this URL:
-    * https://HOSTNAME:8443/auth/admin/REALMNAME/console
-    * 📌 This needs to be changed for Qubes, since it will not be accessible via the outside world...
   * Create *SystemD* control files so Keycloak starts as a service
     * Create keycloak user and group
 
@@ -544,6 +535,9 @@ Before starting this project you should think about what timezone you wish to us
           * On the line where *standalone.sh* is run append the following:
             * `1>/tmp/keycloak1.txt 2>/tmp/keycloak2.txt`
           * Then restart the service.  The output of the Wildfly(Keycloak) server should be in the above two files.
+  * ⚠ NOTE: You can now access the realm-specific login page via this URL:
+    * https://HOSTNAME:8443/auth/admin/REALMNAME/console
+    * 📌 This needs to be changed for Qubes, since it will not be accessible via the outside world...
 
 
 [Return to TOC](#toc)
