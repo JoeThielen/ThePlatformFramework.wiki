@@ -441,6 +441,9 @@ Before starting this project you should think about what timezone you wish to us
     * Log in using the `admin` user and *TPF-KCVM-KCADMINPASS* we just created.
   * Click on *Events* under *Manage* on the left-hand side menu.
     * Click the *Config* tab near the top.
+      * Click in the *Event Listeners* box in the open white space after 'jboss-logging'.
+        * A drop-down list should appear with an option for 'email'.  
+        * Click on 'email', which should add it now after 'jboss-logging'.
       * Under *Login Events Settings* set *Save Events* to `ON`.
       * Under *Admin Events Settings* set *Save Events* to `ON`.
       * Click the *Save* button in the lower-right hand corner
@@ -480,6 +483,9 @@ Before starting this project you should think about what timezone you wish to us
         * Click the *Save* button.
     * Click on Events under Manage on the left-hand side menu.
       * Click the Config tab near the top.
+        * Click in the *Event Listeners* box in the open white space after 'jboss-logging'.
+          * A drop-down list should appear with an option for 'email'.  
+          * Click on 'email', which should add it now after 'jboss-logging'.
         * Under *Login Events Settings* set Save Events to `ON`.
         * Under *Admin Events Settings* set Save Events to `ON`.
         * Click the *Save* button in the lower-right hand corner
