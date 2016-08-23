@@ -317,7 +317,7 @@ Before starting this project you should think about what timezone you wish to us
           <driver>mysql</driver>`
           ```
 
-      * Immediately under that there is a <security> section then two lines for user-name and password.
+      * Immediately under that there is a `<security>` section then two lines for user-name and password.
         * Modify these to reflect our modified MySQL user/password:
           * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-KCVM-MYSQLPASS_** setting.
 
