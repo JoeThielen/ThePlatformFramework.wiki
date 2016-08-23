@@ -228,8 +228,19 @@ Before starting this project you should think about what timezone you wish to us
     * Testing done with did jre-8u101-linux-x64.rpm
     * 📌 **_??? - need information here_**
   * Obtain Keycloak STANDALONE distribution file
-    * 📌 **_??? - need information here_**
+    * You can either use wget on the keycloak HVM CLI to get it, OR: 
+      * From another VM (*tpf-work*???), start a browser and do the following:
+        * Go to [Keycloak website](http://www.keycloak.org) - [downloads page](http://www.keycloak.org/downloads.html)
+        * Download the *Server - Standalone server distribution - TAR.GZ*  file.
+        * Transfer that file to to the *tpf-keycloak* HVM.  
+          * Via scp???
+          * 📌 **_??? - need information here_**
   * Untar the distribution file into /opt
+
+      ```sh
+      tar -xzf keycloak-*.tar.gz -C /opt
+      ```
+
     * Create link to /opt/keycloak
 
         ```sh
