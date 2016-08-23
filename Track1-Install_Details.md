@@ -346,7 +346,7 @@ Before starting this project you should think about what timezone you wish to us
 
           * Answer the questions with the following data:
             * For the keystore password, create a password.  Then enter it again.
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCKEYSTOREPASS_** setting value.
+              * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCKEYSTOREPASS_** setting value.
             * What is your first and last name?
               * This is the FQDN of the machine, i.e.,: keycloak.theplatformframework.com
             * What is the name of your organizational unit?
@@ -355,7 +355,7 @@ Before starting this project you should think about what timezone you wish to us
               * Your company name or your name if that is not applicable
                 * *This can, of course, be made up.*
             * For City/State/Country either enter the address data for your company (or you) or make it up.
-            * It will then show you a string which includes your data and ask if this is correct, type yes and press ENTER.
+            * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
             * Press ENTER when it asks for the key password.
     * Move the created keystore to the standalone/configuration directory of the Keycloak distribution.
 
