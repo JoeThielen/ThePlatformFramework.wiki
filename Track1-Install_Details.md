@@ -450,8 +450,8 @@ Before starting this project you should think about what timezone you wish to us
     * Log in using the `admin` user and *TPF-KCVM-KCADMINPASS* we just created.
   * Click on *Events* under *Manage* on the left-hand side menu.
     * Click the *Config* tab near the top.
-      * Under *Login Events Settings* set Save Events to ON.
-      * Under *Admin Events Settings* set Save Events to ON.
+      * Under *Login Events Settings* set *Save Events* to `ON`.
+      * Under *Admin Events Settings* set *Save Events* to `ON`.
       * Click the *Save* button in the lower-right hand corner
   * Add a new realm / initial setup.
     * In the admin console, hover the mouse over the left-most instance of the word *Master* (in the left-hand side gray section, not on the right-hand side white section).
