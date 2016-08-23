@@ -97,15 +97,13 @@ Before starting this project you should think about what timezone you wish to us
 <a name="tpfkc"/>
 ## Create TPF Keycloak VM
 
-📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Keycloak VM_), are not yet complete!**
+📌⛔⚠ **_IMPORTANT NOTE!_ This entire section (for _TPF Keycloak VM_), have not yet been fully verified with Qubes**
 
 [Return to TOC](#toc)
 
 
 <a name="tpfkc_clone"/>
 ### Clone stock CentOS HVM to new TPF Keycloak VM
-
-📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Keycloak VM_), are not yet complete!**
 
 * From a terminal in *Dom0*:
   * Clone the new HVM named *tpf-keycloak* from *tpf-stock_centos_7*
@@ -147,8 +145,6 @@ Before starting this project you should think about what timezone you wish to us
 <a name="tpfkc_net"/>
 ### Configure networking / hostname / hosts
 
-📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Keycloak VM_), are not yet complete!**
-
 * From within the HVM, log in as the *root* user and perform the following operations.
   * Change the user passwords
     * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same as those used in that HVM (*stock CentOS 7 HVM*).
@@ -185,8 +181,6 @@ Before starting this project you should think about what timezone you wish to us
 
 <a name="tpfkc_kc"/>
 ### Set up Keycloak
-
-📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Keycloak VM_), are not yet complete!**
 
 * From within the HVM, log in as the *root* user and perform the following operations.
   * Make sure the system is updated
