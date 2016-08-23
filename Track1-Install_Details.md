@@ -314,7 +314,7 @@ Before starting this project you should think about what timezone you wish to us
 
           ```xml
           <connection-url>jdbc:mysql://localhost/keycloak</connection-url>
-          <driver>mysql</driver>`
+          <driver>mysql</driver>
           ```
 
       * Immediately under that there is a `<security>` section then two lines for user-name and password.
