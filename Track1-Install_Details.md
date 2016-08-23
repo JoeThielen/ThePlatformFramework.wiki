@@ -203,7 +203,7 @@ Before starting this project you should think about what timezone you wish to us
       systemctl enable mariadb
       ```
 
-  * Remove extra *MySQL* root users and change root user password:
+  * Remove extra *MySQL* root users, change root user password, and change root username to *tpfadmin*:
     * Replace *TPF-KCVM-MYSQLPASS* below with the new password you want.
       * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-MYSQLPASS_** setting value.
 
