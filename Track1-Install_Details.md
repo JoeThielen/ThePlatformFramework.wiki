@@ -384,7 +384,7 @@ Before starting this project you should think about what timezone you wish to us
           <https-listener name="https" socket-binding="https" security-realm="UndertowRealm"/>
           ```
 
-    * Edit the file standalone/configuration/keycloak-server.json
+    * Edit the file */opt/keycloak/standalone/configuration/keycloak-server.json*
       * Find the section `connectionsHttpClient` and add the following lines under the default line:
         * ⚠ NOTE:  You must also add a comma at the end of the default line since this is a **JSON-formatted** file and we're adding stuff to an existing item.
         * ⚠ NOTE:  The final line (client-key-password) does NOT have a comma!
