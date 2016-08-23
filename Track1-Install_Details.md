@@ -224,9 +224,6 @@ Before starting this project you should think about what timezone you wish to us
           mysql -u tpfadmin -p
           ```
 
-  * Download and install Java JRE (from Oracle) x86
-    * Testing done with did jre-8u101-linux-x64.rpm
-    * 📌 **_??? - need information here_**
   * Obtain Keycloak STANDALONE distribution file
     * You can either use wget on the keycloak HVM CLI to get it, OR: 
       * From another VM (*tpf-work*???), start a browser and do the following:
