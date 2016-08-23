@@ -396,6 +396,18 @@ Before starting this project you should think about what timezone you wish to us
             "client-keystore-password": "TPF-KCVM-KCKEYSTOREPASS",
             "client-key-password": "TPF-KCVM-KCKEYSTOREPASS"
             ```
+
+          * So the whole section should look something like this (with *TPF-KCVM-KCKEYSTOREPASS* replaced of course):
+
+            ```json
+            "connectionsHttpClient": {
+                "default": {},
+                "client-keystore": "${jboss.home.dir}/standalone/configuration/keycloak.jks",
+                "client-keystore-password": "TPF-KCVM-KCKEYSTOREPASS",
+                "client-key-password": "TPF-KCVM-KCKEYSTOREPASS"
+            },
+            ```
+
   * Add firewall rules for Keycloak HTTPS interface (8443)
 
       ```sh
