@@ -327,7 +327,7 @@ It deserves to be said that writing down passwords can create a security issue. 
 
       ```sh
       openssl ca -in /etc/pki/CA/crl/ldap.theplatformframework.com.csr -out /etc/pki/CA/newcerts/ldap.theplatformframework.com.crt  -keyfile /etc/pki/CA/private/ca-cert.key -cert /etc/pki/CA/certs/ca-cert.crt -days 3650
-      ``
+      ```
 
     * You will be asked for the CA pass phrase.
       * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-LDAPVM-CAPEMPASS_** setting.
