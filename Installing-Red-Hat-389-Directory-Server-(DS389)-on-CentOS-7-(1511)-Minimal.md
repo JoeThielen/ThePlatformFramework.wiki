@@ -102,22 +102,30 @@
       ```sh
       yum update
       ```
+
 * Edit */etc/sysctl.conf*, add this at the bottom of the file:
+
     '''
     net.ipv4.tcp_keepalive_time = 300
     net.ipv4.ip_local_port_range = 1024 65000
     fs.file-max = 64000
     '''
+
 * Edit */etc/security/limits.conf*, add this at the bottom of the file:
+
     '''
     *               soft     nofile          8192   
     *               hard     nofile          8192
     '''
+
 * Edit */etc/profile*, add this at the bottom of the file:
+
     '''sh
     ulimit -n 8192
     '''
+
 * Edit */etc/pam.d/login*, add this at the bottom of the file:
+
     '''
     session    required     /lib/security/pam_limits.so
     '''
