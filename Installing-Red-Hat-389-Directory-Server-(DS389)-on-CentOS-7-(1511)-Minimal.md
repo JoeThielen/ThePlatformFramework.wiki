@@ -256,6 +256,7 @@ It deserves to be said that writing down passwords can create a security issue. 
       echo '01' > crlnumber
       openssl req -new -x509 -extensions v3_ca -keyout private/ca-cert.key -out certs/ca-cert.crt -days 3650
       ```
+
   * It will first ask for the PEM pass phrase, make up a password here.
       * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-CAPEMPASS_** setting value.
   * Fill out the remaining questions.  For *Common Name*, enter the host name of the LDAP server.
@@ -321,8 +322,29 @@ It deserves to be said that writing down passwords can create a security issue. 
   * Run the command to actually sign the request.  
     * The *.csr* file name below should match the file we just moved above.
     * The *.crt* file below in the */etc/pki/CA/newcerts/* directory should match the file name above, but instead of a *.csr* extension we want a *.crt* extension.
+
+      ```sh
+      openssl ca -in /etc/pki/CA/crl/ldap.theplatformframework.org.csr -out /etc/pki/CA/newcerts/ldap.theplatformframework.org.crt  -keyfile /etc/pki/CA/private/ca-cert.key -cert /etc/pki/CA/certs/ca-cert.crt
+      ``
+
     * You will be asked for the CA pass phrase.
       * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-STOCKVM-CAPEMPASS_** setting.
-
-
+    * Press `y` and ENTER when asked to sign the certificate.
+    * Press `y` and ENTER when asked to commit.
+    * If it completed successfully, you should see the messages *Write out database with 1 new entries* and *Data Base Updated*.  
+      * ⛔ If you get an error or do not see these results, you may need to try the certificate signing process again!
+* Next we need to run the *389 Management Console* again like we did previously.
+  * Log in using the following information:
+    * Username: `admin`
+    * Password as set in **TPF-LDAPVM-LDAPSERVERADMINPASS**
+    * URL:  `http://**TPF-LDAPVM-IP:9830`
+  * On the left-hand side, under the drop-down box which reads *Default View*, it should show your LDAP domain name, and then under that the LDAP servers hostname.  
+  * To the left of the LDAP servers hostname is an expand icon (*a plus sign inside of a box*), click it.
+  * Next it will show *Server Group* under that.  If the expand icon is not already clicked next to it, do so.
+  * Click on *Administration Server*
+  * Click the *Open* button to the right.
+  * Click *Manage Certificates*
+  * Click the *Install* button on the bottom-right.
+  * Click the option for *In this local file*
+  * Click the *Browse* button to the right.
 
