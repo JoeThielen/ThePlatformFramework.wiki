@@ -20,6 +20,8 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-LDAPVM-CAPEMPASS** | TPF LDAP VM Certificate Authority (CA) PEM pass phrase||
 | **TPF-LDAPVM-ASSECDEVICEPASS** | TPF LDAP VM LDAP Admin Server Security Device password||
 | **TPF-LDAPVM-ASCSRTOKENPASS** | TPF LDAP VM LDAP Admin Server TLS/HTTPS Certificate Signing Request Token password||
+| **TPF-LDAPVM-DSSECDEVICEPASS** | TPF LDAP VM LDAP Directory Server Security Device password||
+| **TPF-LDAPVM-DSCSRTOKENPASS** | TPF LDAP VM LDAP Directory Server TLS/HTTPS Certificate Signing Request Token password||
 
 <a name="tpfldap"/>
 ## Create LDAP VM
@@ -324,7 +326,7 @@ It deserves to be said that writing down passwords can create a security issue. 
     * The *.crt* file below in the */etc/pki/CA/newcerts/* directory should match the file name above, but instead of a *.csr* extension we want a *.crt* extension.
 
       ```sh
-      openssl ca -in /etc/pki/CA/crl/ldap.theplatformframework.org.csr -out /etc/pki/CA/newcerts/ldap.theplatformframework.org.crt  -keyfile /etc/pki/CA/private/ca-cert.key -cert /etc/pki/CA/certs/ca-cert.crt
+      openssl ca -in /etc/pki/CA/crl/ldap.theplatformframework.com.csr -out /etc/pki/CA/newcerts/ldap.theplatformframework.com.crt  -keyfile /etc/pki/CA/private/ca-cert.key -cert /etc/pki/CA/certs/ca-cert.crt
       ``
 
     * You will be asked for the CA pass phrase.
@@ -440,7 +442,7 @@ It deserves to be said that writing down passwords can create a security issue. 
   * Click the *Open* button to the right.
   * Click the icon to the left of *Manage Certificates*
   * Now create a password for the *Security Device*
-    * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-ASSECDEVICEPASS_** setting value.
+    * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-DSSECDEVICEPASS_** setting value.
   * Click the *Request* button near the bottom of the window.
   * Click the *Next* button in the bottom-right hand side of the window.
   * You are now going to fill out the options just like you did above for the Certificate Authority (CA):
@@ -449,18 +451,18 @@ It deserves to be said that writing down passwords can create a security issue. 
   * Click the *Next* button in the bottom-right hand side of the window.
   * For *Key and Signing Info*, click the *Next* button in the bottom-right hand side of the window.
   * On the *Token Password* screen, enter a password for this *certificate signing request (CSR)*.
-    * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-ASCSRTOKENPASS_** setting value.
+    * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-DSCSRTOKENPASS_** setting value.
   * Click the *Save to file* button.  
-    * Save it to the */root* directory and name the file with the hostname of the of the LDAP server and append *.csr* to the end of the file name.
-    * i.e., `ldap.theplatformframework.com.csr`
+    * Save it to the */root* directory and name the file with the hostname of the of the LDAP server and append *.ds.csr* to the end of the file name.  Since this file name is the same as the cert we did for the *Administration Server*, we need to differentiate it somehow, hence the *.as* part.
+    * i.e., `ldap.theplatformframework.com.as.csr`
   * Click the *Done* button.
-  * Close the *389 Management Console*.
+  * Close the *389 Management Console*, all windows.
 * Switch back to the command-line terminal on the LDAP HVM.
 * Now we need to use our *Certificate Authority (CA)* we set up earlier to sign the *Certificate Signing Request (CSR)* file which will finally generate a TLS certificate for use with HTTPS.
   * Move the *CSR* file to the */etc/pki/CA/crl* directory.
 
       ```sh
-      mv /root/ldap.theplatformframework.com.csr /etc/pki/CA/crl
+      mv /root/ldap.theplatformframework.com.ds.csr /etc/pki/CA/crl
       ```
 
   * Run the command to actually sign the request.  
@@ -468,7 +470,7 @@ It deserves to be said that writing down passwords can create a security issue. 
     * The *.crt* file below in the */etc/pki/CA/newcerts/* directory should match the file name above, but instead of a *.csr* extension we want a *.crt* extension.
 
       ```sh
-      openssl ca -in /etc/pki/CA/crl/ldap.theplatformframework.org.csr -out /etc/pki/CA/newcerts/ldap.theplatformframework.org.crt  -keyfile /etc/pki/CA/private/ca-cert.key -cert /etc/pki/CA/certs/ca-cert.crt
+      openssl ca -in /etc/pki/CA/crl/ldap.theplatformframework.com.ds.csr -out /etc/pki/CA/newcerts/ldap.theplatformframework.com.ds.crt  -keyfile /etc/pki/CA/private/ca-cert.key -cert /etc/pki/CA/certs/ca-cert.crt
       ``
 
     * You will be asked for the CA pass phrase.
