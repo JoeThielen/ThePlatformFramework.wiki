@@ -241,3 +241,11 @@ It deserves to be said that writing down passwords can create a security issue. 
     firewall-cmd --add-port=9830/tcp --permanent
     firewall-cmd --add-port=9830/tcp
     ```
+
+* You should now be able to log into the LDAP administration server web app via a web browser at:
+  * Don't forget to replace **TPF-LDAPVM-IP** with the IP address of the LDAP server.
+
+    ```
+    http://TPF-LDAPVM-IP:9830/
+    ```
+
