@@ -459,7 +459,7 @@ It deserves to be said that writing down passwords can create a security issue. 
 
         * ⛔ If there was an error, you'll need to figure out what happened and fix it.
           * Helpful info may be found in the */var/log/dirsrv/admin-serv/error*
-    * The next time you log into the *389 Management Console*, you'll need to change the *Administration URL* to use *https* instead of just *http*!
+  * The next time you log into the *389 Management Console*, you'll need to change the *Administration URL* to use *https* instead of just *http*!
 
 
 
