@@ -12,7 +12,11 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-LDAPVM-ROOTPASS** | TPF LDAP VM Root Password ||
 | **TPF-LDAPVM-TPFPASS** | TPF LDAP VM TPF User Password ||
 | **TPF-LDAPVM-LDAPADMINPASS** | TPF LDAP VM ldapadmin User Password ||
-
+| **TPF-LDAPVM-LDAPDOMAIN** | TPF LDAP VM LDAP Domain ||
+| **TPF-LDAPVM-LDAPCONFIGDIRADMINPASS** | TPF LDAP VM LDAP Config Directory Admin user password||
+| **TPF-LDAPVM-LDAPSUFFIX** | TPF LDAP VM LDAP Suffix||
+| **TPF-LDAPVM-LDAPDIRADMINPASS** | TPF LDAP VM LDAP Directory Manager password||
+| **TPF-LDAPVM-LDAPSERVERADMINPASS** | TPF LDAP VM LDAP Server Admin password||
 
 <a name="tpfldap"/>
 ## Create LDAP VM
@@ -158,3 +162,33 @@ It deserves to be said that writing down passwords can create a security issue. 
     yum install 389-ds-base idm-console-framework 389-adminutil 389-admin 389-admin-console 389-console 389-ds-console openldap-clients 
     ```
 
+* Next we're going to run the LDAP configuration script.  This script asks a lot of questions.  So instead of running it manually, we're going to put the answers to all the questions in a file, then have it use that file for configuration.
+  * Create a file named *ldap.inf* with the following contents:
+
+      ```
+      [General]
+      FullMachineName= ldap.theplatformframework.com
+      SuiteSpotUserID= ldapadmin
+      SuiteSpotGroup= ldapadmin
+      AdminDomain= TPF-LDAPVM-LDAPDOMAIN
+      ConfigDirectoryAdminID= admin
+      ConfigDirectoryAdminPwd= TPF-LDAPVM-LDAPCONFIGDIRADMINPASS
+      ConfigDirectoryLdapURL= ldap://ldap.theplatformframework.com:389/o=NetscapeRoot
+
+      [slapd]
+      SlapdConfigForMC= Yes
+      UseExistingMC= No
+      ServerPort= 389
+      ServerIdentifier= dir
+      Suffix= TPF-LDAPVM-LDAPSUFFIX
+      RootDN= cn=Directory Manager
+      RootDNPwd= TPF-LDAPVM-LDAPDIRADMINPASS
+
+      [admin]
+      Port= 9830
+      ServerIpAddress= 10.0.1.233
+      ServerAdminID= admin
+      ServerAdminPwd= TPF-LDAPVM-LDAPSERVERADMINPASS
+      ```
+
+  
