@@ -242,10 +242,47 @@ It deserves to be said that writing down passwords can create a security issue. 
     firewall-cmd --add-port=9830/tcp
     ```
 
-* You should now be able to log into the LDAP administration server web app via a web browser at:
-  * Don't forget to replace **TPF-LDAPVM-IP** with the IP address of the LDAP server.
+* Next we need to set up SSL/HTTPS encryption.
+  * * **_NOTE:_** Helpful information taken from: http://blog.zwiegnet.com/linux-server/configure-tlsssl-389-directory-server-centos/
+  * Run these commands:
 
-    ```
-    http://TPF-LDAPVM-IP:9830/
+      ```sh
+      cd /etc/pki/CA
+      touch index.txt
+      echo '01' > serial
+      echo '01' > crlnumber
+      openssl req -new -x509 -extensions v3_ca -keyout private/ca-cert.key -out certs/ca-cert.crt -days 3650
+      ```
+  * It will first ask for the PEM pass phrase, make up a password here.
+  * Fill out the remaining questions.  For *Common Name*, enter the host name of the LDAP server.
+    * i.e., `ldap.theplatformframework.com`
+  * Fix the permissions on the private key.
+
+      ```sh
+      chmod 400 private/ca-cert.key
+      ```
+
+  * Edit the */etc/pki/tls/openssl.cnf* file.
+    * Find the section labeled `[ policy_match ]`
+    * Set the following values as such:
+
+        ```
+        countryName     = optional
+        stateOrProvinceName = optional
+        organizationName    = optional
+        organizationalUnitName  = optional
+        ```
+
+
+
+* The next thing we need to do is to log into the *389 Management Console*.  This is a Linux GUI application.  In order to run it we need to be running a GUI Desktop.  This does not need to be on the LDAP server itself, if we're logged in remotely via SSH and have *X forwarding* set up properly, that will work too.
+  * 📌 These instructions needs to be fixed for Qubes.
+
+    ```sh
+    389-console
     ```
 
+  * Log in using the following information:
+    * Username: `admin`
+    * Password as set in **TPF-LDAPVM-LDAPSERVERADMINPASS**
+    * URL:  `http://**TPF-LDAPVM-IP:9830`
