@@ -18,10 +18,9 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-LDAPVM-LDAPDIRADMINPASS** | TPF LDAP VM LDAP Directory Manager password||
 | **TPF-LDAPVM-LDAPSERVERADMINPASS** | TPF LDAP VM LDAP Server Admin password||
 | **TPF-LDAPVM-CAPEMPASS** | TPF LDAP VM Certificate Authority (CA) PEM pass phrase||
-| **TPF-LDAPVM-ASSECDEVICEPASS** | TPF LDAP VM LDAP Admin Server Security Device password||
-| **TPF-LDAPVM-ASCSRTOKENPASS** | TPF LDAP VM LDAP Admin Server TLS/HTTPS Certificate Signing Request Token password||
-| **TPF-LDAPVM-DSSECDEVICEPASS** | TPF LDAP VM LDAP Directory Server Security Device password||
-| **TPF-LDAPVM-DSCSRTOKENPASS** | TPF LDAP VM LDAP Directory Server TLS/HTTPS Certificate Signing Request Token password||
+| **TPF-LDAPVM-SECDEVICEPASS** | TPF LDAP VM LDAP Server Security Device password||
+| **TPF-LDAPVM-CSRTOKENPASS** | TPF LDAP VM LDAP Server TLS/HTTPS Certificate Signing Request Token password||
+
 
 <a name="tpfldap"/>
 ## Create LDAP VM
@@ -247,7 +246,7 @@ It deserves to be said that writing down passwords can create a security issue. 
     firewall-cmd --add-port=9830/tcp
     ```
 
-* Next we need to set up SSL/HTTPS encryption for the **Administration Server** web app.
+* Next we need to set up SSL/HTTPS encryption for the **Directory Server**.
   * * **_NOTE:_** Helpful information taken from: http://blog.zwiegnet.com/linux-server/configure-tlsssl-389-directory-server-centos/
   * Run these commands:
 
@@ -294,7 +293,7 @@ It deserves to be said that writing down passwords can create a security issue. 
   * On the left-hand side, under the drop-down box which reads *Default View*, it should show your LDAP domain name, and then under that the LDAP servers hostname.  
   * To the left of the LDAP servers hostname is an expand icon (*a plus sign inside of a box*), click it.
   * Next it will show *Server Group* under that.  If the expand icon is not already clicked next to it, do so.
-  * Click on *Administration Server*
+  * Click on *Directory Server*
   * Click the *Open* button to the right.
   * Click *Manage Certificates*
   * Now create a password for the *Security Device*
@@ -307,12 +306,13 @@ It deserves to be said that writing down passwords can create a security issue. 
   * Click the *Next* button in the bottom-right hand side of the window.
   * For *Key and Signing Info*, click the *Next* button in the bottom-right hand side of the window.
   * On the *Token Password* screen, enter a password for this *certificate signing request (CSR)*.
-    * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-ASCSRTOKENPASS_** setting value.
+    * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-CSRTOKENPASS_** setting value.
   * Click the *Save to file* button.  
     * Save it to the */root* directory and name the file with the hostname of the of the LDAP server and append *.csr* to the end of the file name.
     * i.e., `ldap.theplatformframework.com.csr`
+    * Click the *Save* button.
   * Click the *Done* button.
-  * Close the *389 Management Console*.
+  * Close the *389 Management Console* (all windows).
 * Switch back to the command-line terminal on the LDAP HVM.
 * Now we need to use our *Certificate Authority (CA)* we set up earlier to sign the *Certificate Signing Request (CSR)* file which will finally generate a TLS certificate for use with HTTPS.
   * Move the *CSR* file to the */etc/pki/CA/crl* directory.
@@ -326,7 +326,7 @@ It deserves to be said that writing down passwords can create a security issue. 
     * The *.crt* file below in the */etc/pki/CA/newcerts/* directory should match the file name above, but instead of a *.csr* extension we want a *.crt* extension.
 
       ```sh
-      openssl ca -in /etc/pki/CA/crl/ldap.theplatformframework.com.csr -out /etc/pki/CA/newcerts/ldap.theplatformframework.com.crt  -keyfile /etc/pki/CA/private/ca-cert.key -cert /etc/pki/CA/certs/ca-cert.crt
+      openssl ca -in /etc/pki/CA/crl/ldap.theplatformframework.com.csr -out /etc/pki/CA/newcerts/ldap.theplatformframework.com.crt  -keyfile /etc/pki/CA/private/ca-cert.key -cert /etc/pki/CA/certs/ca-cert.crt -days 3650
       ``
 
     * You will be asked for the CA pass phrase.
@@ -345,7 +345,7 @@ It deserves to be said that writing down passwords can create a security issue. 
       * On the left-hand side, under the drop-down box which reads *Default View*, it should show your LDAP domain name, and then under that the LDAP servers hostname.  
       * To the left of the LDAP servers hostname is an expand icon (*a plus sign inside of a box*), click it.
       * Next it will show *Server Group* under that.  If the expand icon is not already clicked next to it, do so.
-      * Click on *Administration Server*
+      * Click on *Directory Server*
       * Click the *Open* button to the right.
       * Click *Manage Certificates*
       * Click the *CA Certs* tab at the top.
@@ -369,7 +369,7 @@ It deserves to be said that writing down passwords can create a security issue. 
       * For *Certificate Information*, click the *Next* button on the bottom-right.
       * For *Certificate Type*, click the *Next* button on the bottom-right.
       * For *Token Password*, in the *Enter the password to access the token* field, you must enter the password specified earlier for the *certificate signing request (CSR)*.
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-LDAPVM-ASCSRTOKENPASS_** setting.
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-LDAPVM-CSRTOKENPASS_** setting.
       * Click the *Done* button.
       * Click the *Close* button.
   * The certificates should now be installed. 
@@ -381,152 +381,85 @@ It deserves to be said that writing down passwords can create a security issue. 
     * Click the *Save* button on the bottom-right.
     * A pop-up box should note success.
       * Click the *OK* button.
+    * A bunch of other messages may pop up as well, click the *OK* button on each.
     * Close the *389 Management Console*
   * Now we need to put our *Security Device* password into a place where the LDAP Administration Server can find and use it.
-  * Create a file named */etc/dirsrv/admin-serv/password.conf* and put the following contents into it.
-    * Ensure to replace the value of **TPF-LDAPVM-ASSECDEVICEPASS** below.
+  * Create a file named */etc/dirsrv/slapd-dir/pin.txt* and put the following contents into it.
+    * Ensure to replace the value of **TPF-LDAPVM-SECDEVICEPASS** below.
 
       ```
-      internal:TPF-LDAPVM-ASSECDEVICEPASS
+      Internal (Software) Token:TPF-LDAPVM-SECDEVICEPASS
       ```
 
   * Make sure the file has the right permissions...
 
       ```sh
-      chown ldapadmin:ldapadmin /etc/dirsrv/admin-serv/password.conf    
-      chmod 400 /etc/dirsrv/admin-serv/password.conf    
+      chown ldapadmin:ldapadmin /etc/dirsrv/slapd-dir/pin.txt    
+      chmod 400 /etc/dirsrv/slapd-dir/pin.txt    
       ```  
 
-  * Edit the file */etc/dirsrv/admin-serv/nss.conf*
-    * Find this line: 
-
-        ```
-        NSSPassPhraseDialog  builtin
-        ```
-
-    * And change it to:
-
-        ```
-        NSSPassPhraseDialog  file:/etc/dirsrv/admin-serv/password.conf
-        ```
-
-  * Restart the admin server
+ * Restart the admin server
 
         ```sh
-        systemctl restart dirsrv-admin
+        systemctl restart dirsrv.target
         ```
 
     * ⛔ If there was an error, you'll need to figure out what happened and fix it.
-      * Helpful info may be found in the */var/log/dirsrv/admin-serv/error*
+      * Helpful info may be found in the */var/log/dirsrv/slapd-dir/errors*
 
-* Next we need to set up SSL/HTTPS encryption for the **Directory Server**.
-  * This is going to be nearly the same process as above for the *Administration Server* web app, except now it's for the *Directory Server* - the LDAP server itself.
-  * The next thing we need to do is to log into the *389 Management Console*.  This is a Linux GUI application.  In order to run it we need to be running a GUI Desktop.  This does not need to be on the LDAP server itself, if we're logged in remotely via SSH and have *X forwarding* set up properly, that will work too.
-  * 📌 These instructions needs to be fixed for Qubes.
 
-    ```sh
-    389-console
-    ```
+* **OPTIONAL PROCESS:** We can also set up SSL/HTTPS encryption for the **Administration Server** web app.
+  * This process is nearly the same with only some small differences.
+  * First we need to clear the Certificate Authority of the cert info that we just created.
+    * Why?  Because we're about to create another certificate with the same "Common Name" (host name), and the CA doesn't like that.
+    * Issue these commands:
 
-  * ⚠ **_IMPORTANT NOTE_**: Because we've switched the admin server to HTTPS, you must now access it via HTTPS, not HTTP.  So ensure you change the URL (noted below) if it's been auto-saved / remembered!
-  * Log in using the following information:
-    * Username: `admin`
-    * Password as set in **TPF-LDAPVM-LDAPSERVERADMINPASS**
-    * URL:  `https://**TPF-LDAPVM-IP:9830`
-  * If this is the first time we're starting the *389 Management Console* after installing the SSL cert, we may get a warning about the cert being untrusted or unknown.  
-    * Click the *Accept* button at the bottom.
-  * On the left-hand side, under the drop-down box which reads *Default View*, it should show your LDAP domain name, and then under that the LDAP servers hostname.  
-  * To the left of the LDAP servers hostname is an expand icon (*a plus sign inside of a box*), click it.
-  * Next it will show *Server Group* under that.  If the expand icon is not already clicked next to it, do so.
-  * Click on *Directory Server*
-  * Click the *Open* button to the right.
-  * Click the icon to the left of *Manage Certificates*
-  * Now create a password for the *Security Device*
-    * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-DSSECDEVICEPASS_** setting value.
-  * Click the *Request* button near the bottom of the window.
-  * Click the *Next* button in the bottom-right hand side of the window.
-  * You are now going to fill out the options just like you did above for the Certificate Authority (CA):
-    * For *Server name*, that's the host name of the LDAP server we set up previously.
-      * i.e., `ldap.theplatformframework.com`
-  * Click the *Next* button in the bottom-right hand side of the window.
-  * For *Key and Signing Info*, click the *Next* button in the bottom-right hand side of the window.
-  * On the *Token Password* screen, enter a password for this *certificate signing request (CSR)*.
-    * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-DSCSRTOKENPASS_** setting value.
-  * Click the *Save to file* button.  
-    * Save it to the */root* directory and name the file with the hostname of the of the LDAP server and append *.ds.csr* to the end of the file name.  Since this file name is the same as the cert we did for the *Administration Server*, we need to differentiate it somehow, hence the *.as* part.
-    * i.e., `ldap.theplatformframework.com.as.csr`
-  * Click the *Done* button.
-  * Close the *389 Management Console*, all windows.
-* Switch back to the command-line terminal on the LDAP HVM.
-* Now we need to use our *Certificate Authority (CA)* we set up earlier to sign the *Certificate Signing Request (CSR)* file which will finally generate a TLS certificate for use with HTTPS.
-  * Move the *CSR* file to the */etc/pki/CA/crl* directory.
+        ```sh
+        \rm -f /etc/pki/CA/index.txt*
+        touch /etc/pki/CA/index.txt
+        echo '01' > serial
+        \rm -f /etc/pki/CA/crl/ldap*.csr
+        \rm -f /etc/pki/CA/newcerts/ldap*.crt
+        ```
+  * Now follow the same directions as done previously for the *Directory Server*, except:
+    * In the *389 Management Console*, don't click on *Directory Server* click on *Administration Server* each time.
+    * When finished importing all certs, we're not going to touch the */etc/dirsrv/slapd-dir/pin.txt* file, we're going to follow a different process:
+      * Create a file named */etc/dirsrv/admin-serv/password.conf* and put the following contents into it.
+        * Ensure to replace the value of **TPF-LDAPVM-SECDEVICEPASS** below.
 
-      ```sh
-      mv /root/ldap.theplatformframework.com.ds.csr /etc/pki/CA/crl
-      ```
+          ```
+          internal:TPF-LDAPVM-SECDEVICEPASS
+          ```
 
-  * Run the command to actually sign the request.  
-    * The *.csr* file name below should match the file we just moved above.
-    * The *.crt* file below in the */etc/pki/CA/newcerts/* directory should match the file name above, but instead of a *.csr* extension we want a *.crt* extension.
+      * Make sure the file has the right permissions...
 
-      ```sh
-      openssl ca -in /etc/pki/CA/crl/ldap.theplatformframework.com.ds.csr -out /etc/pki/CA/newcerts/ldap.theplatformframework.com.ds.crt  -keyfile /etc/pki/CA/private/ca-cert.key -cert /etc/pki/CA/certs/ca-cert.crt
-      ``
+          ```sh
+          chown ldapadmin:ldapadmin /etc/dirsrv/admin-serv/password.conf    
+          chmod 400 /etc/dirsrv/admin-serv/password.conf    
+          ```  
 
-    * You will be asked for the CA pass phrase.
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-LDAPVM-CAPEMPASS_** setting.
-    * Press `y` and ENTER when asked to sign the certificate.
-    * Press `y` and ENTER when asked to commit.
-    * If it completed successfully, you should see the messages *Write out database with 1 new entries* and *Data Base Updated*.  
-      * ⛔ If you get an error or do not see these results, you may need to try the certificate signing process again!
-* Next we need to run the *389 Management Console* again like we did previously.
-  * We need to import the certificates we just created.
-    * First is the Certificate Authority public key cert.
-      * Log in using the following information:
-        * Username: `admin`
-        * Password as set in **TPF-LDAPVM-LDAPSERVERADMINPASS**
-        * URL:  `http://**TPF-LDAPVM-IP:9830`
-      * On the left-hand side, under the drop-down box which reads *Default View*, it should show your LDAP domain name, and then under that the LDAP servers hostname.  
-      * To the left of the LDAP servers hostname is an expand icon (*a plus sign inside of a box*), click it.
-      * Next it will show *Server Group* under that.  If the expand icon is not already clicked next to it, do so.
-      * Click on *Administration Server*
-      * Click the *Open* button to the right.
-      * Click the icon to the left of *Manage Certificates*
-      * Click the *CA Certs* tab at the top.
-      * Click the *Install* button on the bottom-right.
-      * Click the option for *In this local file*
-      * Click the *Browse* button to the right.
-      * The file we're looking for is */etc/pki/CA/certs/ca-cert.crt*, this is one of the files we created above in the CSR signing process.  
-        * Find it (or type in the location) and click the *Open* button.
-        * Click the *Next* button.
-      * For *Certificate Information*, click the *Next* button on the bottom-right.
-      * For *Certificate Type*, click the *Next* button on the bottom-right.
-      * For *Intended Purpose*, click the *Done* button on the bottom-right.
-    * Next we need to import the server cert.
-      * Click the *Server Certs* tab at the top.
-      * Click the *Install* button on the bottom-right.
-      * Click the option for *In this local file*
-      * Click the *Browse* button to the right.
-      * The file we're looking for is */etc/pki/CA/newcerts/ldap.theplatformframework.com.crt*, this is one of the files we created above in the CSR signing process.  If you named your file something different, adapt it here.
-        * Find it (or type in the location) and click the *Open* button.
-        * Click the *Next* button.
-      * For *Certificate Information*, click the *Next* button on the bottom-right.
-      * For *Certificate Type*, click the *Next* button on the bottom-right.
-      * For *Token Password*, in the *Enter the password to access the token* field, you must enter the password specified earlier for the *certificate signing request (CSR)*.
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-LDAPVM-ASCSRTOKENPASS_** setting.
-      * Click the *Done* button.
-      * Click the *Close* button.
-  * The certificates should now be installed. 
+      * Edit the file */etc/dirsrv/admin-serv/nss.conf*
+        * Find this line: 
 
-  * Next we need to enable the use of encryption via our new certificate.
-    * Click the *Configuration* tab near the top.
-    * Click the *Encryption* tab
-    * Check the checkbox for *Enable SSL for this server*
-    * Check the checkbox for *Use this cipher family: RSA*
-    * Click the *Save* button on the bottom-right.
-    * A pop-up box should note success.
-      * Click the *OK* button.
-    * Close the *Administration Server* window.
+            ```
+            NSSPassPhraseDialog  builtin
+            ```
+
+        * And change it to:
+
+            ```
+            NSSPassPhraseDialog  file:/etc/dirsrv/admin-serv/password.conf
+            ```
+
+      * Restart the admin server
+
+            ```sh
+            systemctl restart dirsrv-admin
+            ```
+
+        * ⛔ If there was an error, you'll need to figure out what happened and fix it.
+          * Helpful info may be found in the */var/log/dirsrv/admin-serv/error*
+    * The next time you log into the *389 Management Console*, you'll need to change the *Administration URL* to use *https* instead of just *http*!
 
 
 
