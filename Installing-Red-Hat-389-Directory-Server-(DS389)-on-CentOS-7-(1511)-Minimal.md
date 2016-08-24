@@ -289,7 +289,7 @@ It deserves to be said that writing down passwords can create a security issue. 
   * Log in using the following information:
     * Username: `admin`
     * Password as set in **TPF-LDAPVM-LDAPSERVERADMINPASS**
-    * URL:  `http://**TPF-LDAPVM-IP:9830`
+    * URL:  `http://**TPF-LDAPVM-IP**:9830`
   * On the left-hand side, under the drop-down box which reads *Default View*, it should show your LDAP domain name, and then under that the LDAP servers hostname.  
   * To the left of the LDAP servers hostname is an expand icon (*a plus sign inside of a box*), click it.
   * Next it will show *Server Group* under that.  If the expand icon is not already clicked next to it, do so.
@@ -341,7 +341,7 @@ It deserves to be said that writing down passwords can create a security issue. 
       * Log in using the following information:
         * Username: `admin`
         * Password as set in **TPF-LDAPVM-LDAPSERVERADMINPASS**
-        * URL:  `http://**TPF-LDAPVM-IP:9830`
+        * URL:  `http://**TPF-LDAPVM-IP**:9830`
       * On the left-hand side, under the drop-down box which reads *Default View*, it should show your LDAP domain name, and then under that the LDAP servers hostname.  
       * To the left of the LDAP servers hostname is an expand icon (*a plus sign inside of a box*), click it.
       * Next it will show *Server Group* under that.  If the expand icon is not already clicked next to it, do so.
