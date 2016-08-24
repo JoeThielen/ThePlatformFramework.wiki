@@ -407,6 +407,13 @@ It deserves to be said that writing down passwords can create a security issue. 
     * ⛔ If there was an error, you'll need to figure out what happened and fix it.
       * Helpful info may be found in the */var/log/dirsrv/slapd-dir/errors*
 
+***
+⛔ **_IMPORTANT NOTE:_  The following process is NOT recommended and may cause issues due to:**
+* Admin serv & Dir serv can't import the same cert, they want their own CSR generated & signed
+  * At least, this is the issue when using the 389-console management program... maybe there is a way to do it manually...?
+* CA can't issue two certs for the same CommonName... i.e., the same hostname.
+  * Well, it can, if we wipe it's memory after the cert creation... however, then 389-console complains about having two certs with the same serial #s...
+***
 
 * **OPTIONAL PROCESS:** We can also set up SSL/HTTPS encryption for the **Administration Server** web app.
   * This process is nearly the same with only some small differences.
@@ -461,7 +468,9 @@ It deserves to be said that writing down passwords can create a security issue. 
           * Helpful info may be found in the */var/log/dirsrv/admin-serv/error*
   * The next time you log into the *389 Management Console*, you'll need to change the *Administration URL* to use *https* instead of just *http*!
 
-
+***
+** END OPTIONAL PROCESS... **
+***
 
 
 
