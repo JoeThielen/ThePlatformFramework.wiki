@@ -305,6 +305,20 @@ It deserves to be said that writing down passwords can create a security issue. 
   * For *Key and Signing Info*, click the *Next* button in the bottom-right hand side of the window.
   * On the *Token Password* screen, enter a password for this *certificate signing request (CSR)*.
     * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-CSRTOKENPASS_** setting value.
+  * Click the *Save to file* button.  
+    * Save it to the */root* directory and name the file with the hostname of the of the LDAP server and append *.csr* to the end of the file name.
+    * i.e., `ldap.theplatformframework.com.csr`
+  * Click the *Done* button.
+  * Close the *389 Management Console*.
+* Switch back to the command-line terminal on the LDAP HVM.
+* Now we need to use our *Certificate Authority (CA)* we set up earlier to sign the *Certificate Signing Request (CSR)* file which will finally generate a TLS certificate for use with HTTPS.
+  * Move the *CSR* file to the */etc/pki/CA/crl* directory.
+
+      ```sh
+      mv /root/ldap.theplatformframework.com.csr /etc/pki/CA/crl
+      ```
+
+
 
 
 
