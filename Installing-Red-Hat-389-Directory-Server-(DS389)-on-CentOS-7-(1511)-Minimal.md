@@ -23,6 +23,8 @@ It deserves to be said that writing down passwords can create a security issue. 
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section (for _TPF LDAP VM_), have not yet been fully verified with Qubes**
 
+*LDAP* can be a very strange experience for someone new and unfamiliar with it.  If you are just trying to get it installed, running, and in a usable state, these instructions can help.  However, before any sort of production use, it is advised that some studying is in order, as forethought should be used when planning for an LDAP install.  There are many settings which need to be made initially that will be much much harder (or impossible) to make if you get too far ahead!
+
 [Return to TOC](#toc)
 
 
