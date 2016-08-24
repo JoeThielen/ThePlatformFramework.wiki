@@ -3,6 +3,16 @@
 ⚠ **_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.**
 ***
 
+## Settings Cheat Sheet
+It deserves to be said that writing down passwords can create a security issue.  **Ensure you keep this information in a safe place!**
+
+| Setting Name | Description | Setting Value |
+| ------------ | ----------- | ---------------------------------------------------- |
+| **TPF-LDAPVM-IP** | TPF LDAP VM IP ||
+| **TPF-LDAPVM-ROOTPASS** | TPF LDAP VM Root Password ||
+| **TPF-LDAPVM-TPFPASS** | TPF LDAP VM TPF User Password ||
+| **TPF-LDAPVM-LDAPADMINPASS** | TPF LDAP VM ldapadmin User Password ||
+
 
 <a name="tpfldap"/>
 ## Create LDAP VM
@@ -133,4 +143,18 @@
 
   * Now reboot the LDAP HVM.  
     * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
+
+* Create a user named *ldapadmin* and give it a password.
+  * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
+  * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-LDAPADMINPASS_** setting value.
+
+      ```sh
+      useradd ldapadmin
+      passwd ldapadmin
+      ```
+* Install the Red Hat 389 Directory Server software and other necessary packages.
+
+    ```sh
+    yum install 389-ds-base idm-console-framework 389-adminutil 389-admin 389-admin-console 389-console 389-ds-console openldap-clients 
+    ```
 
