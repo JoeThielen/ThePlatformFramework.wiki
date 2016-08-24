@@ -318,7 +318,11 @@ It deserves to be said that writing down passwords can create a security issue. 
       mv /root/ldap.theplatformframework.com.csr /etc/pki/CA/crl
       ```
 
-
+  * Run the command to actually sign the request.  
+    * The *.csr* file name below should match the file we just moved above.
+    * The *.crt* file below in the */etc/pki/CA/newcerts/* directory should match the file name above, but instead of a *.csr* extension we want a *.crt* extension.
+    * You will be asked for the CA pass phrase.
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-STOCKVM-CAPEMPASS_** setting.
 
 
 
