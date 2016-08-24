@@ -214,21 +214,30 @@ It deserves to be said that writing down passwords can create a security issue. 
 
     * This should not taken long.  
     * ⛔ If any errors are displayed, they should be dealt with before continuing!
-  * Now enable and start the LDAP services (both LDAP server and the LDAP administration server).
+* Now enable and start the LDAP services (both LDAP server and the LDAP administration server).
 
-      ```sh
-      systemctl start dirsrv.target
-      systemctl enable dirsrv.target
-      systemctl start dirsrv-admin
-      systemctl enable dirsrv-admin
-      ```
+    ```sh
+    systemctl start dirsrv.target
+    systemctl enable dirsrv.target
+    systemctl start dirsrv-admin
+    systemctl enable dirsrv-admin
+    ```
+* Next, run a test to ensure the LDAP server is running and was set up properly.
+  * This will return everything in the LDAP tree, it may be a lot.  This is good.
+    * ⛔ If only a couple of lines are returned, or there is an error, further investigation may be necessary!
+  * Remember to replace **TPF-LDAPVM-LDAPSUFFIX** with your LDAP suffix as set above.
 
-  * Next, run a test to ensure the LDAP server is running and was set up properly.
-    * This will return everything in the LDAP tree, it may be a lot.  This is good.
-      * ⛔ If only a couple of lines are returned, or there is an error, further investigation may be necessary!
-    * Remember to replace **TPF-LDAPVM-LDAPSUFFIX** with your LDAP suffix as set above.
+    ```sh
+    ldapsearch -x -b "TPF-LDAPVM-LDAPSUFFIX"
+    ```
 
-      ```sh
-      ldapsearch -x -b "TPF-LDAPVM-LDAPSUFFIX"
-      ```
+* Open ports on the firewall...
 
+    ```sh
+    firewall-cmd --add-port=389/tcp --permanent
+    firewall-cmd --add-port=389/tcp
+    firewall-cmd --add-port=636/tcp --permanent
+    firewall-cmd --add-port=636/tcp
+    firewall-cmd --add-port=9830/tcp --permanent
+    firewall-cmd --add-port=9830/tcp
+    ```
