@@ -19,6 +19,7 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-LDAPVM-LDAPSERVERADMINPASS** | TPF LDAP VM LDAP Server Admin password||
 | **TPF-LDAPVM-CAPEMPASS** | TPF LDAP VM Certificate Authority (CA) PEM pass phrase||
 | **TPF-LDAPVM-SECDEVICEPASS** | TPF LDAP VM LDAP Security Device password||
+| **TPF-LDAPVM-CSRTOKENPASS** | TPF LDAP VM LDAP TLS/HTTPS Certificate Signing Request Token password||
 
 <a name="tpfldap"/>
 ## Create LDAP VM
@@ -295,3 +296,15 @@ It deserves to be said that writing down passwords can create a security issue. 
   * Click *Manage Certificates*
   * Now create a password for the *Security Device*
     * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-SECDEVICEPASS_** setting value.
+  * Click the *Request* button near the bottom of the window.
+  * Click the *Next* button in the bottom-right hand side of the window.
+  * You are now going to fill out the options just like you did above for the Certificate Authority (CA):
+    * For *Server name*, that's the host name of the LDAP server we set up previously.
+      * i.e., `ldap.theplatformframework.com`
+  * Click the *Next* button in the bottom-right hand side of the window.
+  * For *Key and Signing Info*, click the *Next* button in the bottom-right hand side of the window.
+  * On the *Token Password* screen, enter a password for this *certificate signing request (CSR)*.
+    * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-CSRTOKENPASS_** setting value.
+
+
+
