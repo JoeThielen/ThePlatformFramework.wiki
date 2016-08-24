@@ -1,0 +1,93 @@
+
+***
+⚠ **_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.**
+***
+
+
+<a name="tpfldap"/>
+## Create LDAP VM
+
+📌⛔⚠ **_IMPORTANT NOTE!_ This entire section (for _TPF LDAP VM_), have not yet been fully verified with Qubes**
+
+[Return to TOC](#toc)
+
+
+<a name="tpfldap_clone"/>
+### Clone stock CentOS HVM to new TPF LDAP VM
+
+* From a terminal in *Dom0*:
+  * Clone the new HVM named *tpf-ldap* from *tpf-stock_centos_7*
+
+      ```sh
+      qvm-clone tpf-stock_centos_7 tpf-ldap
+      ```
+
+  * Set the HVM's firewall to *tpf-firewall* and set the HVM label.
+
+      ```sh
+      qvm-prefs -s tpf-ldap netvm tpf-firewall
+      qvm-prefs -s tpf-ldap label gray
+      ```
+
+  * Set the HVM to automatically start when Qubes boots up
+
+      ```sh
+      qvm-prefs -s tpf-ldap autostart true
+      ```
+
+  * Get the IP address for the new VM:
+
+      ```sh
+      qvm-ls -n tpf-ldap
+      ```
+
+    * The IP address is in the *ip* column
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-IP_** setting value.
+  * Start the HVM manually (unless you are going to reboot)
+
+      ```sh
+      qvm-start tpf-ldap
+      ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpfldap_net"/>
+### Configure networking / hostname / hosts
+
+* From within the HVM, log in as the *root* user and perform the following operations.
+  * Change the user passwords
+    * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same as those used in that HVM (*stock CentOS 7 HVM*).
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
+    * Change these passwords:
+      * `passwd root`
+        * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-ROOTPASS_** setting value.
+      * `passwd tpf`
+        * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-TPFPASS_** setting value.
+  * Change the hostname
+    * Run the `nmtui` command.  Choose the option to *Set system hostname*.
+      * Set the hostname to *ldap.theplatformframework.com*
+  * Change the IP address
+    * Run the `nmtui` command again.  Choose the option to *Edit a connection*. 
+      * Choose the connection *eth0* and then *Edit...*.
+      * Change the IP address to the address we found above.  
+        * In *IPv4 CONFIGURATION* in *Addresses*
+          * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-LDAPVM-IP_** setting.
+          * ⚠ *Ensure to append `/32` to the end of the IP Address!*
+            * ⛔ NOT `/24`, otherwise Qubes networking will have issues!
+        * The other information should remain the same.
+  * Update the */etc/hosts* file
+    * Edit the */etc/hosts* file
+      * Change the line for *stock.theplatformframework.com*
+        * Change the hostname from *stock* to *ldap* (should be done twice on that line, for each instance of the hostname *stock*).
+        * Change the IP address to what we just set up.
+* Now reboot the ldap HVM.  
+  * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfldap_ldap"/>
+### Set up Red Hat 389 Directory Server (LDAP)
