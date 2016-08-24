@@ -191,4 +191,14 @@ It deserves to be said that writing down passwords can create a security issue. 
       ServerAdminPwd= TPF-LDAPVM-LDAPSERVERADMINPASS
       ```
 
-  
+    * ⚠ Some important notes here:
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write the appropriate values down for the appropriate settings!
+      * For these instructions so far, we've always used *theplatformframework.com* domain for our examples.  If you're setting this up for production use, you should replace every instance of this with your own (whether real or made-up).
+      * Speaking of which, **TPF-LDAPVM-LDAPDOMAIN** is the domain to set up.  If you're using our examples, then just use `theplatformframework.com`.
+      * **TPF-LDAPVM-LDAPCONFIGDIRADMINPASS** Is the configuration directory administrators password, This is the ID typically used to log in to the console.
+      * **TPF-LDAPVM-LDAPSUFFIX** is what is known as the *LDAP suffix*.  This takes the form of:
+        * *dc=theplatformframework,dc=com*
+        * This is basically your domain name, broken down into individual components.  
+          * ⚠ **THIS IS THE DOMAIN PORTION OF THE _Fully Qualified Domain Name_ ONLY!  NOT THE HOST NAME!**
+        * If your domain name is example.org, then the suffix should be: 
+          * *dc=example,dc=org*
