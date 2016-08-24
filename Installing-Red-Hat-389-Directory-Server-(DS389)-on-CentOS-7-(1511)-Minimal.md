@@ -17,6 +17,8 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-LDAPVM-LDAPSUFFIX** | TPF LDAP VM LDAP Suffix||
 | **TPF-LDAPVM-LDAPDIRADMINPASS** | TPF LDAP VM LDAP Directory Manager password||
 | **TPF-LDAPVM-LDAPSERVERADMINPASS** | TPF LDAP VM LDAP Server Admin password||
+| **TPF-LDAPVM-CAPEMPASS** | TPF LDAP VM Certificate Authority (CA) PEM pass phrase||
+| **TPF-LDAPVM-SECDEVICEPASS** | TPF LDAP VM LDAP Security Device password||
 
 <a name="tpfldap"/>
 ## Create LDAP VM
@@ -254,6 +256,7 @@ It deserves to be said that writing down passwords can create a security issue. 
       openssl req -new -x509 -extensions v3_ca -keyout private/ca-cert.key -out certs/ca-cert.crt -days 3650
       ```
   * It will first ask for the PEM pass phrase, make up a password here.
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-CAPEMPASS_** setting value.
   * Fill out the remaining questions.  For *Common Name*, enter the host name of the LDAP server.
     * i.e., `ldap.theplatformframework.com`
   * Fix the permissions on the private key.
@@ -273,8 +276,6 @@ It deserves to be said that writing down passwords can create a security issue. 
         organizationalUnitName  = optional
         ```
 
-
-
 * The next thing we need to do is to log into the *389 Management Console*.  This is a Linux GUI application.  In order to run it we need to be running a GUI Desktop.  This does not need to be on the LDAP server itself, if we're logged in remotely via SSH and have *X forwarding* set up properly, that will work too.
   * 📌 These instructions needs to be fixed for Qubes.
 
@@ -286,3 +287,11 @@ It deserves to be said that writing down passwords can create a security issue. 
     * Username: `admin`
     * Password as set in **TPF-LDAPVM-LDAPSERVERADMINPASS**
     * URL:  `http://**TPF-LDAPVM-IP:9830`
+  * On the left-hand side, under the drop-down box which reads *Default View*, it should show your LDAP domain name, and then under that the LDAP servers hostname.  
+  * To the left of the LDAP servers hostname is an expand icon (*a plus sign inside of a box*), click it.
+  * Next it will show *Server Group* under that.  If the expand icon is not already clicked next to it, do so.
+  * Click on *Administration Server*
+  * Click the *Open* button to the right.
+  * Click *Manage Certificates*
+  * Now create a password for the *Security Device*
+    * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-SECDEVICEPASS_** setting value.
