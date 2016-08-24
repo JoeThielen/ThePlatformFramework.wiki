@@ -197,10 +197,38 @@ It deserves to be said that writing down passwords can create a security issue. 
       * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write the appropriate values down for the appropriate settings!
       * For these instructions so far, we've always used *theplatformframework.com* domain for our examples.  If you're setting this up for production use, you should replace every instance of this with your own (whether real or made-up).
       * Speaking of which, **TPF-LDAPVM-LDAPDOMAIN** is the domain to set up.  If you're using our examples, then just use `theplatformframework.com`.
-      * **TPF-LDAPVM-LDAPCONFIGDIRADMINPASS** Is the configuration directory administrators password, This is the ID typically used to log in to the console.
+      * **TPF-LDAPVM-LDAPCONFIGDIRADMINPASS** is the configuration directory administrators password, This is the ID typically used to log in to the console.
       * **TPF-LDAPVM-LDAPSUFFIX** is what is known as the *LDAP suffix*.  This takes the form of:
         * *dc=theplatformframework,dc=com*
         * This is basically your domain name, broken down into individual components.  
           * ⚠ **THIS IS THE DOMAIN PORTION OF THE _Fully Qualified Domain Name_ ONLY!  NOT THE HOST NAME!**
         * If your domain name is example.org, then the suffix should be: 
           * *dc=example,dc=org*
+      * **TPF-LDAPVM-LDAPDIRADMINPASS** is the password for the directory manager.   This is an actual high-level LDAP user login.
+      * **TPF-LDAPVM-LDAPSERVERADMINPASS** is the password for the *Administration Server*.  This is a separate web app which is used for administrating the LDAP server.
+  * When you are sure all the settings in your *ldap.inf* file are good, you can proceed with running the installation script...
+
+    ```sh
+    setup-ds-admin.pl --silent --file=ldap.inf
+    ```
+
+    * This should not taken long.  
+    * ⛔ If any errors are displayed, they should be dealt with before continuing!
+  * Now enable and start the LDAP services (both LDAP server and the LDAP administration server).
+
+      ```sh
+      systemctl start dirsrv.target
+      systemctl enable dirsrv.target
+      systemctl start dirsrv-admin
+      systemctl enable dirsrv-admin
+      ```
+
+  * Next, run a test to ensure the LDAP server is running and was set up properly.
+    * This will return everything in the LDAP tree, it may be a lot.  This is good.
+      * ⛔ If only a couple of lines are returned, or there is an error, further investigation may be necessary!
+    * Remember to replace **TPF-LDAPVM-LDAPSUFFIX** with your LDAP suffix as set above.
+
+      ```sh
+      ldapsearch -x -b "TPF-LDAPVM-LDAPSUFFIX"
+      ```
+
