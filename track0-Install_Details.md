@@ -802,7 +802,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
         * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_** and **TPF-STOCKVM-IP** setting values.
 
         ```sh
-        # Allow tpf-work and tpf-stock_centos_7 to talk to each other.
+        # Allow tpf-work and tpf-proxy to talk to each other.
         iptables -I FORWARD 2 -s TPF-WORKVM-IP -d TPF-PROXY-IP -j ACCEPT
         iptables -I FORWARD 2 -s TPF-PROXY-IP -d TPF-WORKVM-IP -j ACCEPT
         ```
