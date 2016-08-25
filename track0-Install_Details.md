@@ -731,6 +731,8 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
 
+* Before we can clone a new HVM from an existing one, we must ensure the one we're copying is not actually running.
+  * Shutdown the *tpf-stock_centos_7* HVM.
 * From a terminal in *Dom0*:
   * Clone the new HVM named *tpf-proxy* from *tpf-stock_centos_7*
     * `qvm-clone tpf-stock_centos_7 tpf-proxy`
