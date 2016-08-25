@@ -187,6 +187,28 @@ Since there will be more than a few VMs running on this machine, it should be as
       * Click on the *Restart Computer* text/icon.
       * The server will now reboot.
       * When finished you should be brought back to the Qubes GUI without having to log in!
+        * ⛔ If you are asked to log in again, you must go back and ensure the */etc/lightdm/lightdm.conf* file has been edited correctly!  **DO NOT PROCEED UNTIL THIS HAS BEEN SUCCESSFULLY COMPLETED!!!**
+* Now we need to set up a static IP address.  This machine will be a server with other users interacting with it from outside the machine.  We will also be setting up firewall rules later which require a static IP.
+  * To configure a static IP:
+    * Right-click on the on the networking icon in the system tray (lower-right hand corner of the screen).
+    * Click *Edit Connections*.
+    * Click on your active network connection. 
+      * i.e., *Ethernet - Wired connection 1*
+    * Click the *Edit* button to the right.
+    * Click on *IPv4 Settings*.
+    * In the *Method* drop-down select *Manual*.
+    * In the *Addresses* section click *Add*.
+      * Add the IP address, netmask (typically *255.255.255.0*) and gateway.
+      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the IP address for the **_QUBES-EXTIP_** setting value.
+    * Add one or more DNS servers in *DNS servers*.
+      * Usually you can use the gateway IP address, or, if failing that, use Google's free DNS service at the following IP addresses:
+        * 8.8.8.8 (*Primary*)
+        * 8.8.4.4 (*Secondary*)
+    * Click the *Save* button.
+    * Click the *Close* button.
+    * Reboot!
+
+
 
 * 📌 **_??? - need information here_** _(more information specific to **TPF**...)_
 
@@ -214,22 +236,6 @@ Before you get too far along, it will be helpful to know the following network-r
     * `sudo ifconfig | grep -i cast`
   * Find the interface which has the machines IP address and note it's name and IP address.  
     * This is the one with the static IP you set up during Qubes setup.
-      * ⚠ If you did NOT set up a static IP during Qubes setup, then you MUST do this now, then reboot, and start this process over!
-        * To configure a static IP once Qubes is up and running:
-          * Right-click on the on the networking icon in the system tray (lower-right hand corner of the screen).
-          * Click *Edit Connections*.
-          * Click on your active network connection.
-          * Click the *Edit* button. 
-          * Click on *IPv4 Settings*.
-            * In the *Method* drop-down select *Manual*.
-            * In the *Addresses* section click *Add*.
-              * Add the IP address, netmask (typically *255.255.255.0*) and gateway.
-            * Add one or more DNS servers in *DNS servers*.
-              * Usually you can use the gateway IP address, or, if failing that, use Google's free DNS service at the following IP addresses:
-                * 8.8.8.8 (*Primary*)
-                * 8.8.4.4 (*Secondary*)
-            * Click the *Save* then *Close* buttons.
-            * Reboot!
     * This is the outermost IP which gets you out of the machine and onto your physical network.
     * Example: Interface name: **enp0s1** - IP address: **10.0.1.104**
       * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the interface name for the **_QUBES-SYSNET-IFNAME_** setting value and the IP address for the **_QUBES-EXTIP_** setting value.
