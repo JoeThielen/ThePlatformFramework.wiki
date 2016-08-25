@@ -102,17 +102,27 @@ Since there will be more than a few VMs running on this machine, it should be as
      * i.e., it may be possible for VMs to break into each other and/or the base hypervisor.  This is not advisable in any way shape or form.
 * After putting Qubes on a USB drive (or DVD), boot the target machine with the Qubes media.
 * On the first screen choose *Install Qubes R3.1*.
-  * Alternatively, you may also choose *Test media and install Qubes R3.1* option.  However, I had an error when running this.
+  * Alternatively, you may of course also choose *Test media and install Qubes R3.1* option.
 * Choose your language.
-* On the *INSTALLATION SUMMARY* screen click on *INSTALLATION DESTINATION* under *SYSTEM*.  
-  * Choose which disk(s) you wish to install Qubes to by clicking on them. 
-    * If a given disk has been marked correctly, it will have a checkmark on it.
-  * Click the *DONE* button.
-  * On the *INSTALLATION OPTIONS* pop-up window:
-    * ⚠ Uncheck the *Encrypt my data* checkbox!
-      * ⚠ **_IMPORTANT NOTE!_** If you leave this box checked, then your system will not be able to boot by itself, without someone entering a password.  So if there is a storm or the power is interrupted for any reason and the machine reboots, it will just sit there awaiting a human being to enter the password!
-    * Click the *Continue* button.
-  * Back on the *INSTALLATION SUMMARY* screen click on the *Begin Installation* button in the lower-right hand corner.
+* On the *INSTALLATION SUMMARY* screen:
+  * Click on *SOFTWARE SELECTION*
+    * On the right-hand side, under *Add-Ons for Selected Environment*, uncheck *ALL* items.
+      * Including *Debian 8* and *Whonix*.  
+        * We will not be using these.
+  * Click the *Done* button in the upper-left hand corner.
+  * Click on *INSTALLATION DESTINATION* under *SYSTEM*.  
+    * Choose which disk(s) you wish to install Qubes to by clicking on them. 
+      * If a given disk has been marked correctly, it will have a checkmark on it.
+    * Click the *DONE* button.
+    * On the *INSTALLATION OPTIONS* pop-up window:
+      * ⚠ Uncheck the *Encrypt my data* checkbox!
+        * ⚠ **_IMPORTANT NOTE!_** If you leave this box checked, then your system will not be able to boot by itself, without someone entering a password.  So if there is a storm or the power is interrupted for any reason and the machine reboots, it will just sit there awaiting a human being to enter the password!
+      * ⚠ If there are existing partitions, then you should click the *Reclaim space* button in the lower-right hand corner. 
+         * ⚠ You should not leave existing data on this new server.  You should be installing Qubes from scratch and let it take over the whole system.
+         * On the *RECLAIM DISK SPACE* screen, click on the *Delete all* button on the right-hand side near the bottom.
+           * The click the *Reclaim space* button in the lower-right hand corner.
+      * Click the *Continue* button.
+* Back on the *INSTALLATION SUMMARY* screen click on the *Begin Installation* button in the lower-right hand corner.
 * ⚠ On the *CONFIGURATION* screen you **DO NOT** need to click on *ROOT PASSWORD*.
   * ⛔ **DO NOT SET A ROOT PASSWORD**
 * *Wait until installation has completed...*
