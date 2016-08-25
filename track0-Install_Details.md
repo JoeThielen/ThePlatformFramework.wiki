@@ -111,6 +111,9 @@ Since there will be more than a few VMs running on this machine, it should be as
   * On the *INSTALLATION OPTIONS* pop-up window:
     * ⚠ Uncheck the *Encrypt my data* checkbox!
       * ⚠ **_IMPORTANT NOTE!_** If you leave this box checked, then your system will not be able to boot by itself, without someone entering a password.  So if there is a storm or the power is interrupted for any reason and the machine reboots, it will just sit there awaiting a human being to enter the password!
+    * Click the *Continue* button.
+  * Back on the *INSTALLATION SUMMARY* screen click on the *Begin Installation* button in the lower-right hand corner.
+* On the *CONFIGURATION* screen click on *ROOT PASSWORD*.
 
 
 * 📌 **_??? - need information here_** _(more information specific to **TPF**...)_
