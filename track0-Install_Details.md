@@ -92,6 +92,27 @@ Since there will be more than a few VMs running on this machine, it should be as
 
 <a name="qubesinstall"/>
 ## Install QubesOS
+
+📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _Install QubesOS_), are not yet complete!**
+
+* First, of course, you must download a copy of Qubes.  The downloads and instructions are here: https://www.qubes-os.org/downloads/
+  * These instructions were created for Qubes version 3.1.  They may very well work for future versions as well.
+* ⚠ **_IMPORTANT NOTE!_**  If the target machine has *Intel VT-x/AMD-V* or *Intel VT-d/IOMMU* you may need to turn these on in the computers *BIOS*.  The instructions for doing so are beyond the scope of this document.  
+  * ⛔ **If you do not do this, you will be losing out on important functionality related to security!!!**  
+     * i.e., it may be possible for VMs to break into each other and/or the base hypervisor.  This is not advisable in any way shape or form.
+* After putting Qubes on a USB drive (or DVD), boot the target machine with the Qubes media.
+* On the first screen choose *Install Qubes R3.1*.
+  * Alternatively, you may also choose *Test media and install Qubes R3.1* option.  However, I had an error when running this.
+* Choose your language.
+* On the *INSTALLATION SUMMARY* screen click on *INSTALLATION DESTINATION* under *SYSTEM*.  
+  * Choose which disk(s) you wish to install Qubes to by clicking on them. 
+    * If a given disk has been marked correctly, it will have a checkmark on it.
+  * Click the *DONE* button.
+  * On the *INSTALLATION OPTIONS* pop-up window:
+    * ⚠ Uncheck the *Encrypt my data* checkbox!
+      * ⚠ **_IMPORTANT NOTE!_** If you leave this box checked, then your system will not be able to boot by itself, without someone entering a password.  So if there is a storm or the power is interrupted for any reason and the machine reboots, it will just sit there awaiting a human being to enter the password!
+
+
 * 📌 **_??? - need information here_** _(more information specific to **TPF**...)_
 * **Set up for static IP address!!!**
 * [Qubes Install Guide](https://www.qubes-os.org/doc/installation-guide/)
@@ -110,6 +131,7 @@ Since there will be more than a few VMs running on this machine, it should be as
   * Specifically:
     * [Updating Software in dom0](https://www.qubes-os.org/doc/software-update-dom0/)
     * [Updating and Installing Software in VMs](https://www.qubes-os.org/doc/software-update-vm/)
+
 
 [Return to TOC](#toc)
 
