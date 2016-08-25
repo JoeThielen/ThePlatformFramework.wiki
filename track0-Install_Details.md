@@ -352,14 +352,32 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 
 * Clone the system *fedora-23 VM* and set netvm to *tpf-firewall*
   * From *dom0* console:
-    * `qvm-clone fedora-23 tpf-work`
-    * `qvm-prefs -s tpf-work netvm tpf-firewall`
-    * `qvm-prefs -s tpf-work label gray`
+
+      ```sh
+      qvm-clone fedora-23 tpf-work
+      qvm-prefs -s tpf-work netvm tpf-firewall
+      qvm-prefs -s tpf-work label gray
+      ```
+
   * Get the IP address for the new VM:
-    * `qvm-ls -n tpf-work`
+
+      ```sh
+      qvm-ls -n tpf-work
+      ```
+
     * The IP address is in the *ip* column
       * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-WORKVM-IP_** setting value.
+  * Allow network/Internet access:
 
+      ```sh
+      qvm-firewall tpf-work --policy=allow --icmp=allow --dns=allow
+      ```
+
+  * Start the VM
+
+      ```sh
+      qvm-start tpf-work
+      ```
 
 [Return to TOC](#toc)
 
@@ -371,8 +389,8 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 ### Obtain CentOS 7 Minimal ISO and put on *work VM*.
 
 * Direct method (via wget)
-  * Start terminal from the work VM
-    * Start Menu -> Domain: work -> work: Terminal
+  * Start terminal from the *tpf-work* VM
+    * Start Menu -> Template: tpf-work -> tpf-work: Terminal
     * Issue these commands:
       * `cd ~/Downloads`
       * `wget http://mirrors.kernel.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1511.iso`
