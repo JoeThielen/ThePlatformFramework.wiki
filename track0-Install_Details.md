@@ -135,7 +135,13 @@ Since there will be more than a few VMs running on this machine, it should be as
   * Create a password for this user.  
   * ⚠ **_IMPORTANT NOTE!_** We will be setting up auto-login in an upcoming section so while this is somewhat irrelevant, it is still a required setup step, so give it a good password.
   * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_QUBES-USERPASS_** setting value.
-
+  * Click the *Forward* button in the lower-right hand corner.
+* On the *Date and Time* screen, ensure the date and time are correct, then click the *Forward* button in the lower-right hand corner.
+* On the *Create VMs* screen:
+  * Ensure the *Create default system qubes* checkbox is checked.
+  * *Uncheck* the *Create default application qubes* checkbox.
+  * Click the *Finish* button in the lower-right hand corner.
+  * *Wait until configuration has completed...*
 
 * 📌 **_??? - need information here_** _(more information specific to **TPF**...)_
 * **Set up for static IP address!!!**
