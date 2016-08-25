@@ -373,11 +373,18 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       qvm-firewall tpf-work --policy=allow --icmp=allow --dns=allow
       ```
 
-  * Start the VM
+* Start the VM
 
-      ```sh
-      qvm-start tpf-work
-      ```
+    ```sh
+    qvm-start tpf-work
+    ```
+
+* Create a shortcut to a browser in the *tpf-work* VM.
+  * Click the *Application Launcher Menu*
+  * Click on *Template: tpf-work*. 
+  * Click on *tpf-work: Add more shortcuts...*.
+  * From the items in the *Available* box click on *Firefox* then click the `>` button.
+  * Click the *OK* button.
 
 [Return to TOC](#toc)
 
