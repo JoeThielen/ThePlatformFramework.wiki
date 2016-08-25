@@ -706,7 +706,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
         * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is the **_TPF-STOCKVM-IP** setting value.
 
         ```
-        TPF-STOCKVM-IP  stock.theplatformframework.com stock`
+        TPF-STOCKVM-IP  stock.theplatformframework.com stock
         ```
 
   * Now you should be able to do this to SSH to the *tpf-stock_centos_7* HVM:
@@ -786,6 +786,42 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
         * Change the IP address to what we just set up.
 * Now reboot the proxy HVM.  
   * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
+
+[Return to TOC](#toc)
+
+<a name="tpfproxy_worknet"/>
+### Enable networking between *tpf-proxy* and *tpf-work*.
+
+Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf-work* to talk to *tpf-proxy*.
+
+* Start a new terminal in *tpf-firewall*.
+* Edit the file */rw/config/qubes-firewall-user-script*
+  * Add the following rules:
+    * Don't forget to replace the values for **TPF-WORKVM-IP** and **TPF-STOCKVM-IP** below!
+        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_** and **TPF-STOCKVM-IP** setting values.
+
+        ```sh
+        # Allow tpf-work and tpf-stock_centos_7 to talk to each other.
+        iptables -I FORWARD 2 -s TPF-WORKVM-IP -d TPF-PROXY-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-PROXY-IP -d TPF-WORKVM-IP -j ACCEPT
+        ```
+
+* Now run the */rw/config/qubes-firewall-user-script* script to enable the rules right now for the current session, as this file only runs on bootup.
+
+    ```sh
+    /rw/config/qubes-firewall-user-script
+    ```
+
+* The *tpf-work* VM and *tpf-proxy* HVM should now to be able to talk to each other.
+* Next we want to add a hostname entry in */etc/hosts* on *tpf-work* for *tpf-proxy*.
+  * From a terminal in *tpf-work* edit the */etc/hosts* file.
+    * Add a line like the following:
+      * Don't forget to replace the value for **TPF-PROXYVM-IP** below!
+        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is the **_TPF-PROXYVM-IP** setting value.
+
+        ```
+        TPF-PROXYVM-IP  proxy.theplatformframework.com proxy
+        ```
 
 [Return to TOC](#toc)
 
