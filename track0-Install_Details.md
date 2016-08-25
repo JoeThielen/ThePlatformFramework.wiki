@@ -133,7 +133,6 @@ Since there will be more than a few VMs running on this machine, it should be as
 * On the *License Information* screen click the *Forward* button in the lower-right hand corner.
 * On the *Create User* screen create a user named *tpfadmin*
   * Create a password for this user.  
-  * ⚠ **_IMPORTANT NOTE!_** We will be setting up auto-login in an upcoming section so while this is somewhat irrelevant, it is still a required setup step, so give it a good password.
   * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_QUBES-USERPASS_** setting value.
   * Click the *Forward* button in the lower-right hand corner.
 * On the *Date and Time* screen, ensure the date and time are correct, then click the *Forward* button in the lower-right hand corner.
@@ -152,7 +151,7 @@ Since there will be more than a few VMs running on this machine, it should be as
       * *dom0* is the user interface VM.  i.e., what you're using now.
       * *sys-net* is the VM which handles network traffic and is the *ONLY* VM which will have direct contact with the physical network interface.
       * *sys-firewall* is the firewall VM.  We will actually be copying this and creating our own firewall VM specifically for *TPF*.  This will be explained later.
-* The first thing we need to do is set Qubes up to automatically log in as the *tpfadmin* user and disable the screensaver locking.
+* The first thing we need to do is set Qubes up to automatically log in as the *tpfadmin* user.
   * **_NOTE:_** Helpful information taken from: https://groups.google.com/forum/#!topic/qubes-users/CTSzbNHSgBU
   * If we do not do this then the server will not be able to boot by itself, i.e., after a power outage.
   * Click on the *Application Launcher Menu* in the lower-left hand corner of the screen.  This is a small square icon with a *Q* in it.  
@@ -180,6 +179,14 @@ Since there will be more than a few VMs running on this machine, it should be as
           autologin-user-timeout=0 
           ```
 
+  * Now reboot the machine to ensure what we've done works.
+    * To do so:
+      * Click on the *Application Launcher Menu* in the lower-left hand corner of the screen.
+      * Hover (don't click) the mouse over the *Leave* option at the bottom of the menu.
+      * Click on Restart.
+      * Click on the *Restart Computer* text/icon.
+      * The server will now reboot.
+      * When finished you should be brought back to the Qubes GUI without having to log in!
 
 * 📌 **_??? - need information here_** _(more information specific to **TPF**...)_
 
