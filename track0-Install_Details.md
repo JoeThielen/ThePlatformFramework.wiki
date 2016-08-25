@@ -147,10 +147,12 @@ Since there will be more than a few VMs running on this machine, it should be as
     * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_QUBES-USERPASS_** setting value.
 * After logging in you should now be at the Qubes graphical user interface.
   * The *Qubes VM Manager* window should be open which shows *ALL* VMs & HVMs.  
-    * There should only be three listed at this point (unless you let Qubes create the other VMs above):
+    * Click the last icon on the right... it looks like a circle which is half green.  This will show ALL VMs, regardless of if they're active or not.
+    * There should only be four listed at this point (unless you let Qubes create the other VMs above):
       * *dom0* is the user interface VM.  i.e., what you're using now.
       * *sys-net* is the VM which handles network traffic and is the *ONLY* VM which will have direct contact with the physical network interface.
       * *sys-firewall* is the firewall VM.  We will actually be copying this and creating our own firewall VM specifically for *TPF*.  This will be explained later.
+      * *fedora-23* is also called a *template VM* because it can be used as a template for other VMs.
 * The first thing we need to do is set Qubes up to automatically log in as the *tpfadmin* user.
   * **_NOTE:_** Helpful information taken from: https://groups.google.com/forum/#!topic/qubes-users/CTSzbNHSgBU
   * If we do not do this then the server will not be able to boot by itself, i.e., after a power outage.
@@ -223,7 +225,7 @@ Since there will be more than a few VMs running on this machine, it should be as
     * Issue this command:
 
         ```sh
-        sudo qubes-dom0-update
+        sudo qubes-dom0-update -y
         ```
 
       * *This may take a while!*
@@ -231,6 +233,9 @@ Since there will be more than a few VMs running on this machine, it should be as
     * Because we've updated a major portion of the system we will now need to reboot and make sure everything still functions correctly.
     * Reboot!
 * Update the *Fedora Template*
+  * In the *Qubes VM Manager* window, find the *fedora-23* VM.  
+    * If you do not see it, click the last icon on the right... it looks like a circle which is half green.  This will show ALL VMs, regardless of if they're active or not.
+    * Right-click on the *fedora-23* VM and select *Update VM*.
 
 
 [Return to TOC](#toc)
