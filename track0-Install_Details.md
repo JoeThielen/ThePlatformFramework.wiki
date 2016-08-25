@@ -385,6 +385,11 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * Click on *tpf-work: Add more shortcuts...*.
   * From the items in the *Available* box click on *Firefox* then click the `>` button.
   * Click the *OK* button.
+  * ⚠ **NOTE:** You can now access the *Firefox* web browser within the *TPF* network by:
+    * Click the *Application Launcher Menu*
+    * Click on *Template: tpf-work*. 
+    * Click on *tpf-work: Firefox*
+
 
 [Return to TOC](#toc)
 
