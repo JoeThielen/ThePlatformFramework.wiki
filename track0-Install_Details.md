@@ -239,6 +239,7 @@ Since there will be more than a few VMs running on this machine, it should be as
       * A new window should pop up which runs the package update manager.
       * If you are asked *Is this ok*, type `y` and press ENTER.
       * *This may take a while!*
+        * ⚠ _This may take a **VERY** long while!_
 
 [Return to TOC](#toc)
 
