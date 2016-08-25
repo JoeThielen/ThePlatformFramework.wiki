@@ -4,7 +4,6 @@ It deserves to be said that writing down passwords can create a security issue. 
 | ------------ | ----------- | ---------------------------------------------------- |
 | **TPF-TZ** | Timezone to use for all system components & services | |
 | **TPF-TZ-OFFSET** | Timezone offset from UTC | |
-| **QUBES-ENC** | Qubes disk encryption password | |
 | **QUBES-USERNAME** | Qubes user name | |
 | **QUBES-USERPASS** | Qubes user password || 
 | **QUBES-EXTIP** | Qubes machine external IP ||
