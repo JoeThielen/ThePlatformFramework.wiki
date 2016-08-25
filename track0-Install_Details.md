@@ -148,7 +148,7 @@ Since there will be more than a few VMs running on this machine, it should be as
     * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_QUBES-USERPASS_** setting value.
 * After logging in you should now be at the Qubes graphical user interface.
   * The *Qubes VM Manager* window should be open which shows *ALL* VMs & HVMs.  
-    * There should only be three listed at this point:
+    * There should only be three listed at this point (unless you let Qubes create the other VMs above):
       * *dom0* is the user interface VM.  i.e., what you're using now.
       * *sys-net* is the VM which handles network traffic and is the *ONLY* VM which will have direct contact with the physical network interface.
       * *sys-firewall* is the firewall VM.  We will actually be copying this and creating our own firewall VM specifically for *TPF*.  This will be explained later.
