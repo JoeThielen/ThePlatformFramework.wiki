@@ -128,12 +128,19 @@ Since there will be more than a few VMs running on this machine, it should be as
 * *Wait until installation has completed...*
 * When it has competed click the *Reboot* button in the lower-right hand corner.
   * ⚠ You may need to remove the Qubes installation media, or set your device boot order to the correct boot drive in BIOS.
+* After reboot you will arrive at the initial *Welcome to Qubes* screen.
+* Click the *Forward* button in the lower-right hand corner.
+* On the *License Information* screen click the *Forward* button in the lower-right hand corner.
+* On the *Create User* screen create a user named *tpfadmin*
+  * Create a password for this user.  
+  * ⚠ **_IMPORTANT NOTE!_** We will be setting up auto-login in an upcoming section so while this is somewhat irrelevant, it is still a required setup step, so give it a good password.
+  * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_QUBES-USERPASS_** setting value.
+
 
 * 📌 **_??? - need information here_** _(more information specific to **TPF**...)_
 * **Set up for static IP address!!!**
 * [Qubes Install Guide](https://www.qubes-os.org/doc/installation-guide/)
 * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the following:
-  * **_QUBES-ENC_** - Qubes encryption password
   * **_QUBES-USERNAME_** - Qubes user name
   * **_QUBES-USERPASS_** - Qubes user password
 
