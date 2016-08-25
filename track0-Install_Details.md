@@ -209,9 +209,6 @@ Since there will be more than a few VMs running on this machine, it should be as
     * Reboot!
 
 
-
-* 📌 **_??? - need information here_** _(more information specific to **TPF**...)_
-
 [Return to TOC](#toc)
 
 <a name="qubesinstall_updating"/>
