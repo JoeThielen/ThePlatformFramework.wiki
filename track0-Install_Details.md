@@ -213,6 +213,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 <a name="qubesinstall_updating"/>
 ### Updating Qubes
 
+* ⛔⚠ **DO NOT SKIP THIS PROCESS!** It is *extremely* important to keep your system up to date!
 * **_NOTE:_** Helpful information taken from: [Updating Software in dom0](https://www.qubes-os.org/doc/software-update-dom0/)
   * Additional helpful Qubes documentation: [Common Tasks](https://www.qubes-os.org/doc/)
 * Update *dom0*
@@ -226,12 +227,10 @@ Since there will be more than a few VMs running on this machine, it should be as
         ```
 
       * *This may take a while!*
-
-* 📌 **_??? - need information here_**
-* See the [Common Tasks](https://www.qubes-os.org/doc/) section of the Qubes documentation
-  * Specifically:
-    * [Updating Software in dom0](https://www.qubes-os.org/doc/software-update-dom0/)
-    * [Updating and Installing Software in VMs](https://www.qubes-os.org/doc/software-update-vm/)
+      * If you are asked *Is this ok), type `y` and press ENTER.
+    * Because we've updated a major portion of the system we will now need to reboot and make sure everything still functions correctly.
+    * Reboot!
+* Update the *Fedora Template*
 
 
 [Return to TOC](#toc)
