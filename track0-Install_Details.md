@@ -613,10 +613,10 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 * Edit */etc/hosts*
   * Edit the */etc/hosts* file
     * Add a line like this:
-      * `10.0.3.11  stock.theplatformframework.com stock`
-        * ⚠ NOTE!  There is a *tab* between `10.0.3.11` and `stock.theplatformframework.com`
+      * `10.137.3.11  stock.theplatformframework.com stock`
+        * ⚠ NOTE!  There are *TWO* spaces between `10.137.3.11` and `stock.theplatformframework.com`
         * ⚠ NOTE!  `stock` is repeated twice.  First is for the *Fully Qualified Domain Name* and second is for just the hostname itself.
-        * Where `10.0.3.11` Is the IP address for this HVM as assigned by Qubes.
+        * Where `10.137.3.11` Is the IP address for this HVM as assigned by Qubes.
           * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-STOCKVM-IP_** setting value.
 
 [Return to TOC](#toc)
