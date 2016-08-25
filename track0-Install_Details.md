@@ -833,15 +833,15 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
 
   * Make sure the system is updated
-    * `yum update`
+    * `yum -y update`
   * Make sure Apache is installed and enabled on 443 (HTTPS)
-    * `yum install httpd mod_ssl`
+    * `yum -y install httpd mod_ssl`
     * `systemctl start httpd`
     * `systemctl enable httpd`
     * `firewall-cmd --add-service https`
     * `firewall-cmd --add-service https --permanent`
   * Install mod_security and mod_evasive
-    * `yum install mod_security mod_evasive`
+    * `yum -y install mod_security mod_evasive`
   * Edit */etc/httpd/conf.d/mod_security.conf*
     * Add this at the top of the file:
       * `LoadModule security2_module modules/mod_security2.so`
@@ -875,7 +875,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
 
   * Install *mod_ssl* & *mod_proxy_html*
-    * `yum install mod_ssl mod_proxy_html`
+    * `yum install -y mod_ssl mod_proxy_html`
   * Create a file named */etc/httpd/conf.d/reverse-proxy.conf* and add the following contents:
     * ⚠ *NOTE:* The *SSLProxyVerify & SSLProxyCheck* items are necessary if the proxy does not recognize the SSL cert of the target machine!
     * ⚠ *NOTE:* The *ProxyPass* and *ProxyPassReverse* entries will be set up later on in this install guide.
@@ -992,7 +992,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * This will install a TON of stuff!
 
     ```sh
-    yum install ipa-server ipa-server-dns bind-dyndb-ldap
+    yum install -y ipa-server ipa-server-dns bind-dyndb-ldap
     ```
 
 * Configure FreeIPA!
