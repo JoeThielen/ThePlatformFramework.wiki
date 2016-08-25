@@ -252,11 +252,11 @@ Before you get too far along, it will be helpful to know the following network-r
 * Open up a terminal in the sys-net VM
   * Run this command to get a list of network interfaces and their IP addresses...
     * `sudo ifconfig | grep -i cast`
-  * Find the interface which has the machines IP address and note it's name and IP address.  
+  * Find the interface which has the machines IP address and note it's name.  
     * This is the one with the static IP you set up during Qubes setup.
     * This is the outermost IP which gets you out of the machine and onto your physical network.
     * Example: Interface name: **enp0s1** - IP address: **10.0.1.104**
-      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the interface name for the **_QUBES-SYSNET-IFNAME_** setting value and the IP address for the **_QUBES-EXTIP_** setting value.
+      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the interface name for the **_QUBES-SYSNET-IFNAME_** setting value.
 
 [Return to TOC](#toc)
 
