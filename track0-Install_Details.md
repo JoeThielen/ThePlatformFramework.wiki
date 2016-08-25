@@ -390,7 +390,20 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * Click the *Application Launcher Menu*
     * Click on *Template: tpf-work*. 
     * Click on *tpf-work: Firefox*
+* Enable X11 forwarding for the SSH client on *tpf-work*.
+  * Start a terminal in the *tpf-work* VM.
+  * Edit the */etc/ssh/ssh_config* file.
+  * Find this line:
 
+      ```
+      #   ForwardX11 no
+      ```
+
+  * Change it to:
+
+      ```
+      ForwardX11 yes
+      ```
 
 [Return to TOC](#toc)
 
