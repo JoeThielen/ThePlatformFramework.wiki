@@ -152,7 +152,33 @@ Since there will be more than a few VMs running on this machine, it should be as
       * *dom0* is the user interface VM.  i.e., what you're using now.
       * *sys-net* is the VM which handles network traffic and is the *ONLY* VM which will have direct contact with the physical network interface.
       * *sys-firewall* is the firewall VM.  We will actually be copying this and creating our own firewall VM specifically for *TPF*.  This will be explained later.
+* The first thing we need to do is set Qubes up to automatically log in as the *tpfadmin* user and disable the screensaver locking.
+  * **_NOTE:_** Helpful information taken from: https://groups.google.com/forum/#!topic/qubes-users/CTSzbNHSgBU
+  * If we do not do this then the server will not be able to boot by itself, i.e., after a power outage.
+  * Click on the *Application Launcher Menu* in the lower-left hand corner of the screen.  This is a small square icon with a *Q* in it.  
+  * Click on *Konsole (Terminal)*.
+    * ⚠ This is the *dom0* terminal.  This is where all major Qubes configuration is done.  
+    * You may need to become the superuser to do certain tasks.
+      * To do so, issue this command:
 
+          ```sh
+          sudo su
+          ```
+
+    * Edit the */etc/lightdm/lightdm.conf* file.
+      * Find these lines and uncomment them.
+
+          ```
+          pam-service=lightdm
+          pam-autologin-service=lightdm-autologin
+          ```
+
+      * Then find these lines and uncomment them.  Also, ensure to add `tpfadmin` to the `autologin-user= ` line as noted below.
+
+          ```
+          autologin-user=tpfadmin
+          autologin-user-timeout=0 
+          ```
 
 
 * 📌 **_??? - need information here_** _(more information specific to **TPF**...)_
