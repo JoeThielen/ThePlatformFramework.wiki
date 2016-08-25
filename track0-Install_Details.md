@@ -140,16 +140,22 @@ Since there will be more than a few VMs running on this machine, it should be as
 * On the *Create VMs* screen:
   * Ensure the *Create default system qubes* checkbox is checked.
   * *Uncheck* the *Create default application qubes* checkbox.
+    * ⚠ **NOTE:** If you are not familiar with Qubes and/or you're only exploring *TPF* right now, you may leave this checkbox checked if you wish.  It will simply create some extra VMs that we aren't going to use for *TPF*, but you may find them helpful in learning Qubes.  However, when setting up Qubes for production *TPF* use, it is advised to *NOT* have these VMs.
   * Click the *Finish* button in the lower-right hand corner.
   * *Wait until configuration has completed...*
+* You will now be asked to log in.  The username should already be pre-populated with the *tpfadmin* user.
+  * Enter the password we created above.
+    * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_QUBES-USERPASS_** setting value.
+* After logging in you should now be at the Qubes graphical user interface.
+  * The *Qubes VM Manager* window should be open which shows *ALL* VMs & HVMs.  
+    * There should only be three listed at this point:
+      * *dom0* is the user interface VM.  i.e., what you're using now.
+      * *sys-net* is the VM which handles network traffic and is the *ONLY* VM which will have direct contact with the physical network interface.
+      * *sys-firewall* is the firewall VM.  We will actually be copying this and creating our own firewall VM specifically for *TPF*.  This will be explained later.
+
+
 
 * 📌 **_??? - need information here_** _(more information specific to **TPF**...)_
-* **Set up for static IP address!!!**
-* [Qubes Install Guide](https://www.qubes-os.org/doc/installation-guide/)
-* 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the following:
-  * **_QUBES-USERNAME_** - Qubes user name
-  * **_QUBES-USERPASS_** - Qubes user password
-
 
 [Return to TOC](#toc)
 
