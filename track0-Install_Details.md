@@ -632,6 +632,50 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 [Return to TOC](#toc)
 
 
+<a name="stockcentos_worknet"/>
+### Enable networking between *tpf-stock_centos_7* and *tpf-work*.
+
+By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can only speak to their *net VM*.  In our case this is *tpf-firewall*.  So we need to add rules in *tpf-firewall* to allow them to speak to each other.  This is quite helpful, as it enables you to do things like SSH from the *tpf-work* VM to an HVM like *tpf-stock_centos_7*.  It also enables you to run commands on the HVM which may require an X / GUI.  We don't install an X server / GUI in our *TPF* HVMs.
+
+* Start a new terminal in *tpf-firewall*.
+* Edit the file */rw/config/rc.local*
+  * Add the following rules:
+    * Don't forget to replace the values for **TPF-WORKVM-IP** and **TPF-STOCKVM-IP** below!
+        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_** and **TPF-STOCKVM-IP** setting values.
+
+        ```sh
+        # Allow tpf-work and tpf-stock_centos_7 to talk to each other.
+        iptables -I FORWARD 2 -s TPF-WORKVM-IP -d TPF-STOCKVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-STOCKVM-IP -d TPF-WORKVM-IP -j ACCEPT
+        ```
+
+    * For example, if **TPF-WORKVM-IP** is `10.137.3.8` and **TPF-STOCKVM-IP** is `10.137.3.9` then the rules would look like:
+
+        ```sh
+        # Allow tpf-work and tpf-stock_centos_7 to talk to each other.
+        iptables -I FORWARD 2 -s 10.137.3.8 -d 10.137.3.9 -j ACCEPT
+        iptables -I FORWARD 2 -s 10.137.3.9 -d 10.137.3.8 -j ACCEPT
+        ```
+
+* Ensure */rw/config/rc.local* is executable.
+
+    ```sh
+    chmod +x /rw/config/rc.local
+    ```
+
+* Now run the */rw/config/rc.local* script to enable the rules right now for the current session, as this file only runs on bootup.
+
+    ```sh
+    /rw/config/rc.local
+    ```
+* The *tpf-work* VM and *tpf-stock_centos_7* HVM should now to be able to talk to each other.
+  * You can now start a terminal in *tpf-work* and SSH to *tpf-stock_centos_7* whenever you wish.
+
+
+
+[Return to TOC](#toc)
+
+
 <a name="tpfproxy"/>
 ## Create TPF Proxy VM
 
