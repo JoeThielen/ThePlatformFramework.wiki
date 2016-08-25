@@ -685,8 +685,22 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
     ```
 * The *tpf-work* VM and *tpf-stock_centos_7* HVM should now to be able to talk to each other.
   * You can now start a terminal in *tpf-work* and SSH to *tpf-stock_centos_7* whenever you wish.
+  * The network forwarding rules should also fix themselves automatically if either VM/HVM is restarted.
+* Next we want to add a hostname entry in */etc/hosts* on *tpf-work* for *tpf-stock_centos_7*.
+  * From a terminal in *tpf-work* edit the */etc/hosts* file.
+    * Add a line like the following:
+      * Don't forget to replace the value for **TPF-STOCKVM-IP** below!
+        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is the **_TPF-STOCKVM-IP** setting value.
 
+        ```
+        TPF-STOCKVM-IP  stock.theplatformframework.com stock`
+        ```
 
+  * Now you should be able to do this to SSH to the *tpf-stock_centos_7* HVM:
+
+      ```sh
+      ssh tpf@stock
+      ```
 
 [Return to TOC](#toc)
 
