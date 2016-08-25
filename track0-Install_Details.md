@@ -126,7 +126,8 @@ Since there will be more than a few VMs running on this machine, it should be as
 * ⚠ On the *CONFIGURATION* screen you **DO NOT** need to click on *ROOT PASSWORD*.
   * ⛔ **DO NOT SET A ROOT PASSWORD**
 * *Wait until installation has completed...*
-
+* When it has competed click the *Reboot* button in the lower-right hand corner.
+  * ⚠ You may need to remove the Qubes installation media, or set your device boot order to the correct boot drive in BIOS.
 
 * 📌 **_??? - need information here_** _(more information specific to **TPF**...)_
 * **Set up for static IP address!!!**
