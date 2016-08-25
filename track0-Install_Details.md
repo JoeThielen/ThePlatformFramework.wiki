@@ -157,6 +157,7 @@ Since there will be more than a few VMs running on this machine, it should be as
   * **_NOTE:_** Helpful information taken from: https://groups.google.com/forum/#!topic/qubes-users/CTSzbNHSgBU
   * If we do not do this then the server will not be able to boot by itself, i.e., after a power outage.
   * Click on the *Application Launcher Menu* in the lower-left hand corner of the screen.  This is a small square icon with a *Q* in it.  
+  * Click on *System Tools*
   * Click on *Konsole (Terminal)*.
     * ⚠ This is the *dom0* terminal.  This is where all major Qubes configuration is done.  
     * You may need to become the superuser to do certain tasks.
@@ -221,6 +222,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 * Update *dom0*
   * Start a *dom0* terminal. 
     * Click on the *Application Launcher Menu* in the lower-left hand corner of the screen.  This is a small square icon with a *Q* in it.  
+    * Click on *System Tools*
     * Click on *Konsole (Terminal)*.
     * Issue this command:
 
@@ -252,6 +254,10 @@ Since there will be more than a few VMs running on this machine, it should be as
 Before you get too far along, it will be helpful to know the following network-related info.
 
 * Open up a terminal in the sys-net VM
+  * To open up a terminal in the *sys-net* VM (or *sys-firewall* VM)...
+    * Click on the *Application Launcher Menu* in the lower-left hand corner of the screen.  This is a small square icon with a *Q* in it.  
+    * Click on *ServiceVM: sys-net*
+    * Click on *sys-net: Terminal*
   * Run this command to get a list of network interfaces and their IP addresses...
     * `sudo ifconfig | grep -i cast`
   * Find the interface which has the machines IP address and note it's name.  
