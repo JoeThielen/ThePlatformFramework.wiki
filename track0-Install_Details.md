@@ -240,6 +240,8 @@ Since there will be more than a few VMs running on this machine, it should be as
       * If you are asked *Is this ok*, type `y` and press ENTER.
       * *This may take a while!*
         * ⚠ _This may take a **VERY** long while!_
+    * Because we've updated a major portion of the system we will now need to reboot and make sure everything still functions correctly.
+    * Reboot!
 
 [Return to TOC](#toc)
 
