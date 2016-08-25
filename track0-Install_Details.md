@@ -25,7 +25,7 @@ These are the detailed steps required to set up a track0 install.
   * [Install additional recommended software by this project](#stockcentos_addlsw)
   * [Further setup](#stockcentos_furthersetup)
   * [Wrapping up](#stockcentos_wrappingup)
-  * [Enable networking between tpf-stock_centos_7 and tpf-work](#stockcentos_network)
+  * [Enable networking between tpf-stock_centos_7 and tpf-work](#stockcentos_worknet)
 * [Create TPF Proxy VM](#tpfproxy)
   * [Clone stock CentOS HVM to new TPF Proxy VM](#tpfproxy_clone)
   * [Configure networking / hostname / hosts](#tpfproxy_net)
