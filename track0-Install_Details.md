@@ -645,7 +645,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can only speak to their *net VM*.  In our case this is *tpf-firewall*.  So we need to add rules in *tpf-firewall* to allow them to speak to each other.  This is quite helpful, as it enables you to do things like SSH from the *tpf-work* VM to an HVM like *tpf-stock_centos_7*.  It also enables you to run commands on the HVM which may require an X / GUI.  We don't install an X server / GUI in our *TPF* HVMs.
 
 * Start a new terminal in *tpf-firewall*.
-* Edit the file */rw/config/rc.local*
+* Edit the file */rw/config/qubes-firewall-user-script*
   * Add the following rules:
     * Don't forget to replace the values for **TPF-WORKVM-IP** and **TPF-STOCKVM-IP** below!
         * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_** and **TPF-STOCKVM-IP** setting values.
@@ -664,16 +664,23 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
         iptables -I FORWARD 2 -s 10.137.3.9 -d 10.137.3.8 -j ACCEPT
         ```
 
-* Ensure */rw/config/rc.local* is executable.
+    * By default *qubes-firewall-user-script* will only run when VMs / HVMs change.  However, it also need to run on system startup.  Therefore we need to run *qubes-firewall-user-script* from *rc.local*.
+      * Edit /rw/config/rc.local, this line:
+
+        ```sh
+        sudo /rw/config/qubes-firewall-user-script
+        ```
+
+* Ensure */rw/config/rc.local* and */rw/config/qubes-firewall-user-script* are executable.
 
     ```sh
-    chmod +x /rw/config/rc.local
+    chmod +x /rw/config/rc.local /rw/config/qubes-firewall-user-script
     ```
 
-* Now run the */rw/config/rc.local* script to enable the rules right now for the current session, as this file only runs on bootup.
+* Now run the */rw/config/qubes-firewall-user-script* script to enable the rules right now for the current session, as this file only runs on bootup.
 
     ```sh
-    /rw/config/rc.local
+    /rw/config/qubes-firewall-user-script
     ```
 * The *tpf-work* VM and *tpf-stock_centos_7* HVM should now to be able to talk to each other.
   * You can now start a terminal in *tpf-work* and SSH to *tpf-stock_centos_7* whenever you wish.
