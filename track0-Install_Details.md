@@ -288,6 +288,13 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-FIREWALLVM-IP_** setting value.
     * The IP address in the *ip_back* column is the one which all other TPF VMs will use as a gateway
       * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-NETWORK-GW_** setting value.
+* Start the VM
+  * In the *Qubes VM Manager* right-click on *tpf-firewall* and click *Start/Resume VM*
+    * Alternatively you can issue the following command in a *dom* terminal:
+
+        ```sh
+        qvm-start tpf-firewall
+        ```
 
 [Return to TOC](#toc)
 
