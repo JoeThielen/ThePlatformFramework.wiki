@@ -427,6 +427,13 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * `qvm-create tpf-stock_centos_7 --hvm --label gray`
   * Link the new HVM to Net VM *tpf-firewall* 
     * `qvm-prefs -s tpf-stock_centos_7 netvm tpf-firewall`
+  * Allow the HVM to have access to 1GB of RAM.  
+    * Your *CentOS* will thank you for this.
+   
+      ```sh
+      qvm-prefs -s tpf-stock_centos_7 memory 1024
+      ```
+
   * Get the IP addresses assigned to this HVM (*assigned by Qubes regardless of if OS is loaded yet*)
     * `qvm-ls -n tpf-stock_centos_7`
       * The IP is in the *ip* column
