@@ -208,11 +208,24 @@ Since there will be more than a few VMs running on this machine, it should be as
     * Click the *Close* button.
     * Reboot!
 
-
 [Return to TOC](#toc)
 
 <a name="qubesinstall_updating"/>
 ### Updating Qubes
+
+* **_NOTE:_** Helpful information taken from: [Updating Software in dom0](https://www.qubes-os.org/doc/software-update-dom0/)
+  * Additional helpful Qubes documentation: [Common Tasks](https://www.qubes-os.org/doc/)
+* Start a *dom0* terminal. 
+  * Click on the *Application Launcher Menu* in the lower-left hand corner of the screen.  This is a small square icon with a *Q* in it.  
+  * Click on *Konsole (Terminal)*.
+  * Issue this command:
+
+      ```sh
+      sudo qubes-dom0-update
+      ```
+
+    * *This may take a while!*
+
 * 📌 **_??? - need information here_**
 * See the [Common Tasks](https://www.qubes-os.org/doc/) section of the Qubes documentation
   * Specifically:
