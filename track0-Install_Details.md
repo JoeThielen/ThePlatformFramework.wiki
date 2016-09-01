@@ -655,7 +655,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
         * This command may work:
 
             ```sh
-            echo `ifconfig | grep -A 1 eth0 | tail -1 | tr -s " " | cut -d" " -f3`"  "`hostname`" "`hostname | cut -d"." -f1` >> /etc/hosts
+            sudo echo `ifconfig | grep -A 1 eth0 | tail -1 | tr -s " " | cut -d" " -f3`"  "`hostname`" "`hostname | cut -d"." -f1` >> /etc/hosts
             ```
 
 [Return to TOC](#toc)
