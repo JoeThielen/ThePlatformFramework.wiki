@@ -510,7 +510,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
     * *Screenshot 10*
   * Click the *Done* button in the upper-left hand corner of the screen.
 * Configure Date/Time
-  * Click on *DATE & TIME*, near the bottom of the *INSTALLATION SUMMARY* screen.
+  * Click on *DATE & TIME*, near the top of the *INSTALLATION SUMMARY* screen.
     * *Screenshot 11*
     * Ensure the *Network Time* in the upper-right hand corner of the screen is set to *ON*. 
       * If it is not, you can NOT change it manually, there is something wrong with the networking setup, you must go back and fix the networking, then come back to this step! 
