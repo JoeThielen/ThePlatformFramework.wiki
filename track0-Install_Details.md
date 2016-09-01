@@ -11,6 +11,9 @@ These are the detailed steps required to set up a track0 install.
   * [Timezone considerations](#beforestarting_tz)
 * [Server hardware selection](#hardware)
 * [Install QubesOS](#qubesinstall)
+  * [Qubes 3.1 Initial Setup](#qubesinstall_31)
+  * [Qubes 3.2 Initial Setup](#qubesinstall_32)
+  * [Post-Qubes Install](#qubesinstall_postinstall)
   * [Updating Qubes](#qubesinstall_updating)
   * [Determine Network Info](#qubesnetworkinfo)
 * [Create TPF Firewall VM](#tpffirewall)
@@ -139,10 +142,19 @@ Since there will be more than a few VMs running on this machine, it should be as
     * ⛔ **DO NOT** create a password for this user!
   * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down **_NONE_** for the 
 **_QUBES-USERPASS_** setting value.
-  * Click the *DONE* button in the upper-left hand corner.
+  * Click the *Done* button in the upper-left hand corner.
 * *Wait until installation has completed...*
 * When it has competed click the *Reboot* button in the lower-right hand corner.
   * ⚠ You may need to remove the Qubes installation media, or set your device boot order to the correct boot drive in BIOS.
+
+[Return to TOC](#toc)
+
+
+<a name="qubesinstall_31"/>
+### Qubes 3.1 Initial Setup
+
+⚠ **This is Qubes 3.1 Specific!**
+
 * After reboot you will arrive at the initial *Welcome to Qubes* screen.
 * Click the *Forward* button in the lower-right hand corner.
 * On the *License Information* screen click the *Forward* button in the lower-right hand corner.
@@ -157,6 +169,31 @@ Since there will be more than a few VMs running on this machine, it should be as
     * ⚠ **NOTE:** If you are not familiar with Qubes and/or you're only exploring *TPF* right now, you may leave this checkbox checked if you wish.  It will simply create some extra VMs that we aren't going to use for *TPF*, but you may find them helpful in learning Qubes.  However, when setting up Qubes for production *TPF* use, it is advised to *NOT* have these VMs.
   * Click the *Finish* button in the lower-right hand corner.
   * *Wait until configuration has completed...*
+
+[Return to TOC](#toc)
+
+
+
+<a name="qubesinstall_32"/>
+### Qubes 3.2 Initial Setup
+
+⚠ **This is Qubes 3.2 Specific!**
+
+* After reboot you will arrive at the *INITIAL SETUP* screen.
+* Click on *QUBES OS* under *SYSTEM*.
+  * Ensure the *Create default system qubes* checkbox is checked.
+  * *Uncheck* the *Create default application qubes* checkbox.
+    * ⚠ **NOTE:** If you are not familiar with Qubes and/or you're only exploring *TPF* right now, you may leave this checkbox checked if you wish.  It will simply create some extra VMs that we aren't going to use for *TPF*, but you may find them helpful in learning Qubes.  However, when setting up Qubes for production *TPF* use, it is advised to *NOT* have these VMs.
+  * Click the *Done* button in the upper-left hand corner.
+  * *Wait until configuration has completed...*
+* Back on the *INITIAL SETUP* screen, click the *FINISH CONFIGURATION* button in the lower-right hand corner.
+
+[Return to TOC](#toc)
+
+
+<a name="qubesinstall_postinstall"/>
+### Post-Qubes Install
+
 * You will now be asked to log in.  The username should already be pre-populated with the *tpfadmin* user.
   * Enter the password we created above.
     * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_QUBES-USERPASS_** setting value.
