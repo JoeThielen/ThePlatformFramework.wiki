@@ -201,7 +201,7 @@ Since there will be more than a few VMs running on this machine, it should be as
   * ⚠ **Qubes 3.2 Specific:**  On the *Welcome to the first start of the panel* dialog, click the *Use default config* button.
   * The *Qubes VM Manager* window should be open which shows *ALL* VMs & HVMs.  
     * Click the last icon on the right... it looks like a circle which is half green.  This will show ALL VMs, regardless of if they're active or not.
-    * Click *View then Check the box for *IP*.
+    * Click *View* then Check the box for *IP*.
       * This is helpful, as it will give you the Qubes IP address of each Qube/VM/HVM.
     * There should only be four VMs listed at this point (unless you let Qubes create the other VMs above):
       * *dom0* is the user interface VM.  i.e., what you're using now.
