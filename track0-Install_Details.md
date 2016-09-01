@@ -197,7 +197,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 * You will now be asked to log in.  The username should already be pre-populated with the *tpfadmin* user.
   * ⚠ **Qubes 3.1 Specific:** Enter the password we created above.
     * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_QUBES-USERPASS_** setting value.
-  * ⚠ **Qubes 3.2 Specific:** We did not create a password, so just click the login button.
+  * ⚠ **Qubes 3.2 Specific:** We did not create a password, so just click the *Log In* button.
 * After logging in you should now be at the Qubes graphical user interface.
   * ⚠ **Qubes 3.2 Specific:**  On the *Welcome to the first start of the panel* dialog, click the *Use default config* button.
   * The *Qubes VM Manager* window should be open which shows *ALL* VMs & HVMs.  
