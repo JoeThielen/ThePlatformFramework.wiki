@@ -117,7 +117,7 @@ Since there will be more than a few VMs running on this machine, it should be as
     * On the right-hand side, under *Add-Ons for Selected Environment*, uncheck *ALL* items.
       * Including *Debian 8* and *Whonix*.  
         * We will not be using these.
-  * Click the *Done* button in the upper-left hand corner.
+    * Click the *Done* button in the upper-left hand corner.
   * Click on *INSTALLATION DESTINATION* under *SYSTEM*.  
     * Choose which disk(s) you wish to install Qubes to by clicking on them. 
       * If a given disk has been marked correctly, it will have a checkmark on it.
