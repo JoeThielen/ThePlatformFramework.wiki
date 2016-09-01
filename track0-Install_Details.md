@@ -249,12 +249,11 @@ Since there will be more than a few VMs running on this machine, it should be as
         * ⛔ If you are asked to log in again, you must go back and ensure the */etc/lightdm/lightdm.conf* file has been edited correctly!  **DO NOT PROCEED UNTIL THIS HAS BEEN SUCCESSFULLY COMPLETED!!!**
 * Now we need to set up a static IP address.  This machine will be a server with other users interacting with it from outside the machine.  We will also be setting up firewall rules later which require a static IP.
   * To configure a static IP:
-    * ⚠ **Qubes 3.1 Specific:**
-      * Right-click on the on the networking icon in the system tray (lower-right hand corner of the screen).
-      * Click *Edit Connections*.
-      * Click on your active network connection. 
-        * i.e., *Ethernet - Wired connection 1*
-      * Click the *Edit* button to the right.
+    * Right-click on the on the networking icon in the system tray
+    * Click *Edit Connections*.
+    * Click on your active network connection. 
+      * i.e., *Ethernet - Wired connection 1*
+    * Click the *Edit* button to the right.
       * Click on *IPv4 Settings*.
       * In the *Method* drop-down select *Manual*.
       * In the *Addresses* section click *Add*.
@@ -265,45 +264,8 @@ Since there will be more than a few VMs running on this machine, it should be as
           * 8.8.8.8 (*Primary*)
           * 8.8.4.4 (*Secondary*)
       * Click the *Save* button.
-      * Click the *Close* button.
-      * Reboot!
-    * ⚠ **Qubes 3.2 Specific:**
-      * Unfortunately before we can configure a static IP we must first install a helpful tool to do so.  This tool must be accessible in sys-net
-        * Click on the *Application Launcher Menu*.
-        * Click on *ServiceVM: sys-net*
-        * Click on *sys-net: Terminal*
-        * Run this command:
-
-            ```sh
-            yum install -y NetworkManager-tui
-            ```
-
-        * After that completes then run this command:
-
-            ```sh
-            nmtui
-            ```
-     
-      * Choose *Edit Connections* and press *ENTER*.
-      * Highlight your active network connection then hit *TAB*.
-        * i.e., *Ethernet - Wired connection 1*
-      * Choose *Edit* to the right and press *ENTER*.
-      * To the right of *IPv4 CONFIGURATION* highlight *Automatic* and press *ENTER*.
-        * In the drop-down select *Manual* and press *ENTER*.
-      * To the right of *Manual* choose *Show* and press *ENTER*.
-      * To the right of *Addresses* choose *Add* and press *ENTER*.
-        * Enter the IP address.
-          * ⚠ *Ensure to append `/32` to the end of the IP Address!*
-          * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the IP address for the **_QUBES-EXTIP_** setting value.
-      * Arrow down to the *gateway* section and enter the gateway IP address.
-      * Add one or more DNS servers in *DNS servers*.
-        * Usually you can use the gateway IP address, or, if failing that, use Google's free DNS service at the following IP addresses:
-          * 8.8.8.8 (*Primary*)
-          * 8.8.4.4 (*Secondary*)
-      * Arrow down to *OK*, which may be towards the bottom (may require arrowing way down) and press *ENTER*.
-      * Choose *Quit* and press *ENTER*.
-      * Reboot!
-
+    * Click the *Close* button.
+  * Reboot!
 
 
 
