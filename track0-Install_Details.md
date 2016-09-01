@@ -439,7 +439,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
         * This should return:
           * `CentOS-7-x86_64-Minimal-1511.iso: OK`
 * Manual method
-  * Start Firefox from the *tpf-work *VM
+  * Start Firefox from the *tpf-work* VM
     * Start Menu -> Template: tpf-work -> tpf-work: Firefox
   * [List of mirrors for CentOS 7 (1511) Minimal[(http://isoredirect.centos.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1511.iso)
     * Choose a mirror and download to */home/user/Downloads* (*~/Downloads*)
