@@ -195,9 +195,11 @@ Since there will be more than a few VMs running on this machine, it should be as
 ### Post-Qubes Install
 
 * You will now be asked to log in.  The username should already be pre-populated with the *tpfadmin* user.
-  * Enter the password we created above.
+  * ⚠ **Qubes 3.1 Specific:** Enter the password we created above.
     * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_QUBES-USERPASS_** setting value.
+  * ⚠ **Qubes 3.2 Specific:** We did not create a password, so just click the login button.
 * After logging in you should now be at the Qubes graphical user interface.
+  * ⚠ **Qubes 3.2 Specific:**  On the *Welcome to the first start of the panel* dialog, click the *Use default config* button.
   * The *Qubes VM Manager* window should be open which shows *ALL* VMs & HVMs.  
     * Click the last icon on the right... it looks like a circle which is half green.  This will show ALL VMs, regardless of if they're active or not.
     * There should only be four listed at this point (unless you let Qubes create the other VMs above):
@@ -208,9 +210,11 @@ Since there will be more than a few VMs running on this machine, it should be as
 * The first thing we need to do is set Qubes up to automatically log in as the *tpfadmin* user.
   * **_NOTE:_** Helpful information taken from: https://groups.google.com/forum/#!topic/qubes-users/CTSzbNHSgBU
   * If we do not do this then the server will not be able to boot by itself, i.e., after a power outage.
-  * Click on the *Application Launcher Menu* in the lower-left hand corner of the screen.  This is a small square icon with a *Q* in it.  
+  * Click on the *Application Launcher Menu*
+    * ⚠ **Qubes 3.1 Specific:** This is in the lower-left hand corner of the screen.  This is a small square icon with a *Q* in it.  
+    * ⚠ **Qubes 3.2 Specific:** This is in the upper-left hand corner of the screen.  This is a small square icon with a *Q* in it.  
   * Click on *System Tools*
-  * Click on *Konsole (Terminal)*.
+  * Click on *Konsole (Terminal)* (**Qubes 3.1**) or *Xfce Terminal* (**Qubes 3.2**)
     * ⚠ This is the *dom0* terminal.  This is where all major Qubes configuration is done.  
     * You may need to become the superuser to do certain tasks.
       * To do so, issue this command:
@@ -236,10 +240,10 @@ Since there will be more than a few VMs running on this machine, it should be as
 
   * Now reboot the machine to ensure what we've done works.
     * To do so:
-      * Click on the *Application Launcher Menu* in the lower-left hand corner of the screen.
-      * Hover (don't click) the mouse over the *Leave* option at the bottom of the menu.
+      * Click on the *Application Launcher Menu*.
+      * Click on the *Leave* option (**Qubes 3.1**) or *Log Out* option (**Qubes 3.2**) at the bottom of the menu.
       * Click on Restart.
-      * Click on the *Restart Computer* text/icon.
+        * ⚠ **Qubes 3.1 Specific:** Click on the *Restart Computer* text/icon.
       * The server will now reboot.
       * When finished you should be brought back to the Qubes GUI without having to log in!
         * ⛔ If you are asked to log in again, you must go back and ensure the */etc/lightdm/lightdm.conf* file has been edited correctly!  **DO NOT PROCEED UNTIL THIS HAS BEEN SUCCESSFULLY COMPLETED!!!**
