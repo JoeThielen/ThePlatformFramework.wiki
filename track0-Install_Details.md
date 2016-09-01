@@ -201,7 +201,9 @@ Since there will be more than a few VMs running on this machine, it should be as
   * ⚠ **Qubes 3.2 Specific:**  On the *Welcome to the first start of the panel* dialog, click the *Use default config* button.
   * The *Qubes VM Manager* window should be open which shows *ALL* VMs & HVMs.  
     * Click the last icon on the right... it looks like a circle which is half green.  This will show ALL VMs, regardless of if they're active or not.
-    * There should only be four listed at this point (unless you let Qubes create the other VMs above):
+    * Click *View then Check the box for *IP*.
+      * This is helpful, as it will give you the Qubes IP address of each Qube/VM/HVM.
+    * There should only be four VMs listed at this point (unless you let Qubes create the other VMs above):
       * *dom0* is the user interface VM.  i.e., what you're using now.
       * *sys-net* is the VM which handles network traffic and is the *ONLY* VM which will have direct contact with the physical network interface.
       * *sys-firewall* is the firewall VM.  We will actually be copying this and creating our own firewall VM specifically for *TPF*.  This will be explained later.
@@ -265,13 +267,9 @@ Since there will be more than a few VMs running on this machine, it should be as
       * Click the *Save* button.
     * Click the *Close* button.
   * Reboot!
-* Next, in the *Qubes VM Manager*:
-  * Click *View*
-  * Check the box for *IP*
-    * This is helpful, as it will give you the Qubes IP address of each Qube/VM/HVM.
-
 
 [Return to TOC](#toc)
+
 
 <a name="qubesinstall_updating"/>
 ### Updating Qubes
