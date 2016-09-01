@@ -336,7 +336,6 @@ After installing and updating Qubes, we're going to create a new firewall VM whi
 But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, it sure does.  However, _especially during **track0** research and development_, it's likely that you will wish to explore Qubes and it's functionality.  Since Qubes can automatically come with other VMs (*work, personal, vault, etc...*), we want to separate and compartment/isolate them from *TPF*.  
 
 * Open a terminal in Dom0
-  * Start menu -> System Tools -> Konsole
 * Create the firewall VM as a proxy VM:
   * `qvm-create tpf-firewall --proxy --label gray`
 * Then link our new firewall VM to the system net VM.
