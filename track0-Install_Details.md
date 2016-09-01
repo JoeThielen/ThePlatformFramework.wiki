@@ -137,7 +137,9 @@ Since there will be more than a few VMs running on this machine, it should be as
   * Create a user named *tpfadmin*
   * Uncheck the *Require a password to use this account* option.
     * ⛔ **DO NOT** create a password for this user!
-  * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down **_NONE_** for the **_QUBES-USERPASS_** setting value.
+  * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down **_NONE_** for the 
+**_QUBES-USERPASS_** setting value.
+  * Click the *DONE* button in the upper-left hand corner.
 * *Wait until installation has completed...*
 * When it has competed click the *Reboot* button in the lower-right hand corner.
   * ⚠ You may need to remove the Qubes installation media, or set your device boot order to the correct boot drive in BIOS.
