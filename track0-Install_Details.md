@@ -100,7 +100,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _Install QubesOS_), are not yet complete!**
 
 * First, of course, you must download a copy of Qubes.  The downloads and instructions are here: https://www.qubes-os.org/downloads/
-  * These instructions were created for Qubes version 3.1 and 3.2(-rc2).  They may very well work for future versions as well.
+  * These instructions were created for Qubes version 3.1 and 3.2(-rc2 & -rc3).  They may very well work for future versions as well.
 * ⚠ **_IMPORTANT NOTE!_**  If the target machine has *Intel VT-x/AMD-V* or *Intel VT-d/IOMMU* you may need to turn these on in the computers *BIOS*.  The instructions for doing so are beyond the scope of this document.  
   * ⛔ **If you do not do this, you will be losing out on important functionality related to security!!!**  
      * i.e., it may be possible for VMs to break into each other and/or the base hypervisor.  This is not advisable in any way shape or form.
