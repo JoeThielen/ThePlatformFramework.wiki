@@ -265,7 +265,10 @@ Since there will be more than a few VMs running on this machine, it should be as
       * Click the *Save* button.
     * Click the *Close* button.
   * Reboot!
-
+* Next, in the *Qubes VM Manager*:
+  * Click *View*
+  * Check the box for *IP*
+    * This is helpful, as it will give you the Qubes IP address of each Qube/VM/HVM.
 
 
 [Return to TOC](#toc)
