@@ -22,6 +22,7 @@ These are the detailed steps required to set up a track0 install.
 * [Create TPF Keycloak VM](#tpfkc)
   * [Clone stock CentOS HVM to new TPF Keycloak VM](#tpfkc_clone)
   * [Configure networking / hostname / hosts](#tpfkc_net)
+  * [Enable networking between *tpf-keycloak* and *tpf-work* and *tpf-proxy*](#tpfkc_worknet)
   * [Set up Keycloak](#tpfkc_kc)
 * Create TPF Test Project VM
 * Configure networking / port forwarding
