@@ -139,6 +139,18 @@ Before starting this project you should think about what timezone you wish to us
       qvm-start tpf-keycloak
       ```
 
+  * Configure the HVM to automatically start in the event it shuts down.
+    * Qubes doesn't have a method to ensure HVMsstay running, even if manually rebooted.  So we will create a *cron* entry in *dom0* to ensure it always stays running by issuing the *qvm-start* command every minute!  While this is a brute force method, it doesn't cause any harm if the HVM is already running, the command simply fails.
+    * Open a terminal in *dom0*.
+    * Issue these commands:
+
+        ```sh
+        echo "  *  *  *  *  * root       qvm-start tpf-keycloak" >> /etc/crontab
+        systemctl reload crond
+        ```
+
+
+
 [Return to TOC](#toc)
 
 
