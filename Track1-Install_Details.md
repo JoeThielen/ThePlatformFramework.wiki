@@ -231,6 +231,16 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
         TPF-KCVM-IP  keycloak.theplatformframework.com keycloak
         ```
 
+* Now we need to do the same thing in */etc/hosts* on *tpf-proxy* for *tpf-keycloak*.
+  * From a terminal in *tpf-proxy* edit the */etc/hosts* file.
+    * Add a line like the following:
+      * Don't forget to replace the value for **TPF-KCVM-IP** below!
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-KCVM-IP** setting value.
+
+        ```
+        TPF-KCVM-IP  keycloak.theplatformframework.com keycloak
+        ```
+
 [Return to TOC](#toc)
 
 
