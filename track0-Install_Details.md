@@ -630,7 +630,11 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 ### Install additional recommended software by this project
 * Install additional packages which provide additional possibly helpful functionality
   * ⚠ **NOTE:**  It may not be 100% necessary to install all of these packages.  This is just a list of extra packages which the project author has found helpful from time to time.  **_It is assumed in all TPF instructions that these packages will be installed.  If you choose not to install these packages, you may need to do so manually at some point in the future if functionality is missing!_**
-  * `yum install -y nmap lynx xorg-x11-xauth vim-enhanced bzip2 smartmontools policycoreutils-python deltarpm zip unzip rsync lftp gvim htop cabextract ntfs-3g ntfsprogs  setroubleshoot-server sshpass net-tools wget bc ctags`
+
+    ```sh
+    yum install -y nmap lynx xorg-x11-xauth vim-enhanced bzip2 smartmontools policycoreutils-python deltarpm zip unzip rsync lftp gvim htop cabextract ntfs-3g ntfsprogs  setroubleshoot-server sshpass net-tools wget bc ctags
+    ```
+
 * **If you have any other software you personally use, you may install it here.**  However, please take the following considerations into mind:
   * ⛔ **DO NOT INSTALL Apache, mod_ssl, any database (MySQL, MariaDB, etc...)** - Doing so will cause problems when we clone this stock VM for other purposes!
   * Consider the security ramifications of the particular software you are installing!
