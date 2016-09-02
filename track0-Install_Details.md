@@ -733,7 +733,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 * Ensure */rw/config/rc.local* and */rw/config/qubes-firewall-user-script* are executable.
 
     ```sh
-    chmod +x /rw/config/rc.local /rw/config/qubes-firewall-user-script
+    sudo chmod +x /rw/config/rc.local /rw/config/qubes-firewall-user-script
     ```
 
 * Now run the */rw/config/qubes-firewall-user-script* script to enable the rules right now for the current session, as this file only runs on bootup.
