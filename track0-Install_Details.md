@@ -778,6 +778,15 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 
 * Before we can clone a new HVM from an existing one, we must ensure the one we're copying is not actually running.
   * Shutdown the *tpf-stock_centos_7* HVM.
+    * This can be done in one of two ways:
+      * From a terminal in *Dom0*:
+
+          ```sh
+          qvm-shutdown tpf-stock_centos_7
+          ```
+
+      * By right-clicking on the HVM in the *Qubes VM Manager* and selecting *Shutdown VM*.
+
 * From a terminal in *Dom0*:
   * Clone the new HVM named *tpf-proxy* from *tpf-stock_centos_7*
     * `qvm-clone tpf-stock_centos_7 tpf-proxy`
