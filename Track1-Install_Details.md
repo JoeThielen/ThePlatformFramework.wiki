@@ -564,6 +564,17 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
         * Click on the *Credentials* tab near the top.
         * Create a temporary password then click the red *Reset password* button.
           * Click the red *Change password* button on the pop-up warning.
+    * **_If you wish to allow user self-registration_**:
+      * Click on *Realm Settings* under *Configure* on the left-hand side menu.
+      * Click the *Login* tab near the top.
+      * Set *User Registration* to *ON*.
+      * **_If you wish to require e-mail verification of users_**:
+        * ⚠ NOTE:  This requires an outgoing e-mail account to be set up!  (*This was covered in an above section*)
+        Set *Verify email* to *ON*.
+      * **_If you wish to allow users to recover their account / reset their password via e-mail:_**:
+        * ⚠ NOTE:  This requires an outgoing e-mail account to be set up!  (*This was covered in an above section*)
+        Set *Forgot password* to *ON*.
+      * Click the *Save* button near the bottom.
 * Back in the Keycloak HVM command-line terminal...
   * Stop the Keycloak server
     * Press CTRL-C on the terminal in the HVM from which the server was launched.
