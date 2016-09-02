@@ -185,6 +185,9 @@ Before starting this project you should think about what timezone you wish to us
       * Change the line for *stock.theplatformframework.com*
         * Change the hostname from *stock* to *keycloak* (should be done twice on that line, for each instance of the hostname *stock*).
         * Change the IP address to what we just set up.
+      * Also add a new line for *proxy.theplatformframework.com*
+        * Ensure to point at the correct IP address for the *tpf-proxy* HVM.
+          * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-PROXYVM-IP_** setting value.
 * Now reboot the keycloak HVM.  
   * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
 
