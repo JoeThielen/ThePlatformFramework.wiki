@@ -863,7 +863,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 * Now run the */rw/config/qubes-firewall-user-script* script to enable the rules right now for the current session, as this file only runs on bootup.
 
     ```sh
-    /rw/config/qubes-firewall-user-script
+    sudo /rw/config/qubes-firewall-user-script
     ```
 
 * The *tpf-work* VM and *tpf-proxy* HVM should now to be able to talk to each other.
