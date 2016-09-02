@@ -522,6 +522,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       * ⚠ NOTE: This is an extremely important setting.  Please give it some thought.
       * ⚠ NOTE: This is a string.  It can be anything, not sure of length or case sensitivity.
       * ⚠ NOTE: Keep it *short* and *to the point*!
+      * If you're just doing testing, you can simply use `TPF` (case sensitive!).
     * Click the *Create* button.
     * You should now be at a screen which is titled after the name of your realm.
     * Here you may enter values for *Display name* and *HTML Display name*, or you can leave them blank.  
@@ -596,9 +597,10 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
           * On the line where *standalone.sh* is run append the following:
             * `1>/tmp/keycloak1.txt 2>/tmp/keycloak2.txt`
           * Then restart the service.  The output of the Wildfly(Keycloak) server should be in the above two files.
-  * ⚠ NOTE: You can now access the realm-specific login page via this URL:
-    * https://HOSTNAME:8443/auth/admin/REALMNAME/console
-    * 📌 This needs to be changed for Qubes, since it will not be accessible via the outside world...
+  * ⚠ NOTE: You can now access the realm-specific login page via this URL using the web browser from the *tpf-work* domain:
+    * `https://keycloak:8443/auth/admin/TPF-KCVM-KCREALM/console`
+      * Don't forget to replace TPF-KCVM-KCREALM with the correct realm name (_this **IS** case sensitive!_).
+            * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-KCVM-KCREALM_** setting value.
 
 
 [Return to TOC](#toc)
