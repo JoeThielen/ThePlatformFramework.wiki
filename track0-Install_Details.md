@@ -596,15 +596,35 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 * Log in as the *root* user using the password you set up during the stock CentOS 7 install.
   * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this would be the **_TPF-STOCKVM-ROOTPASS_** setting value.
 * Verify networking works
-  * ping -c 4 www.google.com
+
+    ```sh
+   ping -c 4 www.google.com
+    ```
+
     * ⛔ **IF NETWORKING IS NOT WORKING, YOU MUST RESOLVE THIS ISSUE BEFORE CONTINUING!**
+* Install a utility which will decrease the amount of stuff we need to download (*deltarpm*)
+  * Doing a system update can mean downloading *A LOT* of stuff.  This utility will help decrease that amount.
+
+    ```sh
+    yum install -y deltarpm
+    ```
+
 * Do a system update
-  * `yum -y update`
+
+    ```sh
+    yum update -y
+    ```
+
+
     * *This may take awhile*
 * Add the [*Extra Packages for Enterprise Linux (or EPEL)*](https://fedoraproject.org/wiki/EPEL) software repository.  This gives us access to certain additional packages not available in the Fedora stock repo.
-  * `yum install -y epel-release`
+
+    ```sh
+    yum install -y epel-release
+    ```
 
 [Return to TOC](#toc)
+
 
 <a name="stockcentos_addlsw"/>
 ### Install additional recommended software by this project
