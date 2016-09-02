@@ -252,13 +252,13 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * Make sure the system is updated
 
       ```sh
-      yum update
+      yum -y update
       ```
 
   * Install & configure mariadb (mysql) and the JDBC driver
 
       ```sh
-      yum install mariadb mariadb-server mysql-connector-java
+      yum install -y mariadb mariadb-server mysql-connector-java
       systemctl start mariadb
       systemctl enable mariadb
       ```
