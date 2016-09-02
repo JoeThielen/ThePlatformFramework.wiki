@@ -478,7 +478,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       * This will show a bunch of items and finally should let you know on which IP and port it's listening.
         * ⛔ If you see any RED errors, they MUST be fixed before continuing!!!
       * If the server started successfully, you should be able to access it by starting a web browser in the *tpf-work* VM and going to the following URL `https://keycloak:8443`
-        * You will see an error about *Insecure Connection* because we just created our own SSL cert.  This is OK.
+        * You will see an error about *Insecure Connection* because we just created our own *self-signed* SSL cert.  This is OK.
           * Usually in Firefox you can click the *Advanced* button, then scroll down and hit the *Add Exception* button, then hit the *Confirm Security Exception* button. 
       * 👍 If you get to the page and it complains about needing an admin user, THIS IS GOOD.  Continue following these instructions...
   * Stop the server
