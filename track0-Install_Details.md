@@ -789,18 +789,37 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 
 * From a terminal in *Dom0*:
   * Clone the new HVM named *tpf-proxy* from *tpf-stock_centos_7*
-    * `qvm-clone tpf-stock_centos_7 tpf-proxy`
+
+      ```sh
+      qvm-clone tpf-stock_centos_7 tpf-proxy
+      ```
+
   * Set the HVM's firewall to *tpf-firewall* and set the HVM label.
-    * `qvm-prefs -s tpf-proxy netvm tpf-firewall`
-    * `qvm-prefs -s tpf-proxy label gray`
+
+      ```sh
+      qvm-prefs -s tpf-proxy netvm tpf-firewall
+      qvm-prefs -s tpf-proxy label gray
+      ```
+
   * Set the proxy VM to automatically start when Qubes boots up
-    * `qvm-prefs -s tpf-proxy autostart true`
+
+      ```sh
+      qvm-prefs -s tpf-proxy autostart true
+      ```
+
   * Get the IP address for the new VM:
-    * `qvm-ls -n tpf-proxy`
+
+      ```sh
+      qvm-ls -n tpf-proxy
+      ```
+
     * The IP address is in the *ip* column
       * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-PROXYVM-IP_** setting value.
   * Start the HVM manually (unless you are going to reboot)
-    * `qvm-start tpf-proxy`
+
+      ```sh
+      qvm-start tpf-proxy
+      ```
 
 [Return to TOC](#toc)
 
@@ -815,10 +834,18 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
     * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same.
       * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
     * Change these passwords:
-      * `passwd root`
+
+      ```sh
+      passwd root
+      ```
+
         * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
         * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-PROXYVM-ROOTPASS_** setting value.
-      * `passwd tpf`
+
+      ```sh
+      passwd tpf
+      ```
+
         * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
         * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-PROXYVM-TPFPASS_** setting value.
   * Change the hostname
