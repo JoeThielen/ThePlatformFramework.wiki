@@ -194,6 +194,46 @@ Before starting this project you should think about what timezone you wish to us
 [Return to TOC](#toc)
 
 
+<a name="tpfkc_worknet"/>
+### Enable networking between *tpf-keycloak* and *tpf-work* and *tpf-proxy*.
+
+Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf-work* and *tpf-proxy* to talk to *tpf-keycloak*.
+
+* Start a new terminal in *tpf-firewall*.
+* Edit the file */rw/config/qubes-firewall-user-script*
+  * Add the following rules:
+    * Don't forget to replace the values for **TPF-WORKVM-IP**, **TPF-PROXYVM-IP**, and **TPF-KCVM-IP** below!
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_**, **TPF-PROXYVM-IP**, AND **TPF-KCVM-IP** setting values.
+
+        ```sh
+        # Allow tpf-work and tpf-keycloak to talk to each other.
+        iptables -I FORWARD 2 -s TPF-WORKVM-IP -d TPF-KCVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-KCVM-IP -d TPF-WORKVM-IP -j ACCEPT
+        # Allow tpf-proxy and tpf-keycloak to talk to each other.
+        iptables -I FORWARD 2 -s TPF-PROXYVM-IP -d TPF-KCVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-KCVM-IP -d TPF-PROXYVM-IP -j ACCEPT
+        ```
+
+* Now run the */rw/config/qubes-firewall-user-script* script to enable the rules right now for the current session, as this file only runs on bootup.
+
+    ```sh
+    sudo /rw/config/qubes-firewall-user-script
+    ```
+
+* The *tpf-work* VM and *tpf-keycloak* and *tpf-proxy* HVMs should now to be able to talk to each other.
+* Next we want to add a hostname entry in */etc/hosts* on *tpf-work* for *tpf-keycloak*.
+  * From a terminal in *tpf-work* edit the */etc/hosts* file.
+    * Add a line like the following:
+      * Don't forget to replace the value for **TPF-KCVM-IP** below!
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-KCVM-IP** setting value.
+
+        ```
+        TPF-KCVM-IP  keycloak.theplatformframework.com keycloak
+        ```
+
+[Return to TOC](#toc)
+
+
 <a name="tpfkc_kc"/>
 ### Set up Keycloak
 
