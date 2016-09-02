@@ -1073,6 +1073,15 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       qvm-start tpf-ipa
       ```
 
+  * Configure the HVM to automatically start in the event it shuts down.
+    * Open a terminal in *dom0*.
+    * Issue these commands:
+
+        ```sh
+        echo "  *  *  *  *  * root       qvm-start tpf-ipa" >> /etc/crontab
+        systemctl reload crond
+        ```
+
 [Return to TOC](#toc)
 
 
