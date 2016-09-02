@@ -500,7 +500,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
 * Now, via a web browser...
   * 📌 This needs to be changed for Qubes, since it will not be accessible via the outside world...
-  * You should now be able to go to the URL `https://HOSTNAME:8443` again, and it should no longer complain about the admin user.
+  * You should now be able to go to the URL `https://keycloak:8443` again, and it should no longer complain about the admin user.
   * Click on the *Administration Console* link.
     * Log in using the `admin` user and *TPF-KCVM-KCADMINPASS* we just created.
   * Click on *Events* under *Manage* on the left-hand side menu.
