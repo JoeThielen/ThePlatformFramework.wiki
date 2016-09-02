@@ -285,14 +285,11 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
           ```
 
   * Obtain Keycloak STANDALONE distribution file
-    * You can either use wget on the keycloak HVM CLI to get it, OR: 
-      * From another VM (*tpf-work*???), start a browser and do the following:
-        * Go to [Keycloak website](http://www.keycloak.org) - [downloads page](http://www.keycloak.org/downloads.html)
+    * Start a browser in *tpf-work* and do the following:
+      * Go to [Keycloak website](http://www.keycloak.org) - [downloads page](http://www.keycloak.org/downloads.html)
         * Download the *Server - Standalone server distribution - TAR.GZ*  file.
-        * Transfer that file to to the *tpf-keycloak* HVM.  
-          * Via scp???
-          * 📌 **_??? - need information here_**
-  * Untar the distribution file into /opt
+    * Now start a terminal in *tpf-work* and transfer the file we just downloaded to to the *tpf-keycloak* HVM (via *ssh/scp*).
+  * On the Keycloak server, untar the distribution file into /opt
 
       ```sh
       tar -xzf keycloak-*.tar.gz -C /opt
