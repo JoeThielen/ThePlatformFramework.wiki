@@ -367,6 +367,11 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 
       ```sh
       qvm-clone fedora-23 tpf-work
+      ```
+
+    * This will take a few moments to complete as it is copying files.
+
+      ```sh
       qvm-prefs -s tpf-work netvm tpf-firewall
       qvm-prefs -s tpf-work label gray
       ```
