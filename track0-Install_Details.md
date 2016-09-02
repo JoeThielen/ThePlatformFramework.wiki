@@ -739,7 +739,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 * Now run the */rw/config/qubes-firewall-user-script* script to enable the rules right now for the current session, as this file only runs on bootup.
 
     ```sh
-    /rw/config/qubes-firewall-user-script
+    sudo /rw/config/qubes-firewall-user-script
     ```
 * The *tpf-work* VM and *tpf-stock_centos_7* HVM should now to be able to talk to each other.
   * You can now start a terminal in *tpf-work* and SSH to *tpf-stock_centos_7* whenever you wish.
