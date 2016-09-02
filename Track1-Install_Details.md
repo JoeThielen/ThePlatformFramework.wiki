@@ -612,6 +612,8 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       * Don't forget to replace TPF-KCVM-KCREALM with the correct realm name (_this **IS** case sensitive!_).
             * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-KCVM-KCREALM_** setting value.
     * You can now log in using the *tpf* user we created for this realm.  You will be asked to create a new  password since we only assigned a temporary password.
-
+      * Upon login you may see a page stating *Forbidden* and *You don't have access to the requested resource.*.  This is OK.  Normally users wouldn't log in via this page directly except to modify their own settings.  This can be done by clicking the user icon in the upper-right hand corner of the screen then selecting *Manage account*.
+      * To log out, clicking the user icon in the upper-right hand corner of the screen then selecting *Sign Out*.
+        * If there is no user icon, it may instead just read *Sign Out*.
 
 [Return to TOC](#toc)
