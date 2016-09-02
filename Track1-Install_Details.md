@@ -554,6 +554,16 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
         * Under *Login Events Settings* set Save Events to `ON`.
         * Under *Admin Events Settings* set Save Events to `ON`.
         * Click the *Save* button in the lower-right hand corner
+    * Click on *Users* under *Manage* on the left-hand side menu.
+      * Click the *Add user* on the right-hand side near the top.
+      * Create a user named *tpf*.
+        * Enter *tpf* in the *username* field.
+        * Click in the *Required User Actions* textbox.
+          * Select *Update Password*
+        * Click the *Save* button at the bottom.
+        * Click on the *Credentials* tab near the top.
+        * Create a temporary password then click the red *Reset password* button.
+          * Click the red *Change password* button on the pop-up warning.
 * Back in the Keycloak HVM command-line terminal...
   * Stop the Keycloak server
     * Press CTRL-C on the terminal in the HVM from which the server was launched.
@@ -601,6 +611,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
     * `https://keycloak:8443/auth/admin/TPF-KCVM-KCREALM/console`
       * Don't forget to replace TPF-KCVM-KCREALM with the correct realm name (_this **IS** case sensitive!_).
             * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-KCVM-KCREALM_** setting value.
+    * You can now log in using the *tpf* user we created for this realm.  You will be asked to create a new  password since we only assigned a temporary password.
 
 
 [Return to TOC](#toc)
