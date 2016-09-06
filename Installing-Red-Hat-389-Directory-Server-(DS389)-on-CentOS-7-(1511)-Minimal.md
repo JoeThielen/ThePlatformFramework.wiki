@@ -169,7 +169,8 @@ It deserves to be said that writing down passwords can create a security issue. 
     ```
 
 * Next we're going to run the LDAP configuration script.  This script asks a lot of questions.  So instead of running it manually, we're going to put the answers to all the questions in a file, then have it use that file for configuration.
-  * Create a file named *~/ldap.inf* with the following contents:
+  * Create a file named */root/ldap.inf* with the following contents:
+    * ⛔⚠ **_IMPORTANT NOTE!_** This file will contain sensitive information like passwords.  Ensure you do not create this file in a public area!  We will be deleting this file when we are done!
 
       ```
       [General]
@@ -214,11 +215,17 @@ It deserves to be said that writing down passwords can create a security issue. 
   * When you are sure all the settings in your *ldap.inf* file are good, you can proceed with running the installation script...
 
     ```sh
-    setup-ds-admin.pl --silent --file=~/ldap.inf
+    setup-ds-admin.pl --silent --file=/root/ldap.inf
     ```
 
     * This should not taken long.  
     * ⛔ If any errors are displayed, they should be dealt with before continuing!
+  * ⛔⚠ **_IMPORTANT NOTE!_** This contains sensitive information, like passwords.  **DELETE THE FILE NOW!**
+
+    ```sh
+    \rm -f /root/ldap.info
+    ```
+
 * Now enable and start the LDAP services (both LDAP server and the LDAP administration server).
 
     ```sh
