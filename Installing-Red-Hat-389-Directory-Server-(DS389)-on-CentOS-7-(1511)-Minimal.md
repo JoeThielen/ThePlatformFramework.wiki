@@ -126,7 +126,7 @@ It deserves to be said that writing down passwords can create a security issue. 
 <a name="tpfldap_ldap"/>
 ### Set up Red Hat 389 Directory Server (LDAP)
 
-* **_NOTE:_** This section is for setting up a *generic*, non-customized, LDAP server.  The sections following this one will add *TPF*-specific changes.  If you do not wish to use the *TPF*-specific changes and just use the *generic* LDAP server, then don't follow the additional sections.
+* **_NOTE:_** This section is for setting up a *generic*, non-customized, LDAP server.  The sections following this one will add *TPF*-specific recommended changes.  If you do not wish to use the *TPF*-specific changes and just use the *generic* LDAP server, then don't follow the additional sections.
 
 * **_NOTE:_** Helpful information taken from: http://www.unixmen.com/install-and-configure-ldap-server-in-centos-7/
 
@@ -519,7 +519,7 @@ It deserves to be said that writing down passwords can create a security issue. 
 <a name="tpfldap_tpf"/>
 ### Adding TPF-specific recommended changes to the LDAP server
 
-* **_NOTE:_** This section is for adding *TPF*-specific changes.  If you do not wish to use the *TPF*-specific changes and just use the *generic* LDAP server, then don't follow this section!
+* **_NOTE:_** This section is for adding *TPF*-specific recommended changes.  If you do not wish to use the *TPF*-specific changes and just use the *generic* LDAP server, then don't follow this section!
 
 * Next we want to *disable anonymous bind* capability.  This means we don't wish to allow anyone to access our LDAP tree without using a username/password.
   * * **_NOTE:_** Helpful information taken from: http://blog.zwiegnet.com/linux-server/disabling-anonymous-bind-389-directory-server/
