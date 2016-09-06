@@ -549,7 +549,8 @@ It deserves to be said that writing down passwords can create a security issue. 
     389-console
     ```
 
-    * Change the UserID to `uid=admin,ou=Administrators,ou=TopologyManagement,o=NetscapeRoot`
+    * Change the UserID to:
+      * `uid=admin,ou=Administrators,ou=TopologyManagement,o=NetscapeRoot`
     * Use the password as set in **TPF-LDAPVM-LDAPSERVERADMINPASS**
   * If logged in successfully, it will remember the new username next time so you don't need to re-enter it.
   * Close the *389 Management Console*.
