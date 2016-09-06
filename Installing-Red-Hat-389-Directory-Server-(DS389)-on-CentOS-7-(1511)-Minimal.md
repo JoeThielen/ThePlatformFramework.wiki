@@ -112,6 +112,7 @@ It deserves to be said that writing down passwords can create a security issue. 
 <a name="tpfldap_ldap"/>
 ### Set up Red Hat 389 Directory Server (LDAP)
 
+* **_NOTE:_** This section is for setting up a *generic*, non-customized, LDAP server.  The sections following this one will add *TPF*-specific changes.  If you do not wish to use the *TPF*-specific changes and just use the *generic* LDAP server, then don't follow the additional sections.
 
 * **_NOTE:_** Helpful information taken from: http://www.unixmen.com/install-and-configure-ldap-server-in-centos-7/
 
@@ -497,6 +498,15 @@ It deserves to be said that writing down passwords can create a security issue. 
       * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-LDAPVM-LDAPDIRADMINPASS_** setting.
       * This will return everything in the LDAP tree, it may be a lot.  This is good.
         * ⛔ If only a couple of lines are returned, or there is an error, further investigation may be necessary!
+
+[Return to TOC](#toc)
+
+
+<a name="tpfldap_tpf"/>
+### Adding TPF-specific changes to the LDAP server
+
+* **_NOTE:_** This section is for adding *TPF*-specific changes.  If you do not wish to use the *TPF*-specific changes and just use the *generic* LDAP server, then don't follow this section!
+
 * Next we want to *disable anonymous bind* capability.  This means we don't wish to allow anyone to access our LDAP tree without using a username/password.
   * * **_NOTE:_** Helpful information taken from: http://blog.zwiegnet.com/linux-server/disabling-anonymous-bind-389-directory-server/
   * Create a file named */root/ldap.diff* with the following contents:
@@ -551,5 +561,5 @@ It deserves to be said that writing down passwords can create a security issue. 
   * If logged in successfully, it will remember the new username next time so you don't need to re-enter it.
   * Close the *389 Management Console*.
 
-
+[Return to TOC](#toc)
 
