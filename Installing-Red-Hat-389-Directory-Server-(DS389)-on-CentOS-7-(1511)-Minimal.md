@@ -246,12 +246,8 @@ It deserves to be said that writing down passwords can create a security issue. 
 * Open ports on the firewall...
 
     ```sh
-    firewall-cmd --add-port=389/tcp --permanent
-    firewall-cmd --add-port=389/tcp
     firewall-cmd --add-port=636/tcp --permanent
     firewall-cmd --add-port=636/tcp
-    firewall-cmd --add-port=9830/tcp --permanent
-    firewall-cmd --add-port=9830/tcp
     ```
 
 * Next we need to set up SSL/HTTPS encryption for the **Directory Server**.
