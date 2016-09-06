@@ -192,12 +192,12 @@ It deserves to be said that writing down passwords can create a security issue. 
 
       [admin]
       Port= 9830
-      ServerIpAddress= 10.0.1.233
+      ServerIpAddress= TPF-LDAPVM-IP
       ServerAdminID= admin
       ServerAdminPwd= TPF-LDAPVM-LDAPSERVERADMINPASS
       ```
 
-    * ⚠ Some important notes here:
+    * ⚠ **Lots of important notes here:**
       * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write the appropriate values down for the appropriate settings!
       * For these instructions so far, we've always used *theplatformframework.com* domain for our examples.  If you're setting this up for production use, you should replace every instance of this with your own (whether real or made-up).
       * Speaking of which, **TPF-LDAPVM-LDAPDOMAIN** is the domain to set up.  If you're using our examples, then just use `theplatformframework.com`.
@@ -209,6 +209,7 @@ It deserves to be said that writing down passwords can create a security issue. 
         * If your domain name is example.org, then the suffix should be: 
           * *dc=example,dc=org*
       * **TPF-LDAPVM-LDAPDIRADMINPASS** is the password for the directory manager.   This is an actual high-level LDAP user login.
+      * **TPF-LDAPVM-IP** is the LDAP server IP address for this machine.
       * **TPF-LDAPVM-LDAPSERVERADMINPASS** is the password for the *Administration Server*.  This is a separate web app which is used for administrating the LDAP server.
   * When you are sure all the settings in your *ldap.inf* file are good, you can proceed with running the installation script...
 
