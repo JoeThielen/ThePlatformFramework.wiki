@@ -629,7 +629,7 @@ It deserves to be said that writing down passwords can create a security issue. 
         * Where *DNTODELETE* should be replaced with the group *DN*.  
           * The group *DN* starts with the `cn=` text, **NOT** `dn: `.  
           * Example: `cn=Accounting Managers,ou=Groups,dc=theplatformframework,dc=com`
-
+      * If the delete was successful, it will return something like *deleting entry "..."*.
 
 
 [Return to TOC](#toc)
