@@ -630,7 +630,7 @@ It deserves to be said that writing down passwords can create a security issue. 
           * The group *DN* starts with the `cn=` text, **NOT** `dn: `.  
           * Example: `cn=Accounting Managers,ou=Groups,dc=theplatformframework,dc=com`
       * If the delete was successful, it will return something like *deleting entry "..."*.
-
+      * Re-run the *ldapsearch* command above and it should not list any groups.
 
 [Return to TOC](#toc)
 
