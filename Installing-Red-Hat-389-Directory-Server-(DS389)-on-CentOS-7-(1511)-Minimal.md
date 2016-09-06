@@ -3,6 +3,15 @@
 ⚠ **_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.**
 ***
 
+This guide can be used with *TPF track0* or *TPF track1*.
+
+Why would you want to install an LDAP server if we're already using *FreeIPA* and/or *Keycloak*?  For many cases, *FreeIPA* or *Keycloak* are used for *Identity Management (IdM)*, which, usually boils down to system users.  But what if you want a separate LDAP directory for your own purposes?  Especially one which is not publically-accessible.  
+
+*LDAP* can be a very strange experience for someone new and unfamiliar with it.  If you are just trying to get it installed, running, and in a usable state, these instructions can help.  However, before any sort of production use, it is advised that some studying is in order, as forethought should be used when planning for an LDAP install.  There are many settings which need to be made initially that will be much much harder (or impossible) to make if you get too far ahead!
+
+
+
+
 <a name="toc"/>
 ## Table of Contents (TOC)
 * [Settings Cheat Sheet](#settings_cheat_sheet)
@@ -40,8 +49,6 @@ It deserves to be said that writing down passwords can create a security issue. 
 ## Create LDAP VM
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section (for _TPF LDAP VM_), have not yet been fully verified with Qubes**
-
-*LDAP* can be a very strange experience for someone new and unfamiliar with it.  If you are just trying to get it installed, running, and in a usable state, these instructions can help.  However, before any sort of production use, it is advised that some studying is in order, as forethought should be used when planning for an LDAP install.  There are many settings which need to be made initially that will be much much harder (or impossible) to make if you get too far ahead!
 
 [Return to TOC](#toc)
 
@@ -261,8 +268,12 @@ It deserves to be said that writing down passwords can create a security issue. 
 * Open ports on the firewall...
 
     ```sh
+    firewall-cmd --add-port=389/tcp --permanent
+    firewall-cmd --add-port=389/tcp
     firewall-cmd --add-port=636/tcp --permanent
     firewall-cmd --add-port=636/tcp
+    firewall-cmd --add-port=9830/tcp --permanent
+    firewall-cmd --add-port=9830/tcp
     ```
 
 * Next we need to set up SSL/HTTPS encryption for the **Directory Server**.
@@ -521,7 +532,17 @@ It deserves to be said that writing down passwords can create a security issue. 
 
 * **_NOTE:_** This section is for adding *TPF*-specific recommended changes.  If you do not wish to use the *TPF*-specific changes and just use the *generic* LDAP server, then don't follow this section!
 
-* Next we want to *disable anonymous bind* capability.  This means we don't wish to allow anyone to access our LDAP tree without using a username/password.
+* Turn off non-SSL ports in firewall, as well as admin server access.
+
+    ```sh
+    firewall-cmd --remove-port=389/tcp --permanent
+    firewall-cmd --remove-port=389/tcp
+    firewall-cmd --remove-port=9830/tcp --permanent
+    firewall-cmd --remove-port=9830/tcp
+    ```
+
+  * Now we can only access LDAP via port *636* which is the SSL encrypted port. 
+* *Disable anonymous bind*  This means we don't wish to allow anyone to access our LDAP tree without using a username/password.
   * * **_NOTE:_** Helpful information taken from: http://blog.zwiegnet.com/linux-server/disabling-anonymous-bind-389-directory-server/
   * Create a file named */root/ldap.diff* with the following contents:
 
