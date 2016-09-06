@@ -5,7 +5,7 @@
 
 This guide can be used with *TPF track0* or *TPF track1*.
 
-Why would you want to install an LDAP server if we're already using *FreeIPA* and/or *Keycloak*?  For many cases, *FreeIPA* or *Keycloak* are used for *Identity Management (IdM)*, which, usually boils down to system users.  But what if you want a separate LDAP directory for your own purposes?  Especially one which is not publically-accessible.  
+Why would you want to install an LDAP server if we're already using *FreeIPA* and/or *Keycloak*?  For many cases, *FreeIPA* or *Keycloak* are used for *Identity Management (IdM)*, which, usually boils down to system users.  But what if you want a separate LDAP directory for your own purposes?  Especially one which is not publicly accessible.  Additionally, we may want to do some heavily custom development.
 
 *LDAP* can be a very strange experience for someone new and unfamiliar with it.  If you are just trying to get it installed, running, and in a usable state, these instructions can help.  However, before any sort of production use, it is advised that some studying is in order, as forethought should be used when planning for an LDAP install.  There are many settings which need to be made initially that will be much much harder (or impossible) to make if you get too far ahead!
 
