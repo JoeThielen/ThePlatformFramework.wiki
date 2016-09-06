@@ -7,10 +7,10 @@
 ## Table of Contents (TOC)
 * [Settings Cheat Sheet](#settings_cheat_sheet)
 * [Create LDAP VM](#tpfldap)
-** [Clone stock CentOS HVM to new TPF LDAP VM](#tpfldap_clone)
-** [Configure networking / hostname / hosts](#tpfldap_net)
-** [Set up Red Hat 389 Directory Server (LDAP)](#tpfldap_ldap)
-** [Adding TPF-specific recommended changes to the LDAP server](#tpfldap_tpf)
+  * [Clone stock CentOS HVM to new TPF LDAP VM](#tpfldap_clone)
+  * [Configure networking / hostname / hosts](#tpfldap_net)
+  * [Set up Red Hat 389 Directory Server (LDAP)](#tpfldap_ldap)
+  * [Adding TPF-specific recommended changes to the LDAP server](#tpfldap_tpf)
 
 
 <a name="settings_cheat_sheet"/>
