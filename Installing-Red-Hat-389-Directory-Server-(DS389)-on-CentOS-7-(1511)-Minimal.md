@@ -480,5 +480,25 @@ It deserves to be said that writing down passwords can create a security issue. 
 ** END OPTIONAL PROCESS... **
 ***
 
+* We can now test to see if LDAP SSL requests work.
+  * Before we do so, we must configure the LDAP client so it knows it can use SSL.
+    * Edit the file `/etc/openldap/ldap.conf` and add these lines to the end of the file:
 
+        ```
+        ssl             start_tls
+        TLS_REQCERT     allow
+        ```
+
+  * Now run this command to test the request via LDAP SSL:
+
+    ```sh
+    ldapsearch -H ldaps://localhost:636 -x -D "cn=Directory Manager" -b "TPF-LDAPVM-LDAPSUFFIX" -W
+    ```
+
+    * Remember to replace **TPF-LDAPVM-LDAPSUFFIX** with your LDAP suffix as set above.    
+    * This should ask you to `Enter LDAP Password`, this is where you use the *LDAP Directory Manager* password.
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-LDAPVM-LDAPDIRADMINPASS_** setting.
+      * This will return everything in the LDAP tree, it may be a lot.  This is good.
+        * ⛔ If only a couple of lines are returned, or there is an error, further investigation may be necessary!
+    
 
