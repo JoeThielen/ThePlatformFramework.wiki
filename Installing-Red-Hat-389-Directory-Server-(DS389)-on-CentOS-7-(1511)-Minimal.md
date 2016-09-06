@@ -3,7 +3,19 @@
 ⚠ **_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.**
 ***
 
+<a name="toc"/>
+## Table of Contents (TOC)
+* [Settings Cheat Sheet](#settings_cheat_sheet)
+* [Create LDAP VM](#tpfldap)
+** [Clone stock CentOS HVM to new TPF LDAP VM](#tpfldap_clone)
+** [Configure networking / hostname / hosts](#tpfldap_net)
+** [Set up Red Hat 389 Directory Server (LDAP)](#tpfldap_ldap)
+** [Adding TPF-specific recommended changes to the LDAP server](#tpfldap_tpf)
+
+
+<a name="settings_cheat_sheet"/>
 ## Settings Cheat Sheet
+
 It deserves to be said that writing down passwords can create a security issue.  **Ensure you keep this information in a safe place!**
 
 | Setting Name | Description | Setting Value |
@@ -20,6 +32,8 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-LDAPVM-CAPEMPASS** | TPF LDAP VM Certificate Authority (CA) PEM pass phrase||
 | **TPF-LDAPVM-SECDEVICEPASS** | TPF LDAP VM LDAP Server Security Device password||
 | **TPF-LDAPVM-CSRTOKENPASS** | TPF LDAP VM LDAP Server TLS/HTTPS Certificate Signing Request Token password||
+
+[Return to TOC](#toc)
 
 
 <a name="tpfldap"/>
@@ -503,7 +517,7 @@ It deserves to be said that writing down passwords can create a security issue. 
 
 
 <a name="tpfldap_tpf"/>
-### Adding TPF-specific changes to the LDAP server
+### Adding TPF-specific recommended changes to the LDAP server
 
 * **_NOTE:_** This section is for adding *TPF*-specific changes.  If you do not wish to use the *TPF*-specific changes and just use the *generic* LDAP server, then don't follow this section!
 
