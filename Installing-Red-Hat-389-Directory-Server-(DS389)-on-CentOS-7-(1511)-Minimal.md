@@ -386,6 +386,7 @@ It deserves to be said that writing down passwords can create a security issue. 
     * Click the *Encryption* tab
     * Check the checkbox for *Enable SSL for this server*
     * Check the checkbox for *Use this cipher family: RSA*
+    * In the *Client Authentication* section check the checkbox for *Use SSL in Console*.
     * Click the *Save* button on the bottom-right.
     * A pop-up box should note success.
       * Click the *OK* button.
