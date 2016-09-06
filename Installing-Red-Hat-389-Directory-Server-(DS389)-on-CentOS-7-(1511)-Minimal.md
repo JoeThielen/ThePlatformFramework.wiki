@@ -62,7 +62,7 @@ It deserves to be said that writing down passwords can create a security issue. 
       ```
 
     * The IP address is in the *ip* column
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-IP_** setting value.
+      * 📝 If you're using the settings cheat sheet, write this down for the **_TPF-LDAPVM-IP_** setting value.
   * Start the HVM manually (unless you are going to reboot)
 
       ```sh
@@ -78,14 +78,14 @@ It deserves to be said that writing down passwords can create a security issue. 
 * From within the HVM, log in as the *root* user and perform the following operations.
   * Change the user passwords
     * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same as those used in that HVM (*stock CentOS 7 HVM*).
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
+      * 📝 If you're using the settings, these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
     * Change these passwords:
       * `passwd root`
         * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-ROOTPASS_** setting value.
+        * 📝 If you're using the settings cheat sheet, write this down for the **_TPF-LDAPVM-ROOTPASS_** setting value.
       * `passwd tpf`
         * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-TPFPASS_** setting value.
+        * 📝 If you're using the settings cheat sheet, write this down for the **_TPF-LDAPVM-TPFPASS_** setting value.
   * Change the hostname
     * Run the `nmtui` command.  Choose the option to *Set system hostname*.
       * Set the hostname to *ldap.theplatformframework.com*
@@ -94,7 +94,7 @@ It deserves to be said that writing down passwords can create a security issue. 
       * Choose the connection *eth0* and then *Edit...*.
       * Change the IP address to the address we found above.  
         * In *IPv4 CONFIGURATION* in *Addresses*
-          * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-LDAPVM-IP_** setting.
+          * 📝 If you're using the settings cheat sheet, use the value for the **_TPF-LDAPVM-IP_** setting.
           * ⚠ *Ensure to append `/32` to the end of the IP Address!*
             * ⛔ NOT `/24`, otherwise Qubes networking will have issues!
         * The other information should remain the same.
@@ -157,7 +157,7 @@ It deserves to be said that writing down passwords can create a security issue. 
 
 * Create a user named *ldapadmin* and give it a password.
   * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
-  * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-LDAPADMINPASS_** setting value.
+  * 📝 If you're using the settings cheat sheet, write this down for the **_TPF-LDAPVM-LDAPADMINPASS_** setting value.
 
       ```sh
       useradd ldapadmin
@@ -200,7 +200,7 @@ It deserves to be said that writing down passwords can create a security issue. 
       ```
 
     * ⚠ **Lots of important notes here:**
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write the appropriate values down for the appropriate settings!
+      * 📝 If you're using the settings cheat sheet, write the appropriate values down for the appropriate settings!
       * For these instructions so far, we've always used *theplatformframework.com* domain for our examples.  If you're setting this up for production use, you should replace every instance of this with your own (whether real or made-up).
       * Speaking of which, **TPF-LDAPVM-LDAPDOMAIN** is the domain to set up.  If you're using our examples, then just use `theplatformframework.com`.
       * **TPF-LDAPVM-LDAPCONFIGDIRADMINPASS** is the configuration directory administrators password, This is the ID typically used to log in to the console.
@@ -264,7 +264,7 @@ It deserves to be said that writing down passwords can create a security issue. 
       ```
 
   * It will first ask for the PEM pass phrase, make up a password here.
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-CAPEMPASS_** setting value.
+      * 📝 If you're using the settings cheat sheet, write this down for the **_TPF-LDAPVM-CAPEMPASS_** setting value.
   * Fill out the remaining questions.  For *Common Name*, enter the host name of the LDAP server.
     * i.e., `ldap.theplatformframework.com`
   * Fix the permissions on the private key.
@@ -302,7 +302,7 @@ It deserves to be said that writing down passwords can create a security issue. 
   * Click the *Open* button to the right.
   * Click *Manage Certificates*
   * Now create a password for the *Security Device*
-    * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-ASSECDEVICEPASS_** setting value.
+    * 📝 If you're using the settings cheat sheet, write this down for the **_TPF-LDAPVM-ASSECDEVICEPASS_** setting value.
   * Click the *Request* button near the bottom of the window.
   * Click the *Next* button in the bottom-right hand side of the window.
   * You are now going to fill out the options just like you did above for the Certificate Authority (CA):
@@ -311,7 +311,7 @@ It deserves to be said that writing down passwords can create a security issue. 
   * Click the *Next* button in the bottom-right hand side of the window.
   * For *Key and Signing Info*, click the *Next* button in the bottom-right hand side of the window.
   * On the *Token Password* screen, enter a password for this *certificate signing request (CSR)*.
-    * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-LDAPVM-CSRTOKENPASS_** setting value.
+    * 📝 If you're using the settings cheat sheet, write this down for the **_TPF-LDAPVM-CSRTOKENPASS_** setting value.
   * Click the *Save to file* button.  
     * Save it to the */root* directory and name the file with the hostname of the of the LDAP server and append *.csr* to the end of the file name.
     * i.e., `ldap.theplatformframework.com.csr`
@@ -335,7 +335,7 @@ It deserves to be said that writing down passwords can create a security issue. 
       ```
 
     * You will be asked for the CA pass phrase.
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-LDAPVM-CAPEMPASS_** setting.
+      * 📝 If you're using the settings cheat sheet, this is the value for the **_TPF-LDAPVM-CAPEMPASS_** setting.
     * Press `y` and ENTER when asked to sign the certificate.
     * Press `y` and ENTER when asked to commit.
     * If it completed successfully, you should see the messages *Write out database with 1 new entries* and *Data Base Updated*.  
@@ -374,7 +374,7 @@ It deserves to be said that writing down passwords can create a security issue. 
       * For *Certificate Information*, click the *Next* button on the bottom-right.
       * For *Certificate Type*, click the *Next* button on the bottom-right.
       * For *Token Password*, in the *Enter the password to access the token* field, you must enter the password specified earlier for the *certificate signing request (CSR)*.
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-LDAPVM-CSRTOKENPASS_** setting.
+        * 📝 If you're using the settings cheat sheet, this is the value for the **_TPF-LDAPVM-CSRTOKENPASS_** setting.
       * Click the *Done* button.
       * Click the *Close* button.
   * The certificates should now be installed. 
@@ -495,7 +495,7 @@ It deserves to be said that writing down passwords can create a security issue. 
 
     * Remember to replace **TPF-LDAPVM-LDAPSUFFIX** with your LDAP suffix as set above.    
     * This should ask you to `Enter LDAP Password`, this is where you use the *LDAP Directory Manager* password.
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-LDAPVM-LDAPDIRADMINPASS_** setting.
+      * 📝 If you're using the settings cheat sheet, this is the value for the **_TPF-LDAPVM-LDAPDIRADMINPASS_** setting.
       * This will return everything in the LDAP tree, it may be a lot.  This is good.
         * ⛔ If only a couple of lines are returned, or there is an error, further investigation may be necessary!
 
@@ -547,7 +547,7 @@ It deserves to be said that writing down passwords can create a security issue. 
     * This should ask you to `Enter LDAP Password`, this is where you use the *LDAP Directory Manager* password.
     * Remember to replace **TPF-LDAPVM-LDAPSUFFIX** with your LDAP suffix as set above.    
     * This should ask you to `Enter LDAP Password`, this is where you use the *LDAP Directory Manager* password.
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-LDAPVM-LDAPDIRADMINPASS_** setting.
+      * 📝 If you're using the settings cheat sheet, this is the value for the **_TPF-LDAPVM-LDAPDIRADMINPASS_** setting.
       * This will return everything in the LDAP tree, it may be a lot.  This is good.
   * Next we need to run the *389 Management Console* and change our username...
 
