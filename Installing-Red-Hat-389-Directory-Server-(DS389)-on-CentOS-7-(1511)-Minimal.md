@@ -501,5 +501,45 @@ It deserves to be said that writing down passwords can create a security issue. 
       * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-LDAPVM-LDAPDIRADMINPASS_** setting.
       * This will return everything in the LDAP tree, it may be a lot.  This is good.
         * ⛔ If only a couple of lines are returned, or there is an error, further investigation may be necessary!
-    
+* Next we want to *disable anonymous bind* capability.  This means we don't wish to allow anyone to access our LDAP tree without using a username/password.
+  * * **_NOTE:_** Helpful information taken from: http://blog.zwiegnet.com/linux-server/disabling-anonymous-bind-389-directory-server/
+  * Create a file named */root/ldap.diff* with the following contents:
 
+      ```ldif
+      dn: cn=config
+      changetype: modify
+      replace: nsslapd-allow-anonymous-access
+      nsslapd-allow-anonymous-access: rootdse
+      ```
+
+  * Now run this command to feed the above *LDIF* file to the *LDAP* server.
+
+      ```sh
+      ldapmodify -x -D "cn=Directory Manager" -W -f /root/ldap.ldif
+      ```
+
+    * This should ask you to `Enter LDAP Password`, this is where you use the *LDAP Directory Manager* password.
+    * It should return something like: *modifying entry "cn=config"*
+  * Now restart the LDAP server.
+
+      ```sh
+      systemctl start dirsrv.target
+      ```
+
+  * Ensure the following command *FAILS* with an error message *Anonymous access is not allowed*:
+
+      ```sh
+      ldapsearch -x
+      ```
+
+  * Ensure this command works, when using a specified username and entering the correct password:
+
+    ```sh
+    ldapsearch -H ldaps://localhost:636 -x -D "cn=Directory Manager" -b "TPF-LDAPVM-LDAPSUFFIX" -W
+    ```
+
+    * This should ask you to `Enter LDAP Password`, this is where you use the *LDAP Directory Manager* password.
+    * Remember to replace **TPF-LDAPVM-LDAPSUFFIX** with your LDAP suffix as set above.    
+    * This should ask you to `Enter LDAP Password`, this is where you use the *LDAP Directory Manager* password.
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-LDAPVM-LDAPDIRADMINPASS_** setting.
+      * This will return everything in the LDAP tree, it may be a lot.  This is good.
