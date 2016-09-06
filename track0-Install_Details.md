@@ -42,6 +42,8 @@ These are the detailed steps required to set up a track0 install.
   * Clone stock CentOS HVM to new Test Project VM
   * Configure networking / hostname / hosts
 * Configure networking / port forwarding
+* [Other / Optional VMs](#othervms)
+
 
 <a name="beforestarting"/>
 ## Before starting...
@@ -1223,5 +1225,13 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       * Windows hosts file (NEED ADMIN PRIVS - START NOTEPAD AS ADMIN!): 
         * `C:\Windows\System32\drivers\etc\hosts`
   * ⚠ NOTE!  Chrome may present an Apache-like username/password box.  Entering the admin user/pass here does not seem to work, but if you CANCEL this, you will be sent to the IPA admin website.
+
+[Return to TOC](#toc)
+
+
+<a name="othervms"/>
+### Other / Optional VMs
+
+* [LDAP/Red Hat 389 Directory Server](Installing-Red-Hat-389-Directory-Server-(DS389)-on-CentOS-7-(1511)-Minimal)
 
 [Return to TOC](#toc)
