@@ -579,7 +579,6 @@ It deserves to be said that writing down passwords can create a security issue. 
     ldapsearch -H ldaps://localhost:636 -x -D "cn=Directory Manager" -b "TPF-LDAPVM-LDAPSUFFIX" -W
     ```
 
-    * This should ask you to `Enter LDAP Password`, this is where you use the *LDAP Directory Manager* password.
     * Remember to replace **TPF-LDAPVM-LDAPSUFFIX** with your LDAP suffix as set above.    
     * This should ask you to `Enter LDAP Password`, this is where you use the *LDAP Directory Manager* password.
       * 📝 If you're using the settings cheat sheet, this is the value for the **_TPF-LDAPVM-LDAPDIRADMINPASS_** setting.
@@ -595,6 +594,43 @@ It deserves to be said that writing down passwords can create a security issue. 
     * Use the password as set in **TPF-LDAPVM-LDAPSERVERADMINPASS**
   * If logged in successfully, it will remember the new username next time so you don't need to re-enter it.
   * Close the *389 Management Console*.
+* Delete default installed LDAP groups.
+  * Next let's remove all the groups that come predefined in our LDAP server, so we can make room for our own.
+  * There are two ways we can do this, via the *389 Management Console* GUI, or via CLI.  Both options are outlined here to give usage examples.
+    * Via *389 Management Console* GUI.
+      * Start the *389 Management Console* and log in as outlined above previously.
+      * Click the *Users and Groups* tab near the top.
+      * Click the *Advanced* button to the right of the search box.
+      * In the *Search* drop-down select *Groups* and click the *Search* button to the right.
+      * Click the *Close* button in the bottom-left hand corner.
+      * We should now be presented with a list of the LDAP groups.
+      * For each one:
+        * Right-click on it.
+        * Choose the *Delete* option.
+        * When it asks *are you sure* click the *Yes* button.
+      * When finished close the *389 Management Console* app.
+    * Via the CLI:
+      * First get a list of all groups:
+
+          ```sh
+          ldapsearch -H ldaps://localhost:636 -x -D "cn=Directory Manager" -b "ou=Groups,TPF-LDAPVM-LDAPSUFFIX" -W '(objectclass=groupOfUniqueNames)' | grep "dn: " | grep ",ou=Groups,"
+          ```
+
+        * Remember to replace **TPF-LDAPVM-LDAPSUFFIX** with your LDAP suffix as set above.
+          * It must be prefaced by `ou=Groups,`, so it will end up looking something like this:    
+            * `ou=Groups,dc=theplatformframework,dc=com`
+      * This will now show the *DN* (*Distinguished Name*) for each group entry.
+      * For each of these groups enter the following command:
+
+          ```sh
+          ldapdelete -H ldaps://localhost:636 -x -D "cn=Directory Manager" -W -v "DNTODELETE"
+          ```
+
+        * Where *DNTODELETE* should be replaced with the group *DN*.  
+          * The group *DN* starts with the `cn=` text, **NOT** `dn: `.  
+          * Example: `cn=Accounting Managers,ou=Groups,dc=theplatformframework,dc=com`
+
+
 
 [Return to TOC](#toc)
 
