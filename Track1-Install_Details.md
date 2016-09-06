@@ -26,6 +26,8 @@ These are the detailed steps required to set up a track0 install.
   * [Set up Keycloak](#tpfkc_kc)
 * Create TPF Test Project VM
 * Configure networking / port forwarding
+* [Other / Optional VMs](#othervms)
+
 
 <a name="beforestarting"/>
 ## Before starting...
@@ -626,5 +628,13 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       * Upon login you may see a page stating *Forbidden* and *You don't have access to the requested resource.*.  This is OK.  Normally users wouldn't log in via this page directly except to modify their own settings.  This can be done by clicking the user icon in the upper-right hand corner of the screen then selecting *Manage account*.
       * To log out, clicking the user icon in the upper-right hand corner of the screen then selecting *Sign Out*.
         * If there is no user icon, it may instead just read *Sign Out*.
+
+[Return to TOC](#toc)
+
+
+<a name="othervms"/>
+### Other / Optional VMs
+
+* [LDAP/Red Hat 389 Directory Server](Installing-Red-Hat-389-Directory-Server-(DS389)-on-CentOS-7-(1511)-Minimal)
 
 [Return to TOC](#toc)
