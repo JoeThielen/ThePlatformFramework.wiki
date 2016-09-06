@@ -120,7 +120,7 @@ It deserves to be said that writing down passwords can create a security issue. 
   * Make sure the system is updated
 
       ```sh
-      yum update
+      yum -y update
       ```
 
 * Before we start installing the software, we need to make some performance and security modifications:
@@ -165,7 +165,7 @@ It deserves to be said that writing down passwords can create a security issue. 
 * Install the Red Hat 389 Directory Server software and other necessary packages.
 
     ```sh
-    yum install 389-ds-base idm-console-framework 389-adminutil 389-admin 389-admin-console 389-console 389-ds-console openldap-clients 
+    yum install -y 389-ds-base idm-console-framework 389-adminutil 389-admin 389-admin-console 389-console 389-ds-console openldap-clients 
     ```
 
 * Next we're going to run the LDAP configuration script.  This script asks a lot of questions.  So instead of running it manually, we're going to put the answers to all the questions in a file, then have it use that file for configuration.
