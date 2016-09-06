@@ -543,3 +543,16 @@ It deserves to be said that writing down passwords can create a security issue. 
     * This should ask you to `Enter LDAP Password`, this is where you use the *LDAP Directory Manager* password.
       * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the value for the **_TPF-LDAPVM-LDAPDIRADMINPASS_** setting.
       * This will return everything in the LDAP tree, it may be a lot.  This is good.
+  * Next we need to run the *389 Management Console* and change our username...
+
+    ```sh
+    389-console
+    ```
+
+    * Change the UserID to `uid=admin,ou=Administrators,ou=TopologyManagement,o=NetscapeRoot`
+    * Use the password as set in **TPF-LDAPVM-LDAPSERVERADMINPASS**
+  * If logged in successfully, it will remember the new username next time so you don't need to re-enter it.
+  * Close the *389 Management Console*.
+
+
+
