@@ -482,7 +482,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
       * This will show a bunch of items and finally should let you know on which IP and port it's listening.
         * ⛔ If you see any RED errors, they MUST be fixed before continuing!!!
-      * If the server started successfully, you should be able to access it by starting a web browser in the *tpf-work* VM and going to the following URL `https://keycloak:8443`
+      * If the server started successfully, you should be able to access it by starting a web browser in the *tpf-work* VM and going to the following URL `https://keycloak`
         * You will see an error about *Insecure Connection* because we just created our own *self-signed* SSL cert.  This is OK.
           * Usually in Firefox you can click the *Advanced* button, then scroll down and hit the *Add Exception* button, then hit the *Confirm Security Exception* button. 
       * 👍 If you get to the page and it complains about needing an admin user, THIS IS GOOD.  Continue following these instructions...
@@ -505,7 +505,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
 * Now, via a web browser...
   * 📌 This needs to be changed for Qubes, since it will not be accessible via the outside world...
-  * You should now be able to go to the URL `https://keycloak:8443` again, and it should no longer complain about the admin user.
+  * You should now be able to go to the URL `https://keycloak` again, and it should no longer complain about the admin user.
   * Click on the *Administration Console* link.
     * Log in using the `admin` user and *TPF-KCVM-KCADMINPASS* we just created.
   * Click on *Events* under *Manage* on the left-hand side menu.
@@ -624,7 +624,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
             * `1>/tmp/keycloak1.txt 2>/tmp/keycloak2.txt`
           * Then restart the service.  The output of the Wildfly(Keycloak) server should be in the above two files.
   * ⚠ NOTE: You can now access the realm-specific login page via this URL using the web browser from the *tpf-work* domain:
-    * `https://keycloak:8443/auth/admin/TPF-KCVM-KCREALM/console`
+    * `https://keycloak/auth/admin/TPF-KCVM-KCREALM/console`
       * Don't forget to replace TPF-KCVM-KCREALM with the correct realm name (_this **IS** case sensitive!_).
             * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-KCVM-KCREALM_** setting value.
     * You can now log in using the *tpf* user we created for this realm.  You will be asked to create a new  password since we only assigned a temporary password.
