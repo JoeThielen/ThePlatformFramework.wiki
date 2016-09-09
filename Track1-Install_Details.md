@@ -25,6 +25,7 @@ These are the detailed steps required to set up a track0 install.
   * [Enable networking between *tpf-keycloak* and *tpf-work* and *tpf-proxy*](#tpfkc_worknet)
   * [Set up Keycloak](#tpfkc_kc)
   * [Enable VM autostart on boot and crash](#tpfkc_autostart)
+  * [Set up proxy VM for access to Keycloak](#tpfkc_proxy)
 * Create TPF Test Project VM
 * Configure networking / port forwarding
 * [Other / Optional VMs](#othervms)
@@ -678,6 +679,15 @@ Because this VM is custom we need a custom way to have it automatically start on
 
 [Return to TOC](#toc)
 
+
+<a name="tpfkc_proxy"/>
+### Set up proxy VM for access to Keycloak
+
+* Log into the *tpf-proxy* VM and su to the root user.
+  * This can be done via SSH via a terminal in *tpf-work*
+* 
+
+[Return to TOC](#toc)
 
 <a name="othervms"/>
 ### Other / Optional VMs
