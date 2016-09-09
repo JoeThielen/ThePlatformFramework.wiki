@@ -44,8 +44,9 @@ These are the detailed steps required to set up a track0 install.
   * [Clone stock CentOS HVM to new Test Project VM](#tpftest_clone)
   * [Configure networking / hostname / hosts](#tpftest_net)
   * [Enable networking between *tpf-test* and *tpf-work* and *tpf-proxy* and *tpf-ipa*](#tpftest_worknet)
-  * [Create test web app](#tpftest_app)
   * [Enable VM autostart on boot and crash](#tpftest_autostart)
+* [Create test web app](#tpftestapp)
+  * [Install Apache & PHP](#tpftestapp_rpms)
 * Configure networking / port forwarding
 * [Other / Optional VMs](#othervms)
 
@@ -1518,8 +1519,46 @@ Because this VM is custom we need a custom way to have it automatically start on
 
 
 
+<a name="tpftestapp"/>
+## Create test web app
+
+Now, finally, we're might get to do something fun.  We're going to tie everything together and create a sample app which ties into Keycloak and can be accessed via the proxy.  
+
+[Return to TOC](#toc)
+
+
+<a name="tpftestapp_rpms"/>
+### Install Apache & PHP
+
+  * Make sure the system is updated
+
+      ```sh
+      yum -y update
+      ```
+
+  * Make sure Apache is installed and enabled on 443 (HTTPS)
+
+      ```sh
+      yum -y install httpd mod_ssl
+      systemctl start httpd
+      systemctl enable httpd
+      firewall-cmd --add-service https
+      firewall-cmd --add-service https --permanent
+      ```
+
+  * Install PHP5.6 for CentOS 7
+    * This requires the addition of the [*IUS* Repo](https://www.iuscommunity.org)
+
+      ```sh
+      yum -y install https://centos7.iuscommunity.org/ius-release.rpm
+      yum -y install php56u php56u-cli php56u-json
+      ```
+
+[Return to TOC](#toc)
+
+
 <a name="othervms"/>
-### Other / Optional VMs
+## Other / Optional VMs
 
 * [LDAP/Red Hat 389 Directory Server](Installing-Red-Hat-389-Directory-Server-(DS389)-on-CentOS-7-(1511)-Minimal)
 
