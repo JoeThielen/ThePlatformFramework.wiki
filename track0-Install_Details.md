@@ -1370,6 +1370,13 @@ Because this VM is custom we need a custom way to have it automatically start on
       * Change the line for *stock.theplatformframework.com*
         * Change the hostname from *stock* to *test* (should be done twice on that line, for each instance of the hostname *stock*).
         * Change the IP address to what we just set up.
+      * Also add a new line for *proxy.theplatformframework.com*
+        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), use the value for the **_TPF-PROXYVM-IP_** setting.
+
+          ```
+          TPF-PROXYVM-IP  proxy.theplatformframework.com proxy
+          ```
+
 * Now reboot the TestProject HVM.  
   * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
 
