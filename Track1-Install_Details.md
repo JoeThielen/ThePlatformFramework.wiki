@@ -1021,10 +1021,35 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
       ```
 
 * Now open a web browser in the *tpf-work* VM and make sure our test PHP app works when accessed directly on the *tpf-test* VM...
-  * Use this URL:  `https://test/testapp/index.php`.
+  * Use this URL:  `https://test/testapp/index.php`
   * You should see `Hello world!` on the screen.
+    * ⛔ **If this does NOT work, you MUST fix the issue before continuing!**
+* Next we want to modify the proxy to enable access to the test web app.
+  * Open a terminal in the *tpf-proxy* VM.
+  * Edit the file */etc/httpd/conf.d/reverse-proxy.conf*
+    * Find these lines:
 
+        ```
+        ProxyPass /auth/ https://keycloak.theplatformframework.com/auth/                
+        ProxyPassReverse /auth/ https://keycloak.theplatformframework.com/auth/         
+        ```
 
+    * Add these lines below the above lines.
+
+        ```
+        ProxyPass /testapp https://test.theplatformframework.com/testapp              
+        ProxyPassReverse /testapp https://test.theplatformframework.com/testapp       
+        ```
+
+  * Restart Apache.
+
+        ```sh
+        systemctl restart httpd
+        ```
+* Go back to the web browser in the *tpf-work* VM and make sure our test PHP app works when accessed via the proxy...
+  * Use this URL:  `https://proxy/testapp`
+  * You should see `Hello world!` on the screen.
+    * ⛔ **If this does NOT work, you MUST fix the issue before continuing!**
 
 
 
