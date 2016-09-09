@@ -1500,7 +1500,7 @@ Because this VM is custom we need a custom way to have it automatically start on
 <a name="tpftestapp"/>
 ## Create test web app
 
-Now, finally, we're might get to do something fun.  We're going to tie everything together and create a sample app which ties into Keycloak and can be accessed via the proxy.  
+Now, finally, we're might get to do something fun.  We're going to tie everything together and create a sample app which ties into FreeIPA and can be accessed via the proxy.  
 
 [Return to TOC](#toc)
 
