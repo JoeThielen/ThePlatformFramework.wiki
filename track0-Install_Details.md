@@ -43,7 +43,7 @@ These are the detailed steps required to set up a track0 install.
 * [Create TPF Test Project VM](#tpftest)
   * [Clone stock CentOS HVM to new Test Project VM](#tpftest_clone)
   * [Configure networking / hostname / hosts](#tpftest_net)
-  * [Enable networking between *tpf-test* and *tpf-work* and *tpf-proxy*](#tpftest_worknet)
+  * [Enable networking between *tpf-test* and *tpf-work* and *tpf-proxy* and *tpf-ipa*](#tpftest_worknet)
   * [Create test web app](#tpftest_app)
   * [Enable VM autostart on boot and crash](#tpftest_autostart)
 * Configure networking / port forwarding
