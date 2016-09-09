@@ -985,7 +985,7 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
       ```
 
   * Install PHP5.6 for CentOS 7
-    * This requires the addition of the [*IUS* Repo](https://centos7.iuscommunity.org)
+    * This requires the addition of the [*IUS* Repo](https://www.iuscommunity.org)
 
       ```sh
       yum -y install https://centos7.iuscommunity.org/ius-release.rpm
