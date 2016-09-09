@@ -44,6 +44,7 @@ These are the detailed steps required to set up a track0 install.
   * [Clone stock CentOS HVM to new Test Project VM](#tpftest_clone)
   * [Configure networking / hostname / hosts](#tpftest_net)
   * [Enable networking between *tpf-test* and *tpf-work* and *tpf-proxy*](#tpftest_worknet)
+  * [Create test web app](#tpftest_app)
   * [Enable VM autostart on boot and crash](#tpftest_autostart)
 * Configure networking / port forwarding
 * [Other / Optional VMs](#othervms)
@@ -1444,6 +1445,28 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
         TPF-TESTVM-IP  test.theplatformframework.com test
         ```
 
+
+[Return to TOC](#toc)
+
+
+<a name="tpftest_app"/>
+### Create test web app
+
+  * Make sure the system is updated
+
+      ```sh
+      yum -y update
+      ```
+
+  * Make sure Apache is installed and enabled on 443 (HTTPS)
+
+      ```sh
+      yum -y install httpd mod_ssl
+      systemctl start httpd
+      systemctl enable httpd
+      firewall-cmd --add-service https
+      firewall-cmd --add-service https --permanent
+      ```
 
 [Return to TOC](#toc)
 
