@@ -1298,7 +1298,7 @@ Because this VM is custom we need a custom way to have it automatically start on
 <a name="tpftest"/>
 ## Create TPF TestProject VM
 
-📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Test VM_), are not yet complete!**
+📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF TestProject VM_), are not yet complete!**
 
 [Return to TOC](#toc)
 
