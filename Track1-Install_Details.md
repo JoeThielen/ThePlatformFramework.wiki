@@ -930,6 +930,14 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       firewall-cmd --add-service https --permanent
       ```
 
+  * Install PHP5.6 for CentOS 7
+    * This requires the addition of the [*IUS* Repo](https://centos7.iuscommunity.org)
+
+      ```sh
+      yum -y install https://centos7.iuscommunity.org/ius-release.rpm
+      yum -y install php56u php56u-cli php56u-json
+      ```
+
 [Return to TOC](#toc)
 
 
