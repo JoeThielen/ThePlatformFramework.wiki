@@ -1,4 +1,4 @@
-These are the detailed steps required to set up a track0 install.
+These are the detailed steps required to set up a track1 install.
 
 
 ***
@@ -26,7 +26,12 @@ These are the detailed steps required to set up a track0 install.
   * [Set up Keycloak](#tpfkc_kc)
   * [Enable VM autostart on boot and crash](#tpfkc_autostart)
   * [Set up proxy VM for access to Keycloak](#tpfkc_proxy)
-* Create TPF Test Project VM
+* [Create TPF Test Project VM](#tpftest)
+  * [Clone stock CentOS HVM to new Test Project VM](#tpftest_clone)
+  * [Configure networking / hostname / hosts](#tpftest_net)
+  * [Enable networking between *tpf-test* and *tpf-work* and *tpf-proxy*](#tpftest_worknet)
+  * [Create test web app](#tpftest_app)
+  * [Enable VM autostart on boot and crash](#tpftest_autostart)
 * Configure networking / port forwarding
 * [Other / Optional VMs](#othervms)
 
@@ -34,7 +39,7 @@ These are the detailed steps required to set up a track0 install.
 <a name="beforestarting"/>
 ## Before starting...
 Installing *TPF* is not a simple process.  There are many, many steps.  And they must be done mostly in order.  Therefore it may be advisable to print out the following two documents:
-* [Track1-Install Overview](track0-Install_Overview) - This can be used to *check off* items as you accomplish them.  Also for taking notes.
+* [Track1-Install Overview](track1-Install_Overview) - This can be used to *check off* items as you accomplish them.  Also for taking notes.
 * 📝 [Track1-Settings Cheat Sheet](track1-settings_cheat_sheet) - This can be used to write down important information about your install.  **_PLEASE PRINT THIS BEFORE STARTING!_**
   * Passwords - There are more than a few!
   * IP addresses - There are more than a few of these too!
@@ -750,6 +755,227 @@ Because this VM is custom we need a custom way to have it automatically start on
       * Log out.
     * If you did not receive any apache errors then you have been successful and are now able to access Keycloak through the use of Apache and *mod_proxy* / *ModSecurity*! 
  
+[Return to TOC](#toc)
+
+<a name="tpftest"/>
+## Create TPF TestProject VM
+
+📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Test VM_), are not yet complete!**
+
+[Return to TOC](#toc)
+
+
+<a name="tpftest_clone"/>
+### Clone stock CentOS HVM to new TPF TestProject VM
+
+📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF TestProject VM_), are not yet complete!**
+
+* From a terminal in *Dom0*:
+  * Clone the new HVM named *tpf-test* from *tpf-stock_centos_7*
+
+      ```sh
+      qvm-clone tpf-stock_centos_7 tpf-test
+      ```
+
+  * Set the HVM's firewall to *tpf-firewall* and set the HVM label.
+
+      ```sh
+      qvm-prefs -s tpf-test netvm tpf-firewall
+      qvm-prefs -s tpf-test label gray
+      ```
+
+  * Get the IP address for the new VM:
+
+      ```sh
+      qvm-ls -n tpf-test
+      ```
+
+    * The IP address is in the *ip* column
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-TESTVM-IP_** setting value.
+  * Start the HVM manually (unless you are going to reboot)
+
+      ```sh
+      qvm-start tpf-test
+      ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpftest_net"/>
+### Configure networking / hostname / hosts
+
+📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF TestProject VM_), are not yet complete!**
+
+* From within the HVM, log in as the *root* user and perform the following operations.
+  * Change the user passwords
+    * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same as those used in that HVM (*stock CentOS 7 HVM*).
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
+    * Change these passwords:
+      * `passwd root`
+        * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-TESTVM-ROOTPASS_** setting value.
+      * `passwd tpf`
+        * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-TESTVM-TPFPASS_** setting value.
+  * Change the hostname
+    * Run the `nmtui` command.  Choose the option to *Set system hostname*.
+      * Set the hostname to *test.theplatformframework.com*
+  * Change the IP address
+    * Run the `nmtui` command again.  Choose the option to *Edit a connection*. 
+      * Choose the connection *eth0* and then *Edit...*.
+      * Change the IP address to the address we found above.  
+        * In *IPv4 CONFIGURATION* in *Addresses*
+          * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-TESTVM-IP_** setting.
+          * ⚠ *Ensure to append `/32` to the end of the IP Address!*
+            * ⛔ NOT `/24`, otherwise Qubes networking will have issues!
+        * The other information should remain the same.
+  * Update the */etc/hosts* file
+    * Edit the */etc/hosts* file
+      * Change the line for *stock.theplatformframework.com*
+        * Change the hostname from *stock* to *test* (should be done twice on that line, for each instance of the hostname *stock*).
+        * Change the IP address to what we just set up.
+      * Also add a new line for *proxy.theplatformframework.com*
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-PROXYVM-IP_** setting.
+
+          ```
+          TPF-PROXYVM-IP  proxy.theplatformframework.com proxy
+          ```
+
+* Now reboot the TestProject HVM.  
+  * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
+
+[Return to TOC](#toc)
+
+
+<a name="tpftest_worknet"/>
+### Enable networking between *tpf-test*, *tpf-work*, *tpf-proxy* and *tpf-keycloak*.
+
+Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf-work*, *tpf-proxy*, and *tpf-keycloak* to talk to *tpf-test*.
+
+* Start a new terminal in *tpf-firewall*.
+* Edit the file */rw/config/qubes-firewall-user-script*
+  * Add the following rules:
+    * Don't forget to replace the values for **TPF-WORKVM-IP**, **TPF-PROXYVM-IP**, **TPF-KCVM-IP**, and **TPF-TESTVM-IP** below!
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_**, **TPF-PROXYVM-IP**, **TPF-KCVM-IP** AND **TPF-TESTVM-IP** setting values.
+
+        ```sh
+        # Allow tpf-work and tpf-test to talk to each other.
+        iptables -I FORWARD 2 -s TPF-WORKVM-IP -d TPF-TESTVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-TESTVM-IP -d TPF-WORKVM-IP -j ACCEPT
+        # Allow tpf-proxy and tpf-test to talk to each other.
+        iptables -I FORWARD 2 -s TPF-PROXYVM-IP -d TPF-TESTVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-TESTVM-IP -d TPF-PROXYVM-IP -j ACCEPT
+        # Allow tpf-keycloak and tpf-test to talk to each other.
+        iptables -I FORWARD 2 -s TPF-KCVM-IP -d TPF-TESTVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-TESTVM-IP -d TPF-KCVM-IP -j ACCEPT
+        ```
+
+* Now run the */rw/config/qubes-firewall-user-script* script to enable the rules right now for the current session, as this file only runs on bootup.
+
+    ```sh
+    sudo /rw/config/qubes-firewall-user-script
+    ```
+
+* The *tpf-work* VM and *tpf-keycloak*, *tpf-proxy*, and *tpf-test* HVMs should now to be able to talk to each other.
+* Next we want to add a hostname entry in */etc/hosts* on *tpf-work* for *tpf-test*.
+  * From a terminal in *tpf-work* edit the */etc/hosts* file.
+    * Add a line like the following:
+      * Don't forget to replace the value for **TPF-TESTVM-IP** below!
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-TESTVM-IP** setting value.
+
+        ```
+        TPF-TESTVM-IP  test.theplatformframework.com test
+        ```
+
+* Now we need to do the same thing in */etc/hosts* on *tpf-proxy* for *tpf-test*.
+  * From a terminal in *tpf-proxy* edit the */etc/hosts* file.
+    * Add a line like the following:
+      * Don't forget to replace the value for **TPF-TESTVM-IP** below!
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-TESTVM-IP** setting value.
+
+        ```
+        TPF-TESTVM-IP  test.theplatformframework.com test
+        ```
+
+* Now we need to do the same thing in */etc/hosts* on *tpf-keycloak* for *tpf-test*.
+  * From a terminal in *tpf-keycloak* edit the */etc/hosts* file.
+    * Add a line like the following:
+      * Don't forget to replace the value for **TPF-TESTVM-IP** below!
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-TESTVM-IP** setting value.
+
+        ```
+        TPF-TESTVM-IP  test.theplatformframework.com test
+        ```
+
+
+[Return to TOC](#toc)
+
+
+<a name="tpftest_app"/>
+### Create test web app
+
+  * Make sure the system is updated
+
+      ```sh
+      yum -y update
+      ```
+
+  * Make sure Apache is installed and enabled on 443 (HTTPS)
+
+      ```sh
+      yum -y install httpd mod_ssl
+      systemctl start httpd
+      systemctl enable httpd
+      firewall-cmd --add-service https
+      firewall-cmd --add-service https --permanent
+      ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpftest_autostart"/>
+### Enable VM autostart on boot and crash
+
+Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
+
+* In a terminal in *dom0*, create a file named `/usr/lib/systemd/system/tpf-test-hvm.service` with the following contents:
+
+      ```
+      [Unit]
+      # This needs to be started after lightdm AND it also needs to require lightdm so it shuts down before lightdm exits.  Otherwise shutdown/reboot will hang.
+      Description=Start/stop the tpf-test HVM
+      After=lightdm.service
+      Requires=lightdm.service
+
+      [Service]
+      Type=simple
+      # We need to set a DISPLAY or the HVM won't show up on the GUI.
+      Environment=DISPLAY=:0
+      ExecStart=/bin/qvm-start tpf-test
+      ExecStop=/bin/qvm-shutdown tpf-test --force --wait --wait-time=30
+      Restart=always
+      RestartSec=5
+      # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
+      PIDFile=/var/run/qubes/qubesdb.tpf-test.pid
+
+      [Install]
+      WantedBy=graphical.target
+      ```
+
+* Then enable this service using this command:
+
+      ```sh
+      systemctl enable tpf-test-hvm
+      ```
+
+* Now you can now use the following *systemd* commands to start, stop, or restart this VM.  Additionally, it will now automatically start on boot and shutdown properly before shutdown/reboot.
+
+      ```sh
+      systemctl start tpf-test-hvm
+      systemctl stop tpf-test-hvm
+      systemctl restart tpf-test-hvm
+      ```
+
 [Return to TOC](#toc)
 
 
