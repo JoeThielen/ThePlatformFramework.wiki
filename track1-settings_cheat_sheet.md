@@ -27,3 +27,6 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-KCVM-KCKEYSTOREPASS** | TPF Keycloak VM Keycloak Keystore password ||
 | **TPF-KCVM-KCADMINPASS** | TPF Keycloak VM Keycloak Admin password ||
 | **TPF-KCVM-KCREALM** | TPF Keycloak VM Keycloak Realm name ||
+| **TPF-TESTVM-IP** | TPF TestProject VM IP ||
+| **TPF-TESTVM-ROOTPASS** | TPF TestProject VM Root Password ||
+| **TPF-TESTVM-TPFPASS** | TPF TestProject VM TPF User Password ||
