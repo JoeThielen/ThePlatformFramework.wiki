@@ -461,6 +461,19 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       firewall-cmd --add-port 8443/tcp --permanent
       ```
 
+  * Set the system to redirect port 443 (*normal HTTPS*) to 8443 (Keycloak HTTPS).  Keycloak does not run as a privileged user (i.e., *root*), so it cannot run on a port lower than 1024.  But we don't want to be confused by messing with a strange *8443* port.
+      * Add this line to */etc/rc.local*
+
+          ```sh
+          iptables -t nat -A PREROUTING -p tcp --dport 443 -j REDIRECT --to-port 8443
+          ```
+
+      * Now execute */etc/rc.local* so the above command runs...
+
+          ```sh
+          /etc/rc.local
+          ```
+
   * Boot the server
 
       ```sh
