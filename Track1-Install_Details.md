@@ -968,6 +968,7 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
 <a name="tpftestapp_rpms"/>
 ### Install Apache & PHP
 
+  * Open a terminal in the *tpf-test* VM.
   * Make sure the system is updated
 
       ```sh
@@ -991,6 +992,8 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
       yum -y install https://centos7.iuscommunity.org/ius-release.rpm
       yum -y install php56u php56u-cli php56u-json
       ```
+
+**_TO BE CONTINUED..._**
 
 [Return to TOC](#toc)
 
