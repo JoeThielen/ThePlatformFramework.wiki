@@ -1016,7 +1016,45 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 <a name="tpfproxy_autostart"/>
 ### Enable VM autostart on boot and crash
 
+Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
 
+* Create a file named `/usr/lib/systemd/system/tpf-proxy-hvm.service` with the following contents:
+
+      ```
+      [Unit]
+      # This needs to be started after lightdm AND it also needs to require lightdm so it shuts down before lightdm exits.  Otherwise shutdown/reboot will hang.
+      Description=Start/stop the tpf-proxy HVM
+      After=lightdm.service
+      Requires=lightdm.service
+
+      [Service]
+      Type=simple
+      # We need to set a DISPLAY or the HVM won't show up on the GUI.
+      Environment=DISPLAY=:0
+      ExecStart=/bin/qvm-start tpf-proxy
+      ExecStop=/bin/qvm-shutdown tpf-proxy --force --wait --wait-time=30
+      Restart=always
+      RestartSec=5
+      # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
+      PIDFile=/var/run/qubes/qubesdb.tpf-proxy.pid
+
+      [Install]
+      WantedBy=graphical.target
+      ```
+
+* Then enable this service using this command:
+
+      ```sh
+      systemctl enable tpf-proxy-hvm
+      ```
+
+* Now you can now use the following *systemd* commands to start, stop, or restart this VM.  Additionally, it will now automatically start on boot and shutdown properly before shutdown/reboot.
+
+      ```sh
+      systemctl start tpf-proxy-hvm
+      systemctl stop tpf-proxy-hvm
+      systemctl restart tpf-proxy-hvm
+      ```
 
 [Return to TOC](#toc)
 
