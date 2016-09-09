@@ -34,6 +34,7 @@ These are the detailed steps required to set up a track0 install.
   * [Enable networking between tpf-proxy and tpf-work](#tpfproxy_worknet)
   * [Set up ModSecurity](#tpfproxy_modsec)
   * [Set up mod_proxy](#tpfproxy_modproxy)
+  * [Enable VM autostart on boot and crash](#tpfproxy_autostart)
 * [Create TPF IPA Server VM](#tpfipa)
   * [Clone stock CentOS HVM to new TPF IPA Server VM](#tpfipa_clone)
   * [Configure networking / hostname / hosts](#tpfipa_net)
@@ -1008,6 +1009,14 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       ```sh
       systemctl restart httpd
       ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpfproxy_autostart"/>
+### Enable VM autostart on boot and crash
+
+
 
 [Return to TOC](#toc)
 
