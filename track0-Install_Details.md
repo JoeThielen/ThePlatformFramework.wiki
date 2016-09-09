@@ -1370,7 +1370,7 @@ Because this VM is custom we need a custom way to have it automatically start on
       * Change the line for *stock.theplatformframework.com*
         * Change the hostname from *stock* to *test* (should be done twice on that line, for each instance of the hostname *stock*).
         * Change the IP address to what we just set up.
-* Now reboot the FreeIPA HVM.  
+* Now reboot the TestProject HVM.  
   * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
 
 [Return to TOC](#toc)
@@ -1399,7 +1399,7 @@ Because this VM is custom we need a custom way to have it automatically start on
       Restart=always
       RestartSec=5
       # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
-      PIDFile=/var/run/qubes/qubesdb.tpf-ipa.pid
+      PIDFile=/var/run/qubes/qubesdb.tpf-test.pid
 
       [Install]
       WantedBy=graphical.target
