@@ -993,6 +993,38 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
       yum -y install php56u php56u-cli php56u-json
       ```
 
+  * Restart the Apache web server.
+
+      ```sh
+      systemctl restart httpd
+      ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpftestapp_proxy"/>
+### Configure proxy to access test web app
+
+* Let's create a simple *Hello World* PHP app on *tpf-test*.
+  * Create a new directory named */var/www/html/testapp*
+
+      ```sh
+      mkdir /var/www/html/testapp
+      ```
+
+  * Now create a PHP script named */var/www/html/testapp/index.php* and add the following contents:
+
+      ```php
+      <?php
+
+      echo "Hello world!";
+      ```
+
+
+
+
+
+
 **_TO BE CONTINUED..._**
 
 [Return to TOC](#toc)
