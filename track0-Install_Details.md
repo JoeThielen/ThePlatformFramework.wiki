@@ -39,6 +39,7 @@ These are the detailed steps required to set up a track0 install.
   * [Clone stock CentOS HVM to new TPF IPA Server VM](#tpfipa_clone)
   * [Configure networking / hostname / hosts](#tpfipa_net)
   * [Set up FreeIPA](#tpfipa_ipa)
+  * [Enable VM autostart on boot and crash](#tpfipa_autostart)
 * Create TPF Test Project VM
   * Clone stock CentOS HVM to new Test Project VM
   * Configure networking / hostname / hosts
@@ -1241,6 +1242,52 @@ Because this VM is custom we need a custom way to have it automatically start on
       * Windows hosts file (NEED ADMIN PRIVS - START NOTEPAD AS ADMIN!): 
         * `C:\Windows\System32\drivers\etc\hosts`
   * ⚠ NOTE!  Chrome may present an Apache-like username/password box.  Entering the admin user/pass here does not seem to work, but if you CANCEL this, you will be sent to the IPA admin website.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfipa_autostart"/>
+### Enable VM autostart on boot and crash
+
+Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
+
+* Create a file named `/usr/lib/systemd/system/tpf-ipa-hvm.service` with the following contents:
+
+      ```
+      [Unit]
+      # This needs to be started after lightdm AND it also needs to require lightdm so it shuts down before lightdm exits.  Otherwise shutdown/reboot will hang.
+      Description=Start/stop the tpf-ipa HVM
+      After=lightdm.service
+      Requires=lightdm.service
+
+      [Service]
+      Type=simple
+      # We need to set a DISPLAY or the HVM won't show up on the GUI.
+      Environment=DISPLAY=:0
+      ExecStart=/bin/qvm-start tpf-ipa
+      ExecStop=/bin/qvm-shutdown tpf-ipa --force --wait --wait-time=30
+      Restart=always
+      RestartSec=5
+      # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
+      PIDFile=/var/run/qubes/qubesdb.tpf-ipa.pid
+
+      [Install]
+      WantedBy=graphical.target
+      ```
+
+* Then enable this service using this command:
+
+      ```sh
+      systemctl enable tpf-ipa-hvm
+      ```
+
+* Now you can now use the following *systemd* commands to start, stop, or restart this VM.  Additionally, it will now automatically start on boot and shutdown properly before shutdown/reboot.
+
+      ```sh
+      systemctl start tpf-ipa-hvm
+      systemctl stop tpf-ipa-hvm
+      systemctl restart tpf-ipa-hvm
+      ```
 
 [Return to TOC](#toc)
 
