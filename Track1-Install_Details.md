@@ -33,6 +33,7 @@ These are the detailed steps required to set up a track1 install.
   * [Enable VM autostart on boot and crash](#tpftest_autostart)
 * [Create test web app](#tpftestapp)
   * [Install Apache & PHP](#tpftestapp_rpms)
+  * [Configure proxy to access test web app](#tpftestapp_proxy)
 * Configure networking / port forwarding
 * [Other / Optional VMs](#othervms)
 
