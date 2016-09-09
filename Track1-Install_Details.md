@@ -684,9 +684,34 @@ Because this VM is custom we need a custom way to have it automatically start on
 ### Set up proxy VM for access to Keycloak
 
 * Log into the *tpf-proxy* VM and su to the root user.
-  * This can be done via SSH via a terminal in *tpf-work*
+  * This can be done via SSH via a terminal in *tpf-work*.
+* Modify mod_proxy reverse proxy configuration for *Keycloak*.
+  * Edit the file */etc/httpd/conf.d/reverse-proxy.conf*.
+  * Remove the current contents of the file and replace them with these:
 
-* We need to edit some *ModSecurity* rules to allow for issues with *KeyCloak*.
+      ```
+      ProxyRequests Off                                                               
+      ProxyPreserveHost On                                                            
+      SSLProxyEngine On                                                               
+      SSLProxyVerify none                                                             
+      SSLProxyCheckPeerCN off                                                         
+      SSLProxyCheckPeerName off                                                       
+      ProxyPass / https://keycloak.theplatformframework.com/                          
+      ProxyPassReverse / https://keycloak.theplatformframework.com/                   
+      ServerName keycloak.theplatformframework.com                                    
+                                                                                
+      RequestHeader set X-Forwarded-Proto "https"                                     
+                                                                                
+      RewriteEngine on                                                                
+      RewriteCond %{SERVER_NAME} =keycloak.theplatformframework.com                   
+      RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI}[END,QSA,R=permanent]         
+                                                                                
+      RewriteEngine on                                                                
+      RewriteRule ^(.*) - [E=CLIENT_IP:%{REMOTE_ADDR},L]                              
+      RequestHeader set X-Forwarded-For %{CLIENT_IP}e                                 
+      ```
+
+* We need to edit some *ModSecurity* rules to allow for issues with *Keycloak*.
   * Edit the file */etc/httpd/crs/owasp-modsecurity-crs/base_rules/modsecurity_crs_20_protocol_violations.conf*
     * Search for the text `950109`.
     * Comment out that rule.  You must comment out the line which contains `950109` as well as the line above it.
@@ -708,6 +733,22 @@ Because this VM is custom we need a custom way to have it automatically start on
           #SecRule ARGS_NAMES|ARGS|XML:/* "([\~\!\@\#\$\%\^\&\*\(\)\-\+\=\{\}\[\]\|\:\;\"\'\´\’\‘\`\<\>].*?){5,}" "phase:2,t:none,t:urlDecodeUni,block,id:'981173',rev:'2',ver:'OWASP_CRS/2.2.9',maturity:'9',accuracy:'8',msg:'Restricted SQL Character Anomaly Detection Alert - Total # of special characters exceeded',capture,logdata:'Matched Data: %{TX.1} found within %{MATCHED_VAR_NAME}: %{MATCHED_VAR}',tag:'OWASP_CRS/WEB_ATTACK/SQL_INJECTION',setvar:tx.anomaly_score=+%{tx.warning_anomaly_score},setvar:tx.sql_injection_score=+1,setvar:'tx.msg=%{rule.msg}',setvar:tx.%{rule.id}-OWASP_CRS/WEB_ATTACK/RESTRICTED_SQLI_CHARS-%{matched_var_name}=%{tx.0}"
           ```
 
+* Now restart apache:
+
+    ```sh
+    systemctl restart httpd
+    ```
+
+* You should now be able to access Keycloak via the proxy server.
+  * Open a web browser in the *tpf-work* VM.
+    * Test it:
+      * Log into the Keycloak admin realm via this URL: `https://proxy/auth/admin/`
+      * Log out.
+      * Log into the Keycloak *TPF* realm (or whatever you named your realm) via this URL: `https://proxy/auth/admin/TPF/console`
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCREALM_** setting value.
+      * Log out.
+    * If you did not receive any apache errors then you have been successful and are now able to access Keycloak through the use of Apache and *mod_proxy* / *ModSecurity*! 
+ 
 [Return to TOC](#toc)
 
 
