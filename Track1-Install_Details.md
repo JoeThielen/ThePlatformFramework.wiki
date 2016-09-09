@@ -639,7 +639,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
 Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
 
-* Create a file named `/usr/lib/systemd/system/tpf-keycloak-hvm.service` with the following contents:
+* In a terminal in *dom0*, create a file named `/usr/lib/systemd/system/tpf-keycloak-hvm.service` with the following contents:
 
       ```
       [Unit]
