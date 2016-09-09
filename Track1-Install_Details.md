@@ -1020,6 +1020,9 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
       echo "Hello world!";
       ```
 
+* Now open a web browser in the *tpf-work* VM and make sure our test PHP app works when accessed directly on the *tpf-test* VM...
+  * Use this URL:  `https://test/testapp/index.php`.
+  * You should see `Hello world!` on the screen.
 
 
 
