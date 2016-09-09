@@ -685,7 +685,17 @@ Because this VM is custom we need a custom way to have it automatically start on
 
 * Log into the *tpf-proxy* VM and su to the root user.
   * This can be done via SSH via a terminal in *tpf-work*
-* 
+
+* We need to edit some *ModSecurity* rules to allow for issues with *KeyCloak*.
+  * Edit the file `/etc/httpd/crs/owasp-modsecurity-crs/base_rules/modsecurity_crs_20_protocol_violations.conf`
+    * Search for the text `950109`.
+    * Comment out that rule.  You must comment out the line which contains `950109` as well as the line above it.
+      * It should end up looking something like this:
+
+          ```
+          #SecRule ARGS "\%((?!$|\W)|[0-9a-fA-F]{2}|u[0-9a-fA-F]{4})" \              
+          #        "phase:2,rev:'2',ver:'OWASP_CRS/2.2.9',maturity:'6',accuracy:'8',t:none,block,msg:'Multiple URL Encoding Detected',id:'950109',tag:'OWASP_CRS/PROTOCOL_VIOLATION/EVASION',severity:'4',setvar:'tx.msg=%{rule.msg}',setvar:tx.anomaly_score=+%{tx.warning_anomaly_score},setvar:tx.%{rule.id}-OWASP_CRS/PROTOCOL_VIOLATION/EVASION-%{matched_var_name}=%{matched_var}"
+          ```
 
 [Return to TOC](#toc)
 
