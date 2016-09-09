@@ -696,8 +696,8 @@ Because this VM is custom we need a custom way to have it automatically start on
       SSLProxyVerify none                                                             
       SSLProxyCheckPeerCN off                                                         
       SSLProxyCheckPeerName off                                                       
-      ProxyPass / https://keycloak.theplatformframework.com/                          
-      ProxyPassReverse / https://keycloak.theplatformframework.com/                   
+      ProxyPass /auth/ https://keycloak.theplatformframework.com/                          
+      ProxyPassReverse /auth/ https://keycloak.theplatformframework.com/                   
       ServerName keycloak.theplatformframework.com                                    
                                                                                 
       RequestHeader set X-Forwarded-Proto "https"                                     
