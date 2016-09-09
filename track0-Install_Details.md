@@ -1533,6 +1533,12 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
       yum -y install php56u php56u-cli php56u-json
       ```
 
+  * Restart the Apache web server.
+
+      ```sh
+      systemctl restart httpd
+      ```
+
 **_TO BE CONTINUED..._**
 
 [Return to TOC](#toc)
