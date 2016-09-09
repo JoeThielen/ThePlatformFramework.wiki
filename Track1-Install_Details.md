@@ -1069,15 +1069,32 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
 ### Create a new client in Keycloak for our test web app
 
 * Now open a web browser in the *tpf-work* VM.
-* Go to the Keycloak admin login via the proxy VM and log in as the *admin* user.
-  * Use this URL: `https://proxy/auth/admin/`
-* On the left-hand side under *Configure*, click on *Clients*.
-* Click on the *Create* button in the upper-right hand corner.
-* In the *Client ID* field, enter `testapp`. and click the *Save* button.
-* In the drop-down box for *Access Type*, choose `confidential`.
-* In the *Valid Redirect URIs* field, enter `https://proxy/testapp`
-* Click the *Save* button at the bottom.
+  * Go to the Keycloak admin login via the proxy VM and log in as the *admin* user.
+    * Use this URL: `https://proxy/auth/admin/`
+  * On the left-hand side under *Configure*, click on *Clients*.
+  * Click on the *Create* button in the upper-right hand corner.
+  * In the *Client ID* field, enter `testapp`. and click the *Save* button.
+  * In the drop-down box for *Access Type*, choose `confidential`.
+  * In the *Valid Redirect URIs* field, enter `https://proxy/testapp`
+  * Click the *Save* button at the bottom.
+  * Click the *Credentials* tab.
+  * Note the value in the *Secret* field.  We will need to copy and paste this in a bit, so leave this browser open here.
+* Next we need to create our app.
+  * Open a terminal to the *tpf-test* VM.
+  * We need the *php-jwt* package.
+  
+      ```sh
+      cd /var/www/html/testapp
+      wget https://github.com/firebase/php-jwt/archive/master.zip
+      unzip master.zip
+      mv php-jwt-master/src/* .
+      ```
 
+  * Now get the *php-jwt_keycloak_example.php* GitHub gist.
+
+      ```sh
+      wget https://gist.githubusercontent.com/JoeThielen/25d91b26e559b39c6d94cae16de0236b/raw/3959cbbc69f106e83e1f419c8c720e5ffed32a1e/php-jwt_keycloak_example.php
+      ```
 
 **_TO BE CONTINUED..._**
 
