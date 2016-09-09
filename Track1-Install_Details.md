@@ -380,8 +380,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
           <inet-address value="${jboss.bind.address:127.0.0.1}"/>
           ```
 
-      * And change 127.0.0.1 to the network IP of the macine.
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-KCVM-IP_** setting.
+      * And change `127.0.0.1` to `0.0.0.0`.
   * Set up SSL for HTTPS
     * Generate the self-signed certificate:
       * Do this from the Keycloak distribution top directory.
