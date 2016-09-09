@@ -502,8 +502,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       /opt/keycloak/bin/standalone.sh
       ```
 
-* Now, via a web browser...
-  * 📌 This needs to be changed for Qubes, since it will not be accessible via the outside world...
+* Now, via the web browser...
   * You should now be able to go to the URL `https://keycloak` again, and it should no longer complain about the admin user.
   * Click on the *Administration Console* link.
     * Log in using the `admin` user and *TPF-KCVM-KCADMINPASS* we just created.
