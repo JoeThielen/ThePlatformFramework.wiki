@@ -34,6 +34,7 @@ These are the detailed steps required to set up a track1 install.
 * [Create test web app](#tpftestapp)
   * [Install Apache & PHP](#tpftestapp_rpms)
   * [Configure proxy to access test web app](#tpftestapp_proxy)
+  * [Create a new client in Keycloak for our test web app](#tpftestapp_kcclient)
 * Configure networking / port forwarding
 * [Other / Optional VMs](#othervms)
 
@@ -1052,6 +1053,21 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
   * You should see `Hello world!` on the screen.
     * ⛔ **If this does NOT work, you MUST fix the issue before continuing!**
 
+[Return to TOC](#toc)
+
+
+<a name="tpftestapp_kcclient"/>
+### Create a new client in Keycloak for our test web app
+
+* Now open a web browser in the *tpf-work* VM.
+* Go to the Keycloak admin login via the proxy VM and log in as the *admin* user.
+  * Use this URL: `https://proxy/auth/admin/`
+* On the left-hand side under *Configure*, click on *Clients*.
+* Click on the *Create* button in the upper-right hand corner.
+* In the *Client ID* field, enter `testapp`. and click the *Save* button.
+* In the drop-down box for *Access Type*, choose `confidential`.
+* In the *Valid Redirect URIs* field, enter `https://proxy/testapp`
+* Click the *Save* button at the bottom.
 
 
 **_TO BE CONTINUED..._**
