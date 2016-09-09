@@ -25,3 +25,6 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-IPAVM-IPAREALM** | TPF FreeIPA VM FreeIPA Realm name ||
 | **TPF-IPAVM-IPADIRMANPASS** | TPF FreeIPA VM FreeIPA Domain name ||
 | **TPF-IPAVM-IPAADMINPASS** | TPF FreeIPA VM FreeIPA Domain name ||
+| **TPF-TESTVM-IP** | TPF TestProject VM IP ||
+| **TPF-TESTVM-ROOTPASS** | TPF TestProject VM Root Password ||
+| **TPF-TESTVM-TPFPASS** | TPF TestProject VM TPF User Password ||
