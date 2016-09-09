@@ -24,6 +24,7 @@ These are the detailed steps required to set up a track0 install.
   * [Configure networking / hostname / hosts](#tpfkc_net)
   * [Enable networking between *tpf-keycloak* and *tpf-work* and *tpf-proxy*](#tpfkc_worknet)
   * [Set up Keycloak](#tpfkc_kc)
+  * [Enable VM autostart on boot and crash](#tpfkc_autostart)
 * Create TPF Test Project VM
 * Configure networking / port forwarding
 * [Other / Optional VMs](#othervms)
@@ -628,6 +629,52 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       * Upon login you may see a page stating *Forbidden* and *You don't have access to the requested resource.*.  This is OK.  Normally users wouldn't log in via this page directly except to modify their own settings.  This can be done by clicking the user icon in the upper-right hand corner of the screen then selecting *Manage account*.
       * To log out, clicking the user icon in the upper-right hand corner of the screen then selecting *Sign Out*.
         * If there is no user icon, it may instead just read *Sign Out*.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfkc_autostart"/>
+### Enable VM autostart on boot and crash
+
+Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
+
+* Create a file named `/usr/lib/systemd/system/tpf-keycloak-hvm.service` with the following contents:
+
+      ```
+      [Unit]
+      # This needs to be started after lightdm AND it also needs to require lightdm so it shuts down before lightdm exits.  Otherwise shutdown/reboot will hang.
+      Description=Start/stop the tpf-keycloak HVM
+      After=lightdm.service
+      Requires=lightdm.service
+
+      [Service]
+      Type=simple
+      # We need to set a DISPLAY or the HVM won't show up on the GUI.
+      Environment=DISPLAY=:0
+      ExecStart=/bin/qvm-start tpf-keycloak
+      ExecStop=/bin/qvm-shutdown tpf-keycloak --force --wait --wait-time=30
+      Restart=always
+      RestartSec=5
+      # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
+      PIDFile=/var/run/qubes/qubesdb.tpf-keycloak.pid
+
+      [Install]
+      WantedBy=graphical.target
+      ```
+
+* Then enable this service using this command:
+
+      ```sh
+      systemctl enable tpf-keycloak-hvm
+      ```
+
+* Now you can now use the following *systemd* commands to start, stop, or restart this VM.  Additionally, it will now automatically start on boot and shutdown properly before shutdown/reboot.
+
+      ```sh
+      systemctl start tpf-keycloak-hvm
+      systemctl stop tpf-keycloak-hvm
+      systemctl restart tpf-keycloak-hvm
+      ```
 
 [Return to TOC](#toc)
 
