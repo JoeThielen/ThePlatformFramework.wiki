@@ -43,6 +43,7 @@ These are the detailed steps required to set up a track0 install.
 * [Create TPF Test Project VM](#tpftest)
   * [Clone stock CentOS HVM to new Test Project VM](#tpftest_clone)
   * [Configure networking / hostname / hosts](#tpftest_net)
+  * [Enable networking between *tpf-test* and *tpf-work* and *tpf-proxy*](#tpftest_worknet)
   * [Enable VM autostart on boot and crash](#tpftest_autostart)
 * Configure networking / port forwarding
 * [Other / Optional VMs](#othervms)
@@ -1379,6 +1380,70 @@ Because this VM is custom we need a custom way to have it automatically start on
 
 * Now reboot the TestProject HVM.  
   * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
+
+[Return to TOC](#toc)
+
+
+<a name="tpftest_worknet"/>
+### Enable networking between *tpf-test*, *tpf-work*, *tpf-proxy* and *tpf-keycloak*.
+
+Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf-work*, *tpf-proxy*, and *tpf-keycloak* to talk to *tpf-test*.
+
+* Start a new terminal in *tpf-firewall*.
+* Edit the file */rw/config/qubes-firewall-user-script*
+  * Add the following rules:
+    * Don't forget to replace the values for **TPF-WORKVM-IP**, **TPF-PROXYVM-IP**, **TPF-KCVM-IP**, and **TPF-TESTVM-IP** below!
+        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_**, **TPF-PROXYVM-IP**, **TPF-KCVM-IP** AND **TPF-TESTVM-IP** setting values.
+
+        ```sh
+        # Allow tpf-work and tpf-test to talk to each other.
+        iptables -I FORWARD 2 -s TPF-WORKVM-IP -d TPF-TESTVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-TESTVM-IP -d TPF-WORKVM-IP -j ACCEPT
+        # Allow tpf-proxy and tpf-test to talk to each other.
+        iptables -I FORWARD 2 -s TPF-PROXYVM-IP -d TPF-TESTVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-TESTVM-IP -d TPF-PROXYVM-IP -j ACCEPT
+        # Allow tpf-keycloak and tpf-test to talk to each other.
+        iptables -I FORWARD 2 -s TPF-KCVM-IP -d TPF-TESTVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-TESTVM-IP -d TPF-KCVM-IP -j ACCEPT
+        ```
+
+* Now run the */rw/config/qubes-firewall-user-script* script to enable the rules right now for the current session, as this file only runs on bootup.
+
+    ```sh
+    sudo /rw/config/qubes-firewall-user-script
+    ```
+
+* The *tpf-work* VM and *tpf-keycloak*, *tpf-proxy*, and *tpf-test* HVMs should now to be able to talk to each other.
+* Next we want to add a hostname entry in */etc/hosts* on *tpf-work* for *tpf-test*.
+  * From a terminal in *tpf-work* edit the */etc/hosts* file.
+    * Add a line like the following:
+      * Don't forget to replace the value for **TPF-TESTVM-IP** below!
+        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is the **_TPF-TESTVM-IP** setting value.
+
+        ```
+        TPF-TESTVM-IP  test.theplatformframework.com test
+        ```
+
+* Now we need to do the same thing in */etc/hosts* on *tpf-proxy* for *tpf-test*.
+  * From a terminal in *tpf-proxy* edit the */etc/hosts* file.
+    * Add a line like the following:
+      * Don't forget to replace the value for **TPF-TESTVM-IP** below!
+        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is the **_TPF-TESTVM-IP** setting value.
+
+        ```
+        TPF-TESTVM-IP  test.theplatformframework.com test
+        ```
+
+* Now we need to do the same thing in */etc/hosts* on *tpf-keycloak* for *tpf-test*.
+  * From a terminal in *tpf-keycloak* edit the */etc/hosts* file.
+    * Add a line like the following:
+      * Don't forget to replace the value for **TPF-TESTVM-IP** below!
+        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is the **_TPF-TESTVM-IP** setting value.
+
+        ```
+        TPF-TESTVM-IP  test.theplatformframework.com test
+        ```
+
 
 [Return to TOC](#toc)
 
