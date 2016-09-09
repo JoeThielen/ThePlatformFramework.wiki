@@ -803,12 +803,6 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
       qvm-prefs -s tpf-proxy label gray
       ```
 
-  * Set the proxy VM to automatically start when Qubes boots up
-
-      ```sh
-      qvm-prefs -s tpf-proxy autostart true
-      ```
-
   * Get the IP address for the new VM:
 
       ```sh
@@ -822,16 +816,6 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
       ```sh
       qvm-start tpf-proxy
       ```
-
-  * Configure the HVM to automatically start in the event it shuts down.
-    * Qubes doesn't have a method to ensure HVMsstay running, even if manually rebooted.  So we will create a *cron* entry in *dom0* to ensure it always stays running by issuing the *qvm-start* command every minute!  While this is a brute force method, it doesn't cause any harm if the HVM is already running, the command simply fails.
-    * Open a terminal in *dom0*.
-    * Issue these commands:
-
-        ```sh
-        echo "  *  *  *  *  * root       qvm-start tpf-proxy" >> /etc/crontab
-        systemctl reload crond
-        ```
 
 [Return to TOC](#toc)
 
@@ -1055,12 +1039,6 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       qvm-prefs -s tpf-ipa label gray
       ```
 
-  * Set the HVM to automatically start when Qubes boots up
-
-      ```sh
-      qvm-prefs -s tpf-ipa autostart true
-      ```
-
   * Get the IP address for the new VM:
 
       ```sh
@@ -1074,15 +1052,6 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       ```sh
       qvm-start tpf-ipa
       ```
-
-  * Configure the HVM to automatically start in the event it shuts down.
-    * Open a terminal in *dom0*.
-    * Issue these commands:
-
-        ```sh
-        echo "  *  *  *  *  * root       qvm-start tpf-ipa" >> /etc/crontab
-        systemctl reload crond
-        ```
 
 [Return to TOC](#toc)
 
