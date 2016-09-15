@@ -35,7 +35,7 @@ These are the detailed steps required to set up a track1 install.
   * [Install Apache & PHP](#tpftestapp_rpms)
   * [Configure proxy to access test web app](#tpftestapp_proxy)
   * [Create a new client in Keycloak for our test web app](#tpftestapp_kcclient)
-* Configure networking / port forwarding
+* [## Configure networking / port forwarding from outside world](#tpfworldnet)
 * [Other / Optional VMs](#othervms)
 
 
@@ -227,7 +227,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * From a terminal in *tpf-work* edit the */etc/hosts* file.
     * Add a line like the following:
       * Don't forget to replace the value for **TPF-KCVM-IP** below!
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-KCVM-IP** setting value.
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-KCVM-IP_** setting value.
 
         ```
         TPF-KCVM-IP  keycloak.theplatformframework.com keycloak
@@ -237,7 +237,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * From a terminal in *tpf-proxy* edit the */etc/hosts* file.
     * Add a line like the following:
       * Don't forget to replace the value for **TPF-KCVM-IP** below!
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-KCVM-IP** setting value.
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-KCVM-IP_** setting value.
 
         ```
         TPF-KCVM-IP  keycloak.theplatformframework.com keycloak
@@ -890,7 +890,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * From a terminal in *tpf-work* edit the */etc/hosts* file.
     * Add a line like the following:
       * Don't forget to replace the value for **TPF-TESTVM-IP** below!
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-TESTVM-IP** setting value.
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-TESTVM-IP_** setting value.
 
         ```
         TPF-TESTVM-IP  test.theplatformframework.com test
@@ -900,7 +900,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * From a terminal in *tpf-proxy* edit the */etc/hosts* file.
     * Add a line like the following:
       * Don't forget to replace the value for **TPF-TESTVM-IP** below!
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-TESTVM-IP** setting value.
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-TESTVM-IP_** setting value.
 
         ```
         TPF-TESTVM-IP  test.theplatformframework.com test
@@ -910,7 +910,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * From a terminal in *tpf-keycloak* edit the */etc/hosts* file.
     * Add a line like the following:
       * Don't forget to replace the value for **TPF-TESTVM-IP** below!
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-TESTVM-IP** setting value.
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-TESTVM-IP_** setting value.
 
         ```
         TPF-TESTVM-IP  test.theplatformframework.com test
@@ -1111,6 +1111,86 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
       ```
 
 **_TO BE CONTINUED..._**
+
+[Return to TOC](#toc)
+
+
+<a name="tpfworldnet"/>
+## Configure networking / port forwarding from outside world
+
+The whole point of all this is to be able to access our app from the outside world.  In order to do that we need to do two things:
+* Enable the outside world access into the Qubes system via the *sys-net* VM and forward that traffic to *tpf-firewall*.
+* On the *tpf-firewall* VM, take that traffic and forward it to *tpf-proxy*.
+
+Follow this process:
+
+* Start a terminal in the *sys-net* VM.
+* Become root:
+
+      ```sh
+      sudo su
+      ```
+
+* Make the */rw/config/qubes-firewall-user-script* and */rw/config/rc.local* scripts executable.
+
+      ```sh
+      chmod a+x /rw/config/qubes-firewall-user-script /rw/config/rc.local
+      ```
+
+* Set up */rw/config/rc.local* script to run the */rw/config/qubes-firewall-user-script* on bootup.
+  * Edit the file */rw/config/rc.local*
+  * Add the following line:
+
+      ```sh
+      sudo /rw/config/qubes-firewall-user-script
+      ```
+
+* Edit */rw/config/qubes-firewall-user-script* and add the following contents.
+  * ⚠ **_IMPORTANT NOTE!_** There are quite a few variables in the below script.  Anything that starts with *TPF-* or *QUBES-*. Be sure to replace them with the appropriate values!
+  * ⛔ **EXCEPT TPF-HTTPS**, that is simply the name of our firewall rule, leave that as is. 
+  * 📝 The [track1 settings cheat sheet](track1-settings_cheat_sheet) is your friend here!
+
+      ```sh
+      # Allow HTTPS/443 to be forwarded from outside world to tpf-proxy (via tpf-firewall)
+      iptables -t nat -N TPF-HTTPS
+      iptables -t nat -A TPF-HTTPS -j DNAT --to-destination TPF-FIREWALLVM-IP
+      iptables -t nat -A PREROUTING -i QUBES-SYSNET-IFNAME -p tcp --dport 443 -d QUBES-EXTIP -j TPF-HTTPS
+      iptables -N TPF-HTTPS
+      iptables -A TPF-HTTPS -j ACCEPT
+      iptables -I FORWARD 2 -d TPF-FIREWALLVM-IP -p tcp --dport 443 -m conntrack --ctstate NEW -j TPF-HTTPS
+      ```
+
+* Start a terminal in the *tpf-firewall* VM.
+* Become root:
+
+      ```sh
+      sudo su
+      ```
+
+* Edit */rw/config/qubes-firewall-user-script*
+  * Add the following contents at the bottom of the file.
+    * ⚠ **_IMPORTANT NOTE!_** There are quite a few variables in the below script.  Anything that starts with *TPF-*. Be sure to replace them with the appropriate values!
+    * ⛔ **EXCEPT TPF-HTTPS**, that is simply the name of our firewall rule, leave that as is. 
+    * 📝 The [track1 settings cheat sheet](track1-settings_cheat_sheet) is your friend here!
+
+      ```sh
+      # Allow HTTPS/443 to be forwarded from outside world to tpf-proxy (via tpf-firewall)
+      iptables -t nat -N TPF-HTTPS
+      iptables -t nat -A TPF-HTTPS -j DNAT --to-destination TPF-PROXYVM-IP
+      iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 443 -d TPF-FIREWALLVM-IP -j TPF-HTTPS
+      iptables -N TPF-HTTPS
+      iptables -A TPF-HTTPS -j ACCEPT
+      iptables -I FORWARD 4 -d TPF-PROXYVM-IP -p tcp --dport 443 -m conntrack --ctstate NEW -j TPF-HTTPS
+      ```
+
+* Now reboot the system.  You may or may not be able to get these rules running without a reboot, but it'll be much cleaner to perform a full reboot.
+  * If all worked, you should be able to access the following URL from another computer on the network, i.e., *not a Qubes VM*!
+    * Ensure to replace *QUBES-EXTIP* below with the appropriate value for the machine's external IP address.
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_QUBES-EXTIP_** setting value.
+
+    * `https:/QUBES-EXTIP//testapp/`
+
+
 
 [Return to TOC](#toc)
 
