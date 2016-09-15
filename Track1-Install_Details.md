@@ -1058,6 +1058,23 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
   * Use this URL:  `https://proxy/testapp`
   * You should see `Hello world!` on the screen.
     * ⛔ **If this does NOT work, you MUST fix the issue before continuing!**
+* Now we need to disable some ModSecurity rules for our new test app.
+  * Edit */etc/httpd/conf.d/mod_security.conf*
+  * At the bottom of the file add this code:
+
+      ```
+      <LocationMatch "/testapp*">
+          # modsecurity_crs_41_sql_injection_attacks.conf
+          SecRuleRemoveById 981173
+      </LocationMatch>
+      ```
+
+  * Restart Apache.
+
+      ```sh
+      systemctl restart httpd
+      ```
+
 
 [Return to TOC](#toc)
 
