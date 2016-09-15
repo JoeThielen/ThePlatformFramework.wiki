@@ -1037,9 +1037,9 @@ Because this VM is custom we need a custom way to have it automatically start on
       # We need to set a DISPLAY or the HVM won't show up on the GUI.
       Environment=DISPLAY=:0
       ExecStart=/bin/qvm-start tpf-proxy
-      ExecStop=/bin/qvm-shutdown tpf-proxy --force --wait --wait-time=30
+      ExecStop=/bin/qvm-shutdown tpf-proxy --force --wait --wait-time=20
       Restart=always
-      RestartSec=5
+      RestartSec=45
       # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
       PIDFile=/var/run/qubes/qubesdb.tpf-proxy.pid
 
@@ -1269,9 +1269,9 @@ Because this VM is custom we need a custom way to have it automatically start on
       # We need to set a DISPLAY or the HVM won't show up on the GUI.
       Environment=DISPLAY=:0
       ExecStart=/bin/qvm-start tpf-ipa
-      ExecStop=/bin/qvm-shutdown tpf-ipa --force --wait --wait-time=30
+      ExecStop=/bin/qvm-shutdown tpf-ipa --force --wait --wait-time=20
       Restart=always
-      RestartSec=5
+      RestartSec=45
       # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
       PIDFile=/var/run/qubes/qubesdb.tpf-ipa.pid
 
@@ -1469,9 +1469,9 @@ Because this VM is custom we need a custom way to have it automatically start on
       # We need to set a DISPLAY or the HVM won't show up on the GUI.
       Environment=DISPLAY=:0
       ExecStart=/bin/qvm-start tpf-test
-      ExecStop=/bin/qvm-shutdown tpf-test --force --wait --wait-time=30
+      ExecStop=/bin/qvm-shutdown tpf-test --force --wait --wait-time=20
       Restart=always
-      RestartSec=5
+      RestartSec=45
       # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
       PIDFile=/var/run/qubes/qubesdb.tpf-test.pid
 
