@@ -661,7 +661,7 @@ Because this VM is custom we need a custom way to have it automatically start on
       # We need to set a DISPLAY or the HVM won't show up on the GUI.
       Environment=DISPLAY=:0
       ExecStart=/bin/qvm-start tpf-keycloak
-      ExecStop=/bin/qvm-shutdown tpf-keycloak --force --wait --wait-time=30
+      ExecStop=/bin/qvm-shutdown tpf-keycloak --force --wait --wait-time=20
       Restart=always
       RestartSec=45
       # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
@@ -938,7 +938,7 @@ Because this VM is custom we need a custom way to have it automatically start on
       # We need to set a DISPLAY or the HVM won't show up on the GUI.
       Environment=DISPLAY=:0
       ExecStart=/bin/qvm-start tpf-test
-      ExecStop=/bin/qvm-shutdown tpf-test --force --wait --wait-time=30
+      ExecStop=/bin/qvm-shutdown tpf-test --force --wait --wait-time=20
       Restart=always
       RestartSec=45
       # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
