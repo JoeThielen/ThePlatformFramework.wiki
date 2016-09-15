@@ -663,7 +663,7 @@ Because this VM is custom we need a custom way to have it automatically start on
       ExecStart=/bin/qvm-start tpf-keycloak
       ExecStop=/bin/qvm-shutdown tpf-keycloak --force --wait --wait-time=30
       Restart=always
-      RestartSec=5
+      RestartSec=45
       # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
       PIDFile=/var/run/qubes/qubesdb.tpf-keycloak.pid
 
@@ -940,7 +940,7 @@ Because this VM is custom we need a custom way to have it automatically start on
       ExecStart=/bin/qvm-start tpf-test
       ExecStop=/bin/qvm-shutdown tpf-test --force --wait --wait-time=30
       Restart=always
-      RestartSec=5
+      RestartSec=45
       # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
       PIDFile=/var/run/qubes/qubesdb.tpf-test.pid
 
