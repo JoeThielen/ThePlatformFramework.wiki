@@ -753,7 +753,7 @@ Because this VM is custom we need a custom way to have it automatically start on
           ```
 
     * Search for the text `981231`
-    * Comment out that rule as well as the one below it.  
+    * Comment out that rule.
       * It should end up looking something like this:
 
           ```
