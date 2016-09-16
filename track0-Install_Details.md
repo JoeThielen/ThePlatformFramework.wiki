@@ -220,11 +220,9 @@ Since there will be more than a few VMs running on this machine, it should be as
   * **_NOTE:_** Helpful information taken from: https://groups.google.com/forum/#!topic/qubes-users/CTSzbNHSgBU
   * If we do not do this then the server will not be able to boot by itself, i.e., after a power outage.
   * Click on the *Application Launcher Menu*
-    * ⚠ **Qubes 3.1 Specific:** This is in the lower-left hand corner of the screen.  This is a small square icon with a *Q* in it.  
-    * ⚠ **Qubes 3.2 Specific:** This is in the upper-left hand corner of the screen.  This is a small square icon with a *Q* in it.  
-  * Click on *System Tools*
-  * Click on *Konsole (Terminal)* (**Qubes 3.1**) or *Xfce Terminal* (**Qubes 3.2**)
-    * ⚠ This is the *dom0* terminal.  This is where all major Qubes configuration is done.  
+    * ⚠ **Qubes 3.1 Specific:** This is in the lower-left hand corner of the screen.  This is a small square icon with a *Q* in it.  Then click on *System Tools* and *Konsole (Terminal)*
+    * ⚠ **Qubes 3.2 Specific:** This is in the upper-left hand corner of the screen.  This is a small square icon with a *Q* in it.  Click on *Terminal Emulator*.
+  * ⚠ This is the *dom0* terminal.  This is where all major Qubes configuration is done.  
     * You may need to become the superuser to do certain tasks.
       * To do so, issue this command:
 
