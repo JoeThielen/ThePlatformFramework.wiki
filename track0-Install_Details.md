@@ -641,7 +641,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 
 * **If you have any other software you personally use, you may install it here.**  However, please take the following considerations into mind:
   * ⛔ **DO NOT INSTALL Apache, mod_ssl, any database (MySQL, MariaDB, etc...)** - Doing so will cause problems when we clone this stock VM for other purposes!
-  * Consider the security ramifications of the particular software you are installing!
+  * ⚠ **Consider the security ramifications of the particular software you are installing!**
   * Examples of things you would add here:
     * Text editors!  *vim & gvim* are installed via the commands above.
 
