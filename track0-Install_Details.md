@@ -286,9 +286,6 @@ Since there will be more than a few VMs running on this machine, it should be as
   * Additional helpful Qubes documentation: [Common Tasks](https://www.qubes-os.org/doc/)
 * Update *dom0*
   * Start a *dom0* terminal. 
-    * Click on the *Application Launcher Menu*.
-    * Click on *System Tools*
-    * Click on *Konsole (Terminal)* (**Qubes 3.1**) or *Xfce Terminal* (**Qubes 3.2**)
     * Issue this command:
 
         ```sh
