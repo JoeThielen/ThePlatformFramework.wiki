@@ -583,7 +583,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * To
     * `<input type='mouse' bus='ps2' />`
 * ⚠ **NOTE:** This file is reported to get replaced on a Qubes update.  
-  * Issue to be followed up [here](https://github.com/JoeThielen/ThePlatformFramework/wiki/track0-Ideas_and_Questions#questions)
+  * 📌 Issue to be followed up [here](https://github.com/JoeThielen/ThePlatformFramework/wiki/track0-Ideas_and_Questions#questions)
 
 [Return to TOC](#toc)
 
