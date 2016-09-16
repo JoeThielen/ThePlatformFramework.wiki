@@ -249,6 +249,7 @@ Since there will be more than a few VMs running on this machine, it should be as
     * To do so:
       * Click on the *Application Launcher Menu*.
       * Click on the *Leave* option (**Qubes 3.1**) or *Log Out* option (**Qubes 3.2**) at the bottom of the menu.
+      * ⚠ **Qubes 3.2 Specific:** Uncheck the *Save session for future logins* checkbox.
       * Click on Restart.
         * ⚠ **Qubes 3.1 Specific:** Click on the *Restart Computer* text/icon.
       * The server will now reboot.
