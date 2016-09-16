@@ -577,7 +577,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 ### Fix an issue with Qubes and CentOS HVMs
 * There is an issue with Qubes and CentOS HVMs which may prevent the CentOS HVM from booting every time.
   * [Issue documentation on GitHub](https://github.com/QubesOS/qubes-issues/issues/1943)
-* The temporary fix is to edit the */usr/share/qubes/vm-template-hvm.xml* file and do the following
+* The temporary fix is to edit the */usr/share/qubes/vm-template-hvm.xml* file (in a *Dom0* terminal) and do the following:
   * Near the bottom, change this line:
     * `<input type='tablet' bus='usb'/>`
   * To
