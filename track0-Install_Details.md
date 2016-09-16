@@ -396,9 +396,9 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 
     * Start the VM
 
-    ```sh
-    qvm-start tpf-work
-    ```
+      ```sh
+      qvm-start tpf-work
+      ```
 
 * Create a shortcut to a browser in the *tpf-work* VM.
   * Click the *Application Launcher Menu*
