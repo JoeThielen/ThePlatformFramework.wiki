@@ -697,7 +697,11 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
   * Shutdown the HVM
   * Start the HVM
   * Ensure networking is functional
-  * ping -c 4 www.google.com
+
+
+      ```sh
+      ping -c 4 www.google.com
+      ```
 
 [Return to TOC](#toc)
 
