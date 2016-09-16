@@ -569,7 +569,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 * NOW WE WAIT - Until CentOS 7 is finished installing.
 * When it's finished press the *Reboot* button in the lower-right hand corner of the screen.
   * *Screenshot 19*
-  * ⚠ **NOTE:**  Qubes will not actually allow the HVM to reboot, it will just shutdown and disappear.
+  * ⚠ **NOTE:**  Qubes will not actually allow the HVM to reboot, it will just shutdown and disappear.  **This is OK, we don't want it started just yet...**
 
 [Return to TOC](#toc)
 
