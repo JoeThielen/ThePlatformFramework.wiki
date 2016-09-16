@@ -380,21 +380,21 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       qvm-prefs -s tpf-work label gray
       ```
 
-  * Get the IP address for the new VM:
+    * Get the IP address for the new VM:
 
       ```sh
       qvm-ls -n tpf-work
       ```
 
-    * The IP address is in the *ip* column
-      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-WORKVM-IP_** setting value.
-  * Allow network/Internet access:
+      * The IP address is in the *ip* column
+        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-WORKVM-IP_** setting value.
+    * Allow network/Internet access:
 
       ```sh
       qvm-firewall tpf-work --policy=allow --icmp=allow --dns=allow
       ```
 
-* Start the VM
+    * Start the VM
 
     ```sh
     qvm-start tpf-work
