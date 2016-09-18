@@ -35,7 +35,7 @@ These are the detailed steps required to set up a track1 install.
   * [Install Apache & PHP](#tpftestapp_rpms)
   * [Configure proxy to access test web app](#tpftestapp_proxy)
   * [Create a new client in Keycloak for our test web app](#tpftestapp_kcclient)
-* [## Configure networking / port forwarding from outside world](#tpfworldnet)
+* [Configure networking / port forwarding from outside world](#tpfworldnet)
 * [Other / Optional VMs](#othervms)
 
 
