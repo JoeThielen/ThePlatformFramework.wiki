@@ -940,21 +940,24 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
 Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
 
-* In a terminal in *dom0*, create a file named `/usr/lib/systemd/system/tpf-test-hvm.service` with the following contents:
+Unfortunately, for several reasons, we need to create separate systemd service files for startup and shutdown in order to ensure reliable operation.
+
+* In a terminal in *dom0*:
+  * Create a file named `/usr/lib/systemd/system/tpf-test-hvm-startup.service` with the following contents:
 
       ```
       [Unit]
-      # This needs to be started after lightdm AND it also needs to require lightdm so it shuts down before lightdm exits.  Otherwise shutdown/reboot will hang.
-      Description=Start/stop the tpf-test HVM
-      After=lightdm.service
-      Requires=lightdm.service
+      # This needs to be started after user login so it starts in a GUI.
+      Description=Start the tpf-test HVM, restart on crash/shutdown.
+      After=user-1000.slice
+      Requires=user-1000.slice
 
       [Service]
       Type=simple
       # We need to set a DISPLAY or the HVM won't show up on the GUI.
       Environment=DISPLAY=:0
       ExecStart=/bin/qvm-start tpf-test
-      ExecStop=/bin/qvm-shutdown tpf-test --force --wait --wait-time=20
+      ExecStop=/bin/true
       Restart=always
       RestartSec=45
       # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
@@ -964,18 +967,30 @@ Because this VM is custom we need a custom way to have it automatically start on
       WantedBy=graphical.target
       ```
 
-* Then enable this service using this command:
+  * Create a file named `/usr/lib/systemd/user/tpf-test-hvm-shutdown.service` with the following contents:
 
-      ```sh
-      systemctl enable tpf-test-hvm
+      ```
+      [Unit]
+      # # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
+      Description=Stop the tpf-proxy HVM on user logout/system shutdown.
+
+      [Service]
+      Type=simple
+      ExecStart=/bin/true
+      RemainAfterExit=yes
+      ExecStop=/bin/qvm-shutdown tpf-proxy --force --wait
+
+      [Install]
+      WantedBy=default.target
       ```
 
-* Now you can now use the following *systemd* commands to start, stop, or restart this VM.  Additionally, it will now automatically start on boot and shutdown properly before shutdown/reboot.
+  * Then enable these service using this command:
+    * ⛔⚠ **_IMPORTANT NOTE!_**  These commands should be executed in the *dom0* terminal when **NOT** in **sudo** nor **su** mode (*i.e., not as root or a user with elevated privileges*)!  This is because the second command needs to run as the *tpfadmin* user itself.
 
       ```sh
-      systemctl start tpf-test-hvm
-      systemctl stop tpf-test-hvm
-      systemctl restart tpf-test-hvm
+      systemctl enable tpf-test-hvm-startup
+      systemctl --user enable tpf-test-hvm-shutdown
+      systemctl --user start tpf-test-hvm-shutdown
       ```
 
 [Return to TOC](#toc)
