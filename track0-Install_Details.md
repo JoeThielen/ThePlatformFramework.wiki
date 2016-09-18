@@ -18,6 +18,7 @@ These are the detailed steps required to set up a track0 install.
   * [Determine Network Info](#qubesnetworkinfo)
 * [Create TPF Firewall VM](#tpffirewall)
 * [Create TPF Work VM](#tpfwork)
+  * [Enable VM automatic shutdown on system shutdown](#tpfwork_autoshutdown)
 * [Create stock CentOS HVM](#stockcentos)
   * [Obtain CentOS 7 Minimal ISO and put on work VM.](#stockcentos_obtain)
   * [Create a blank Qubes HVM](#stockcentos_createhvm)
@@ -423,6 +424,40 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 
       ```
       ForwardX11 yes
+      ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpfwork_autoshutdown"/>
+## Enable VM automatic shutdown on system shutdown
+
+Qubes has an issue if certain VMs/HVMs are left running during system shutdown.  Therefore, we need a custom way to have it automatically shutdown properly.  We can achieve this via *systemd*.  
+
+* In a terminal in *dom0*:
+  * Create a file named `/usr/lib/systemd/user/tpf-work-hvm-shutdown.service` with the following contents:
+
+      ```
+      [Unit]
+      # # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
+      Description=Stop the tpf-work VM on user logout/system shutdown.
+
+      [Service]
+      Type=simple
+      ExecStart=/bin/true
+      RemainAfterExit=yes
+      ExecStop=/bin/qvm-shutdown tpf-work --force --wait
+
+      [Install]
+      WantedBy=default.target
+      ```
+
+  * Then enable these service using this command:
+    * ⛔⚠ **_IMPORTANT NOTE!_**  These commands should be executed in the *dom0* terminal when **NOT** in **sudo** nor **su** mode (*i.e., not as root or a user with elevated privileges*)!  This is because the second command needs to run as the *tpfadmin* user itself.
+
+      ```sh
+      systemctl --user enable tpf-work-hvm-shutdown
+      systemctl --user start tpf-work-hvm-shutdown
       ```
 
 [Return to TOC](#toc)
