@@ -430,7 +430,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 
 
 <a name="tpfwork_autoshutdown"/>
-## Enable VM automatic shutdown on system shutdown
+### Enable VM automatic shutdown on system shutdown
 
 Qubes has an issue if certain VMs/HVMs are left running during system shutdown.  Therefore, we need a custom way to have it automatically shutdown properly.  We can achieve this via *systemd*.  
 
