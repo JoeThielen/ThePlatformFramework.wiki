@@ -696,7 +696,8 @@ Unfortunately, for several reasons, we need to create separate systemd service f
 
       ```sh
       systemctl enable tpf-keycloak-hvm-startup
-      systemctl --user enable tpf-keycloak-hvm-startup
+      systemctl --user enable tpf-keycloak-hvm-shutdown
+      systemctl --user start tpf-keycloak-hvm-shutdown
       ```
 
 
