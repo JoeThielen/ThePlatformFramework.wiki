@@ -439,8 +439,9 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 
       ```
       [Unit]
-      # # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
+      # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
       Description=Stop the tpf-work VM on user logout/system shutdown.
+      Before=exit.target shutdown.target reboot.target halt.target
 
       [Service]
       Type=simple
@@ -1103,8 +1104,9 @@ Unfortunately, for several reasons, we need to create separate systemd service f
 
       ```
       [Unit]
-      # # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
+      # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
       Description=Stop the tpf-proxy HVM on user logout/system shutdown.
+      Before=exit.target shutdown.target reboot.target halt.target
 
       [Service]
       Type=simple
@@ -1350,8 +1352,9 @@ Unfortunately, for several reasons, we need to create separate systemd service f
 
       ```
       [Unit]
-      # # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
+      # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
       Description=Stop the tpf-proxy HVM on user logout/system shutdown.
+      Before=exit.target shutdown.target reboot.target halt.target
 
       [Service]
       Type=simple
@@ -1565,8 +1568,9 @@ Unfortunately, for several reasons, we need to create separate systemd service f
 
       ```
       [Unit]
-      # # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
+      # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
       Description=Stop the tpf-proxy HVM on user logout/system shutdown.
+      Before=exit.target shutdown.target reboot.target halt.target
 
       [Service]
       Type=simple
