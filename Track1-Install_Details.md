@@ -132,12 +132,6 @@ Before starting this project you should think about what timezone you wish to us
       qvm-prefs -s tpf-keycloak label gray
       ```
 
-  * Set the HVM to automatically start when Qubes boots up
-
-      ```sh
-      qvm-prefs -s tpf-keycloak autostart true
-      ```
-
   * Get the IP address for the new VM:
 
       ```sh
