@@ -732,6 +732,11 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
       * `rhgb`
     * Add this text to that line:
       * `modprobe.blacklist=bochs_drm`
+  * Run this command:
+    
+      ```sh
+      grub2-mkconfig --output=/boot/grub2/grub.cfg
+      ```
 
 [Return to TOC](#toc)
 
