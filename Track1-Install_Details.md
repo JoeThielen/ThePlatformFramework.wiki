@@ -336,7 +336,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       ```
 
   * Edit the *file /opt/keycloak/standalone/configuration/standalone.xml*
-    * Find this section:
+    * Find this section (search for *org.h2.jdbcx*):
 
         ```xml
         <drivers>
