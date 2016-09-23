@@ -723,6 +723,15 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
             ```sh
             sudo echo `ifconfig | grep -A 1 eth0 | tail -1 | tr -s " " | cut -d" " -f3`"  "`hostname`" "`hostname | cut -d"." -f1` >> /etc/hosts
             ```
+* Fix an issue with framebuffer driver causing VM delay during boot...
+  * The following is a fix to remove a VM delay during boot, causing a message like `BUG: soft lockup - CPU#0 stuck for 23s! [systemd-udevd:244]` to occur.  
+  * Edit the file */etc/default/grub*
+    * Find the line which starts:
+      * `GRUB_CMDLINE_LINUX=`
+    * Remove this text from that line:
+      * `rhgb`
+    * Add this text to that line:
+      * `modprobe.blacklist=bochs_drm`
 
 [Return to TOC](#toc)
 
