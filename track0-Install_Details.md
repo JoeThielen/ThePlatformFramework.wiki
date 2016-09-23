@@ -1005,9 +1005,9 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       cp modsecurity_crs_10_setup.conf.example modsecurity_crs_10_setup.conf
       ```
 
-    * Disable the *OWASP_CRS/PROTOCOL_VIOLATION/IP_HOST* rule which prohibits accessing a server by it's IP...
+    * Disable the *OWASP_CRS/PROTOCOL_VIOLATION/IP_HOST* rule (#*960017*) which prohibits accessing a server by it's IP...
       * Edit */etc/httpd/crs/owasp-modsecurity-crs/base_rules/modsecurity_crs_21_protocol_anomalies.conf*
-        * Search for the rule OWASP_CRS/PROTOCOL_VIOLATION/IP_HOST and comment it out.
+        * Search for *960017* (*OWASP_CRS/PROTOCOL_VIOLATION/IP_HOST*) and comment it out.
     * Edit */etc/httpd/conf/httpd.conf*:
       * Add these lines at the end of the file:
 
