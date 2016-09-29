@@ -713,14 +713,14 @@ Unfortunately, for several reasons, we need to create separate systemd service f
 
       ```
       [Unit]
-      # # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
-      Description=Stop the tpf-proxy HVM on user logout/system shutdown.
+      # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
+      Description=Stop the tpf-keycloak HVM on user logout/system shutdown.
 
       [Service]
       Type=simple
       ExecStart=/bin/true
       RemainAfterExit=yes
-      ExecStop=/bin/qvm-shutdown tpf-proxy --force --wait
+      ExecStop=/bin/qvm-shutdown tpf-keycloak --force --wait
 
       [Install]
       WantedBy=default.target
