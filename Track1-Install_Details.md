@@ -750,25 +750,25 @@ Unfortunately, for several reasons, we need to create separate systemd service f
   * Remove the current contents of the file and replace them with these:
 
       ```
-      ProxyRequests Off                                                               
-      ProxyPreserveHost On                                                            
-      SSLProxyEngine On                                                               
-      SSLProxyVerify none                                                             
-      SSLProxyCheckPeerCN off                                                         
-      SSLProxyCheckPeerName off                                                       
-      ProxyPass /auth/ https://keycloak.theplatformframework.com/                          
-      ProxyPassReverse /auth/ https://keycloak.theplatformframework.com/                   
-      ServerName keycloak.theplatformframework.com                                    
+      ProxyRequests Off
+      ProxyPreserveHost On
+      SSLProxyEngine On
+      SSLProxyVerify none
+      SSLProxyCheckPeerCN off
+      SSLProxyCheckPeerName off
+      ProxyPass /auth/ https://keycloak.theplatformframework.com/auth/
+      ProxyPassReverse /auth/ https://keycloak.theplatformframework.com/auth/
+      ServerName keycloak.theplatformframework.com
                                                                                 
-      RequestHeader set X-Forwarded-Proto "https"                                     
+      RequestHeader set X-Forwarded-Proto "https"
                                                                                 
-      RewriteEngine on                                                                
-      RewriteCond %{SERVER_NAME} =keycloak.theplatformframework.com                   
-      RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI}[END,QSA,R=permanent]         
+      RewriteEngine on
+      RewriteCond %{SERVER_NAME} =keycloak.theplatformframework.com
+      RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI}[END,QSA,R=permanent]
                                                                                 
-      RewriteEngine on                                                                
-      RewriteRule ^(.*) - [E=CLIENT_IP:%{REMOTE_ADDR},L]                              
-      RequestHeader set X-Forwarded-For %{CLIENT_IP}e                                 
+      RewriteEngine on
+      RewriteRule ^(.*) - [E=CLIENT_IP:%{REMOTE_ADDR},L]
+      RequestHeader set X-Forwarded-For %{CLIENT_IP}e
       ```
 
 * We need to disable quite a few *ModSecurity* rules to allow for issues with *Keycloak*.
