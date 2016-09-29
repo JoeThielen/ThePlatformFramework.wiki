@@ -743,6 +743,7 @@ Unfortunately, for several reasons, we need to create separate systemd service f
 ### Set up proxy VM for access to Keycloak
 
 * Log into the *tpf-proxy* VM and su to the root user.
+  * You may need to start the *tpf-proxy* VM if it's not already running.
   * This can be done via SSH via a terminal in *tpf-work*.
 * Modify mod_proxy reverse proxy configuration for *Keycloak*.
   * Edit the file */etc/httpd/conf.d/reverse-proxy.conf*.
