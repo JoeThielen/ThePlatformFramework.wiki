@@ -475,13 +475,14 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
             ```xml
             <spi name="connectionsHttpClient">
-                            <provider name="default" enabled="true"/>
-                                <properties>
-                                    <property name="client-keystore" value="${jboss.home.dir}/standalone/configuration/keycloak.jks"/>
-                                    <property name="client-keystore-password" value="TPF-KCVM-KCKEYSTOREPASS"/>
-                                    <property name="client-key-password" value="TPF-KCVM-KCKEYSTOREPASS"/>
-                                </properties>
-                        </spi>
+                <provider name="default" enabled="true">
+                    <properties>
+                        <property name="client-keystore" value="${jboss.home.dir}/standalone/configuration/keycloak.jks"/>
+                         <property name="client-keystore-password" value="TPF-KCVM-KCKEYSTOREPASS"/>
+                         <property name="client-key-password" value="TPF-KCVM-KCKEYSTOREPASS"/>
+                    </properties>
+                </provider>
+            </spi>
             ```
 
   * Add firewall rules for Keycloak HTTPS interface (8443 & HTTPS/443)
