@@ -483,6 +483,16 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
                     </properties>
                 </provider>
             </spi>
+            <spi name="truststore">
+                <provider name="file" enabled="true">
+                    <properties>
+                        <property name="file" value="${jboss.home.dir}/standalone/configuration/keycloak.jks"/>
+                        <property name="password" value="TPF-KCVM-KCKEYSTOREPASS"/>
+                        <property name="hostname-verification-policy" value="WILDCARD"/>
+                        <property name="disabled" value="false"/>
+                    </properties>
+                </provider>
+            </spi>
             ```
 
   * Add firewall rules for Keycloak HTTPS interface (8443 & HTTPS/443)
