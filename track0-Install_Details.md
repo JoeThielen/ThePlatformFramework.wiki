@@ -550,6 +550,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
       * *Screenshot 09*
       * Click the *Save* button.
   * The network interface should now show as *ON* and *Connected*, using the details we just set up.
+    * ⚠ **Note:** If it does not show as *ON* nor *Connected*, then click the *OFF* to turn it *ON*.
     * *Screenshot 10*
   * Click the *Done* button in the upper-left hand corner of the screen.
 * Configure Date/Time
