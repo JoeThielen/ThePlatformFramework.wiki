@@ -682,29 +682,62 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
 Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
 
-Unfortunately, for several reasons, we need to create separate systemd service files for startup and shutdown in order to ensure reliable operation.
+Unfortunately, for several reasons related to how services/sessions in Qubes work, we need to create separate systemd service files for startup and shutdown in order to ensure reliable operation.  In particular we need to create a systemd timer to ensure the HVM does not start until the GUI is fully up and running.
 
 * In a terminal in *dom0*:
   * Create a file named `/usr/lib/systemd/system/tpf-keycloak-hvm-startup.service` with the following contents:
 
       ```
       [Unit]
-      # This needs to be started after user login so it starts in a GUI.
-      Description=Start the tpf-keycloak HVM, restart on crash/shutdown.
-      After=user-1000.slice
-      Requires=user-1000.slice
-
+      Description=Start the tpf-keycloak HVM, restart on HVM crash/shutdown.
+      # We require (and start after) user-1000.slice because that's the user
+      # (tpfadmin) that is set for autologin. We also want to make sure the
+      # lightdm.service is running.
+      After=user-1000.slice lightdm.service
+      Requires=user-1000.slice lightdm.service
+      
       [Service]
-      Type=simple
+      # This is a forking type process, NOT oneshot NOR simple.
+      Type=forking
       # We need to set a DISPLAY or the HVM won't show up on the GUI.
       Environment=DISPLAY=:0
       ExecStart=/bin/qvm-start tpf-keycloak
+      # We need to specify a dummy handler for ExecStop, as we handle HVM shutdown in 
+      # a systemd user service, so we do not want this service to potentially mess 
+      # with that.
       ExecStop=/bin/true
+      # We want this service to monitor the HVM and restart it if it crashes or shuts 
+      # down.
       Restart=always
-      RestartSec=45
-      # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
+      # We need a high value here to ensure the HVM doesn't attempt to restart during 
+      # system shutdown.
+      RestartSec=120
+      # We are monitoring the PID of the following process/file, NOT the status of
+      # the qvm-start process itself.
       PIDFile=/var/run/qubes/qubesdb.tpf-keycloak.pid
+      
+      [Install]
+      WantedBy=graphical.target
+      ```
 
+  * Create a file named `/usr/lib/systemd/system/tpf-keycloak-hvm-startup.timer` with the following contents:
+
+      ```
+      [Unit]
+      Description=Start the tpf-keycloak HVM with a timer, ensuring it starts when the GUI has been fully loaded.
+      # We require (and start after) user-1000.slice because that's the user
+      # (tpfadmin) that is set for autologin.  We also want to make sure the
+      # lightdm.service is running.
+      After=user-1000.slice lightdm.service
+      Requires=user-1000.slice lightdm.service
+      
+      [Timer]
+      # Let's give the GUI 20 seconds to start and settle before we attempt to start
+      # our HVM.
+      OnActiveSec=20
+      # This is the HVM systemd service we want to start.
+      Unit=tpf-keycloak-hvm-startup.service
+      
       [Install]
       WantedBy=graphical.target
       ```
@@ -976,29 +1009,62 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
 Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
 
-Unfortunately, for several reasons, we need to create separate systemd service files for startup and shutdown in order to ensure reliable operation.
+Unfortunately, for several reasons related to how services/sessions in Qubes work, we need to create separate systemd service files for startup and shutdown in order to ensure reliable operation.  In particular we need to create a systemd timer to ensure the HVM does not start until the GUI is fully up and running.
 
 * In a terminal in *dom0*:
   * Create a file named `/usr/lib/systemd/system/tpf-test-hvm-startup.service` with the following contents:
 
       ```
       [Unit]
-      # This needs to be started after user login so it starts in a GUI.
-      Description=Start the tpf-test HVM, restart on crash/shutdown.
-      After=user-1000.slice
-      Requires=user-1000.slice
-
+      Description=Start the tpf-test HVM, restart on HVM crash/shutdown.
+      # We require (and start after) user-1000.slice because that's the user
+      # (tpfadmin) that is set for autologin. We also want to make sure the
+      # lightdm.service is running.
+      After=user-1000.slice lightdm.service
+      Requires=user-1000.slice lightdm.service
+      
       [Service]
-      Type=simple
+      # This is a forking type process, NOT oneshot NOR simple.
+      Type=forking
       # We need to set a DISPLAY or the HVM won't show up on the GUI.
       Environment=DISPLAY=:0
       ExecStart=/bin/qvm-start tpf-test
+      # We need to specify a dummy handler for ExecStop, as we handle HVM shutdown in 
+      # a systemd user service, so we do not want this service to potentially mess 
+      # with that.
       ExecStop=/bin/true
+      # We want this service to monitor the HVM and restart it if it crashes or shuts 
+      # down.
       Restart=always
-      RestartSec=45
-      # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
+      # We need a high value here to ensure the HVM doesn't attempt to restart during 
+      # system shutdown.
+      RestartSec=120
+      # We are monitoring the PID of the following process/file, NOT the status of
+      # the qvm-start process itself.
       PIDFile=/var/run/qubes/qubesdb.tpf-test.pid
+      
+      [Install]
+      WantedBy=graphical.target
+      ```
 
+  * Create a file named `/usr/lib/systemd/system/tpf-test-hvm-startup.timer` with the following contents:
+
+      ```
+      [Unit]
+      Description=Start the tpf-test HVM with a timer, ensuring it starts when the GUI has been fully loaded.
+      # We require (and start after) user-1000.slice because that's the user
+      # (tpfadmin) that is set for autologin.  We also want to make sure the
+      # lightdm.service is running.
+      After=user-1000.slice lightdm.service
+      Requires=user-1000.slice lightdm.service
+      
+      [Timer]
+      # Let's give the GUI 20 seconds to start and settle before we attempt to start
+      # our HVM.
+      OnActiveSec=20
+      # This is the HVM systemd service we want to start.
+      Unit=tpf-test-hvm-startup.service
+      
       [Install]
       WantedBy=graphical.target
       ```
