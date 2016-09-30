@@ -439,15 +439,23 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 
       ```
       [Unit]
-      # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
-      Description=Stop the tpf-work VM on user logout/system shutdown.
-      Before=exit.target shutdown.target reboot.target halt.target
+      # This script ensures that the HVM will be stopped at user logout/shutdown, 
+      # otherwise the system will hang on shutdown/reboot.
+      Description=Stop the tpf-keycloak VM on user logout/system shutdown.
+      Before=systemd-exit.service
 
       [Service]
-      Type=simple
+      # This is a oneshot type of service, as we need it to pay attention to our
+      # "Before" requirement in the above "Unit" section.  A simple type of service
+      # will not do so.
+      Type=oneshot
+      # We need a dummy program to run at startup, as we're only actually focused on 
+      # shutdown.
       ExecStart=/bin/true
+      # In order for the service to "stay running" we need to set "RemainAfterExit".
       RemainAfterExit=yes
-      ExecStop=/bin/qvm-shutdown tpf-work --force --wait
+      # This is what actually shuts down the HVM.
+      ExecStop=/bin/sudo /bin/qvm-shutdown tpf-keycloak --force --wait
 
       [Install]
       WantedBy=default.target
