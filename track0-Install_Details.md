@@ -1089,22 +1089,33 @@ Unfortunately, for several reasons, we need to create separate systemd service f
 
       ```
       [Unit]
-      # This needs to be started after user login so it starts in a GUI.
-      Description=Start the tpf-proxy HVM, restart on crash/shutdown.
-      After=user-1000.slice
-      Requires=user-1000.slice
-
+      Description=Start the tpf-proxy HVM, restart on HVM crash/shutdown.
+      # We require (and start after) user-1000.slice because that's the user
+      # (tpfadmin) that is set for autologin. We also want to make sure the
+      # lightdm.service is running.
+      After=user-1000.slice lightdm.service
+      Requires=user-1000.slice lightdm.service
+      
       [Service]
-      Type=simple
+      # This is a forking type process, NOT oneshot NOR simple.
+      Type=forking
       # We need to set a DISPLAY or the HVM won't show up on the GUI.
       Environment=DISPLAY=:0
       ExecStart=/bin/qvm-start tpf-proxy
+      # We need to specify a dummy handler for ExecStop, as we handle HVM shutdown in 
+      # a systemd user service, so we do not want this service to potentially mess 
+      # with that.
       ExecStop=/bin/true
+      # We want this service to monitor the HVM and restart it if it crashes or shuts 
+      # down.
       Restart=always
-      RestartSec=45
-      # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
+      # We need a high value here to ensure the HVM doesn't attempt to restart during 
+      # system shutdown.
+      RestartSec=120
+      # We are monitoring the PID of the following process/file, NOT the status of
+      # the qvm-start process itself.
       PIDFile=/var/run/qubes/qubesdb.tpf-proxy.pid
-
+      
       [Install]
       WantedBy=graphical.target
       ```
@@ -1345,22 +1356,33 @@ Unfortunately, for several reasons, we need to create separate systemd service f
 
       ```
       [Unit]
-      # This needs to be started after user login so it starts in a GUI.
-      Description=Start the tpf-ipa HVM, restart on crash/shutdown.
-      After=user-1000.slice
-      Requires=user-1000.slice
-
+      Description=Start the tpf-ipa HVM, restart on HVM crash/shutdown.
+      # We require (and start after) user-1000.slice because that's the user
+      # (tpfadmin) that is set for autologin. We also want to make sure the
+      # lightdm.service is running.
+      After=user-1000.slice lightdm.service
+      Requires=user-1000.slice lightdm.service
+      
       [Service]
-      Type=simple
+      # This is a forking type process, NOT oneshot NOR simple.
+      Type=forking
       # We need to set a DISPLAY or the HVM won't show up on the GUI.
       Environment=DISPLAY=:0
       ExecStart=/bin/qvm-start tpf-ipa
+      # We need to specify a dummy handler for ExecStop, as we handle HVM shutdown in 
+      # a systemd user service, so we do not want this service to potentially mess 
+      # with that.
       ExecStop=/bin/true
+      # We want this service to monitor the HVM and restart it if it crashes or shuts 
+      # down.
       Restart=always
-      RestartSec=45
-      # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
+      # We need a high value here to ensure the HVM doesn't attempt to restart during 
+      # system shutdown.
+      RestartSec=120
+      # We are monitoring the PID of the following process/file, NOT the status of
+      # the qvm-start process itself.
       PIDFile=/var/run/qubes/qubesdb.tpf-ipa.pid
-
+      
       [Install]
       WantedBy=graphical.target
       ```
@@ -1568,23 +1590,35 @@ Unfortunately, for several reasons, we need to create separate systemd service f
   * Create a file named `/usr/lib/systemd/system/tpf-test-hvm-startup.service` with the following contents:
 
       ```
-      [Unit]
-      # This needs to be started after user login so it starts in a GUI.
-      Description=Start the tpf-test HVM, restart on crash/shutdown.
-      After=user-1000.slice
-      Requires=user-1000.slice
 
+      [Unit]
+      Description=Start the tpf-test HVM, restart on HVM crash/shutdown.
+      # We require (and start after) user-1000.slice because that's the user
+      # (tpfadmin) that is set for autologin. We also want to make sure the
+      # lightdm.service is running.
+      After=user-1000.slice lightdm.service
+      Requires=user-1000.slice lightdm.service
+      
       [Service]
-      Type=simple
+      # This is a forking type process, NOT oneshot NOR simple.
+      Type=forking
       # We need to set a DISPLAY or the HVM won't show up on the GUI.
       Environment=DISPLAY=:0
       ExecStart=/bin/qvm-start tpf-test
+      # We need to specify a dummy handler for ExecStop, as we handle HVM shutdown in 
+      # a systemd user service, so we do not want this service to potentially mess 
+      # with that.
       ExecStop=/bin/true
+      # We want this service to monitor the HVM and restart it if it crashes or shuts 
+      # down.
       Restart=always
-      RestartSec=45
-      # We are monitoring the PID of the following process/file, NOT the status of the qvm-start process itself.
+      # We need a high value here to ensure the HVM doesn't attempt to restart during 
+      # system shutdown.
+      RestartSec=120
+      # We are monitoring the PID of the following process/file, NOT the status of
+      # the qvm-start process itself.
       PIDFile=/var/run/qubes/qubesdb.tpf-test.pid
-
+      
       [Install]
       WantedBy=graphical.target
       ```
