@@ -746,14 +746,23 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
       ```
       [Unit]
-      # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
-      Description=Stop the tpf-keycloak HVM on user logout/system shutdown.
+      # This script ensures that the HVM will be stopped at user logout/shutdown, 
+      # otherwise the system will hang on shutdown/reboot.
+      Description=Stop the tpf-keycloak VM on user logout/system shutdown.
+      Before=systemd-exit.service
 
       [Service]
-      Type=simple
+      # This is a oneshot type of service, as we need it to pay attention to our
+      # "Before" requirement in the above "Unit" section.  A simple type of service
+      # will not do so.
+      Type=oneshot
+      # We need a dummy program to run at startup, as we're only actually focused on 
+      # shutdown.
       ExecStart=/bin/true
+      # In order for the service to "stay running" we need to set "RemainAfterExit".
       RemainAfterExit=yes
-      ExecStop=/bin/qvm-shutdown tpf-keycloak --force --wait
+      # This is what actually shuts down the HVM.
+      ExecStop=/bin/sudo /bin/qvm-shutdown tpf-keycloak --force --wait
 
       [Install]
       WantedBy=default.target
@@ -763,7 +772,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     * ⛔⚠ **_IMPORTANT NOTE!_**  These commands should be executed in the *dom0* terminal when **NOT** in **sudo** nor **su** mode (*i.e., not as root or a user with elevated privileges*)!  This is because the second command needs to run as the *tpfadmin* user itself.
 
       ```sh
-      systemctl enable tpf-keycloak-hvm-startup
+      systemctl enable tpf-keycloak-hvm-startup.timer
       systemctl --user enable tpf-keycloak-hvm-shutdown
       systemctl --user start tpf-keycloak-hvm-shutdown
       ```
@@ -1073,14 +1082,23 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
       ```
       [Unit]
-      # # This script ensures that the HVM will be stopped at user logout/shutdown, otherwise the system will hang on shutdown/reboot.
-      Description=Stop the tpf-proxy HVM on user logout/system shutdown.
+      # This script ensures that the HVM will be stopped at user logout/shutdown, 
+      # otherwise the system will hang on shutdown/reboot.
+      Description=Stop the tpf-test VM on user logout/system shutdown.
+      Before=systemd-exit.service
 
       [Service]
-      Type=simple
+      # This is a oneshot type of service, as we need it to pay attention to our
+      # "Before" requirement in the above "Unit" section.  A simple type of service
+      # will not do so.
+      Type=oneshot
+      # We need a dummy program to run at startup, as we're only actually focused on 
+      # shutdown.
       ExecStart=/bin/true
+      # In order for the service to "stay running" we need to set "RemainAfterExit".
       RemainAfterExit=yes
-      ExecStop=/bin/qvm-shutdown tpf-proxy --force --wait
+      # This is what actually shuts down the HVM.
+      ExecStop=/bin/sudo /bin/qvm-shutdown tpf-test --force --wait
 
       [Install]
       WantedBy=default.target
@@ -1090,7 +1108,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     * ⛔⚠ **_IMPORTANT NOTE!_**  These commands should be executed in the *dom0* terminal when **NOT** in **sudo** nor **su** mode (*i.e., not as root or a user with elevated privileges*)!  This is because the second command needs to run as the *tpfadmin* user itself.
 
       ```sh
-      systemctl enable tpf-test-hvm-startup
+      systemctl enable tpf-test-hvm-startup.timer
       systemctl --user enable tpf-test-hvm-shutdown
       systemctl --user start tpf-test-hvm-shutdown
       ```
