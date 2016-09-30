@@ -1120,6 +1120,28 @@ Unfortunately, for several reasons, we need to create separate systemd service f
       WantedBy=graphical.target
       ```
 
+  * Create a file named `/usr/lib/systemd/system/tpf-proxy-hvm-startup.timer` with the following contents:
+
+      ```
+      [Unit]
+      Description=Start the tpf-proxy HVM with a timer, ensuring it starts when the GUI has been fully loaded.
+      # We require (and start after) user-1000.slice because that's the user
+      # (tpfadmin) that is set for autologin.  We also want to make sure the
+      # lightdm.service is running.
+      After=user-1000.slice lightdm.service
+      Requires=user-1000.slice lightdm.service
+      
+      [Timer]
+      # Let's give the GUI 20 seconds to start and settle before we attempt to start
+      # our HVM.
+      OnActiveSec=20
+      # This is the HVM systemd service we want to start.
+      Unit=tpf-proxy-hvm-startup.service
+      
+      [Install]
+      WantedBy=graphical.target
+      ```
+
   * Create a file named `/usr/lib/systemd/user/tpf-proxy-hvm-shutdown.service` with the following contents:
 
       ```
