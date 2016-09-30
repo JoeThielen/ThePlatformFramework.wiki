@@ -1082,7 +1082,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
 Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
 
-Unfortunately, for several reasons, we need to create separate systemd service files for startup and shutdown in order to ensure reliable operation.
+Unfortunately, for several reasons related to how services/sessions in Qubes work, we need to create separate systemd service files for startup and shutdown in order to ensure reliable operation.  In particular we need to create a systemd timer to ensure the HVM does not start until the GUI is fully up and running.
 
 * In a terminal in *dom0*:
   * Create a file named `/usr/lib/systemd/system/tpf-proxy-hvm-startup.service` with the following contents:
@@ -1371,7 +1371,7 @@ Unfortunately, for several reasons, we need to create separate systemd service f
 
 Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
 
-Unfortunately, for several reasons, we need to create separate systemd service files for startup and shutdown in order to ensure reliable operation.
+Unfortunately, for several reasons related to how services/sessions in Qubes work, we need to create separate systemd service files for startup and shutdown in order to ensure reliable operation.  In particular we need to create a systemd timer to ensure the HVM does not start until the GUI is fully up and running.
 
 * In a terminal in *dom0*:
   * Create a file named `/usr/lib/systemd/system/tpf-ipa-hvm-startup.service` with the following contents:
@@ -1628,7 +1628,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
 Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
 
-Unfortunately, for several reasons, we need to create separate systemd service files for startup and shutdown in order to ensure reliable operation.
+Unfortunately, for several reasons related to how services/sessions in Qubes work, we need to create separate systemd service files for startup and shutdown in order to ensure reliable operation.  In particular we need to create a systemd timer to ensure the HVM does not start until the GUI is fully up and running.
 
 * In a terminal in *dom0*:
   * Create a file named `/usr/lib/systemd/system/tpf-test-hvm-startup.service` with the following contents:
