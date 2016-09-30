@@ -1409,6 +1409,28 @@ Unfortunately, for several reasons, we need to create separate systemd service f
       WantedBy=graphical.target
       ```
 
+* Create a file named `/usr/lib/systemd/system/tpf-ipa-hvm-startup.timer` with the following contents:
+
+      ```
+      [Unit]
+      Description=Start the tpf-ipa HVM with a timer, ensuring it starts when the GUI has been fully loaded.
+      # We require (and start after) user-1000.slice because that's the user
+      # (tpfadmin) that is set for autologin.  We also want to make sure the
+      # lightdm.service is running.
+      After=user-1000.slice lightdm.service
+      Requires=user-1000.slice lightdm.service
+      
+      [Timer]
+      # Let's give the GUI 20 seconds to start and settle before we attempt to start
+      # our HVM.
+      OnActiveSec=20
+      # This is the HVM systemd service we want to start.
+      Unit=tpf-ipa-hvm-startup.service
+      
+      [Install]
+      WantedBy=graphical.target
+      ```
+
   * Create a file named `/usr/lib/systemd/user/tpf-ipa-hvm-shutdown.service` with the following contents:
 
       ```
@@ -1640,6 +1662,28 @@ Unfortunately, for several reasons, we need to create separate systemd service f
       # We are monitoring the PID of the following process/file, NOT the status of
       # the qvm-start process itself.
       PIDFile=/var/run/qubes/qubesdb.tpf-test.pid
+      
+      [Install]
+      WantedBy=graphical.target
+      ```
+
+* Create a file named `/usr/lib/systemd/system/tpf-test-hvm-startup.timer` with the following contents:
+
+      ```
+      [Unit]
+      Description=Start the tpf-test HVM with a timer, ensuring it starts when the GUI has been fully loaded.
+      # We require (and start after) user-1000.slice because that's the user
+      # (tpfadmin) that is set for autologin.  We also want to make sure the
+      # lightdm.service is running.
+      After=user-1000.slice lightdm.service
+      Requires=user-1000.slice lightdm.service
+      
+      [Timer]
+      # Let's give the GUI 20 seconds to start and settle before we attempt to start
+      # our HVM.
+      OnActiveSec=20
+      # This is the HVM systemd service we want to start.
+      Unit=tpf-test-hvm-startup.service
       
       [Install]
       WantedBy=graphical.target
