@@ -1172,7 +1172,7 @@ Unfortunately, for several reasons, we need to create separate systemd service f
     * ⛔⚠ **_IMPORTANT NOTE!_**  These commands should be executed in the *dom0* terminal when **NOT** in **sudo** nor **su** mode (*i.e., not as root or a user with elevated privileges*)!  This is because the second command needs to run as the *tpfadmin* user itself.
 
       ```sh
-      systemctl enable tpf-proxy-hvm-startup
+      systemctl enable tpf-proxy-hvm-startup.timer
       systemctl --user enable tpf-proxy-hvm-shutdown
       systemctl --user start tpf-proxy-hvm-shutdown
       ```
@@ -1439,7 +1439,7 @@ Unfortunately, for several reasons, we need to create separate systemd service f
     * ⛔⚠ **_IMPORTANT NOTE!_**  These commands should be executed in the *dom0* terminal when **NOT** in **sudo** nor **su** mode (*i.e., not as root or a user with elevated privileges*)!  This is because the second command needs to run as the *tpfadmin* user itself.
 
       ```sh
-      systemctl enable tpf-ipa-hvm-startup
+      systemctl enable tpf-ipa-hvm-startup.timer
       systemctl --user enable tpf-ipa-hvm-shutdown
       systemctl --user start tpf-ipa-hvm-shutdown
       ```
@@ -1675,7 +1675,7 @@ Unfortunately, for several reasons, we need to create separate systemd service f
     * ⛔⚠ **_IMPORTANT NOTE!_**  These commands should be executed in the *dom0* terminal when **NOT** in **sudo** nor **su** mode (*i.e., not as root or a user with elevated privileges*)!  This is because the second command needs to run as the *tpfadmin* user itself.
 
       ```sh
-      systemctl enable tpf-test-hvm-startup
+      systemctl enable tpf-test-hvm-startup.timer
       systemctl --user enable tpf-test-hvm-shutdown
       systemctl --user start tpf-test-hvm-shutdown
       ```
