@@ -10,7 +10,7 @@ These are the detailed steps required to set up a track1 install.
 ***
 
 
-<a name="toc"/>
+<a name="toc"/></a>
 ## Table of Contents (TOC)
 * [Before starting...](#beforestarting)
 * [Server hardware selection](#hardware)
@@ -39,7 +39,7 @@ These are the detailed steps required to set up a track1 install.
 * [Other / Optional VMs](#othervms)
 
 
-<a name="beforestarting"/>
+<a name="beforestarting"/></a>
 ## Before starting...
 Installing *TPF* is not a simple process.  There are many, many steps.  And they must be done mostly in order.  Therefore it may be advisable to print out the following two documents:
 * [Track1-Install Overview](track1-Install_Overview) - This can be used to *check off* items as you accomplish them.  Also for taking notes.
@@ -50,7 +50,7 @@ Installing *TPF* is not a simple process.  There are many, many steps.  And they
 
 [Return to TOC](#toc)
 
-<a name="beforestarting_tz"/>
+<a name="beforestarting_tz"/></a>
 ### Timezone considerations
 Before starting this project you should think about what timezone you wish to use.  It's recommended for uniformity that you use [https://en.wikipedia.org/wiki/Coordinated_Universal_Time](*UTC (Universal Coordinated Time)*), especially if your project is going to be used by people from outside of your local area.  In the USA, too often, we tend to think very locally within our own timezone and not realize others live in different timezones, as well the fact that when dealing with computers and data it's good to have and use a standard.  So, if you're project is only ever going to be used by one organization / business and all it's employees are local, it may be fine to choose your local timezone.  However, it's recommended, especially for a new project starting from scratch, to use *UTC* for all internal functions, then when displaying or reporting a date to transform that into whatever the current users local/preferred timezone is.
 
@@ -60,14 +60,14 @@ Before starting this project you should think about what timezone you wish to us
   * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write these down for the **_TPF-TZ_** and **_TPF-TZ-OFFSET_** setting values.
 
 
-<a name="hardware"/>
+<a name="hardware"/></a>
 ## Server hardware selection
 
 ** Please refer to this same section in the [track0 - Install Details](track0-Install_Details#hardware) document.**
 
 [Return to TOC](#toc)
 
-<a name="qubesinstall"/>
+<a name="qubesinstall"/></a>
 ## Install QubesOS
 
 ** Please refer to this same section in the [track0 - Install Details](track0-Install_Details#qubesinstall) document.**
@@ -75,7 +75,7 @@ Before starting this project you should think about what timezone you wish to us
 [Return to TOC](#toc)
 
 
-<a name="tpffirewall"/>
+<a name="tpffirewall"/></a>
 ## Create TPF Firewall VM
 
 ** Please refer to this same section in the [track0 - Install Details](track0-Install_Details#tpffirewall) document.**
@@ -83,7 +83,7 @@ Before starting this project you should think about what timezone you wish to us
 [Return to TOC](#toc)
 
 
-<a name="tpfwork"/>
+<a name="tpfwork"/></a>
 ## Create TPF Work VM
 
 ** Please refer to this same section in the [track0 - Install Details](track0-Install_Details#tpfwork) document.**
@@ -91,7 +91,7 @@ Before starting this project you should think about what timezone you wish to us
 [Return to TOC](#toc)
 
 
-<a name="stockcentos"/>
+<a name="stockcentos"/></a>
 ## Create stock CentOS HVM
 
 ** Please refer to this same section in the [track0 - Install Details](track0-Install_Details#stockcentos) document.**
@@ -99,7 +99,7 @@ Before starting this project you should think about what timezone you wish to us
 [Return to TOC](#toc)
 
 
-<a name="tpfproxy"/>
+<a name="tpfproxy"/></a>
 ## Create TPF Proxy VM
 
 ** Please refer to this same section in the [track0 - Install Details](track0-Install_Details#tpfproxy) document.**
@@ -107,7 +107,7 @@ Before starting this project you should think about what timezone you wish to us
 [Return to TOC](#toc)
 
 
-<a name="tpfkc"/>
+<a name="tpfkc"/></a>
 ## Create TPF Keycloak VM
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section (for _TPF Keycloak VM_), have not yet been fully verified with Qubes**
@@ -115,7 +115,7 @@ Before starting this project you should think about what timezone you wish to us
 [Return to TOC](#toc)
 
 
-<a name="tpfkc_clone"/>
+<a name="tpfkc_clone"/></a>
 ### Clone stock CentOS HVM to new TPF Keycloak VM
 
 * From a terminal in *Dom0*:
@@ -150,7 +150,7 @@ Before starting this project you should think about what timezone you wish to us
 [Return to TOC](#toc)
 
 
-<a name="tpfkc_net"/>
+<a name="tpfkc_net"/></a>
 ### Configure networking / hostname / hosts
 
 * From within the HVM, log in as the *root* user and perform the following operations.
@@ -190,7 +190,7 @@ Before starting this project you should think about what timezone you wish to us
 [Return to TOC](#toc)
 
 
-<a name="tpfkc_worknet"/>
+<a name="tpfkc_worknet"/></a>
 ### Enable networking between *tpf-keycloak* and *tpf-work* and *tpf-proxy*.
 
 Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf-work* and *tpf-proxy* to talk to *tpf-keycloak*.
@@ -240,7 +240,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 [Return to TOC](#toc)
 
 
-<a name="tpfkc_kc"/>
+<a name="tpfkc_kc"/></a>
 ### Set up Keycloak
 
 * From within the HVM, log in as the *root* user and perform the following operations.
@@ -677,7 +677,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 [Return to TOC](#toc)
 
 
-<a name="tpfkc_autostart"/>
+<a name="tpfkc_autostart"/></a>
 ### Enable VM autostart on boot and crash
 
 Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
@@ -781,7 +781,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpfkc_proxy"/>
+<a name="tpfkc_proxy"/></a>
 ### Set up proxy VM for access to Keycloak
 
 * Log into the *tpf-proxy* VM and su to the root user.
@@ -860,7 +860,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
  
 [Return to TOC](#toc)
 
-<a name="tpftest"/>
+<a name="tpftest"/></a>
 ## Create TPF TestProject VM
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF TestProject VM_), are not yet complete!**
@@ -868,7 +868,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpftest_clone"/>
+<a name="tpftest_clone"/></a>
 ### Clone stock CentOS HVM to new TPF TestProject VM
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF TestProject VM_), are not yet complete!**
@@ -904,7 +904,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpftest_net"/>
+<a name="tpftest_net"/></a>
 ### Configure networking / hostname / hosts
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF TestProject VM_), are not yet complete!**
@@ -950,7 +950,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpftest_worknet"/>
+<a name="tpftest_worknet"/></a>
 ### Enable networking between *tpf-test*, *tpf-work*, *tpf-proxy* and *tpf-keycloak*.
 
 Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf-work*, *tpf-proxy*, and *tpf-keycloak* to talk to *tpf-test*.
@@ -1013,7 +1013,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 [Return to TOC](#toc)
 
 
-<a name="tpftest_autostart"/>
+<a name="tpftest_autostart"/></a>
 ### Enable VM autostart on boot and crash
 
 Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
@@ -1116,7 +1116,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpftestapp"/>
+<a name="tpftestapp"/></a>
 ## Create test web app
 
 Now, finally, we're might get to do something fun.  We're going to tie everything together and create a sample app which ties into Keycloak and can be accessed via the proxy.  
@@ -1124,7 +1124,7 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
 [Return to TOC](#toc)
 
 
-<a name="tpftestapp_rpms"/>
+<a name="tpftestapp_rpms"/></a>
 ### Install Apache & PHP
 
   * Open a terminal in the *tpf-test* VM.
@@ -1161,7 +1161,7 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
 [Return to TOC](#toc)
 
 
-<a name="tpftestapp_proxy"/>
+<a name="tpftestapp_proxy"/></a>
 ### Configure proxy to access test web app
 
 * Let's create a simple *Hello World* PHP app on *tpf-test*.
@@ -1230,7 +1230,7 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
 [Return to TOC](#toc)
 
 
-<a name="tpftestapp_kcclient"/>
+<a name="tpftestapp_kcclient"/></a>
 ### Create a new client in Keycloak for our test web app
 
 * Now open a web browser in the *tpf-work* VM.
@@ -1266,7 +1266,7 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
 [Return to TOC](#toc)
 
 
-<a name="tpfworldnet"/>
+<a name="tpfworldnet"/></a>
 ## Configure networking / port forwarding from outside world
 
 The whole point of all this is to be able to access our app from the outside world.  In order to do that we need to do two things:
@@ -1346,7 +1346,7 @@ Follow this process:
 [Return to TOC](#toc)
 
 
-<a name="othervms"/>
+<a name="othervms"/></a>
 ## Other / Optional VMs
 
 * [LDAP/Red Hat 389 Directory Server](Installing-Red-Hat-389-Directory-Server-(DS389)-on-CentOS-7-(1511)-Minimal)
