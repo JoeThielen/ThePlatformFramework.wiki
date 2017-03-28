@@ -483,16 +483,16 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
     * Start Menu -> Template: tpf-work -> tpf-work: Terminal
     * Issue these commands:
       * `cd ~/Downloads`
-      * `wget http://mirrors.kernel.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1511.iso`
+      * `wget http://mirrors.kernel.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1611.iso`
     * Verify the SHA256 checksum/hash (from the [CentOS 7 ISOs checksum page](http://buildlogs.centos.org/rolling/7/isos/x86_64/sha256sum.txt.asc):
       * `wget http://buildlogs.centos.org/rolling/7/isos/x86_64/sha256sum.txt.asc`
-      * `sha256sum -c sha256sum.txt.asc 2>/dev/null | grep CentOS-7-x86_64-Minimal-1511.iso`
+      * `sha256sum -c sha256sum.txt.asc 2>/dev/null | grep CentOS-7-x86_64-Minimal-1611.iso`
         * This should return:
-          * `CentOS-7-x86_64-Minimal-1511.iso: OK`
+          * `CentOS-7-x86_64-Minimal-1611.iso: OK`
 * Manual method
   * Start Firefox from the *tpf-work* VM
     * Start Menu -> Template: tpf-work -> tpf-work: Firefox
-  * [List of mirrors for CentOS 7 (1511) Minimal](http://isoredirect.centos.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1511.iso)
+  * [List of mirrors for CentOS 7 (1611) Minimal](http://isoredirect.centos.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1611.iso)
     * Choose a mirror and download to */home/user/Downloads* (*~/Downloads*)
   * Alternatively: [CentOS download page](https://www.centos.org/download/)
 
@@ -523,7 +523,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 <a name="stockcentos_installonhvm"/></a>
 ### Install CentOS 7 Minimal on blank HVM
 * Start the HVM using the CentOS 7 ISO as a virtual CDROM drive (from *dom0* terminal):
-  * `qvm-start tpf-stock_centos_7 --cdrom=tpf-work:/home/user/Downloads/CentOS-7-x86_64-Minimal-1511.iso`
+  * `qvm-start tpf-stock_centos_7 --cdrom=tpf-work:/home/user/Downloads/CentOS-7-x86_64-Minimal-1611.iso`
 * By default, the first screen for CentOS 7 asks you if you wish to test the media.  Since we already did a sha256 checksum/hash it's not likely there is an issue.  Of course, you can choose to do this if you wish.  
   * Choose *Install CentOS 7*
   * *Screenshot 01*
@@ -1777,6 +1777,6 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
 <a name="othervms"/></a>
 ## Other / Optional VMs
 
-* [LDAP/Red Hat 389 Directory Server](Installing-Red-Hat-389-Directory-Server-(DS389)-on-CentOS-7-(1511)-Minimal)
+* [LDAP/Red Hat 389 Directory Server](Installing-Red-Hat-389-Directory-Server-(DS389)-on-CentOS-7-(1611)-Minimal)
 
 [Return to TOC](#toc)
