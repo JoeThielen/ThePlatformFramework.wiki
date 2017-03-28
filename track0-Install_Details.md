@@ -642,6 +642,18 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
       * Open the *Qubes VM Manager*
       * Right-click on the entry for *tpf-stock_centos_7* 
       * Click *Start/Resume VM*
+* ⛔⚠ **_IMPORTANT NOTE!_** - If CentOS does not start after 2 minutes, try this:
+  * Kill the VM (in the *Qubes VM Manager* right-click on it and choose *Kill VM*).
+  * Start it again.
+  * Immediately when the GRUB boot screen comes up hit *e*.  This will allow you to edit the boot entry.
+  * Find the line with *rhgb* in it (you may have to scroll down by hitting the down arrow on your keyboard).
+    * Remove this text from that line:
+      * `rhgb`
+    * Add this text to that line:
+      * `modprobe.blacklist=bochs_drm consoleblank=0 acpi=off apm=off`
+  * Then hit *CTRL-X* and it will attempt to boot again.
+    * If this workaround works, then *be sure* to follow the instructions in the *Fix an issue with framebuffer driver causing VM delay during boot...* section of [Further setup](#stockcentos_furthersetup) below!!!
+  
 * Log in as the *root* user using the password you set up during the stock CentOS 7 install.
   * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this would be the **_TPF-STOCKVM-ROOTPASS_** setting value.
 * Verify networking works
