@@ -5,7 +5,7 @@ These are the detailed steps required to set up a track0 install.
 ⚠ **_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.  _Track0 will never be meant for production use!_**
 ***
 
-<a name="toc"/>
+<a name="toc"/></a>
 ## Table of Contents (TOC)
 * [Before starting...](#beforestarting)
   * [Timezone considerations](#beforestarting_tz)
@@ -52,7 +52,7 @@ These are the detailed steps required to set up a track0 install.
 * [Other / Optional VMs](#othervms)
 
 
-<a name="beforestarting"/>
+<a name="beforestarting"/></a>
 ## Before starting...
 Installing *TPF* is not a simple process.  There are many, many steps.  And they must be done mostly in order.  Therefore it may be advisable to print out the following two documents:
 * [Track0-Install Overview](track0-Install_Overview) - This can be used to *check off* items as you accomplish them.  Also for taking notes.
@@ -63,7 +63,7 @@ Installing *TPF* is not a simple process.  There are many, many steps.  And they
 
 [Return to TOC](#toc)
 
-<a name="beforestarting_tz"/>
+<a name="beforestarting_tz"/></a>
 ### Timezone considerations
 Before starting this project you should think about what timezone you wish to use.  It's recommended for uniformity that you use [https://en.wikipedia.org/wiki/Coordinated_Universal_Time](*UTC (Universal Coordinated Time)*), especially if your project is going to be used by people from outside of your local area.  In the USA, too often, we tend to think very locally within our own timezone and not realize others live in different timezones, as well the fact that when dealing with computers and data it's good to have and use a standard.  So, if you're project is only ever going to be used by one organization / business and all it's employees are local, it may be fine to choose your local timezone.  However, it's recommended, especially for a new project starting from scratch, to use *UTC* for all internal functions, then when displaying or reporting a date to transform that into whatever the current users local/preferred timezone is.
 
@@ -73,7 +73,7 @@ Before starting this project you should think about what timezone you wish to us
   * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write these down for the **_TPF-TZ_** and **_TPF-TZ-OFFSET_** setting values.
 
 
-<a name="hardware"/>
+<a name="hardware" /></a>
 ## Server hardware selection
 This install requires a dedicated hardware computer. You can not use a VM, since the primary system OS is a VM hypervisor itself.
 
@@ -103,7 +103,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 
 [Return to TOC](#toc)
 
-<a name="qubesinstall"/>
+<a name="qubesinstall"/></a>
 ## Install QubesOS
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _Install QubesOS_), are not yet complete!**
@@ -158,7 +158,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 [Return to TOC](#toc)
 
 
-<a name="qubesinstall_31"/>
+<a name="qubesinstall_31"/></a>
 ### Qubes 3.1 Initial Setup
 
 ⚠ **This is Qubes 3.1 Specific!**
@@ -182,7 +182,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 
 
 
-<a name="qubesinstall_32"/>
+<a name="qubesinstall_32"/></a>
 ### Qubes 3.2 Initial Setup
 
 ⚠ **This is Qubes 3.2 Specific!**
@@ -199,7 +199,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 [Return to TOC](#toc)
 
 
-<a name="qubesinstall_postinstall"/>
+<a name="qubesinstall_postinstall"/></a>
 ### Post-Qubes Install
 
 * You will now be asked to log in.  The username should already be pre-populated with the *tpfadmin* user.
@@ -279,7 +279,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 [Return to TOC](#toc)
 
 
-<a name="qubesinstall_updating"/>
+<a name="qubesinstall_updating"/></a>
 ### Updating Qubes
 
 * ⛔⚠ **DO NOT SKIP THIS PROCESS!** It is *extremely* important to keep your system up to date!
@@ -312,7 +312,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 [Return to TOC](#toc)
 
 
-<a name="qubesnetworkinfo"/>
+<a name="qubesnetworkinfo"/></a>
 ### Determine Network Info 
 
 Before you get too far along, it will be helpful to know the following network-related info.
@@ -332,7 +332,7 @@ Before you get too far along, it will be helpful to know the following network-r
 
 [Return to TOC](#toc)
 
-<a name="tpffirewall"/>
+<a name="tpffirewall"/></a>
 ## Create TPF Firewall VM
 After installing and updating Qubes, we're going to create a new firewall VM which is specific to *TPF*.
 
@@ -362,7 +362,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 [Return to TOC](#toc)
 
 
-<a name="tpfwork"/>
+<a name="tpfwork"/></a>
 ## Create TPF Work VM
 
 **NOTE**: This step is not strictly necessary.  This step is also not recommended if you are setting up a production environment.  However, especially during *track0* creating a *work* VM for use strictly within the TPF environment can aid you when doing development.  It can provide you with a method to use Firefox and other programs.
@@ -429,7 +429,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 [Return to TOC](#toc)
 
 
-<a name="tpfwork_autoshutdown"/>
+<a name="tpfwork_autoshutdown"/></a>
 ### Enable VM automatic shutdown on system shutdown
 
 Qubes has an issue if certain VMs/HVMs are left running during system shutdown.  Therefore, we need a custom way to have it automatically shutdown properly.  We can achieve this via *systemd*.  
@@ -472,10 +472,10 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 [Return to TOC](#toc)
 
 
-<a name="stockcentos"/>
+<a name="stockcentos"/></a>
 ## Create stock CentOS HVM
 
-<a name="stockcentos_obtain"/>
+<a name="stockcentos_obtain"/></a>
 ### Obtain CentOS 7 Minimal ISO and put on *work VM*.
 
 * Direct method (via wget)
@@ -498,7 +498,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 
 [Return to TOC](#toc)
 
-<a name="stockcentos_createhvm"/>
+<a name="stockcentos_createhvm"/></a>
 ### Create a blank Qubes HVM
 * From a terminal in *Dom0*:
   * Create the new HVM named *tpf-stock_centos_7*
@@ -520,7 +520,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 
 [Return to TOC](#toc)
 
-<a name="stockcentos_installonhvm"/>
+<a name="stockcentos_installonhvm"/></a>
 ### Install CentOS 7 Minimal on blank HVM
 * Start the HVM using the CentOS 7 ISO as a virtual CDROM drive (from *dom0* terminal):
   * `qvm-start tpf-stock_centos_7 --cdrom=tpf-work:/home/user/Downloads/CentOS-7-x86_64-Minimal-1511.iso`
@@ -618,7 +618,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 
 [Return to TOC](#toc)
 
-<a name="stockcentos_fixqubesissue"/>
+<a name="stockcentos_fixqubesissue"/></a>
 ### Fix an issue with Qubes and CentOS HVMs
 * There is an issue with Qubes and CentOS HVMs which may prevent the CentOS HVM from booting every time.
   * [Issue documentation on GitHub](https://github.com/QubesOS/qubes-issues/issues/1943)
@@ -632,7 +632,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 
 [Return to TOC](#toc)
 
-<a name="stockcentos_updates"/>
+<a name="stockcentos_updates"/></a>
 ### Install updates
 * Start the *tpf-stock_centos_7* HVM
   * This can be done either from a terminal in *dom0* **OR**, more easily, from the *Qubes VM Manager* in the Qubes GUI.
@@ -675,7 +675,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 [Return to TOC](#toc)
 
 
-<a name="stockcentos_addlsw"/>
+<a name="stockcentos_addlsw"/></a>
 ### Install additional recommended software by this project
 * Install additional packages which provide additional possibly helpful functionality
   * ⚠ **NOTE:**  It may not be 100% necessary to install all of these packages.  This is just a list of extra packages which the project author has found helpful from time to time.  **_It is assumed in all TPF instructions that these packages will be installed.  If you choose not to install these packages, you may need to do so manually at some point in the future if functionality is missing!_**
@@ -692,7 +692,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 
 [Return to TOC](#toc)
 
-<a name="stockcentos_furthersetup"/>
+<a name="stockcentos_furthersetup"/></a>
 ### Further setup
 * **FIREWALLD** - The minimal version of CentOS does not install firewalld by default!
   * `yum -y install firewalld`
@@ -750,7 +750,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 
 [Return to TOC](#toc)
 
-<a name="stockcentos_wrappingup"/>
+<a name="stockcentos_wrappingup"/></a>
 ### Wrapping up
 * Finally, perform the following actions to ensure we have a good solid stock HVM:
   * Shutdown the HVM
@@ -765,7 +765,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 [Return to TOC](#toc)
 
 
-<a name="stockcentos_worknet"/>
+<a name="stockcentos_worknet"/></a>
 ### Enable networking between *tpf-stock_centos_7* and *tpf-work*.
 
 By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can only speak to their *net VM*.  In our case this is *tpf-firewall*.  So we need to add rules in *tpf-firewall* to allow them to speak to each other.  This is quite helpful, as it enables you to do things like SSH from the *tpf-work* VM to an HVM like *tpf-stock_centos_7*.  It also enables you to run commands on the HVM which may require an X / GUI.  We don't install an X server / GUI in our *TPF* HVMs.
@@ -830,7 +830,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 [Return to TOC](#toc)
 
 
-<a name="tpfproxy"/>
+<a name="tpfproxy"/></a>
 ## Create TPF Proxy VM
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
@@ -838,7 +838,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 [Return to TOC](#toc)
 
 
-<a name="tpfproxy_clone"/>
+<a name="tpfproxy_clone"/></a>
 ### Clone stock CentOS HVM to new TPF Proxy VM
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
@@ -885,7 +885,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 [Return to TOC](#toc)
 
 
-<a name="tpfproxy_net"/>
+<a name="tpfproxy_net"/></a>
 ### Configure networking / hostname / hosts
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
@@ -931,7 +931,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 
 [Return to TOC](#toc)
 
-<a name="tpfproxy_worknet"/>
+<a name="tpfproxy_worknet"/></a>
 ### Enable networking between *tpf-proxy* and *tpf-work*.
 
 Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf-work* to talk to *tpf-proxy*.
@@ -968,7 +968,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 [Return to TOC](#toc)
 
 
-<a name="tpfproxy_modsec"/>
+<a name="tpfproxy_modsec"/></a>
 ### Set up ModSecurity
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
@@ -1037,7 +1037,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 [Return to TOC](#toc)
 
 
-<a name="tpfproxy_modproxy"/>
+<a name="tpfproxy_modproxy"/></a>
 ### Set up mod_proxy
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
@@ -1077,7 +1077,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 [Return to TOC](#toc)
 
 
-<a name="tpfproxy_autostart"/>
+<a name="tpfproxy_autostart"/></a>
 ### Enable VM autostart on boot and crash
 
 Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
@@ -1180,7 +1180,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpfipa"/>
+<a name="tpfipa"/></a>
 ## Create TPF FreeIPA VM
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF FreeIPA VM_), are not yet complete!**
@@ -1188,7 +1188,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpfipa_clone"/>
+<a name="tpfipa_clone"/></a>
 ### Clone stock CentOS HVM to new TPF FreeIPA VM
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF FreeIPA VM_), are not yet complete!**
@@ -1224,7 +1224,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpfipa_net"/>
+<a name="tpfipa_net"/></a>
 ### Configure networking / hostname / hosts
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF FreeIPA VM_), are not yet complete!**
@@ -1263,7 +1263,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpfipa_ipa"/>
+<a name="tpfipa_ipa"/></a>
 ### Set up FreeIPA
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF FreeIPA VM_), are not yet complete!**
@@ -1366,7 +1366,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpfipa_autostart"/>
+<a name="tpfipa_autostart"/></a>
 ### Enable VM autostart on boot and crash
 
 Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
@@ -1469,7 +1469,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpftest"/>
+<a name="tpftest"/></a>
 ## Create TPF TestProject VM
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF TestProject VM_), are not yet complete!**
@@ -1477,7 +1477,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpftest_clone"/>
+<a name="tpftest_clone"/></a>
 ### Clone stock CentOS HVM to new TPF TestProject VM
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF TestProject VM_), are not yet complete!**
@@ -1513,7 +1513,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpftest_net"/>
+<a name="tpftest_net"/></a>
 ### Configure networking / hostname / hosts
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF TestProject VM_), are not yet complete!**
@@ -1559,7 +1559,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpftest_worknet"/>
+<a name="tpftest_worknet"/></a>
 ### Enable networking between *tpf-test*, *tpf-work*, *tpf-proxy* and *tpf-ipa*.
 
 Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf-work*, *tpf-proxy*, and *tpf-ipa* to talk to *tpf-test*.
@@ -1623,7 +1623,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 [Return to TOC](#toc)
 
 
-<a name="tpftest_autostart"/>
+<a name="tpftest_autostart"/></a>
 ### Enable VM autostart on boot and crash
 
 Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
@@ -1727,7 +1727,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-<a name="tpftestapp"/>
+<a name="tpftestapp"/></a>
 ## Create test web app
 
 Now, finally, we're might get to do something fun.  We're going to tie everything together and create a sample app which ties into FreeIPA and can be accessed via the proxy.  
@@ -1735,7 +1735,7 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
 [Return to TOC](#toc)
 
 
-<a name="tpftestapp_rpms"/>
+<a name="tpftestapp_rpms"/></a>
 ### Install Apache & PHP
 
   * Open a terminal in the *tpf-test* VM.
@@ -1774,7 +1774,7 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
 [Return to TOC](#toc)
 
 
-<a name="othervms"/>
+<a name="othervms"/></a>
 ## Other / Optional VMs
 
 * [LDAP/Red Hat 389 Directory Server](Installing-Red-Hat-389-Directory-Server-(DS389)-on-CentOS-7-(1511)-Minimal)
