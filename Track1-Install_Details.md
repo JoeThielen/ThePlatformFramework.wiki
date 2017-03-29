@@ -1151,12 +1151,12 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
       firewall-cmd --add-service https --permanent
       ```
 
-  * Install PHP5.6 for CentOS 7
+  * Install PHP7.1 for CentOS 7
     * This requires the addition of the [*IUS* Repo](https://www.iuscommunity.org)
 
       ```sh
       yum -y install https://centos7.iuscommunity.org/ius-release.rpm
-      yum -y install php56u php56u-cli php56u-json
+      yum -y install php71u php71u-cli php71u-json
       ```
 
   * Restart the Apache web server.
