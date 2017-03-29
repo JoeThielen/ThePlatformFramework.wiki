@@ -843,9 +843,9 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
 * Now restart apache:
 
-    ```sh
-    systemctl restart httpd
-    ```
+  ```sh
+  systemctl restart httpd
+  ```
 
 * You should now be able to access Keycloak via the proxy server.
   * Open a web browser in the *tpf-work* VM.
@@ -1285,15 +1285,15 @@ Follow this process:
 * Start a terminal in the *sys-net* VM.
 * Become root:
 
-      ```sh
-      sudo su
-      ```
+    ```sh
+    sudo su
+    ```
 
 * Make the */rw/config/qubes-firewall-user-script* and */rw/config/rc.local* scripts executable.
 
-      ```sh
-      chmod a+x /rw/config/qubes-firewall-user-script /rw/config/rc.local
-      ```
+    ```sh
+    chmod a+x /rw/config/qubes-firewall-user-script /rw/config/rc.local
+    ```
 
 * Set up */rw/config/rc.local* script to run the */rw/config/qubes-firewall-user-script* on bootup.
   * Edit the file */rw/config/rc.local*
@@ -1308,22 +1308,22 @@ Follow this process:
   * ⛔ **EXCEPT TPF-HTTPS**, that is simply the name of our firewall rule, leave that as is. 
   * 📝 The [track1 settings cheat sheet](track1-settings_cheat_sheet) is your friend here!
 
-      ```sh
-      # Allow HTTPS/443 to be forwarded from outside world to tpf-proxy (via tpf-firewall)
-      iptables -t nat -N TPF-HTTPS
-      iptables -t nat -A TPF-HTTPS -j DNAT --to-destination TPF-FIREWALLVM-IP
-      iptables -t nat -A PREROUTING -i QUBES-SYSNET-IFNAME -p tcp --dport 443 -d QUBES-EXTIP -j TPF-HTTPS
-      iptables -N TPF-HTTPS
-      iptables -A TPF-HTTPS -j ACCEPT
-      iptables -I FORWARD 2 -d TPF-FIREWALLVM-IP -p tcp --dport 443 -m conntrack --ctstate NEW -j TPF-HTTPS
-      ```
+    ```sh
+    # Allow HTTPS/443 to be forwarded from outside world to tpf-proxy (via tpf-firewall)
+    iptables -t nat -N TPF-HTTPS
+    iptables -t nat -A TPF-HTTPS -j DNAT --to-destination TPF-FIREWALLVM-IP
+    iptables -t nat -A PREROUTING -i QUBES-SYSNET-IFNAME -p tcp --dport 443 -d QUBES-EXTIP -j TPF-HTTPS
+    iptables -N TPF-HTTPS
+    iptables -A TPF-HTTPS -j ACCEPT
+    iptables -I FORWARD 2 -d TPF-FIREWALLVM-IP -p tcp --dport 443 -m conntrack --ctstate NEW -j TPF-HTTPS
+    ```
 
 * Start a terminal in the *tpf-firewall* VM.
 * Become root:
 
-      ```sh
-      sudo su
-      ```
+    ```sh
+    sudo su
+    ```
 
 * Edit */rw/config/qubes-firewall-user-script*
   * Add the following contents at the bottom of the file.
