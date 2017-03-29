@@ -837,7 +837,11 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
           SecRuleRemoveById 973334                                                    
           SecRuleRemoveById 973338                                                    
           SecRuleRemoveById 973302                                                    
-          SecRuleRemoveById 973347                                                    
+          SecRuleRemoveById 973347
+          # REQUEST-931-APPLICATION-ATTACK-RFI.conf
+          SecRuleRemoveById 931100
+          # REQUEST-911-METHOD-ENFORCEMENT.conf
+          SecRuleRemoveById 911100
       </LocationMatch>                                                                
       ```
 
