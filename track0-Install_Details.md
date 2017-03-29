@@ -1032,7 +1032,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
     * Disable the *OWASP_CRS/PROTOCOL_VIOLATION/IP_HOST* rule (#*920350*) which prohibits accessing a server by it's IP...
       ```
       echo '# TPF - Remove rule 920350 - "Host header is a numeric IP address"
-      SecRule REQUEST_FILENAME "@beginsWith /" "id:1004,phase:request,pass,nolog,ctl:ruleRemoveById=920350"' >> REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
+      SecRule REQUEST_FILENAME "@beginsWith /" "id:1004,phase:request,pass,nolog,ctl:ruleRemoveById=920350"' >> /etc/httpd/modsecurity.d/owasp-modsecurity-crs/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
       ```
 
   * Restart Apache
