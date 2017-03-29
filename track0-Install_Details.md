@@ -994,7 +994,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * Make sure Apache is installed and enabled on 443 (HTTPS)
 
       ```sh
-      yum -y install httpd mod_ssl
+      yum -y install yum install httpd24u httpd24u-mod_ssl 
       systemctl start httpd
       systemctl enable httpd
       firewall-cmd --add-service https
@@ -1004,41 +1004,31 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * Install mod_security and mod_evasive
 
       ```sh
-      yum -y install mod_security mod_evasive
-      ```
-
-  * Edit */etc/httpd/conf.d/mod_security.conf*
-    * Add this at the top of the file:
-
-      ```
-      LoadModule security2_module modules/mod_security2.so
+      yum -y install httpd24u-mod_security2 mod_evasive
       ```
 
   * Add *OWASP Core Rule Set* for mod_security
 
       ```sh
-      cd /etc/httpd
-      mkdir crs
-      cd crs
-      wget https://github.com/SpiderLabs/owasp-modsecurity-crs/tarball/master
-      tar xzf master
-      mv SpiderLabs-owasp-modsecurity-crs-* owasp-modsecurity-crs
-      cd owasp-modsecurity-crs
-      cp modsecurity_crs_10_setup.conf.example modsecurity_crs_10_setup.conf
+      cd /etc/httpd/modsecurity.d
+      git clone https://github.com/SpiderLabs/owasp-modsecurity-crs ./owasp-modsecurity-crs
+      cd owasp-modsecurity-crs/
+      mv crs-setup.conf.example crs-setup.conf
+      mv rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf.example rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
+      mv rules/RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf.example rules/RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf
+      echo "<IfModule security2_module>
+          Include modsecurity.d/owasp-modsecurity-crs/crs-setup.conf
+          Include modsecurity.d/owasp-modsecurity-crs/rules/*.conf
+      </IfModule>
+      " >> /etc/httpd/conf.d/mod_security2.conf
       ```
 
-    * Disable the *OWASP_CRS/PROTOCOL_VIOLATION/IP_HOST* rule (#*960017*) which prohibits accessing a server by it's IP...
-      * Edit */etc/httpd/crs/owasp-modsecurity-crs/base_rules/modsecurity_crs_21_protocol_anomalies.conf*
-        * Search for *960017* (*OWASP_CRS/PROTOCOL_VIOLATION/IP_HOST*) and comment it out.
-    * Edit */etc/httpd/conf/httpd.conf*:
-      * Add these lines at the end of the file:
-
-          ```
-          <IfModule security2_module>
-            Include crs/owasp-modsecurity-crs/modsecurity_crs_10_setup.conf
-            Include crs/owasp-modsecurity-crs/base_rules/*.conf
-          </IfModule>
-          ```
+    * Disable the *OWASP_CRS/PROTOCOL_VIOLATION/IP_HOST* rule (#*920350*) which prohibits accessing a server by it's IP...
+      ```
+      echo '# TPF - Remove rule 920350 - "Host header is a numeric IP address"
+      SecRule REQUEST_FILENAME "@beginsWith /" "id:1004,phase:request,pass,nolog,ctl:ruleRemoveById=920350"
+' >> REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
+      ```
 
   * Restart Apache
 
