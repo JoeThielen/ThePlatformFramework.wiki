@@ -396,7 +396,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
             * For the keystore password, create a password.  Then enter it again.
               * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCKEYSTOREPASS_** setting value.
             * What is your first and last name?
-              * This is the FQDN of the machine, i.e.,: keycloak.theplatformframework.com
+              * This is the FQDN of the machine, i.e.,: `keycloak.theplatformframework.com`
             * What is the name of your organizational unit?
               * `Keycloak`
             * What is the name of your organization?
