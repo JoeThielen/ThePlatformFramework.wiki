@@ -63,14 +63,14 @@ Before starting this project you should think about what timezone you wish to us
 <a name="hardware"/></a>
 ## Server hardware selection
 
-** Please refer to this same section in the [track0 - Install Details](track0-Install_Details#hardware) document.**
+**Please refer to this same section in the [track0 - Install Details](track0-Install_Details#hardware) document.**
 
 [Return to TOC](#toc)
 
 <a name="qubesinstall"/></a>
 ## Install QubesOS
 
-** Please refer to this same section in the [track0 - Install Details](track0-Install_Details#qubesinstall) document.**
+**Please refer to this same section in the [track0 - Install Details](track0-Install_Details#qubesinstall) document.**
 
 [Return to TOC](#toc)
 
@@ -78,7 +78,7 @@ Before starting this project you should think about what timezone you wish to us
 <a name="tpffirewall"/></a>
 ## Create TPF Firewall VM
 
-** Please refer to this same section in the [track0 - Install Details](track0-Install_Details#tpffirewall) document.**
+**Please refer to this same section in the [track0 - Install Details](track0-Install_Details#tpffirewall) document.**
 
 [Return to TOC](#toc)
 
@@ -86,7 +86,7 @@ Before starting this project you should think about what timezone you wish to us
 <a name="tpfwork"/></a>
 ## Create TPF Work VM
 
-** Please refer to this same section in the [track0 - Install Details](track0-Install_Details#tpfwork) document.**
+**Please refer to this same section in the [track0 - Install Details](track0-Install_Details#tpfwork) document.**
 
 [Return to TOC](#toc)
 
@@ -94,7 +94,7 @@ Before starting this project you should think about what timezone you wish to us
 <a name="stockcentos"/></a>
 ## Create stock CentOS HVM
 
-** Please refer to this same section in the [track0 - Install Details](track0-Install_Details#stockcentos) document.**
+**Please refer to this same section in the [track0 - Install Details](track0-Install_Details#stockcentos) document.**
 
 [Return to TOC](#toc)
 
@@ -102,7 +102,7 @@ Before starting this project you should think about what timezone you wish to us
 <a name="tpfproxy"/></a>
 ## Create TPF Proxy VM
 
-** Please refer to this same section in the [track0 - Install Details](track0-Install_Details#tpfproxy) document.**
+**Please refer to this same section in the [track0 - Install Details](track0-Install_Details#tpfproxy) document.**
 
 [Return to TOC](#toc)
 
