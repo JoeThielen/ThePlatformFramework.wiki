@@ -1070,10 +1070,10 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       #ProxyPassReverse / https://TARGETSERVER/
       ```
 
-  * Copy template file */usr/share/doc/httpd-2.4.6/proxy-html.conf* to */etc/httpd/conf.d/*
+  * Copy template file */usr/share/doc/httpd24u-2.*/proxy-html.conf* to */etc/httpd/conf.d/*
 
       ```sh
-      cp /usr/share/doc/httpd-2.4.6/proxy-html.conf /etc/httpd/conf.d/
+      cp /usr/share/doc/httpd24u-2.*/proxy-html.conf /etc/httpd/conf.d/
       ```
 
   * Restart Apache
