@@ -577,9 +577,9 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
     * Click the *Login* tab near the top
       * In the *Require SSL* drop-down box, select the *all requests* option.
       * Click the *Save* button.
-    * Click the *Keys* tab near the top.
-      * Click the *Generate new keys* button near the middle.
-      * When it asks if you are sure, select *Generate Keys*.
+    * ⚠ NOTE: **Keycloak Version 2.x and _older_ only!**
+      * Click the *Keys* tab near the top.
+        * Click the *Generate new keys* button near the middle.
     * Click the *Cache* tab near the top.
       * For each of the items on this page click the *Clear* button to the right of them.
     * Click the *Email* tab near the top.
