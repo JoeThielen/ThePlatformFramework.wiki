@@ -1050,10 +1050,10 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
 
-  * Install *mod_ssl* & *mod_proxy_html*
+  * Install *mod_proxy_html*
 
       ```sh
-      yum install -y mod_ssl mod_proxy_html
+      yum install -y httpd24u-mod_proxy_html
       ```
 
   * Create a file named */etc/httpd/conf.d/reverse-proxy.conf* and add the following contents:
