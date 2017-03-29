@@ -843,9 +843,9 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
 * Now restart apache:
 
-  ```sh
-  systemctl restart httpd
-  ```
+    ```sh
+    systemctl restart httpd
+    ```
 
 * You should now be able to access Keycloak via the proxy server.
   * Open a web browser in the *tpf-work* VM.
