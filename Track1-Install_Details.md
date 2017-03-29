@@ -356,7 +356,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
     * Next find this line (search for *KeycloakDS*):
 
         ```xml
-        <datasource jndi-name="java:jboss/datasources/KeycloakDS" pool-name="KeycloakDS" enabled="true" use-java-context="true">`
+        <datasource jndi-name="java:jboss/datasources/KeycloakDS" pool-name="KeycloakDS" enabled="true" use-java-context="true">
         ```
 
       * Modify the next two lines to read:
