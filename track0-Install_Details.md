@@ -693,7 +693,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
   * ⚠ **NOTE:**  It may not be 100% necessary to install all of these packages.  This is just a list of extra packages which the project author has found helpful from time to time.  **_It is assumed in all TPF instructions that these packages will be installed.  If you choose not to install these packages, you may need to do so manually at some point in the future if functionality is missing!_**
 
     ```sh
-    yum install -y nmap lynx xorg-x11-xauth vim-enhanced bzip2 smartmontools policycoreutils-python zip unzip rsync lftp gvim htop cabextract ntfs-3g ntfsprogs  setroubleshoot-server sshpass net-tools wget bc ctags jq pv  pinentry_gtk
+    yum install -y nmap lynx xorg-x11-xauth vim-enhanced bzip2 smartmontools policycoreutils-python zip unzip rsync lftp gvim htop cabextract ntfs-3g ntfsprogs  setroubleshoot-server sshpass net-tools wget bc ctags jq pv pinentry_gtk git
     ```
 
 * **If you have any other software you personally use, you may install it here.**  However, please take the following considerations into mind:
