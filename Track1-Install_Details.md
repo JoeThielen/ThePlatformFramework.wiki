@@ -815,7 +815,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
 * We need to disable quite a few *ModSecurity* rules to allow for issues with *Keycloak*.
   * ⛔⚠ **_IMPORTANT NOTE!_** If you do not edit these rules you **will** have issues!
-  * Edit the file */etc/httpd/conf.d/mod_security.conf* and add the following at the end of the file:
+  * Edit the file */etc/httpd/conf.d/mod_security2.conf* and add the following at the end of the file:
 
       ```
       <LocationMatch "/auth/">                                                        
@@ -1210,7 +1210,7 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
   * You should see `Hello world!` on the screen.
     * ⛔ **If this does NOT work, you MUST fix the issue before continuing!**
 * Now we need to disable some ModSecurity rules for our new test app.
-  * Edit */etc/httpd/conf.d/mod_security.conf*
+  * Edit */etc/httpd/conf.d/mod_security2.conf*
   * At the bottom of the file add this code:
 
       ```
