@@ -593,6 +593,10 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
         * Enter username (GMail e-mail address, again)
         * Enter password (GMail password for this GMail e-mail)
         * Click the *Save* button.
+      * ⛔⚠ **_IMPORTANT NOTE!_** If the above setup fails to send e-mails, you may want to try changing these settings:
+        * Port: `465`
+        * Enable SSL: `ON`
+        * Enable StartTLS: `OFF`
     * Click on Events under Manage on the left-hand side menu.
       * Click the Config tab near the top.
         * Click in the *Event Listeners* box in the open white space after 'jboss-logging'.
