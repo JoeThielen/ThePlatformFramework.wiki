@@ -991,6 +991,12 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       yum -y update
       ```
 
+  * In order to get the most recent available version of the *OWASP Core Rule Set* we need to install a newer version of *mod_security* than is available in the main CentOS repositories.  Therefore, we'll also install another set of repositories which is widely trusted, maintained by *IUS*...
+
+      ```sh
+      yum -y install https://centos7.iuscommunity.org/ius-release.rpm
+      ```
+
   * Make sure Apache is installed and enabled on 443 (HTTPS)
 
       ```sh
