@@ -944,6 +944,13 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
           TPF-PROXYVM-IP  proxy.theplatformframework.com proxy
           ```
 
+      * Also add a new line for *keycloak.theplatformframework.com*
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-KCVM-IP_** setting.
+
+          ```
+          TPF-KCVM-IP  keycloak.theplatformframework.com proxy
+          ```
+
 * Now reboot the TestProject HVM.  
   * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
 
