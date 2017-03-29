@@ -1347,7 +1347,7 @@ Follow this process:
     * Ensure to replace *QUBES-EXTIP* below with the appropriate value for the machine's external IP address.
       * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_QUBES-EXTIP_** setting value.
 
-    * `https:/QUBES-EXTIP//testapp/`
+    * `https://QUBES-EXTIP/testapp/`
 
 
 
