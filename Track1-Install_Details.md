@@ -1209,9 +1209,10 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
 
   * Restart Apache.
 
-        ```sh
-        systemctl restart httpd
-        ```
+      ```sh
+      systemctl restart httpd
+      ```
+
 * Go back to the web browser in the *tpf-work* VM and make sure our test PHP app works when accessed via the proxy...
   * Use this URL:  `https://proxy/testapp`
   * You should see `Hello world!` on the screen.
