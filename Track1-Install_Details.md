@@ -1259,6 +1259,8 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
   * In the drop-down box for *Access Type*, choose `confidential`.
   * In the *Valid Redirect URIs* field, enter `https://proxy/testapp` then press the *+* button to the right.
   * Add two more for:
+    * Ensure to replace *QUBES-EXTIP* below with the appropriate value for the machine's external IP address.
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_QUBES-EXTIP_** setting value.
     * `https://QUBES-EXTIP/testapp`
     * `https://QUBES-EXTIP/testapp/`
       * *Note that this one has an extra forward slash at the end!!!*
