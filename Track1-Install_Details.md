@@ -525,6 +525,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
       * This will show a bunch of items and finally should let you know on which IP and port it's listening.
         * ⛔ If you see any RED errors, they MUST be fixed before continuing!!!
+        * ⛔⚠ **_IMPORTANT NOTE!_** If the last message on the screen is about *SQL* then **_YOU MUST WAIT!_**  It is in the process of loading the database with the initial data.  If you cancel this process, you will need to delete the database *keycloak* and create a new blank one, then restart Keycloak, and wait all over again!
       * If the server started successfully, you should be able to access it by starting a web browser in the *tpf-work* VM and going to the following URL `https://keycloak`
         * You will see an error about *Insecure Connection* because we just created our own *self-signed* SSL cert.  This is OK.
           * Usually in Firefox you can click the *Advanced* button, then scroll down and hit the *Add Exception* button, then hit the *Confirm Security Exception* button. 
@@ -1256,7 +1257,11 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
   * Click on the *Create* button in the upper-right hand corner.
   * In the *Client ID* field, enter `testapp`. and click the *Save* button.
   * In the drop-down box for *Access Type*, choose `confidential`.
-  * In the *Valid Redirect URIs* field, enter `https://proxy/testapp`
+  * In the *Valid Redirect URIs* field, enter `https://proxy/testapp` then press the *+* button to the right.
+  * Add two more for:
+    * `https://QUBES-EXTIP/testapp`
+    * `https://QUBES-EXTIP/testapp/`
+      * *Note that this one has an extra forward slash at the end!!!*
   * Click the *Save* button at the bottom.
   * Click the *Credentials* tab.
   * Note the value in the *Secret* field.  We will need to copy and paste this in a bit, so leave this browser open here.
