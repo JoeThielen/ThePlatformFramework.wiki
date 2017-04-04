@@ -1000,7 +1000,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * Make sure Apache is installed and enabled on 443 (HTTPS)
 
       ```sh
-      yum -y install yum install httpd24u httpd24u-mod_ssl 
+      yum -y install httpd24u httpd24u-mod_ssl 
       systemctl start httpd
       systemctl enable httpd
       firewall-cmd --add-service https
