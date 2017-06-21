@@ -1191,3 +1191,13 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
  
 [Return to TOC](#toc)
 
+
+      * Log into the Keycloak admin realm via this URL: `https://proxy/auth/admin/`
+      * Log out.
+      * Log into the Keycloak *TPF* realm (or whatever you named your realm) via this URL: `https://proxy/auth/admin/TPF/console`
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCREALM_** setting value.
+        * ⚠ NOTE!  After logging in you may see a *Forbidden* message within the Keycloak page.  This is OK so long as the Keycloak header appears on top and you have the ability to log out in the upper-right hand corner.
+      * Log out.
+    * If you did not receive any apache errors then you have been successful and are now able to access Keycloak through the use of Apache and *mod_proxy* / *ModSecurity*! 
+ 
+[Return to TOC](#toc)
