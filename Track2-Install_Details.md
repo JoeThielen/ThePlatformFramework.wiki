@@ -469,18 +469,18 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
   * Start terminal from the *tpf-work* VM
     * Start Menu -> Template: tpf-work -> tpf-work: Terminal
     * Issue these commands:
-      * `cd ~/Downloads`
-      * `wget http://mirrors.kernel.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1611.iso`
+      * `cd ~
+      * `wget http://buildlogs.centos.org/rolling/7/isos/x86_64/CentOS-7-x86_64-Minimal.iso`
     * Verify the SHA256 checksum/hash (from the [CentOS 7 ISOs checksum page](http://buildlogs.centos.org/rolling/7/isos/x86_64/sha256sum.txt.asc):
       * `wget http://buildlogs.centos.org/rolling/7/isos/x86_64/sha256sum.txt.asc`
-      * `sha256sum -c sha256sum.txt.asc 2>/dev/null | grep CentOS-7-x86_64-Minimal-1611.iso`
+      * `sha256sum -c sha256sum.txt.asc 2>/dev/null | grep CentOS-7-x86_64-Minimal.iso`
         * This should return:
-          * `CentOS-7-x86_64-Minimal-1611.iso: OK`
+          * `CentOS-7-x86_64-Minimal.iso: OK`
 * Manual method
   * Start Firefox from the *tpf-work* VM
     * Start Menu -> Template: tpf-work -> tpf-work: Firefox
-  * [List of mirrors for CentOS 7 (1611) Minimal](http://isoredirect.centos.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1611.iso)
-    * Choose a mirror and download to */home/user/Downloads* (*~/Downloads*)
+  * Use this link to get the *rolling update* Minimal ISO.  This contains the latest updates, which will save you time and effort when it comes time to initially update it!
+    * [CentOS 7 Rolling Update Minimal ISO](http://buildlogs.centos.org/rolling/7/isos/x86_64/CentOS-7-x86_64-Minimal.iso)
   * Alternatively: [CentOS download page](https://www.centos.org/download/)
 
 [Return to TOC](#toc)
