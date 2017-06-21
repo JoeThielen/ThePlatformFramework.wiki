@@ -726,8 +726,8 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 * Edit */etc/hosts*
   * Edit the */etc/hosts* file
     * Add a line like this:
-      * `10.137.3.9  stock.theplatformframework.com stock`
-        * ⚠ NOTE!  There are *TWO* spaces between `10.137.3.9` and `stock.theplatformframework.com`
+      * `10.137.3.9  stock.tpf.local stock`
+        * ⚠ NOTE!  There are *TWO* spaces between `10.137.3.9` and `stock.tpf.local`
         * ⚠ NOTE!  `stock` is repeated twice.  First is for the *Fully Qualified Domain Name* and second is for just the hostname itself.
         * Where `10.137.3.9` Is the IP address for this HVM as assigned by Qubes.
           * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is **_TPF-STOCKVM-IP_** setting value.
@@ -821,7 +821,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
         * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-STOCKVM-IP** setting value.
 
         ```
-        TPF-STOCKVM-IP  stock.theplatformframework.com stock
+        TPF-STOCKVM-IP  stock.tpf.local stock
         ```
 
   * Now you should be able to do this to SSH to the *tpf-stock_centos_7* HVM:
@@ -914,7 +914,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
         * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-PROXYVM-TPFPASS_** setting value.
   * Change the hostname
     * Run the `nmtui` command.  Choose the option to *Set system hostname*.
-      * Set the hostname to *proxy.theplatformframework.com*
+      * Set the hostname to *proxy.tpf.local*
   * Change the IP address
     * Run the `nmtui` command again.  Choose the option to *Edit a connection*. 
       * Choose the connection *eth0* and then *Edit...*.
@@ -926,7 +926,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
         * The other information should remain the same.
   * Update the */etc/hosts* file
     * Edit the */etc/hosts* file
-      * Change the line for *stock.theplatformframework.com*
+      * Change the line for *stock.tpf.local*
         * Change the hostname from *stock* to *proxy* (should be done twice on that line, for each instance of the hostname *stock*).
         * Change the IP address to what we just set up.
 * Now reboot the proxy HVM.  
@@ -965,7 +965,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
         * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-PROXYVM-IP** setting value.
 
         ```
-        TPF-PROXYVM-IP  proxy.theplatformframework.com proxy
+        TPF-PROXYVM-IP  proxy.tpf.local proxy
         ```
 
 [Return to TOC](#toc)
@@ -1238,7 +1238,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
         * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-TPFPASS_** setting value.
   * Change the hostname
     * Run the `nmtui` command.  Choose the option to *Set system hostname*.
-      * Set the hostname to *keycloak.theplatformframework.com*
+      * Set the hostname to *keycloak.tpf.local*
   * Change the IP address
     * Run the `nmtui` command again.  Choose the option to *Edit a connection*. 
       * Choose the connection *eth0* and then *Edit...*.
@@ -1250,10 +1250,10 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
         * The other information should remain the same.
   * Update the */etc/hosts* file
     * Edit the */etc/hosts* file
-      * Change the line for *stock.theplatformframework.com*
+      * Change the line for *stock.tpf.local*
         * Change the hostname from *stock* to *keycloak* (should be done twice on that line, for each instance of the hostname *stock*).
         * Change the IP address to what we just set up.
-      * Also add a new line for *proxy.theplatformframework.com*
+      * Also add a new line for *proxy.tpf.local*
         * Ensure to point at the correct IP address for the *tpf-proxy* HVM.
           * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-PROXYVM-IP_** setting value.
 * Now reboot the keycloak HVM.  
@@ -1296,7 +1296,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
         * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-KCVM-IP_** setting value.
 
         ```
-        TPF-KCVM-IP  keycloak.theplatformframework.com keycloak
+        TPF-KCVM-IP  keycloak.tpf.local keycloak
         ```
 
 * Now we need to do the same thing in */etc/hosts* on *tpf-proxy* for *tpf-keycloak*.
@@ -1306,7 +1306,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
         * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-KCVM-IP_** setting value.
 
         ```
-        TPF-KCVM-IP  keycloak.theplatformframework.com keycloak
+        TPF-KCVM-IP  keycloak.tpf.local keycloak
         ```
 
 [Return to TOC](#toc)
@@ -1468,7 +1468,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
             * For the keystore password, create a password.  Then enter it again.
               * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCKEYSTOREPASS_** setting value.
             * What is your first and last name?
-              * This is the FQDN of the machine, i.e.,: `keycloak.theplatformframework.com`
+              * This is the FQDN of the machine, i.e.,: `keycloak.tpf.local`
             * What is the name of your organizational unit?
               * `Keycloak`
             * What is the name of your organization?
@@ -1849,14 +1849,14 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       SSLProxyVerify none
       SSLProxyCheckPeerCN off
       SSLProxyCheckPeerName off
-      ProxyPass /auth/ https://keycloak.theplatformframework.com/auth/
-      ProxyPassReverse /auth/ https://keycloak.theplatformframework.com/auth/
-      ServerName keycloak.theplatformframework.com
+      ProxyPass /auth/ https://keycloak.tpf.local/auth/
+      ProxyPassReverse /auth/ https://keycloak.tpf.local/auth/
+      ServerName keycloak.tpf.local
                                                                                 
       RequestHeader set X-Forwarded-Proto "https"
                                                                                 
       RewriteEngine on
-      RewriteCond %{SERVER_NAME} =keycloak.theplatformframework.com
+      RewriteCond %{SERVER_NAME} =keycloak.tpf.local
       RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI}[END,QSA,R=permanent]
                                                                                 
       RewriteEngine on
