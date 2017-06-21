@@ -9,8 +9,6 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **QUBES-EXTIP** | Qubes machine external IP ||
 | **QUBES-SYSNET-IFNAME** | Qubes sys-net VM external network interface name ||
 | **TPF-FIREWALLVM-IP** | TPF Firewall VM IP ||
-| **TPF-FIREWALLVM-SSHUSER** | TPF Firewall VM SSH user name ||
-| **TPF-FIREWALLVM-SSHPASS** | TPF Firewall VM SSH user password ||
 | **TPF-NETWORK-GW** | TPF Firewall VM IP used by TPF VMs ||
 | **TPF-WORKVM-IP** | TPF Work VM IP ||
 | **TPF-STOCKVM-IP** | TPF Stock CentOS 7 VM IP ||
