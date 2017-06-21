@@ -134,7 +134,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 * Back on the *INSTALLATION SUMMARY* screen click on the *Begin Installation* button in the lower-right hand corner.
 * ⚠ On the *CONFIGURATION* screen you **DO NOT** need to click on *ROOT PASSWORD*.
   * ⛔ **DO NOT SET A ROOT PASSWORD**
-* ⚠ **Qubes 3.2 Specific:**  Click on *USER CREATION*
+* Click on *USER CREATION*
   * Create a user named *tpfadmin*
   * Uncheck the *Require a password to use this account* option.
     * ⛔ **DO NOT** create a password for this user!
