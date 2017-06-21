@@ -1,3 +1,13 @@
+.
+
+.
+# **_track1 is now inactive and archived, no further progress will be made on track1!_**
+.
+
+.
+
+
+
 These are the detailed steps required to set up a track1 install.
 
 
