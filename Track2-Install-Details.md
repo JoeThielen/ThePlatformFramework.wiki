@@ -1474,34 +1474,8 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
           ```xml
           <https-listener name="https" socket-binding="https" security-realm="UndertowRealm"/>
           ```
-      * ⚠ NOTE: **Keycloak Version 2.1.x and _older_ only!**
-        * The following instructions are for Keycloak Version 2.1.x and older **ONLY**!  If you're using Keycloak Version 2.2.x or newer, skip the below information.
-          * Edit the file */opt/keycloak/standalone/configuration/keycloak-server.json*
-          * Find the section `connectionsHttpClient` and add the following lines under the default line:
-            * ⚠ NOTE:  You must also add a comma at the end of the default line since this is a **JSON-formatted** file and we're adding stuff to an existing item.
-            * ⚠ NOTE:  The final line (client-key-password) does NOT have a comma!
-            * ⚠ NOTE:  Ensure to replace the value of TPF-KCVM-KCKEYSTOREPASS!
-              * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-KCVM-KCKEYSTOREPASS_** setting.
-
-                ```json
-                "client-keystore": "${jboss.home.dir}/standalone/configuration/keycloak.jks",
-                "client-keystore-password": "TPF-KCVM-KCKEYSTOREPASS",
-                "client-key-password": "TPF-KCVM-KCKEYSTOREPASS"
-                ```
-
-              * So the whole section should look something like this (with *TPF-KCVM-KCKEYSTOREPASS* replaced of course):
-
-                ```json
-                "connectionsHttpClient": {
-                    "default": {},
-                    "client-keystore": "${jboss.home.dir}/standalone/configuration/keycloak.jks",
-                    "client-keystore-password": "TPF-KCVM-KCKEYSTOREPASS",
-                    "client-key-password": "TPF-KCVM-KCKEYSTOREPASS"
-                },
-                ```
 
       * ⚠ NOTE: **Keycloak Version 2.2.x and _newer_ only!**
-        * The following instructions are for Keycloak Version 2.2.x and newer **ONLY**!  If you're using Keycloak Version 2.2.x or newer, skip the below information and instead move back to the above instructions..
         * Edit the file */opt/keycloak/standalone/configuration/standalone.xml*
         * Find the section below (search for *HttpClient*):
 
