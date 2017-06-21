@@ -5,6 +5,14 @@ These are the detailed steps required to set up a track2 install.
 ⚠ **_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.**
 ***
 
+**Legend:**
+* The ⛔ symbol indicates a very important warning, something you must not ignore.
+* The ⚠ symbol indicates an important note or warning, something you should pay attention to. 
+* The 📝 symbol indicates a reference to a setting in the [Track2-Settings Cheat Sheet](track2-settings_cheat_sheet).
+* The ⟳ symbol indicates a full Qubes machine reboot is required. 
+* The 📌 symbol indicates information in this page which will likely be updated in the future.
+
+
 <a name="toc"/></a>
 ## Table of Contents (TOC)
 * [Before starting...](#beforestarting)
