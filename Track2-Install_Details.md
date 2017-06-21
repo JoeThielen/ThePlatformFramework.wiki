@@ -469,7 +469,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
   * Start terminal from the *tpf-work* VM
     * Start Menu -> Template: tpf-work -> tpf-work: Terminal
     * Issue these commands:
-      * `cd ~
+      * `cd ~`
       * `wget http://buildlogs.centos.org/rolling/7/isos/x86_64/CentOS-7-x86_64-Minimal.iso`
     * Verify the SHA256 checksum/hash (from the [CentOS 7 ISOs checksum page](http://buildlogs.centos.org/rolling/7/isos/x86_64/sha256sum.txt.asc):
       * `wget http://buildlogs.centos.org/rolling/7/isos/x86_64/sha256sum.txt.asc`
