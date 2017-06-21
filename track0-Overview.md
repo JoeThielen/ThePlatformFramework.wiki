@@ -1,3 +1,12 @@
+.
+
+.
+# **_track0 is now inactive and archived, no further progress will be made on track0!_**
+.
+
+.
+
+
 track0 is currently planned to make use of the following components:
 
 * [QubesOS](https://www.qubes-os.org/) is the system OS.
