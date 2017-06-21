@@ -101,7 +101,7 @@ Since there will be more than a few VMs running on this machine, it should be as
 📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _Install QubesOS_), are not yet complete!**
 
 * First, of course, you must download a copy of Qubes.  The downloads and instructions are here: https://www.qubes-os.org/downloads/
-  * These instructions were created for Qubes version 3.1 and 3.2(-rc2 & -rc3).  They may very well work for future versions as well.
+  * These instructions were created for Qubes version 3.2.  They may very well work for future 3.x versions as well.  However, it is likely the next version will be 4.0 and may be radically different.
 * ⚠ **_IMPORTANT NOTE!_**  If the target machine has *Intel VT-x/AMD-V* or *Intel VT-d/IOMMU* you may need to turn these on in the computers *BIOS*.  The instructions for doing so are beyond the scope of this document.  
   * ⛔ **If you do not do this, you will be losing out on important functionality related to security!!!**  
      * i.e., it may be possible for VMs to break into each other and/or the base hypervisor.  This is not advisable in any way shape or form.
@@ -122,12 +122,10 @@ Since there will be more than a few VMs running on this machine, it should be as
   * Click on *INSTALLATION DESTINATION* under *SYSTEM*.  
     * Choose which disk(s) you wish to install Qubes to by clicking on them (if they are not selected already).
        * If a given disk has been marked correctly, it will have a checkmark on it.
-    * ⚠ **Qubes 3.2 Specific:**  Uncheck the *Encrypt my data.* checkbox on the left near the bottom!
+    * Uncheck the *Encrypt my data.* checkbox on the left near the bottom!
         * ⚠ **_IMPORTANT NOTE!_** If you leave this box checked, then your system will not be able to boot by itself, without someone entering a password.  So if there is a storm or the power is interrupted for any reason and the machine reboots, it will just sit there awaiting a human being to enter the password!
     * Click the *DONE* button.
     * On the *INSTALLATION OPTIONS* pop-up window:
-      * ⚠ **Qubes 3.1 Specific:** Uncheck the *Encrypt my data* checkbox!
-        * ⚠ **_IMPORTANT NOTE!_** If you leave this box checked, then your system will not be able to boot by itself, without someone entering a password.  So if there is a storm or the power is interrupted for any reason and the machine reboots, it will just sit there awaiting a human being to enter the password!
       * ⚠ If there are existing partitions, then you should click the *Reclaim space* button in the lower-right hand corner. 
          * ⚠ You should not leave existing data on this new server.  You should be installing Qubes from scratch and let it take over the whole system.
          * On the *RECLAIM DISK SPACE* screen, click on the *Delete all* button on the right-hand side near the bottom.
@@ -148,30 +146,6 @@ Since there will be more than a few VMs running on this machine, it should be as
   * ⚠ You may need to remove the Qubes installation media, or set your device boot order to the correct boot drive in BIOS.
 
 [Return to TOC](#toc)
-
-
-<a name="qubesinstall_31"/></a>
-### Qubes 3.1 Initial Setup
-
-⚠ **This is Qubes 3.1 Specific!**
-
-* After reboot you will arrive at the initial *Welcome to Qubes* screen.
-* Click the *Forward* button in the lower-right hand corner.
-* On the *License Information* screen click the *Forward* button in the lower-right hand corner.
-* On the *Create User* screen create a user named *tpfadmin*
-  * Create a password for this user.  
-  * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_QUBES-USERPASS_** setting value.
-  * Click the *Forward* button in the lower-right hand corner.
-* On the *Date and Time* screen, ensure the date and time are correct, then click the *Forward* button in the lower-right hand corner.
-* On the *Create VMs* screen:
-  * Ensure the *Create default system qubes* checkbox is checked.
-  * *Uncheck* the *Create default application qubes* checkbox.
-    * ⚠ **NOTE:** If you are not familiar with Qubes and/or you're only exploring *TPF* right now, you may leave this checkbox checked if you wish.  It will simply create some extra VMs that we aren't going to use for *TPF*, but you may find them helpful in learning Qubes.  However, when setting up Qubes for production *TPF* use, it is advised to *NOT* have these VMs.
-  * Click the *Finish* button in the lower-right hand corner.
-  * *Wait until configuration has completed...*
-
-[Return to TOC](#toc)
-
 
 
 <a name="qubesinstall_32"/></a>
@@ -195,11 +169,9 @@ Since there will be more than a few VMs running on this machine, it should be as
 ### Post-Qubes Install
 
 * You will now be asked to log in.  The username should already be pre-populated with the *tpfadmin* user.
-  * ⚠ **Qubes 3.1 Specific:** Enter the password we created above.
-    * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_QUBES-USERPASS_** setting value.
-  * ⚠ **Qubes 3.2 Specific:** We did not create a password, so just click the *Log In* button.
+  * ⚠  We did not create a password, so just click the *Log In* button.
 * After logging in you should now be at the Qubes graphical user interface.
-  * ⚠ **Qubes 3.2 Specific:**  On the *Welcome to the first start of the panel* dialog, click the *Use default config* button.
+  * ⚠ On the *Welcome to the first start of the panel* dialog, click the *Use default config* button.
   * The *Qubes VM Manager* window should be open which shows *ALL* VMs & HVMs.  
     * Click the last icon on the right... it looks like a circle which is half green.  This will show ALL VMs, regardless of if they're active or not.
     * Click *View* then Check the box for *IP*.
@@ -213,8 +185,7 @@ Since there will be more than a few VMs running on this machine, it should be as
   * **_NOTE:_** Helpful information taken from: https://groups.google.com/forum/#!topic/qubes-users/CTSzbNHSgBU
   * If we do not do this then the server will not be able to boot by itself, i.e., after a power outage.
   * Click on the *Application Launcher Menu*
-    * ⚠ **Qubes 3.1 Specific:** This is in the lower-left hand corner of the screen.  This is a small square icon with a *Q* in it.  Then click on *System Tools* and *Konsole (Terminal)*
-    * ⚠ **Qubes 3.2 Specific:** This is in the upper-left hand corner of the screen.  This is a small square icon with a *Q* in it.  Click on *Terminal Emulator*.
+    * This is in the upper-left hand corner of the screen.  This is a small square icon with a *Q* in it.  Click on *Terminal Emulator*.
   * ⚠ This is the *dom0* terminal.  This is where all major Qubes configuration is done.  
     * You may need to become the superuser to do certain tasks.
       * To do so, issue this command:
@@ -241,10 +212,9 @@ Since there will be more than a few VMs running on this machine, it should be as
   * Now reboot the machine to ensure what we've done works.
     * To do so:
       * Click on the *Application Launcher Menu*.
-      * Click on the *Leave* option (**Qubes 3.1**) or *Log Out* option (**Qubes 3.2**) at the bottom of the menu.
-      * ⚠ **Qubes 3.2 Specific:** Uncheck the *Save session for future logins* checkbox.
+      * Click on the *Log Out* option at the bottom of the menu.
+      * Uncheck the *Save session for future logins* checkbox.
       * Click on Restart.
-        * ⚠ **Qubes 3.1 Specific:** Click on the *Restart Computer* text/icon.
       * The server will now reboot.
       * When finished you should be brought back to the Qubes GUI without having to log in!
         * ⛔ If you are asked to log in again, you must go back and ensure the */etc/lightdm/lightdm.conf* file has been edited correctly!  **DO NOT PROCEED UNTIL THIS HAS BEEN SUCCESSFULLY COMPLETED!!!**
