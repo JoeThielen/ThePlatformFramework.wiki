@@ -138,8 +138,7 @@ Since there will be more than a few VMs running on this machine, it should be as
   * Create a user named *tpfadmin*
   * Uncheck the *Require a password to use this account* option.
     * ⛔ **DO NOT** create a password for this user!
-  * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write down **_NONE_** for the 
-**_QUBES-USERPASS_** setting value.
+  * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write down **_tpfadmin_** for the **_QUBES-USERNAME_** setting value and **_NONE_** for the **_QUBES-USERPASS_** setting value.
   * Click the *Done* button in the upper-left hand corner.
 * *Wait until installation has completed...*
 * When it has competed click the *Reboot* button in the lower-right hand corner.
