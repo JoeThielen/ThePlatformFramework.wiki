@@ -1,3 +1,13 @@
+.
+
+.
+# **_track0 is now inactive and archived, no further progress will be made on track0!_**
+.
+
+.
+
+
+
 These are the detailed steps required to set up a track0 install.
 
 
