@@ -35,6 +35,13 @@ These are the detailed steps required to set up a track2 install.
   * [Set up ModSecurity](#tpfproxy_modsec)
   * [Set up mod_proxy](#tpfproxy_modproxy)
   * [Enable VM autostart on boot and crash](#tpfproxy_autostart)
+* [Create TPF Keycloak VM](#tpfkc)
+  * [Clone stock CentOS HVM to new TPF Keycloak VM](#tpfkc_clone)
+  * [Configure networking / hostname / hosts](#tpfkc_net)
+  * [Enable networking between *tpf-keycloak* and *tpf-work* and *tpf-proxy*](#tpfkc_worknet)
+  * [Set up Keycloak](#tpfkc_kc)
+  * [Enable VM autostart on boot and crash](#tpfkc_autostart)
+  * [Set up proxy VM for access to Keycloak](#tpfkc_proxy)
 
 
 <a name="beforestarting"/></a>
@@ -1170,5 +1177,17 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       systemctl --user start tpf-proxy-hvm-shutdown
       ```
 
+[Return to TOC](#toc)
+
+
+
+      * Log into the Keycloak admin realm via this URL: `https://proxy/auth/admin/`
+      * Log out.
+      * Log into the Keycloak *TPF* realm (or whatever you named your realm) via this URL: `https://proxy/auth/admin/TPF/console`
+        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCREALM_** setting value.
+        * ⚠ NOTE!  After logging in you may see a *Forbidden* message within the Keycloak page.  This is OK so long as the Keycloak header appears on top and you have the ability to log out in the upper-right hand corner.
+      * Log out.
+    * If you did not receive any apache errors then you have been successful and are now able to access Keycloak through the use of Apache and *mod_proxy* / *ModSecurity*! 
+ 
 [Return to TOC](#toc)
 
