@@ -128,8 +128,8 @@ Since there will be more than a few VMs running on this machine, it should be as
         * We will not be using these.
     * Click the *Done* button in the upper-left hand corner.
   * Click on *INSTALLATION DESTINATION* under *SYSTEM*.  
-    * Choose which disk(s) you wish to install Qubes to by clicking on them. 
-      * If a given disk has been marked correctly, it will have a checkmark on it.
+    * Choose which disk(s) you wish to install Qubes to by clicking on them (if they are not selected already).
+       * If a given disk has been marked correctly, it will have a checkmark on it.
     * ⚠ **Qubes 3.2 Specific:**  Uncheck the *Encrypt my data.* checkbox on the left near the bottom!
         * ⚠ **_IMPORTANT NOTE!_** If you leave this box checked, then your system will not be able to boot by itself, without someone entering a password.  So if there is a storm or the power is interrupted for any reason and the machine reboots, it will just sit there awaiting a human being to enter the password!
     * Click the *DONE* button.
@@ -139,7 +139,7 @@ Since there will be more than a few VMs running on this machine, it should be as
       * ⚠ If there are existing partitions, then you should click the *Reclaim space* button in the lower-right hand corner. 
          * ⚠ You should not leave existing data on this new server.  You should be installing Qubes from scratch and let it take over the whole system.
          * On the *RECLAIM DISK SPACE* screen, click on the *Delete all* button on the right-hand side near the bottom.
-           * The click the *Reclaim space* button in the lower-right hand corner.
+           * Then click the *Reclaim space* button in the lower-right hand corner.
       * Click the *Continue* button.
 * Back on the *INSTALLATION SUMMARY* screen click on the *Begin Installation* button in the lower-right hand corner.
 * ⚠ On the *CONFIGURATION* screen you **DO NOT** need to click on *ROOT PASSWORD*.
