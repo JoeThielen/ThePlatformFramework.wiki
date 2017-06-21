@@ -193,9 +193,12 @@ Since there will be more than a few VMs running on this machine, it should be as
           sudo su
           ```
 
-    * ✹ **_PERSONAL PREFERENCE_** If you are a vi/vim user, you may wish to add the following to both /etc/virc and /etc/vimrc
-        * `colorscheme evening`
-
+    * ✹ **_PERSONAL PREFERENCE_** If you are a vi/vim user:
+        * You may wish to add the following to both /etc/virc and /etc/vimrc
+            * `colorscheme evening`
+        * If you always want to use vim instead of vi, add this to /etc/bashrc
+            * `alias vi=vim`
+        *  ⚠ **NOTE:** These settings might not have an effect until after you reboot.
 
     * Edit the */etc/lightdm/lightdm.conf* file.
       * Find these lines and uncomment them.
