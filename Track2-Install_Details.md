@@ -756,8 +756,8 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 <a name="stockcentos_wrappingup"/></a>
 ### Wrapping up
 * Finally, perform the following actions to ensure we have a good solid stock HVM:
-  * Shutdown the HVM
-  * Start the HVM
+  * Shutdown the *tpf-stock_centos_7* HVM
+  * Start the *tpf-stock_centos_7* HVM
   * Ensure networking is functional
 
 
