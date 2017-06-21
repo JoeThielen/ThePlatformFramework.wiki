@@ -11,6 +11,7 @@ These are the detailed steps required to set up a track2 install.
 * The 📝 symbol indicates a reference to a setting in the [Track2-Settings Cheat Sheet](track2-settings_cheat_sheet).
 * The ⟳ symbol indicates a full Qubes machine reboot is required. 
 * The 📌 symbol indicates information in this page which will likely be updated in the future.
+* The ✹ symbol indicates a *personal preference*, information which may be safely ignored.
 
 
 <a name="toc"/></a>
@@ -277,8 +278,8 @@ Since there will be more than a few VMs running on this machine, it should be as
   * In the *Qubes VM Manager* window, find the *fedora-23* VM.  
     * If you do not see it, click the last icon on the right... it looks like a circle which is half green.  This will show ALL VMs, regardless of if they're active or not.
     * Right-click on the *fedora-23* VM and select *Update VM*.
-      * ⚠ You may be asked if you want to start the VM.  Click *Yes*.
       * ⚠ If *Update VM* is grayed out and not available, first try *Start/Resume VM*... after a bit the *Update VM* option should become available.
+      * ⚠ You may be asked if you want to start the VM.  Click *Yes*.
       * A new window should pop up which runs the package update manager.
       * If you are asked *Is this ok*, type `y` and press ENTER.
       * *This may take a while!*
