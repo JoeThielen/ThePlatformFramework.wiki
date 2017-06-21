@@ -47,8 +47,8 @@ These are the detailed steps required to set up a track2 install.
 <a name="beforestarting"/></a>
 ## Before starting...
 Installing *TPF* is not a simple process.  There are many, many steps.  And they must be done mostly in order.  Therefore it may be advisable to print out the following two documents:
-* [Track0-Install Overview](track0-Install_Overview) - This can be used to *check off* items as you accomplish them.  Also for taking notes.
-* 📝 [Track0-Settings Cheat Sheet](track0-settings_cheat_sheet) - This can be used to write down important information about your install.  **_PLEASE PRINT THIS BEFORE STARTING!_**
+* [Track2-Install Overview](track2-Install_Overview) - This can be used to *check off* items as you accomplish them.  Also for taking notes.
+* 📝 [Track2-Settings Cheat Sheet](track2-settings_cheat_sheet) - This can be used to write down important information about your install.  **_PLEASE PRINT THIS BEFORE STARTING!_**
   * Passwords - There are more than a few!
   * IP addresses - There are more than a few of these too!
   * Other various settings - There are more than a *more than a* few of these.
@@ -62,7 +62,7 @@ Before starting this project you should think about what timezone you wish to us
 * Find the name and offset for your timezone from the [Wikipedia list of timezones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
   * Note the values in the *TZ* and *UTC offset* fiends (not *UTC DST offset*).
     * If you're going to use UTC, the TZ value is *Etc/UTC* and the offset is *+00:00*
-  * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write these down for the **_TPF-TZ_** and **_TPF-TZ-OFFSET_** setting values.
+  * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write these down for the **_TPF-TZ_** and **_TPF-TZ-OFFSET_** setting values.
 
 
 <a name="hardware" /></a>
@@ -91,7 +91,7 @@ Since there will be more than a few VMs running on this machine, it should be as
   * 📌 **_??? - need information here_**
 * Networking
   * 📌 **_??? - need information here_**
-  * Multiple networking adapters may enable the complete separation of TPF network traffic within qubes.  i.e., creating a totally separate *net VM*.  [See Track0-Ideas and Questions wiki page for more information](track0-Ideas_and_Questions#multiple-network-adapters)
+  * Multiple networking adapters may enable the complete separation of TPF network traffic within qubes.  i.e., creating a totally separate *net VM*.  [See Track2-Ideas and Questions wiki page for more information](track2-Ideas_and_Questions#multiple-network-adapters)
 
 [Return to TOC](#toc)
 
@@ -138,7 +138,7 @@ Since there will be more than a few VMs running on this machine, it should be as
   * Create a user named *tpfadmin*
   * Uncheck the *Require a password to use this account* option.
     * ⛔ **DO NOT** create a password for this user!
-  * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down **_NONE_** for the 
+  * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write down **_NONE_** for the 
 **_QUBES-USERPASS_** setting value.
   * Click the *Done* button in the upper-left hand corner.
 * *Wait until installation has completed...*
@@ -229,7 +229,7 @@ Since there will be more than a few VMs running on this machine, it should be as
       * In the *Method* drop-down select *Manual*.
       * In the *Addresses* section click *Add*.
         * Add the IP address, netmask (typically *255.255.255.0*) and gateway.
-        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the IP address for the **_QUBES-EXTIP_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write down the IP address for the **_QUBES-EXTIP_** setting value.
       * Add one or more DNS servers in *DNS servers*.
         * Usually you can use the gateway IP address, or, if failing that, use Google's free DNS service at the following IP addresses:
           * 8.8.8.8 (*Primary*)
@@ -290,7 +290,7 @@ Before you get too far along, it will be helpful to know the following network-r
     * This is the one with the static IP you set up during Qubes setup.
     * This is the outermost IP which gets you out of the machine and onto your physical network.
     * Example: Interface name: **enp0s1** - IP address: **10.0.1.104**
-      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write down the interface name for the **_QUBES-SYSNET-IFNAME_** setting value.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write down the interface name for the **_QUBES-SYSNET-IFNAME_** setting value.
 
 [Return to TOC](#toc)
 
@@ -298,7 +298,7 @@ Before you get too far along, it will be helpful to know the following network-r
 ## Create TPF Firewall VM
 After installing and updating Qubes, we're going to create a new firewall VM which is specific to *TPF*.
 
-But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, it sure does.  However, _especially during **track0** research and development_, it's likely that you will wish to explore Qubes and it's functionality.  Since Qubes can automatically come with other VMs (*work, personal, vault, etc...*), we want to separate and compartment/isolate them from *TPF*.  
+But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, it sure does.  However, _especially during **track2** research and development_, it's likely that you will wish to explore Qubes and it's functionality.  Since Qubes can automatically come with other VMs (*work, personal, vault, etc...*), we want to separate and compartment/isolate them from *TPF*.  
 
 * Open a terminal in Dom0
 * Create the firewall VM as a proxy VM:
@@ -310,9 +310,9 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 * Get the IP address for the firewall VM:
   * `qvm-ls -n tpf-firewall`
     * The firewall IP address is in the *ip* column
-      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-FIREWALLVM-IP_** setting value.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-FIREWALLVM-IP_** setting value.
     * The IP address in the *ip_back* column is the one which all other TPF VMs will use as a gateway
-      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-NETWORK-GW_** setting value.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-NETWORK-GW_** setting value.
 * Start the VM
   * In the *Qubes VM Manager* right-click on *tpf-firewall* and click *Start/Resume VM*
     * Alternatively you can issue the following command in a *dom* terminal:
@@ -327,7 +327,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 <a name="tpfwork"/></a>
 ## Create TPF Work VM
 
-**NOTE**: This step is not strictly necessary.  This step is also not recommended if you are setting up a production environment.  However, especially during *track0* creating a *work* VM for use strictly within the TPF environment can aid you when doing development.  It can provide you with a method to use Firefox and other programs.
+**NOTE**: This step is not strictly necessary.  This step is also not recommended if you are setting up a production environment.  However, especially during *track2* creating a *work* VM for use strictly within the TPF environment can aid you when doing development.  It can provide you with a method to use Firefox and other programs.
 
 * Clone the system *fedora-23 VM* and set netvm to *tpf-firewall*
   * From *dom0* console:
@@ -350,7 +350,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
       ```
 
       * The IP address is in the *ip* column
-        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-WORKVM-IP_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-WORKVM-IP_** setting value.
     * Allow network/Internet access:
 
       ```sh
@@ -477,7 +477,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
   * Get the IP addresses assigned to this HVM (*assigned by Qubes regardless of if OS is loaded yet*)
     * `qvm-ls -n tpf-stock_centos_7`
       * The IP is in the *ip* column
-        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-IP_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-IP_** setting value.
       * The gateway (and DNS IP) in the *gateway/DNS* column should match the value we wrote down for **_TPF-NETWORK-GW_**
 
 [Return to TOC](#toc)
@@ -509,14 +509,14 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
       * From the *Method* drop-down, select the *Manual* option.
       * Click the *Add* button to the right of the *Addresses* section.
         * Enter the IP address assigned by Qubes.
-          * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-STOCKVM-IP_** setting value.
+          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is **_TPF-STOCKVM-IP_** setting value.
         * Enter the *Netmask* value of *255.255.255.255*
           * ⛔ DO NOT USE **_255.255.255.0_**!
         * Enter the Gateway value, which is from the TPF Firewall VM
           * _Not the external IP from the firewall, but the **ip_back** value_
-            * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
+            * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
       * In the *DNS servers:* field, enter the same IP we just entered for *Gateway*.
-          * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
+          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is **_TPF-NETWORK-GW_** setting value.
       * *Screenshot 09*
       * Click the *Save* button.
   * The network interface should now show as *ON* and *Connected*, using the details we just set up.
@@ -530,7 +530,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
       * If it is not, you can NOT change it manually, there is something wrong with the networking setup, you must go back and fix the networking, then come back to this step! 
       * ⛔ **DO NOT SKIP THIS STEP!  ENSURING COORDINATED TIME BETWEEN ALL VMs IS EXTREMELY IMPORTANT AND MAY CAUSE SERIOUS PROBLEMS AND HEADACHES DOWN THE ROAD IF IGNORED HERE!**
     * Choose the timezone you selected at the start of the project.
-      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-TZ_** setting value.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is **_TPF-TZ_** setting value.
   * Click the *Done* button in the upper-left hand corner of the screen.
 * Configure storage
   * Click on *INSTALLATION DESTINATION*, near the bottom of the *INSTALLATION SUMMARY* screen.
@@ -563,7 +563,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
     * Click on *ROOT PASSWORD*
       * *Screenshot 17*
       * Enter a password for the root user.
-      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-ROOTPASS_** setting value.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-ROOTPASS_** setting value.
       * Click the *Done* button in the upper-left hand corner of the screen.
     * Click on *USER CREATION*
       * ⛔ **DO NOT SKIP THIS STEP** - We will be disabling network root access to our HVMs!
@@ -571,7 +571,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
       * *Screenshot 18*
       * Enter *tpf* in the *Full Name* field.
       * Enter a password for this user.
-      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-USERPASS_** setting value.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-STOCKVM-USERPASS_** setting value.
       * Click the *Done* button in the upper-left hand corner of the screen.
 * NOW WE WAIT - Until CentOS 7 is finished installing.
 * When it's finished press the *Reboot* button in the lower-right hand corner of the screen.
@@ -590,7 +590,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
   * To
     * `<input type='mouse' bus='ps2' />`
 * ⚠ **NOTE:** This file is reported to get replaced on a Qubes update.  
-  * 📌 Issue to be followed up [here](https://github.com/JoeThielen/ThePlatformFramework/wiki/track0-Ideas_and_Questions#questions)
+  * 📌 Issue to be followed up [here](https://github.com/JoeThielen/ThePlatformFramework/wiki/track2-Ideas_and_Questions#questions)
 
 [Return to TOC](#toc)
 
@@ -617,7 +617,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
     * If this workaround works, then *be sure* to follow the instructions in the *Fix an issue with framebuffer driver causing VM delay during boot...* section of [Further setup](#stockcentos_furthersetup) below!!!
   
 * Log in as the *root* user using the password you set up during the stock CentOS 7 install.
-  * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this would be the **_TPF-STOCKVM-ROOTPASS_** setting value.
+  * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this would be the **_TPF-STOCKVM-ROOTPASS_** setting value.
 * Verify networking works
 
     ```sh
@@ -701,7 +701,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
         * ⚠ NOTE!  There are *TWO* spaces between `10.137.3.9` and `stock.theplatformframework.com`
         * ⚠ NOTE!  `stock` is repeated twice.  First is for the *Fully Qualified Domain Name* and second is for just the hostname itself.
         * Where `10.137.3.9` Is the IP address for this HVM as assigned by Qubes.
-          * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is **_TPF-STOCKVM-IP_** setting value.
+          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is **_TPF-STOCKVM-IP_** setting value.
         * This command may work:
 
             ```sh
@@ -748,7 +748,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 * Edit the file */rw/config/qubes-firewall-user-script*
   * Add the following rules:
     * Don't forget to replace the values for **TPF-WORKVM-IP** and **TPF-STOCKVM-IP** below!
-        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_** and **TPF-STOCKVM-IP** setting values.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_** and **TPF-STOCKVM-IP** setting values.
 
         ```sh
         # Allow tpf-work and tpf-stock_centos_7 to talk to each other.
@@ -789,7 +789,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
   * From a terminal in *tpf-work* edit the */etc/hosts* file.
     * Add a line like the following:
       * Don't forget to replace the value for **TPF-STOCKVM-IP** below!
-        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is the **_TPF-STOCKVM-IP** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-STOCKVM-IP** setting value.
 
         ```
         TPF-STOCKVM-IP  stock.theplatformframework.com stock
@@ -849,7 +849,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
       ```
 
     * The IP address is in the *ip* column
-      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-PROXYVM-IP_** setting value.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-PROXYVM-IP_** setting value.
   * Start the HVM manually (unless you are going to reboot)
 
       ```sh
@@ -867,7 +867,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 * From within the HVM, log in as the *root* user and perform the following operations.
   * Change the user passwords
     * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same.
-      * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
     * Change these passwords:
 
       ```sh
@@ -875,14 +875,14 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
       ```
 
         * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
-        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-PROXYVM-ROOTPASS_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-PROXYVM-ROOTPASS_** setting value.
 
       ```sh
       passwd tpf
       ```
 
         * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
-        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), write this down for the **_TPF-PROXYVM-TPFPASS_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-PROXYVM-TPFPASS_** setting value.
   * Change the hostname
     * Run the `nmtui` command.  Choose the option to *Set system hostname*.
       * Set the hostname to *proxy.theplatformframework.com*
@@ -891,7 +891,7 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
       * Choose the connection *eth0* and then *Edit...*.
       * Change the IP address to the address we found above.  
         * In *IPv4 CONFIGURATION* in *Addresses*
-          * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), use the value for the **_TPF-PROXYVM-IP_** setting.
+          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-PROXYVM-IP_** setting.
           * ⚠ *Ensure to append `/32` to the end of the IP Address!*
             * ⛔ NOT `/24`, otherwise Qubes networking will have issues!
         * The other information should remain the same.
@@ -914,7 +914,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 * Edit the file */rw/config/qubes-firewall-user-script*
   * Add the following rules:
     * Don't forget to replace the values for **TPF-WORKVM-IP** and **TPF-STOCKVM-IP** below!
-        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_** and **TPF-STOCKVM-IP** setting values.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_** and **TPF-STOCKVM-IP** setting values.
 
         ```sh
         # Allow tpf-work and tpf-proxy to talk to each other.
@@ -933,7 +933,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * From a terminal in *tpf-work* edit the */etc/hosts* file.
     * Add a line like the following:
       * Don't forget to replace the value for **TPF-PROXYVM-IP** below!
-        * 📝 If you're using the [track0 settings cheat sheet](track0-settings_cheat_sheet), this is the **_TPF-PROXYVM-IP** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-PROXYVM-IP** setting value.
 
         ```
         TPF-PROXYVM-IP  proxy.theplatformframework.com proxy
@@ -1182,7 +1182,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       ```
 
     * The IP address is in the *ip* column
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-IP_** setting value.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-IP_** setting value.
   * Start the HVM manually (unless you are going to reboot)
 
       ```sh
@@ -1199,14 +1199,14 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 * From within the HVM, log in as the *root* user and perform the following operations.
   * Change the user passwords
     * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same as those used in that HVM (*stock CentOS 7 HVM*).
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
     * Change these passwords:
       * `passwd root`
         * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-ROOTPASS_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-ROOTPASS_** setting value.
       * `passwd tpf`
         * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-TPFPASS_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-TPFPASS_** setting value.
   * Change the hostname
     * Run the `nmtui` command.  Choose the option to *Set system hostname*.
       * Set the hostname to *keycloak.theplatformframework.com*
@@ -1215,7 +1215,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       * Choose the connection *eth0* and then *Edit...*.
       * Change the IP address to the address we found above.  
         * In *IPv4 CONFIGURATION* in *Addresses*
-          * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-KCVM-IP_** setting.
+          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-KCVM-IP_** setting.
           * ⚠ *Ensure to append `/32` to the end of the IP Address!*
             * ⛔ NOT `/24`, otherwise Qubes networking will have issues!
         * The other information should remain the same.
@@ -1226,7 +1226,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
         * Change the IP address to what we just set up.
       * Also add a new line for *proxy.theplatformframework.com*
         * Ensure to point at the correct IP address for the *tpf-proxy* HVM.
-          * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-PROXYVM-IP_** setting value.
+          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-PROXYVM-IP_** setting value.
 * Now reboot the keycloak HVM.  
   * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
 
@@ -1242,7 +1242,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 * Edit the file */rw/config/qubes-firewall-user-script*
   * Add the following rules:
     * Don't forget to replace the values for **TPF-WORKVM-IP**, **TPF-PROXYVM-IP**, and **TPF-KCVM-IP** below!
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_**, **TPF-PROXYVM-IP**, AND **TPF-KCVM-IP** setting values.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_**, **TPF-PROXYVM-IP**, AND **TPF-KCVM-IP** setting values.
 
         ```sh
         # Allow tpf-work and tpf-keycloak to talk to each other.
@@ -1264,7 +1264,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * From a terminal in *tpf-work* edit the */etc/hosts* file.
     * Add a line like the following:
       * Don't forget to replace the value for **TPF-KCVM-IP** below!
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-KCVM-IP_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-KCVM-IP_** setting value.
 
         ```
         TPF-KCVM-IP  keycloak.theplatformframework.com keycloak
@@ -1274,7 +1274,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * From a terminal in *tpf-proxy* edit the */etc/hosts* file.
     * Add a line like the following:
       * Don't forget to replace the value for **TPF-KCVM-IP** below!
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-KCVM-IP_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-KCVM-IP_** setting value.
 
         ```
         TPF-KCVM-IP  keycloak.theplatformframework.com keycloak
@@ -1303,7 +1303,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
   * Remove extra *MySQL* root users, change root user password, and change root username to *tpfadmin*:
     * Replace *TPF-KCVM-MYSQLPASS* below with the new password you want.
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-MYSQLPASS_** setting value.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-MYSQLPASS_** setting value.
 
         ```sh
         mysql mysql
@@ -1411,7 +1411,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
       * Immediately under that there is a `<security>` section then two lines for user-name and password.
         * Modify these to reflect our modified MySQL user/password:
-          * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-KCVM-MYSQLPASS_** setting.
+          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-KCVM-MYSQLPASS_** setting.
 
             ```xml
             <user-name>tpfadmin</user-name>
@@ -1437,7 +1437,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
           * Answer the questions with the following data:
             * For the keystore password, create a password.  Then enter it again.
-              * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCKEYSTOREPASS_** setting value.
+              * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCKEYSTOREPASS_** setting value.
             * What is your first and last name?
               * This is the FQDN of the machine, i.e.,: `keycloak.theplatformframework.com`
             * What is the name of your organizational unit?
@@ -1457,7 +1457,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
     * Edit the file */opt/keycloak/standalone/configuration/standalone.xml*
       * Search for the first instance of `<security-realms>` and add the following directly below it (above whatever line was under it):
         * Ensure to replace *TPF-KCVM-KCKEYSTOREPASS* below with the key store pass set up above when we generated the keystore.
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-KCVM-KCKEYSTOREPASS_** setting.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-KCVM-KCKEYSTOREPASS_** setting.
 
             ```xml
             <security-realm name="UndertowRealm">
@@ -1488,7 +1488,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
         * Replace *the entire section above* with this:
             * ⚠ NOTE:  Ensure to replace the value of TPF-KCVM-KCKEYSTOREPASS!
-              * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-KCVM-KCKEYSTOREPASS_** setting.
+              * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-KCVM-KCKEYSTOREPASS_** setting.
 
             ```xml
             <spi name="connectionsHttpClient">
@@ -1556,7 +1556,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       ```
 
       * *TPF-KCVM-KCADMINPASS* is the new admin user password.
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCADMINPASS_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCADMINPASS_** setting value.
         * ⚠ NOTE:  Do NOT use the add-user.sh script!
   * Boot the server again
 
@@ -1583,7 +1583,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
     * You should now be at a screen titled *Add realm*.
     * In the *Name* field, enter a name for the realm.
       * We will refer to this as TPF-KCVM-KCREALM
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCREALM_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCREALM_** setting value.
       * ⚠ NOTE: This is an extremely important setting.  Please give it some thought.
       * ⚠ NOTE: This is a string.  It can be anything, not sure of length or case sensitivity.
       * ⚠ NOTE: Keep it *short* and *to the point*!
@@ -1690,7 +1690,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * ⚠ NOTE: You can now access the realm-specific login page via this URL using the web browser from the *tpf-work* domain:
     * `https://keycloak/auth/admin/TPF-KCVM-KCREALM/console`
       * Don't forget to replace TPF-KCVM-KCREALM with the correct realm name (_this **IS** case sensitive!_).
-            * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-KCVM-KCREALM_** setting value.
+            * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-KCVM-KCREALM_** setting value.
     * You can now log in using the *tpf* user we created for this realm.  You will be asked to create a new  password since we only assigned a temporary password.
       * Upon login you may see a page stating *Forbidden* and *You don't have access to the requested resource.*.  This is OK.  Normally users wouldn't log in via this page directly except to modify their own settings.  This can be done by clicking the user icon in the upper-right hand corner of the screen then selecting *Manage account*.
       * To log out, clicking the user icon in the upper-right hand corner of the screen then selecting *Sign Out*.
@@ -1879,10 +1879,9 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       * Log into the Keycloak admin realm via this URL: `https://proxy/auth/admin/`
       * Log out.
       * Log into the Keycloak *TPF* realm (or whatever you named your realm) via this URL: `https://proxy/auth/admin/TPF/console`
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCREALM_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCREALM_** setting value.
         * ⚠ NOTE!  After logging in you may see a *Forbidden* message within the Keycloak page.  This is OK so long as the Keycloak header appears on top and you have the ability to log out in the upper-right hand corner.
       * Log out.
     * If you did not receive any apache errors then you have been successful and are now able to access Keycloak through the use of Apache and *mod_proxy* / *ModSecurity*! 
  
 [Return to TOC](#toc)
-
