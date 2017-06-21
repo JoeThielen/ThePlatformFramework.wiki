@@ -1,3 +1,11 @@
+.
+
+.
+# **_track0 is now inactive and archived, no further progress will be made on track0!_**
+.
+
+.
+
 *track0* is the first step, for research and *trial and error*.
 This page contains the most current information relating to *track0*.
 
