@@ -1368,6 +1368,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
         ln -s /opt/keycloak* /opt/keycloak
         ```
 
+    * If this fails, it might be due to having the *.tar.gz* file in the current directory.  You may need to re-issue the above command but replace `keycloak*` with the actual full directory name.
   * Go into the Keycloak distribution directory
 
       ```sh
