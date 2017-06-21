@@ -472,10 +472,14 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
       * `cd ~`
       * `wget http://buildlogs.centos.org/rolling/7/isos/x86_64/CentOS-7-x86_64-Minimal.iso`
     * Verify the SHA256 checksum/hash (from the [CentOS 7 ISOs checksum page](http://buildlogs.centos.org/rolling/7/isos/x86_64/sha256sum.txt.asc):
-      * `wget http://buildlogs.centos.org/rolling/7/isos/x86_64/sha256sum.txt.asc`
-      * `sha256sum -c sha256sum.txt.asc 2>/dev/null | grep CentOS-7-x86_64-Minimal.iso`
-        * This should return:
-          * `CentOS-7-x86_64-Minimal.iso: OK`
+
+        ```sh
+        wget http://buildlogs.centos.org/rolling/7/isos/x86_64/sha256sum.txt.asc
+        grep `sha256sum ./CentOS-7-x86_64-Minimal.iso` sha256sum.txt.asc
+        ```
+
+        * This should return at least one line.  
+          * ⛔⚠ **_IMPORTANT NOTE!_** If nothing is returned, then it did not match and you MUST NOT CONTINUE!  You need to try the download again and ensure you get a good match.
 * Manual method
   * Start Firefox from the *tpf-work* VM
     * Start Menu -> Template: tpf-work -> tpf-work: Firefox
