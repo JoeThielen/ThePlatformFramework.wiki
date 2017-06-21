@@ -527,7 +527,7 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
 * Configure Networking
   * Click on *NETWORK & HOSTNAME*, near the bottom of the *INSTALLATION SUMMARY* screen.  
   * *Screenshot 05*
-  * Enter the hostname *stock.theplatformframework.com* in the *Host name:* field in the bottom-left hand corner of the screen.
+  * Enter the hostname *stock.tpf.local* in the *Host name:* field in the bottom-left hand corner of the screen and hit the *Apply* button.
     * *Screenshot 06*
   * Click the *Configure* button in the lower-right hand corner of the screen.
     * Click the *General* tab near the top.
