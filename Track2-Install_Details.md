@@ -406,9 +406,9 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
 
 * ⚠ **_IMPORTANT NOTE!_** At this point you can now pull up the same instructions you are reading via the *Firefox* web browser in the *tpf-work* VM.  **THIS IS EXTREMELY HELPFUL!**  This means you can now copy and paste things, rather than typing them in manually.  This can save you a LOT of time, and also save you from creating errors during transcription!
     * Please read the following Qubes document about how to copy and paste within Qubes... it is very much worth your time, as it will save you a lot of time in the future!
-        * [https://www.qubes-os.org/doc/copy-paste/](Qubes - Copy and Paste)
+        * [Qubes - Copy and Paste](https://www.qubes-os.org/doc/copy-paste/)
     * Additionally, while copying and pasting to/from the *Dom0* is restricted even further, it IS possible.
-        * [https://www.qubes-os.org/doc/copy-from-dom0/](Copying from, and to, Dom0)
+        * [Copying from, and to, Dom0](https://www.qubes-os.org/doc/copy-from-dom0/)
         * **_IMPORTANT NOTE_**:  Using this method will save you a LOT of time in the very next section, where we are creating systemd scripts in dom0.  These scripts are not by any means short nor quick to type!  And one single error could render them useless, causing you many hours of pain and frustration during debugging!!!  Just copy and paste the file contents into a file in the */home/user* directory of the *tpf-work* VM, then using the following example to copy that file!
         * For example, to copy a file from the */home/user* directory of *tpf-work* to the */tmp/* directory of *Dom0*, you can issue this command in *Dom0*:
             * `qvm-run --pass-io tpf-work 'cat /home/user/FILENAME' > /tmp/FILENAME`
