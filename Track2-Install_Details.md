@@ -2339,9 +2339,11 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
       ```
 
   * Edit the testapp *index.php* file
-    * 
+    * Near the top of the file is a variable named `$tpf_settings_json`, copy and paste the contents of the *Keycloak OIDC JSON* from the window we left open into this variable, between the two single quotes.
+    * Directly below that is a variable named `$tpf_host_public`.  Change **QUBES-EXTIP** to the correct value.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_QUBES-EXTIP_** setting value.
 
-**_TO BE CONTINUED..._**
+* The test app is now ready to use.  However, due to the way TPF is set up, you can not access the app via keycloak from within the TPF system itself.  We must now set up access from the outside world, then we can use another computer and access our test app!
 
 [Return to TOC](#toc)
 
