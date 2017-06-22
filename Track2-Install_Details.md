@@ -2335,7 +2335,7 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
   * Retrieve the TPF testapp gist...
 
       ```sh
-      wget https://gist.github.com/JoeThielen/21f53cd07264cff4b7bec826d6fa257d --output-document=index.php
+      wget https://gist.github.com/JoeThielen/21f53cd07264cff4b7bec826d6fa257d/raw/3ab1ee1f404c64cff58019a4fe14851c7252de1f/TPF-testapp-index.php --output-document=index.php
       ```
 
   * Edit the testapp *index.php* file
