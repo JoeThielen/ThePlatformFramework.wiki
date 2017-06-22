@@ -1450,7 +1450,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
   * Change the network address
     * Edit the file /opt/keycloak/standalone/configuration/standalone.xml
-      * Find this line (NOT the management line!):
+      * Find the following line (search for `address:127.0.0.1` - **NOT** the `management` line!):
 
           ```xml
           <inet-address value="${jboss.bind.address:127.0.0.1}"/>
@@ -1462,6 +1462,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       * Do this from the Keycloak distribution top directory.
 
           ```sh
+          cd /opt/keycloak
           keytool -genkey -alias localhost -keyalg RSA -keystore keycloak.jks -validity 10950
           ```
 
