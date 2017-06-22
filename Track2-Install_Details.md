@@ -107,8 +107,6 @@ Since there will be more than a few VMs running on this machine, it should be as
 <a name="qubesinstall"/></a>
 ## Install QubesOS
 
-📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _Install QubesOS_), are not yet complete!**
-
 * First, of course, you must download a copy of Qubes.  The downloads and instructions are here: https://www.qubes-os.org/downloads/
   * These instructions were created for Qubes version 3.2.  They may very well work for future 3.x versions as well.  However, it is likely the next version will be 4.0 and may be radically different.
 * ⚠ **_IMPORTANT NOTE!_**  If the target machine has *Intel VT-x/AMD-V* or *Intel VT-d/IOMMU* you may need to turn these on in the computers *BIOS*.  The instructions for doing so are beyond the scope of this document.  
@@ -836,15 +834,11 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 <a name="tpfproxy"/></a>
 ## Create TPF Proxy VM
 
-📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
-
 [Return to TOC](#toc)
 
 
 <a name="tpfproxy_clone"/></a>
 ### Clone stock CentOS HVM to new TPF Proxy VM
-
-📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
 
 * Before we can clone a new HVM from an existing one, we must ensure the one we're copying is not actually running.
   * Shutdown the *tpf-stock_centos_7* HVM.
@@ -890,8 +884,6 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 
 <a name="tpfproxy_net"/></a>
 ### Configure networking / hostname / hosts
-
-📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
 
 * From within the HVM, log in as the *root* user and perform the following operations.
   * Change the user passwords
@@ -974,8 +966,6 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 <a name="tpfproxy_modsec"/></a>
 ### Set up ModSecurity
 
-📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
-
   * Make sure the system is updated
 
       ```sh
@@ -1038,8 +1028,6 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 
 <a name="tpfproxy_modproxy"/></a>
 ### Set up mod_proxy
-
-📌⛔⚠ **_IMPORTANT NOTE!_ This entire section, and all sub-sections (for _TPF Proxy VM_), are not yet complete!**
 
   * Install *mod_proxy_html*
 
@@ -1181,8 +1169,6 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
 <a name="tpfkc"/></a>
 ## Create TPF Keycloak VM
-
-📌⛔⚠ **_IMPORTANT NOTE!_ This entire section (for _TPF Keycloak VM_), have not yet been fully verified with Qubes**
 
 [Return to TOC](#toc)
 
