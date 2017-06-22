@@ -1612,12 +1612,12 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       * This may ask you to log in again, for security.
     * You should now be at a screen titled *Add realm*.
     * In the *Name* field, enter a name for the realm.
+      * For testing, you can simply use `TPF` (case sensitive!).
       * We will refer to this as TPF-KCVM-KCREALM
         * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCREALM_** setting value.
-      * ⚠ NOTE: This is an extremely important setting.  Please give it some thought.
+      * ⚠ NOTE: For production use, this is an extremely important setting.  Please give it some thought.
       * ⚠ NOTE: This is a string.  It can be anything, not sure of length or case sensitivity.
       * ⚠ NOTE: Keep it *short* and *to the point*!
-      * If you're just doing testing, you can simply use `TPF` (case sensitive!).
     * Click the *Create* button.
     * You should now be at a screen which is titled after the name of your realm.
     * Here you may enter values for *Display name* and *HTML Display name*, or you can leave them blank.  
