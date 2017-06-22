@@ -2313,7 +2313,7 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
     * `https://proxy/testapp/`
       * *Note that this one has an extra forward slash at the end!!!*
     * For the below two, ensure to replace *QUBES-EXTIP* below with the appropriate value for the machine's external IP address.
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_QUBES-EXTIP_** setting value.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_QUBES-EXTIP_** setting value.
     * `https://QUBES-EXTIP/testapp`
     * `https://QUBES-EXTIP/testapp/`
       * *Note that this one has an extra forward slash at the end!!!*
@@ -2369,7 +2369,7 @@ Follow this process:
 * Edit */rw/config/qubes-firewall-user-script* and add the following contents.
   * ⚠ **_IMPORTANT NOTE!_** There are quite a few variables in the below script.  Anything that starts with *TPF-* or *QUBES-*. Be sure to replace them with the appropriate values!
   * ⛔ **EXCEPT TPF-HTTPS**, that is simply the name of our firewall rule, leave that as is. 
-  * 📝 The [track1 settings cheat sheet](track1-settings_cheat_sheet) is your friend here!
+  * 📝 The [track2 settings cheat sheet](track2-settings_cheat_sheet) is your friend here!
 
     ```sh
     # Allow HTTPS/443 to be forwarded from outside world to tpf-proxy (via tpf-firewall)
@@ -2392,7 +2392,7 @@ Follow this process:
   * Add the following contents at the bottom of the file.
     * ⚠ **_IMPORTANT NOTE!_** There are quite a few variables in the below script.  Anything that starts with *TPF-*. Be sure to replace them with the appropriate values!
     * ⛔ **EXCEPT TPF-HTTPS**, that is simply the name of our firewall rule, leave that as is. 
-    * 📝 The [track1 settings cheat sheet](track1-settings_cheat_sheet) is your friend here!
+    * 📝 The [track2 settings cheat sheet](track2-settings_cheat_sheet) is your friend here!
 
       ```sh
       # Allow HTTPS/443 to be forwarded from outside world to tpf-proxy (via tpf-firewall)
@@ -2407,7 +2407,7 @@ Follow this process:
 * Now reboot the system.  You may or may not be able to get these rules running without a reboot, but it'll be much cleaner to perform a full reboot.
   * If all worked, you should be able to access the following URL from another computer on the network, i.e., *not a Qubes VM*!
     * Ensure to replace *QUBES-EXTIP* below with the appropriate value for the machine's external IP address.
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_QUBES-EXTIP_** setting value.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_QUBES-EXTIP_** setting value.
 
     * `https://QUBES-EXTIP/testapp/`
 
