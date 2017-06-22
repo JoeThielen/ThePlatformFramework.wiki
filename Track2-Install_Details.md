@@ -2215,7 +2215,8 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
 
       ```sh
       yes '' | pecl install uuid
-      echo "; Enable uuid extension module^Mextension = uuid.so" > /etc/php.d/40-uuid.ini
+      echo "; Enable uuid extension module" > /etc/php.d/40-uuid.ini
+      echo "extension = uuid.so" >> /etc/php.d/40-uuid.ini
       ```
 
   * Restart the Apache web server.
