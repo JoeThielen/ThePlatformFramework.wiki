@@ -2247,8 +2247,8 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
     * Find these lines:
 
         ```
-        ProxyPass /auth/ https://keycloak.theplatformframework.com/auth/                
-        ProxyPassReverse /auth/ https://keycloak.theplatformframework.com/auth/         
+        ProxyPass /auth/ https://keycloak.tpf.local/auth/                
+        ProxyPassReverse /auth/ https://keycloak.tpf.local/auth/         
         ```
 
     * Add these lines below the above lines.
