@@ -2331,12 +2331,6 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
       mv php-jwt-master/src/* .
       ```
 
-  * Now get the *php-jwt_keycloak_example.php* GitHub gist.
-
-      ```sh
-      wget https://gist.githubusercontent.com/JoeThielen/25d91b26e559b39c6d94cae16de0236b/raw/3959cbbc69f106e83e1f419c8c720e5ffed32a1e/php-jwt_keycloak_example.php
-      ```
-
 **_TO BE CONTINUED..._**
 
 [Return to TOC](#toc)
