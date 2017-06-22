@@ -65,7 +65,7 @@ These are the detailed steps required to set up a track2 install.
 * Create DB VM
   * Set up MySQL
   * Set up Neo4j
-
+* Create eSig VM
 
 
 <a name="beforestarting"/></a>
