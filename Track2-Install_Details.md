@@ -1906,7 +1906,9 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
 
 <a name="tpfprimary"/></a>
-## Create TPF Orimary Project VM
+## Create TPF Primary Project VM
+
+The primary project VM (*we will refer to this as just Primary VM from now on*) is the VM where your project, or at least your project's main web interface, will reside.  Your project will only be reachable through the proxy.
 
 [Return to TOC](#toc)
 
