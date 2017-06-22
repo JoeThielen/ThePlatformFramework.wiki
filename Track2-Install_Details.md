@@ -2348,9 +2348,247 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
     * Directly below that is a variable named `$tpf_host_public`.  Change **QUBES-EXTIP** to the correct value.
       * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_QUBES-EXTIP_** setting value.
 
-* The test app is now ready to use.  However, due to the way TPF is set up, you can not access the app via keycloak from within the TPF system itself.  We must now set up access from the outside world, then we can use another computer and access our test app!
+* The test app is now ready to use.  However, due to the way TPF is set up, you can not access the app via keycloak from within the TPF system itself.  We must now set up access from the outside world, then we can use another computer and access our test app!  Before we can do that however, we want to set up another VM, one which we can use via SSH from the outside world as well.
 
 [Return to TOC](#toc)
+
+
+<a name="tpfadmin"/></a>
+## Create TPF Admin VM
+
+The TPF Admin VM provides administrative functions, as well as remote SSH access to the TPF system.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfadmin_clone"/></a>
+### Clone stock CentOS HVM to new TPF Admin VM
+
+* From a terminal in *Dom0*:
+  * Clone the new HVM named *tpf-admin* from *tpf-stock_centos_7*
+
+      ```sh
+      qvm-clone tpf-stock_centos_7 tpf-admin
+      ```
+
+  * Set the HVM's firewall to *tpf-firewall* and set the HVM label.
+
+      ```sh
+      qvm-prefs -s tpf-admin netvm tpf-firewall
+      qvm-prefs -s tpf-admin label gray
+      ```
+
+  * Get the IP address for the new VM:
+
+      ```sh
+      qvm-ls -n tpf-admin
+      ```
+
+    * The IP address is in the *ip* column
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ADMINVM-IP_** setting value.
+  * Start the HVM manually (unless you are going to reboot)
+
+      ```sh
+      qvm-start tpf-admin
+      ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpfadmin_net"/></a>
+### Configure networking / hostname / hosts
+
+* From within the HVM, log in as the *root* user and perform the following operations.
+  * Change the user passwords
+    * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same as those used in that HVM (*stock CentOS 7 HVM*).
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
+    * Change these passwords:
+      * `passwd root`
+        * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ADMINVM-ROOTPASS_** setting value.
+      * `passwd tpf`
+        * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ADMINVM-TPFPASS_** setting value.
+  * Change the hostname
+    * Run the `nmtui` command.  Choose the option to *Set system hostname*.
+      * Set the hostname to *admin.tpf.local*
+  * Change the IP address
+    * Run the `nmtui` command again.  Choose the option to *Edit a connection*. 
+      * Choose the connection *eth0* and then *Edit...*.
+      * Change the IP address to the address we found above.  
+        * In *IPv4 CONFIGURATION* in *Addresses*
+          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-ADMINVM-IP_** setting.
+          * ⚠ *Ensure to append `/32` to the end of the IP Address!*
+            * ⛔ NOT `/24`, otherwise Qubes networking will have issues!
+        * The other information should remain the same.
+  * Update the */etc/hosts* file
+    * Edit the */etc/hosts* file
+      * Change the line for *stock.tpf.local*
+        * Change the hostname from *stock* to *admin* (should be done twice on that line, for each instance of the hostname *stock*).
+        * Change the IP address to what we just set up.
+      * Also add a new line for the following HVMs:
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the referenced values.
+
+          ```
+          TPF-PROXYVM-IP  proxy.tpf.local proxy
+          TPF-KCVM-IP  keycloak.tpf.local keycloak
+          TPF-PRIMARYVM-IP  primary.tpf.local primary
+          ```
+
+* Now reboot the Admin HVM.  
+  * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfadmin_worknet"/></a>
+### Enable networking between *tpf-admin*, *tpf-primary*, *tpf-work*, *tpf-proxy* and *tpf-keycloak*.
+
+Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf-work*, *tpf-proxy*, *tpf-keycloak*, and *tpf-primary* to talk to *tpf-admin*.
+
+* Start a new terminal in *tpf-firewall*.
+* Edit the file */rw/config/qubes-firewall-user-script*
+  * Add the following rules:
+    * Don't forget to replace the values for **TPF-WORKVM-IP**, **TPF-PROXYVM-IP**, **TPF-KCVM-IP**, **TPF-PRIMARYVM-IP**, and **TPF-ADMINVM-IP** below!
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the referenced values.
+
+        ```sh
+        # Allow tpf-work and tpf-admin to talk to each other.
+        iptables -I FORWARD 2 -s TPF-WORKVM-IP -d TPF-ADMINVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-ADMINVM-IP -d TPF-WORKVM-IP -j ACCEPT
+        # Allow tpf-proxy and tpf-admin to talk to each other.
+        iptables -I FORWARD 2 -s TPF-PROXYVM-IP -d TPF-ADMINVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-ADMINVM-IP -d TPF-PROXYVM-IP -j ACCEPT
+        # Allow tpf-keycloak and tpf-admin to talk to each other.
+        iptables -I FORWARD 2 -s TPF-KCVM-IP -d TPF-ADMINVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-ADMINVM-IP -d TPF-KCVM-IP -j ACCEPT
+        # Allow tpf-primary and tpf-admin to talk to each other.
+        iptables -I FORWARD 2 -s TPF-PRIMARYVM-IP -d TPF-ADMINVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-ADMINVM-IP -d TPF-PRIMARYVM-IP -j ACCEPT
+        ```
+
+* Now run the */rw/config/qubes-firewall-user-script* script to enable the rules right now for the current session, as this file only runs on bootup.
+
+    ```sh
+    sudo /rw/config/qubes-firewall-user-script
+    ```
+
+* The *tpf-work* VM and *tpf-keycloak*, *tpf-proxy*, *tpf-primary*, and *tpf-admin* HVMs should now to be able to talk to each other.
+* Next we want to add a hostname entry in */etc/hosts* on *tpf-work*, *tpf-proxy*, *tpf-keycloak*, and *tpf-proxy* for *tpf-admin*.
+  * Repeat the following directions on each of the above mentioned HVMs (except *tpf-admin* itself):
+  * From a terminal in the appropriate HVM edit the */etc/hosts* file.
+    * Add a line like the following:
+      * Don't forget to replace the value for **TPF-ADMINVM-IP** below!
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-ADMINVM-IP_** setting value.
+
+        ```
+        TPF-ADMINVM-IP  admin.tpf.local admin
+        ```
+[Return to TOC](#toc)
+
+
+<a name="tpfadmin_autostart"/></a>
+### Enable VM autostart on boot and crash
+
+Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
+
+Unfortunately, for several reasons related to how services/sessions in Qubes work, we need to create separate systemd service files for startup and shutdown in order to ensure reliable operation.  In particular we need to create a systemd timer to ensure the HVM does not start until the GUI is fully up and running.
+
+* In a terminal in *dom0*:
+  * Create a file named `/usr/lib/systemd/system/tpf-admin-hvm-startup.service` with the following contents:
+
+      ```
+      [Unit]
+      Description=Start the tpf-admin HVM, restart on HVM crash/shutdown.
+      # We require (and start after) user-1000.slice because that's the user
+      # (tpfadmin) that is set for autologin. We also want to make sure the
+      # lightdm.service is running.
+      After=user-1000.slice lightdm.service
+      Requires=user-1000.slice lightdm.service
+      
+      [Service]
+      # This is a forking type process, NOT oneshot NOR simple.
+      Type=forking
+      # We need to set a DISPLAY or the HVM won't show up on the GUI.
+      Environment=DISPLAY=:0
+      ExecStart=/bin/qvm-start tpf-admin
+      # We need to specify a dummy handler for ExecStop, as we handle HVM shutdown in 
+      # a systemd user service, so we do not want this service to potentially mess 
+      # with that.
+      ExecStop=/bin/true
+      # We want this service to monitor the HVM and restart it if it crashes or shuts 
+      # down.
+      Restart=always
+      # We need a high value here to ensure the HVM doesn't attempt to restart during 
+      # system shutdown.
+      RestartSec=120
+      # We are monitoring the PID of the following process/file, NOT the status of
+      # the qvm-start process itself.
+      PIDFile=/var/run/qubes/qubesdb.tpf-admin.pid
+      
+      [Install]
+      WantedBy=graphical.target
+      ```
+
+  * Create a file named `/usr/lib/systemd/system/tpf-admin-hvm-startup.timer` with the following contents:
+
+      ```
+      [Unit]
+      Description=Start the tpf-admin HVM with a timer, ensuring it starts when the GUI has been fully loaded.
+      # We require (and start after) user-1000.slice because that's the user
+      # (tpfadmin) that is set for autologin.  We also want to make sure the
+      # lightdm.service is running.
+      After=user-1000.slice lightdm.service
+      Requires=user-1000.slice lightdm.service
+      
+      [Timer]
+      # Let's give the GUI 20 seconds to start and settle before we attempt to start
+      # our HVM.
+      OnActiveSec=20
+      # This is the HVM systemd service we want to start.
+      Unit=tpf-admin-hvm-startup.service
+      
+      [Install]
+      WantedBy=graphical.target
+      ```
+
+  * Create a file named `/usr/lib/systemd/user/tpf-admin-hvm-shutdown.service` with the following contents:
+
+      ```
+      [Unit]
+      # This script ensures that the HVM will be stopped at user logout/shutdown, 
+      # otherwise the system will hang on shutdown/reboot.
+      Description=Stop the tpf-admin VM on user logout/system shutdown.
+      Before=systemd-exit.service
+
+      [Service]
+      # This is a oneshot type of service, as we need it to pay attention to our
+      # "Before" requirement in the above "Unit" section.  A simple type of service
+      # will not do so.
+      Type=oneshot
+      # We need a dummy program to run at startup, as we're only actually focused on 
+      # shutdown.
+      ExecStart=/bin/true
+      # In order for the service to "stay running" we need to set "RemainAfterExit".
+      RemainAfterExit=yes
+      # This is what actually shuts down the HVM.
+      ExecStop=/bin/sudo /bin/qvm-shutdown tpf-admin --force --wait
+
+      [Install]
+      WantedBy=default.target
+      ```
+
+  * Then enable these service using this command:
+    * ⛔⚠ **_IMPORTANT NOTE!_**  These commands should be executed in the *dom0* terminal when **NOT** in **sudo** nor **su** mode (*i.e., not as root or a user with elevated privileges*)!  This is because the second command needs to run as the *tpfadmin* user itself.
+
+      ```sh
+      systemctl enable tpf-admin-hvm-startup.timer
+      systemctl --user enable tpf-admin-hvm-shutdown
+      systemctl --user start tpf-admin-hvm-shutdown
+      ```
+
+[Return to TOC](#toc)
+
 
 
 <a name="tpfworldnet"/></a>
