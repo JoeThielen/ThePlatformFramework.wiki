@@ -27,3 +27,6 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-PRIMARYVM-IP** | TPF Primary VM IP ||
 | **TPF-PRIMARYVM-ROOTPASS** | TPF Primary VM Root Password ||
 | **TPF-PRIMARYVM-TPFPASS** | TPF Primary VM TPF User Password ||
+| **TPF-ADMINVM-IP** | TPF Admin VM IP ||
+| **TPF-ADMINVM-ROOTPASS** | TPF Admin VM Root Password ||
+| **TPF-ADMINVM-TPFPASS** | TPF Admin VM TPF User Password ||
