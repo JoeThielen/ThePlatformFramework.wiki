@@ -1513,7 +1513,6 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
             ```xml
             <spi name="connectionsHttpClient">
                 <provider name="default" enabled="true"/>
-                </provider>
             </spi>
             ```
 
