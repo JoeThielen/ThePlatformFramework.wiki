@@ -1,7 +1,7 @@
 *track2* uses Keycloak for Identity Management (IdM) and access control.  It uses information learned from both *track0* and *track1*.
 This page contains the most current information relating to *track2*.
 
-* [Track2-Overview](track2-Overview) **_UNDER CONSTRUCTION - NOT YET AVAILABLE_**
+* [Track2-Overview](track2-Overview)
   * An overview of the *track2* system components.
 * [Track2-Install Overview](track2-Install_Overview) **_UNDER CONSTRUCTION - NOT YET AVAILABLE_**
   * A brief outline of the process necessary to get *track2* up and running.
