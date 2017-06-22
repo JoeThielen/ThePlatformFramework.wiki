@@ -2318,8 +2318,9 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
     * `https://QUBES-EXTIP/testapp/`
       * *Note that this one has an extra forward slash at the end!!!*
   * Click the *Save* button at the bottom.
-  * Click the *Credentials* tab.
-  * Note the value in the *Secret* field.  We will need to copy and paste this in a bit, so leave this browser open here.
+  * Click the *Installation* tab.
+  * For *Format Option* select *Keycloak OIDC JSON*.
+  * We will need this information below, keep this window open.
 * Next we need to create our app.
   * Open a terminal to the *tpf-primary* VM.
   * We need the *php-jwt* package.
@@ -2330,6 +2331,15 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
       unzip master.zip
       mv php-jwt-master/src/* .
       ```
+
+  * Retrieve the TPF testapp gist...
+
+      ```sh
+      wget https://gist.github.com/JoeThielen/21f53cd07264cff4b7bec826d6fa257d --output-document=index.php
+      ```
+
+  * Edit the testapp *index.php* file
+    * 
 
 **_TO BE CONTINUED..._**
 
