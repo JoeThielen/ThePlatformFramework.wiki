@@ -1935,7 +1935,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       ```
 
     * The IP address is in the *ip* column
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-PRIMARYVM-IP_** setting value.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-PRIMARYVM-IP_** setting value.
   * Start the HVM manually (unless you are going to reboot)
 
       ```sh
@@ -1951,14 +1951,14 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 * From within the HVM, log in as the *root* user and perform the following operations.
   * Change the user passwords
     * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same as those used in that HVM (*stock CentOS 7 HVM*).
-      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
     * Change these passwords:
       * `passwd root`
         * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-PRIMARYVM-ROOTPASS_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-PRIMARYVM-ROOTPASS_** setting value.
       * `passwd tpf`
         * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), write this down for the **_TPF-PRIMARYVM-TPFPASS_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-PRIMARYVM-TPFPASS_** setting value.
   * Change the hostname
     * Run the `nmtui` command.  Choose the option to *Set system hostname*.
       * Set the hostname to *primary.tpf.local*
@@ -1967,27 +1967,27 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       * Choose the connection *eth0* and then *Edit...*.
       * Change the IP address to the address we found above.  
         * In *IPv4 CONFIGURATION* in *Addresses*
-          * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-PRIMARYVM-IP_** setting.
+          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-PRIMARYVM-IP_** setting.
           * ⚠ *Ensure to append `/32` to the end of the IP Address!*
             * ⛔ NOT `/24`, otherwise Qubes networking will have issues!
         * The other information should remain the same.
   * Update the */etc/hosts* file
     * Edit the */etc/hosts* file
-      * Change the line for *stock.theplatformframework.com*
+      * Change the line for *stock.tpf.local*
         * Change the hostname from *stock* to *primary* (should be done twice on that line, for each instance of the hostname *stock*).
         * Change the IP address to what we just set up.
-      * Also add a new line for *proxy.theplatformframework.com*
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-PROXYVM-IP_** setting.
+      * Also add a new line for *proxy.tpf.local*
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-PROXYVM-IP_** setting.
 
           ```
-          TPF-PROXYVM-IP  proxy.theplatformframework.com proxy
+          TPF-PROXYVM-IP  proxy.tpf.local proxy
           ```
 
-      * Also add a new line for *keycloak.theplatformframework.com*
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), use the value for the **_TPF-KCVM-IP_** setting.
+      * Also add a new line for *keycloak.tpf.local*
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-KCVM-IP_** setting.
 
           ```
-          TPF-KCVM-IP  keycloak.theplatformframework.com proxy
+          TPF-KCVM-IP  keycloak.tpf.local keycloak
           ```
 
 * Now reboot the Primary HVM.  
@@ -2005,7 +2005,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
 * Edit the file */rw/config/qubes-firewall-user-script*
   * Add the following rules:
     * Don't forget to replace the values for **TPF-WORKVM-IP**, **TPF-PROXYVM-IP**, **TPF-KCVM-IP**, and **TPF-PRIMARYVM-IP** below!
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_**, **TPF-PROXYVM-IP**, **TPF-KCVM-IP** AND **TPF-PRIMARYVM-IP** setting values.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), these are the **_TPF-WORKVM-IP_**, **TPF-PROXYVM-IP**, **TPF-KCVM-IP** AND **TPF-PRIMARYVM-IP** setting values.
 
         ```sh
         # Allow tpf-work and tpf-primary to talk to each other.
@@ -2030,7 +2030,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * From a terminal in *tpf-work* edit the */etc/hosts* file.
     * Add a line like the following:
       * Don't forget to replace the value for **TPF-PRIMARYVM-IP** below!
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-PRIMARYVM-IP_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-PRIMARYVM-IP_** setting value.
 
         ```
         TPF-PRIMARYVM-IP  primary.tpf.local primary
@@ -2040,7 +2040,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * From a terminal in *tpf-proxy* edit the */etc/hosts* file.
     * Add a line like the following:
       * Don't forget to replace the value for **TPF-PRIMARYVM-IP** below!
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-PRIMARYVM-IP_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-PRIMARYVM-IP_** setting value.
 
         ```
         TPF-PRIMARYVM-IP  primary.tpf.local primary
@@ -2050,7 +2050,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * From a terminal in *tpf-keycloak* edit the */etc/hosts* file.
     * Add a line like the following:
       * Don't forget to replace the value for **TPF-PRIMARYVM-IP** below!
-        * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_TPF-PRIMARYVM-IP_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-PRIMARYVM-IP_** setting value.
 
         ```
         TPF-PRIMARYVM-IP  primary.tpf.local primary
