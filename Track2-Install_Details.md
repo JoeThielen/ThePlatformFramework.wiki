@@ -2174,3 +2174,238 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
 [Return to TOC](#toc)
 
+<a name="tpftestapp"/></a>
+## Create test web app
+
+Now, finally, we're might get to do something fun.  We're going to tie everything together and create a sample app on our primary VM which ties into Keycloak and can be accessed via the proxy.  
+
+[Return to TOC](#toc)
+
+
+<a name="tpftestapp_rpms"/></a>
+### Install Apache & PHP
+
+  * Open a terminal in the *tpf-primary* VM.
+  * Make sure the system is updated
+
+      ```sh
+      yum -y update
+      ```
+
+  * Make sure Apache is installed and enabled on 443 (HTTPS)
+
+      ```sh
+      yum -y install httpd mod_ssl
+      systemctl start httpd
+      systemctl enable httpd
+      firewall-cmd --add-service https
+      firewall-cmd --add-service https --permanent
+      ```
+
+  * Install PHP7.1 for CentOS 7
+    * This requires the addition of the [*IUS* Repo](https://www.iuscommunity.org)
+
+      ```sh
+      yum -y install https://centos7.iuscommunity.org/ius-release.rpm
+      yum -y install php71u php71u-cli php71u-json
+      ```
+
+  * Restart the Apache web server.
+
+      ```sh
+      systemctl restart httpd
+      ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpftestapp_proxy"/></a>
+### Configure proxy to access test web app
+
+* Let's create a simple *Hello World* PHP app on *tpf-primary*.
+  * Create a new directory named */var/www/html/testapp*
+
+      ```sh
+      mkdir /var/www/html/testapp
+      ```
+
+  * Now create a PHP script named */var/www/html/testapp/index.php* and add the following contents:
+
+      ```php
+      <?php
+
+      echo "Hello world!";
+      ```
+
+* Now open a web browser in the *tpf-work* VM and make sure our test PHP app works when accessed directly on the *tpf-primary* VM...
+  * Use this URL:  `https://primary/testapp/index.php`
+  * You should see `Hello world!` on the screen.
+    * ⛔ **If this does NOT work, you MUST fix the issue before continuing!**
+* Next we want to modify the proxy to enable access to the test web app.
+  * Open a terminal in the *tpf-proxy* VM.
+  * Edit the file */etc/httpd/conf.d/reverse-proxy.conf*
+    * Find these lines:
+
+        ```
+        ProxyPass /auth/ https://keycloak.theplatformframework.com/auth/                
+        ProxyPassReverse /auth/ https://keycloak.theplatformframework.com/auth/         
+        ```
+
+    * Add these lines below the above lines.
+
+        ```
+        ProxyPass /testapp https://primary.tpf.local/testapp              
+        ProxyPassReverse /testapp https://primary.tpf.local/testapp       
+        ```
+
+  * Restart Apache.
+
+      ```sh
+      systemctl restart httpd
+      ```
+
+* Go back to the web browser in the *tpf-work* VM and make sure our test PHP app works when accessed via the proxy...
+  * Use this URL:  `https://proxy/testapp`
+  * You should see `Hello world!` on the screen.
+    * ⛔ **If this does NOT work, you MUST fix the issue before continuing!**
+* Now we need to disable some ModSecurity rules for our new test app.
+  * Edit */etc/httpd/conf.d/mod_security2.conf*
+  * At the bottom of the file add this code:
+
+      ```
+      <LocationMatch "/testapp*">
+          # modsecurity_crs_41_sql_injection_attacks.conf
+          SecRuleRemoveById 981173
+      </LocationMatch>
+      ```
+
+  * Restart Apache.
+
+      ```sh
+      systemctl restart httpd
+      ```
+
+
+[Return to TOC](#toc)
+
+
+<a name="tpftestapp_kcclient"/></a>
+### Create a new client in Keycloak for our test web app
+
+* Now open a web browser in the *tpf-work* VM.
+  * Go to the Keycloak admin login via the proxy VM and log in as the *admin* user.
+    * Use this URL: `https://proxy/auth/admin/`
+  * On the left-hand side under *Configure*, click on *Clients*.
+  * Click on the *Create* button in the upper-right hand corner.
+  * In the *Client ID* field, enter `testapp`. and click the *Save* button.
+  * In the drop-down box for *Access Type*, choose `confidential`.
+  * In the *Valid Redirect URIs* field, enter `https://proxy/testapp` then press the *+* button to the right.
+  * Add two more for:
+    * Ensure to replace *QUBES-EXTIP* below with the appropriate value for the machine's external IP address.
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_QUBES-EXTIP_** setting value.
+    * `https://QUBES-EXTIP/testapp`
+    * `https://QUBES-EXTIP/testapp/`
+      * *Note that this one has an extra forward slash at the end!!!*
+  * Click the *Save* button at the bottom.
+  * Click the *Credentials* tab.
+  * Note the value in the *Secret* field.  We will need to copy and paste this in a bit, so leave this browser open here.
+* Next we need to create our app.
+  * Open a terminal to the *tpf-primary* VM.
+  * We need the *php-jwt* package.
+  
+      ```sh
+      cd /var/www/html/testapp
+      wget https://github.com/firebase/php-jwt/archive/master.zip
+      unzip master.zip
+      mv php-jwt-master/src/* .
+      ```
+
+  * Now get the *php-jwt_keycloak_example.php* GitHub gist.
+
+      ```sh
+      wget https://gist.githubusercontent.com/JoeThielen/25d91b26e559b39c6d94cae16de0236b/raw/3959cbbc69f106e83e1f419c8c720e5ffed32a1e/php-jwt_keycloak_example.php
+      ```
+
+**_TO BE CONTINUED..._**
+
+[Return to TOC](#toc)
+
+
+<a name="tpfworldnet"/></a>
+## Configure networking / port forwarding from outside world
+
+The whole point of all this is to be able to access our app from the outside world.  In order to do that we need to do two things:
+* Enable the outside world access into the Qubes system via the *sys-net* VM and forward that traffic to *tpf-firewall*.
+* On the *tpf-firewall* VM, take that traffic and forward it to *tpf-proxy*.
+
+Follow this process:
+
+* Start a terminal in the *sys-net* VM.
+* Become root:
+
+    ```sh
+    sudo su
+    ```
+
+* Make the */rw/config/qubes-firewall-user-script* and */rw/config/rc.local* scripts executable.
+
+    ```sh
+    chmod a+x /rw/config/qubes-firewall-user-script /rw/config/rc.local
+    ```
+
+* Set up */rw/config/rc.local* script to run the */rw/config/qubes-firewall-user-script* on bootup.
+  * Edit the file */rw/config/rc.local*
+  * Add the following line:
+
+      ```sh
+      sudo /rw/config/qubes-firewall-user-script
+      ```
+
+* Edit */rw/config/qubes-firewall-user-script* and add the following contents.
+  * ⚠ **_IMPORTANT NOTE!_** There are quite a few variables in the below script.  Anything that starts with *TPF-* or *QUBES-*. Be sure to replace them with the appropriate values!
+  * ⛔ **EXCEPT TPF-HTTPS**, that is simply the name of our firewall rule, leave that as is. 
+  * 📝 The [track1 settings cheat sheet](track1-settings_cheat_sheet) is your friend here!
+
+    ```sh
+    # Allow HTTPS/443 to be forwarded from outside world to tpf-proxy (via tpf-firewall)
+    iptables -t nat -N TPF-HTTPS
+    iptables -t nat -A TPF-HTTPS -j DNAT --to-destination TPF-FIREWALLVM-IP
+    iptables -t nat -A PREROUTING -i QUBES-SYSNET-IFNAME -p tcp --dport 443 -d QUBES-EXTIP -j TPF-HTTPS
+    iptables -N TPF-HTTPS
+    iptables -A TPF-HTTPS -j ACCEPT
+    iptables -I FORWARD 2 -d TPF-FIREWALLVM-IP -p tcp --dport 443 -m conntrack --ctstate NEW -j TPF-HTTPS
+    ```
+
+* Start a terminal in the *tpf-firewall* VM.
+* Become root:
+
+    ```sh
+    sudo su
+    ```
+
+* Edit */rw/config/qubes-firewall-user-script*
+  * Add the following contents at the bottom of the file.
+    * ⚠ **_IMPORTANT NOTE!_** There are quite a few variables in the below script.  Anything that starts with *TPF-*. Be sure to replace them with the appropriate values!
+    * ⛔ **EXCEPT TPF-HTTPS**, that is simply the name of our firewall rule, leave that as is. 
+    * 📝 The [track1 settings cheat sheet](track1-settings_cheat_sheet) is your friend here!
+
+      ```sh
+      # Allow HTTPS/443 to be forwarded from outside world to tpf-proxy (via tpf-firewall)
+      iptables -t nat -N TPF-HTTPS
+      iptables -t nat -A TPF-HTTPS -j DNAT --to-destination TPF-PROXYVM-IP
+      iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 443 -d TPF-FIREWALLVM-IP -j TPF-HTTPS
+      iptables -N TPF-HTTPS
+      iptables -A TPF-HTTPS -j ACCEPT
+      iptables -I FORWARD 4 -d TPF-PROXYVM-IP -p tcp --dport 443 -m conntrack --ctstate NEW -j TPF-HTTPS
+      ```
+
+* Now reboot the system.  You may or may not be able to get these rules running without a reboot, but it'll be much cleaner to perform a full reboot.
+  * If all worked, you should be able to access the following URL from another computer on the network, i.e., *not a Qubes VM*!
+    * Ensure to replace *QUBES-EXTIP* below with the appropriate value for the machine's external IP address.
+      * 📝 If you're using the [track1 settings cheat sheet](track1-settings_cheat_sheet), this is the **_QUBES-EXTIP_** setting value.
+
+    * `https://QUBES-EXTIP/testapp/`
+
+
+
+[Return to TOC](#toc)
