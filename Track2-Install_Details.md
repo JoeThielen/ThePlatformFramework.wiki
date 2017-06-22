@@ -51,7 +51,11 @@ These are the detailed steps required to set up a track2 install.
   * [Set up Keycloak](#tpfkc_kc)
   * [Enable VM autostart on boot and crash](#tpfkc_autostart)
   * [Set up proxy VM for access to Keycloak](#tpfkc_proxy)
-
+* [Create TPF Primary Project VM](#tpfprimary)
+  * [Clone stock CentOS HVM to new Primary VM](#tpfprimary_clone)
+  * [Configure networking / hostname / hosts](#tpfprimary_net)
+  * [Enable networking between *tpf-primary*, *tpf-work*, *tpf-proxy*, and *tpf-keycloak*](#tpfprimary_worknet)
+  * [Enable VM autostart on boot and crash](#tpfprimary_autostart)
 
 <a name="beforestarting"/></a>
 ## Before starting...
