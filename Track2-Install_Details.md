@@ -67,9 +67,13 @@ These are the detailed steps required to set up a track2 install.
   * [Enable networking between *tpf-admin*, *tpf-primary*, *tpf-work*, *tpf-proxy*, and *tpf-keycloak*](#tpfadmin_worknet)
   * [Enable VM autostart on boot and crash](#tpfadmin_autostart)
 * [Configure networking / port forwarding from outside world](#tpfworldnet)
-* Create DB VM
-  * Set up MySQL
-  * Set up Neo4j
+* [Create TPF DB VM](#tpfdb)
+  * [Clone stock CentOS HVM to new DB VM](#tpfdb_clone)
+  * [Configure networking / hostname / hosts](#tpfdb_net)
+  * [Enable networking between *tpf-db*, *tpf-admin*, *tpf-primary*, and *tpf-work*](#tpfdb_worknet)
+  * [Enable VM autostart on boot and crash](#tpfdb_autostart)
+  * [Setup MySQL](#tpfdb_mysql)
+  * [Setup Neo4j](#tpfdb_neo4j)
 * Create eSig VM
 
 
