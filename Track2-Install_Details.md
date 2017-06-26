@@ -2923,6 +2923,8 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 <a name="tpfdb_mysql"/></a>
 ### Set up MySQL
 
+⚠ **_IMPORTANT NOTE!_** - *This section is optional!*  - You only need to follow these instructions if you wish to setup and/or try MySQL!
+
 We're going to install and configure MySQL.  We're going to change the default MySQL *root* user to be instead named *tpfadmin*, and make it so that this user can only log in locally (in *tpf-db*). 
 
 ⛔⚠ **_IMPORTANT NOTE!_**  This means you will need to create other users for your application!
