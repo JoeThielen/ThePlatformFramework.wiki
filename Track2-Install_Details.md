@@ -60,7 +60,6 @@ These are the detailed steps required to set up a track2 install.
   * [Install Apache & PHP](#tpftestapp_rpms)
   * [Configure proxy to access test web app](#tpftestapp_proxy)
   * [Create a new client in Keycloak for our test web app](#tpftestapp_kcclient)
-* Create Admin VM
 * [Create TPF Admin VM](#tpfadmin)
   * [Clone stock CentOS HVM to new admin VM](#tpfadmin_clone)
   * [Configure networking / hostname / hosts](#tpfadmin_net)
