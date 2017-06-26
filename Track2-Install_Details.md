@@ -3046,7 +3046,7 @@ We're going to install and configure MySQL.  We're going to change the default M
       dbms.connector.https.listen_address=0.0.0.0:7473
       ```
 
-* Open 7473, 7474, and 7687 on the firewall...
+* Open ports 7473, 7474, and 7687 on the firewall...
 
   ```sh
   firewall-cmd --add-port 7473/tcp
