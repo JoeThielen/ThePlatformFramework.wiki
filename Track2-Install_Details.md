@@ -66,6 +66,7 @@ These are the detailed steps required to set up a track2 install.
   * [Enable networking between *tpf-admin*, *tpf-primary*, *tpf-work*, *tpf-proxy*, and *tpf-keycloak*](#tpfadmin_worknet)
   * [Enable VM autostart on boot and crash](#tpfadmin_autostart)
 * [Configure networking / port forwarding from outside world](#tpfworldnet)
+  * [What can I access remotely?](#tpfworldaccess)
 * [Create TPF DB VM](#tpfdb)
   * [Clone stock CentOS HVM to new DB VM](#tpfdb_clone)
   * [Configure networking / hostname / hosts](#tpfdb_net)
@@ -2682,6 +2683,26 @@ Follow this process:
 
     * `https://QUBES-EXTIP/testapp/`
 
+[Return to TOC](#toc)
+
+
+<a name="tpfworldaccess"/></a>
+### What can I access remotely?
+
+* **HTTPS**
+  * You can now access anything available via *tpf-proxy* via HTTPS.  
+    * For example, you can use your web browser to access the test app!
+      * `https://QUBES-EXTIP/testapp`
+* **SSH**
+  * You can now access the *tpf-admin* VM via SSH on port 22.
+    * After SSHing into *tpf-admin* you can then SSH again into one of the other TPF VMs:
+      * *tpf-proxy*
+      * *tpf-keycloak*
+      * *tpf-primary*
+      * *tpf-db*
+    * You can even install Firefox, and run it remotely over SSH!
+      * ✹ **_PERSONAL PREFERENCE_** - If you have an issue with newer versions of Firefox, you may wish to revert to version 49, it is known to work fairly well.
+        * Specifically:  [RPMFind Firefox 45.4.0-1.el7 x86_64](ftp://rpmfind.net/linux/centos/7.3.1611/os/x86_64/Packages/firefox-45.4.0-1.el7.centos.x86_64.rpm)
 
 [Return to TOC](#toc)
 
