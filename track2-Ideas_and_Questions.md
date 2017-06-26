@@ -12,6 +12,7 @@ This page lists ideas for *track2* future exploration as well as questions which
     * Qubes specifically has no networking in *dom0*, for good reason.  But *dom0* is the only place where HVMs can be manipulated.  
       * Need some kind of management system to deal with this!
       * **Create program to be run in *dom0* which polls *tpf-admin* location for certain commands to trigger certain admin events in *dom0* ???**
+* Neo4j connection encryption (HTTPS).
 
 
 
