@@ -2917,3 +2917,53 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       ```
 
 [Return to TOC](#toc)
+
+
+
+<a name="tpdb_mysql"/></a>
+### Set up MySQL
+
+* From within the HVM, log in as the *root* user and perform the following operations.
+  * Make sure the system is updated
+
+      ```sh
+      yum -y update
+      ```
+
+  * Install & configure mariadb (mysql)
+
+      ```sh
+      yum install -y mariadb mariadb-server
+      systemctl start mariadb
+      systemctl enable mariadb
+      ```
+
+  * Remove extra *MySQL* root users, change root user password, and change root username to *tpfadmin*:
+    * Replace *TPF-DBVM-MYSQLPASS* below with the new password you want.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-DBVM-MYSQLPASS_** setting value.
+
+        ```sh
+        mysql mysql
+        DELETE FROM user WHERE user='root' AND host!='localhost';
+        SET PASSWORD FOR 'root'@'localhost' = PASSWORD('TPF-DBVM-MYSQLPASS');
+        UPDATE user SET user='tpfadmin' WHERE user='root' AND host='localhost';
+        FLUSH PRIVILEGES;
+        quit
+        ```
+
+    * ⚠ NOTE: When you want to access MySQL in the future, you must do so like this:
+      * When it asks for the password you must enter the *TPF-DBVM-MYSQLPASS* you set up above.
+
+          ```sh
+          mysql -u tpfadmin -p
+          ```
+
+  * Enable MySQL access in the firewall.
+
+      ```sh
+      firewall-cmd --add-port=3306/tcp
+      firewall-cmd --add-port=3306/tcp --permanent
+      ```
+
+
+[Return to TOC](#toc)
