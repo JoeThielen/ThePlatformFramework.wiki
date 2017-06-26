@@ -2694,7 +2694,7 @@ Follow this process:
     * For example, you can use your web browser to access the test app!
       * `https://QUBES-EXTIP/testapp`
 * **SSH**
-  * You can now access the *tpf-admin* VM via SSH on port 22.
+  * You can now access the *tpf-admin* VM via SSH on port 22 via `QUBES-EXTIP`.
     * After SSHing into *tpf-admin* you can then SSH again into one of the other TPF VMs:
       * *tpf-proxy*
       * *tpf-keycloak*
