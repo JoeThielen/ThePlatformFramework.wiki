@@ -2972,3 +2972,107 @@ We're going to install and configure MySQL.  We're going to change the default M
 ⛔⚠ **_IMPORTANT NOTE!_**  Remember, as noted at the start of this section, you can not actually access MySQL remotely until you create a user for your application!
 
 [Return to TOC](#toc)
+
+
+<a name="tpfdb_neo4j"/></a>
+### Set up Neo4j
+
+⚠ **_IMPORTANT NOTE!_** - *This section is optional!*  - You only need to follow these instructions if you wish to setup and/or try Neo4j!
+
+* First, we need to add a YUM repo to our repo list.
+
+  ```sh
+  cd /tmp
+  wget http://debian.neo4j.org/neotechnology.gpg.key
+  rpm --import neotechnology.gpg.key
+  ```
+
+* Add the yum repo to */etc/yum.repos.d/neo4j.repo*:
+
+  ```sh
+  cat <<EOF>  /etc/yum.repos.d/neo4j.repo
+  [neo4j]
+  name=Neo4j Yum Repo
+  baseurl=http://yum.neo4j.org/stable
+  enabled=1
+  gpgcheck=1
+  EOF
+  ```
+
+* Clean out yum caches, so new repo will take effect
+
+  ```sh
+  yum clean all
+  yum makecache
+  ```
+  
+* Install the neo4j package:
+  * `yum install neo4j`
+
+* Tweak some things for Neo4j
+  * Change the upper limit for network connections...
+
+    ```sh
+    echo "neo4j   soft    nofile  40000" >>  /etc/security/limits.conf
+    echo "neo4j   hard    nofile  40000" >>  /etc/security/limits.conf
+    echo "session    required   pam_limits.so" >>  /etc/pam.d/su
+    ```
+
+  * Fix some file permission issues..
+
+    ```sh
+    chown -R neo4j.users /var/lib/neo4j
+    chown -R neo4j.users /var/log/neo4j
+    ```
+
+    * Edit */etc/neo4j/neo4j.conf*:
+      * Add the following under this line:
+
+        ```
+        #dbms.connector.bolt.listen_address=:7687
+        dbms.connector.bolt.listen_address=0.0.0.0:7687
+        ```
+
+      * And also under this line:
+
+        ```
+        #dbms.connector.http.listen_address=:7474
+        dbms.connector.http.listen_address=0.0.0.0:7474
+        ```
+
+      * And also under this line:
+
+        ```
+        #dbms.connector.https.listen_address=:7473
+        dbms.connector.https.listen_address=0.0.0.0:7473
+        ```
+
+      * Open 7473, 7474, and 7687 on the firewall...
+
+        ```sh
+        firewall-cmd --add-port 7473/tcp
+        firewall-cmd --add-port 7473/tcp --permanent
+        firewall-cmd --add-port 7474/tcp
+        firewall-cmd --add-port 7474/tcp --permanent
+        firewall-cmd --add-port 7687/tcp
+        firewall-cmd --add-port 7687/tcp --permanent
+        ```
+
+      * Tell SELinux to allow TCP connections from httpd to port 7474
+        * `semanage port -a -t http_port_t -p tcp 7474`
+      * Enable and start the Neo4J service
+
+        ```sh
+        systemctl enable neo4j
+        systemctl start neo4j
+        ```
+
+      * Open a web browser in *tpf-work* and go to the HTTP site:
+	* NOTE:  Do NOT try the HTTPS site (port 7473)!  It may work in the browser, but logging in (or anything else) will not work, as there is some issue with TLS/SSL and the browser websockets.
+	* `http://db:7474/browser/`
+	* The first time you log in, use "neo4j" as both the username and password.
+	* You will then be asked to supply a new password.
+          * ⛔⚠ **_IMPORTANT NOTE!_**  **Do not skip this step!!!**
+          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-DBVM-NEO4JPASS_** setting value.
+
+[Return to TOC](#toc)
