@@ -2598,6 +2598,8 @@ The whole point of all this is to be able to access our app from the outside wor
 * Enable the outside world access into the Qubes system via the *sys-net* VM and forward that traffic to *tpf-firewall*.
 * On the *tpf-firewall* VM, take that traffic and forward it to *tpf-proxy*.
 
+Additionally, we'd like to gain access to SSH to the *tpf-admin* VM for administrative / maintenance tasks remotely.  This involves the same items as above, except in *tpf-firewall* we want SSH traffic to forward to *tpf-admin*.
+
 Follow this process:
 
 * Start a terminal in the *sys-net* VM.
@@ -2623,17 +2625,20 @@ Follow this process:
 
 * Edit */rw/config/qubes-firewall-user-script* and add the following contents.
   * ⚠ **_IMPORTANT NOTE!_** There are quite a few variables in the below script.  Anything that starts with *TPF-* or *QUBES-*. Be sure to replace them with the appropriate values!
-  * ⛔ **EXCEPT TPF-HTTPS**, that is simply the name of our firewall rule, leave that as is. 
+  * ⛔ **EXCEPT TPF-PORTS**, that is simply the name of our firewall rule, leave that as is. 
   * 📝 The [track2 settings cheat sheet](track2-settings_cheat_sheet) is your friend here!
 
     ```sh
-    # Allow HTTPS/443 to be forwarded from outside world to tpf-proxy (via tpf-firewall)
-    iptables -t nat -N TPF-HTTPS
-    iptables -t nat -A TPF-HTTPS -j DNAT --to-destination TPF-FIREWALLVM-IP
-    iptables -t nat -A PREROUTING -i QUBES-SYSNET-IFNAME -p tcp --dport 443 -d QUBES-EXTIP -j TPF-HTTPS
-    iptables -N TPF-HTTPS
-    iptables -A TPF-HTTPS -j ACCEPT
-    iptables -I FORWARD 2 -d TPF-FIREWALLVM-IP -p tcp --dport 443 -m conntrack --ctstate NEW -j TPF-HTTPS
+    # Allow HTTPS/443 and SSH/22 to be forwarded from outside world to tpf-firewall.
+    # tpf-firewall will then forward these ports to their appropriate destination VM.
+    iptables -t nat -N TPF-PORTS
+    iptables -t nat -A TPF-PORTS -j DNAT --to-destination TPF-FIREWALLVM-IP
+    iptables -t nat -A PREROUTING -i QUBES-SYSNET-IFNAME -p tcp --dport 443 -d QUBES-EXTIP -j TPF-PORTS
+    iptables -t nat -A PREROUTING -i QUBES-SYSNET-IFNAME -p tcp --dport 22 -d QUBES-EXTIP -j TPF-PORTS
+    iptables -N TPF-PORTS
+    iptables -A TPF-PORTS -j ACCEPT
+    iptables -I FORWARD 2 -d TPF-FIREWALLVM-IP -p tcp --dport 443 -m conntrack --ctstate NEW -j TPF-PORTS
+    iptables -I FORWARD 2 -d TPF-FIREWALLVM-IP -p tcp --dport 22 -m conntrack --ctstate NEW -j TPF-PORTS
     ```
 
 * Start a terminal in the *tpf-firewall* VM.
@@ -2646,17 +2651,25 @@ Follow this process:
 * Edit */rw/config/qubes-firewall-user-script*
   * Add the following contents at the bottom of the file.
     * ⚠ **_IMPORTANT NOTE!_** There are quite a few variables in the below script.  Anything that starts with *TPF-*. Be sure to replace them with the appropriate values!
-    * ⛔ **EXCEPT TPF-HTTPS**, that is simply the name of our firewall rule, leave that as is. 
+    * ⛔ **EXCEPT TPF-HTTPS AND TPF-SSH**, those are simply the names of our firewall rules, leave those as is. 
     * 📝 The [track2 settings cheat sheet](track2-settings_cheat_sheet) is your friend here!
 
       ```sh
-      # Allow HTTPS/443 to be forwarded from outside world to tpf-proxy (via tpf-firewall)
+      # Allow HTTPS/443 to be forwarded from sys-net to tpf-proxy.
       iptables -t nat -N TPF-HTTPS
       iptables -t nat -A TPF-HTTPS -j DNAT --to-destination TPF-PROXYVM-IP
       iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 443 -d TPF-FIREWALLVM-IP -j TPF-HTTPS
       iptables -N TPF-HTTPS
       iptables -A TPF-HTTPS -j ACCEPT
       iptables -I FORWARD 4 -d TPF-PROXYVM-IP -p tcp --dport 443 -m conntrack --ctstate NEW -j TPF-HTTPS
+
+      # Allow SSH/22 to be forwarded from sys-net to tpf-admin.
+      iptables -t nat -N TPF-SSH
+      iptables -t nat -A TPF-SSH -j DNAT --to-destination TPF-ADMIN-IP
+      iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 22 -d TPF-FIREWALLVM-IP -j TPF-SSH
+      iptables -N TPF-SSH
+      iptables -A TPF-SSH -j ACCEPT
+      iptables -I FORWARD 4 -d TPF-ADMIN-IP -p tcp --dport 22 -m conntrack --ctstate NEW -j TPF-SSH
       ```
 
 * Now reboot the system.  You may or may not be able to get these rules running without a reboot, but it'll be much cleaner to perform a full reboot.
