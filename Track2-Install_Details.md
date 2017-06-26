@@ -4,7 +4,7 @@ These are the detailed steps required to set up a track2 install.
 ***
 ⚠ **_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.**
 ***
-
+t
 **Legend:**
 * The ⛔ symbol indicates a very important warning, something you must not ignore.
 * The ⚠ symbol indicates an important note or warning, something you should pay attention to. 
@@ -2923,6 +2923,10 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 <a name="tpfdb_mysql"/></a>
 ### Set up MySQL
 
+We're going to install and configure MySQL.  We're going to change the default MySQL *root* user to be instead named *tpfadmin*, and make it so that this user can only log in locally (in *tpf-db*). 
+
+⛔⚠ **_IMPORTANT NOTE!_**  This means you will need to create other users for your application!
+
 * From within the HVM, log in as the *root* user and perform the following operations.
   * Make sure the system is updated
 
@@ -2965,5 +2969,6 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       firewall-cmd --add-port=3306/tcp --permanent
       ```
 
+⛔⚠ **_IMPORTANT NOTE!_**  Remember, as noted at the start of this section, you can not actually access MySQL remotely until you create a user for your application!
 
 [Return to TOC](#toc)
