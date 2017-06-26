@@ -3007,7 +3007,7 @@ We're going to install and configure MySQL.  We're going to change the default M
   ```
   
 * Install the neo4j package:
-  * `yum install neo4j`
+  * `yum install -y neo4j`
 
 * Tweak some things for Neo4j
   * Change the upper limit for network connections...
