@@ -2,7 +2,8 @@ This page lists ideas for *track2* future exploration as well as questions which
 
 ## Ideas
 * Employ *Single Packet Authorization (SPA)* on *tpf-admin* to enable *port knocking*-type functionality to hide admin SSH facility.
-
+* Employ *Nagios* on *tpf-admin* for monitoring of TPF VMs and for alerting.
+* Create backup method on *tpf-admin* for backing up TPF- and app-related information.
 
 ## Questions
 * Qubes/HVM management - remotely?
