@@ -33,3 +33,5 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-DBVM-IP** | TPF DB VM IP ||
 | **TPF-DBVM-ROOTPASS** | TPF DB VM Root Password ||
 | **TPF-DBVM-TPFPASS** | TPF DB VM TPF User Password ||
+| **TPF-DBVM-MYSQLPASS** | TPF DB VM MySQL Password ||
+| **TPF-DBVM-NEO4JPASS** | TPF DB VM Neo4J Password ||
