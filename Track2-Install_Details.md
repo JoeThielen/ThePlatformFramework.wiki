@@ -3025,55 +3025,54 @@ We're going to install and configure MySQL.  We're going to change the default M
     chown -R neo4j.users /var/log/neo4j
     ```
 
-    * Edit */etc/neo4j/neo4j.conf*:
-      * Add the following under this line:
+  * Edit */etc/neo4j/neo4j.conf*:
+    * Add the following under this line:
 
-        ```
-        #dbms.connector.bolt.listen_address=:7687
-        dbms.connector.bolt.listen_address=0.0.0.0:7687
-        ```
+      ```
+      #dbms.connector.bolt.listen_address=:7687
+      dbms.connector.bolt.listen_address=0.0.0.0:7687
+      ```
 
-      * And also under this line:
+    * And also under this line:
 
-        ```
-        #dbms.connector.http.listen_address=:7474
-        dbms.connector.http.listen_address=0.0.0.0:7474
-        ```
+      ```
+      #dbms.connector.http.listen_address=:7474
+      dbms.connector.http.listen_address=0.0.0.0:7474
+      ```
 
-      * And also under this line:
+    * And also under this line:
+      ```
+      #dbms.connector.https.listen_address=:7473
+      dbms.connector.https.listen_address=0.0.0.0:7473
+      ```
 
-        ```
-        #dbms.connector.https.listen_address=:7473
-        dbms.connector.https.listen_address=0.0.0.0:7473
-        ```
+* Open 7473, 7474, and 7687 on the firewall...
 
-      * Open 7473, 7474, and 7687 on the firewall...
+  ```sh
+  firewall-cmd --add-port 7473/tcp
+  firewall-cmd --add-port 7473/tcp --permanent
+  firewall-cmd --add-port 7474/tcp
+  firewall-cmd --add-port 7474/tcp --permanent
+  firewall-cmd --add-port 7687/tcp
+  firewall-cmd --add-port 7687/tcp --permanent
+  ```
 
-        ```sh
-        firewall-cmd --add-port 7473/tcp
-        firewall-cmd --add-port 7473/tcp --permanent
-        firewall-cmd --add-port 7474/tcp
-        firewall-cmd --add-port 7474/tcp --permanent
-        firewall-cmd --add-port 7687/tcp
-        firewall-cmd --add-port 7687/tcp --permanent
-        ```
+* Tell SELinux to allow TCP connections from httpd to port 7474
+  * `semanage port -a -t http_port_t -p tcp 7474`
+* Enable the Neo4J service
 
-      * Tell SELinux to allow TCP connections from httpd to port 7474
-        * `semanage port -a -t http_port_t -p tcp 7474`
-      * Enable the Neo4J service
+  ```sh
+  systemctl enable neo4j
+  ```
 
-        ```sh
-        systemctl enable neo4j
-        ```
-
-      * Reboot the *tpf-DB* VM!  We've made a number of changes above which will only go into effect after a reboot.
-        * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
-      * Open a web browser in *tpf-work* and go to the HTTP site:
-        * * ⛔⚠ **_IMPORTANT NOTE!_**:  Do NOT try the HTTPS site (port 7473)!  It may work in the browser, but logging in (or anything else) will not work, as there is some issue with TLS/SSL and the browser websockets.
-        * `http://db:7474/browser/`
-        * The first time you log in, use "neo4j" as both the username and password.
-        * You will then be asked to supply a new password.
-          * ⛔⚠ **_IMPORTANT NOTE!_**  **Do not skip this step!!!**
-          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-DBVM-NEO4JPASS_** setting value.
+* Reboot the *tpf-DB* VM!  We've made a number of changes above which will only go into effect after a reboot.
+  * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
+* Open a web browser in *tpf-work* and go to the HTTP site:
+  * ⛔⚠ **_IMPORTANT NOTE!_**:  Do NOT try the HTTPS site (port 7473)!  It may work in the browser, but logging in (or anything else) will not work, as there is some issue with TLS/SSL and the browser websockets.
+  * `http://db:7474/browser/`
+  * The first time you log in, use `neo4j` as both the username and password.
+  * You will then be asked to supply a new password.
+    * ⛔⚠ **_IMPORTANT NOTE!_**  **Do not skip this step!!!**
+    * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-DBVM-NEO4JPASS_** setting value.
 
 [Return to TOC](#toc)
