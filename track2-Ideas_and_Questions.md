@@ -2,6 +2,16 @@ This page lists ideas for *track2* future exploration as well as questions which
 
 ## Ideas
 * Employ *Single Packet Authorization (SPA)* on *tpf-admin* to enable *port knocking*-type functionality to hide admin SSH facility.
+  * This can be done and has been tested to work.  
+  * More information here: [http://www.cipherdyne.org/fwknop/docs/fwknop-tutorial.html#quick-start](fwknop documentation)
+  * Install fwknop RPM on *tpf-admin*
+  * Add clients to /etc/fwknop/access.conf file
+  * Enable fwknop via `systemctl enable fwknop`
+    * DO NOT START fwknop UNTIL CLIENTS HAVE BEEN CONFIGURED!
+      * As a backup, *tpf-admin* can always be accessed directly via Qubes desktop
+  * Modify *sys-net* and *tpf-firewall* VM file `/rw/config/qubes-firewall-user-script` and add port 62201 UDP just like 22 TCP is there.
+    * There are two instances of this per file/VM.
+    * Re-run these scripts to enable port forwarding, or reboot Qubes as a whole.
 * Employ *Nagios* on *tpf-admin* for monitoring of TPF VMs and for alerting.
 * Create backup method on *tpf-admin* for backing up TPF- and app-related information.
 
