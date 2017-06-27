@@ -2700,6 +2700,11 @@ Follow this process:
       * *tpf-keycloak*
       * *tpf-primary*
       * *tpf-db*
+    * ✹ **_PERSONAL PREFERENCE_** - If you intend on using GUI programs on the different VMs, you may wish to enable automatic X11 forwarding:
+      * On *tpf-admin*, edit `/etc/ssh/ssh_config` and change this line:
+        * `#   ForwardX11 no`
+      * To:
+        * `    ForwardX11 yes`
     * You can even install Firefox, and run it remotely over SSH!
       * ✹ **_PERSONAL PREFERENCE_** - If you have an issue with newer versions of Firefox, you may wish to revert to version 49, it is known to work fairly well.
         * Specifically:  [RPMFind Firefox 45.4.0-1.el7 x86_64](ftp://rpmfind.net/linux/centos/7.3.1611/os/x86_64/Packages/firefox-45.4.0-1.el7.centos.x86_64.rpm)
