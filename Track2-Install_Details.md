@@ -3189,6 +3189,25 @@ The name of the *SPA* server and client we're going to be using is *fwknop*, whi
     * There should be two lines in which `dport 22` appears.  Beneath each of these two lines we need to add another line very similar to the line with `dport 22`.  Therefore, the easiest thing to do would be to copy and paste the line under itself (keeping the original line but adding a 2nd copy).  
       * Then edit the new line and change `tcp` to `udp` and change `22` to `62201`
       * Do this for both of the lines in which `dport 22` appears!!!  There should be **TWO**!
+    * We should end up with the first section looking something like this:
+      * *TPF-FIREWALLVM-IP* below should be replaced with the correct IP address:
+
+      ```sh
+      iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 22 -d TPF-FIREWALLVM-IP -j TPF-SSH
+      iptables -t nat -A PREROUTING -i eth0 -p udp --dport 62201 -d TPF-FIREWALLVM-IP -j TPF-SSH
+      ```
+
+    * And the second section should look something like this:
+      * *TPF-ADMINVM-IP* below should be replaced with the correct IP address:
+
+      ```sh
+      iptables -I FORWARD 4 -d TPF-ADMIN-VM -p tcp --dport 22 -m conntrack --ctstate NEW -j TPF-SSH
+      iptables -I FORWARD 4 -d TPF-ADMIN-VM -p udp --dport 62201 -m conntrack --ctstate NEW -j TPF-SSH
+      ```
+
+  * Now we're basically going to do the exact same thing on the *sys-net* VM...
+
+
 
 
 [Return to TOC](#toc)
