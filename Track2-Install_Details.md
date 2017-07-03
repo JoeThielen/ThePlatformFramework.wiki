@@ -745,6 +745,13 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
   * `systemctl enable sysstat`
 * Enable *rc.local* functionality
   * `chmod +x /etc/rc.d/rc.local`
+* Set the system to update it's *update cache* (*YUM repo*) data every night.
+
+  ```sh
+echo "  07 03 *  *  * root yum clean all" >> /etc/crontab
+echo "  17 03 *  *  * root yum makecache fast --randomwait=120" >> /etc/crontab
+  ```
+
 * Edit */etc/hosts*
   * Edit the */etc/hosts* file
     * Add a line like this:
