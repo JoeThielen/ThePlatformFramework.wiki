@@ -3141,13 +3141,13 @@ The name of the *SPA* server and client we're going to be using is *fwknop*, whi
       * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet) use the referenced setting values!
     * `fwknop -A tcp/22 -a TPF-WORKVM-IP -D TPF-ADMINVM-IP --key-gen --use-hmac --save-rc-stanza`
     * A file named *~/.fwknoprc* should have been created which contains a section for the *tpf-admin* server (by it's IP).  There are two important settings here, **KEY_BASE64** and **HMAC_KEY_BASE64**.  These are what will be used by the server to authenticate this client.
-    * We must now get this information to *tpf-admin*.  The easiest way to do this is to put the information in a file and SSH it to *tpf-admin*.
-      * Replace *TPF-WORKVM-IP* and *TPF-ADMINVM-IP* below with the correct IP addresses.
+* We must now get this information to *tpf-admin*.  The easiest way to do this is to put the information in a file and SSH it to *tpf-admin*.
+  * Replace *TPF-WORKVM-IP* and *TPF-ADMINVM-IP* below with the correct IP addresses.
       
-        ```sh
-        fwknop -k TPF-ADMINVM-IP > ~/fwknopinfo.txt
-        scp ~/fwknopinfo.txt tpf@admin:/tmp
-        ```
+  ```sh
+  fwknop -k TPF-ADMINVM-IP > ~/fwknopinfo.txt
+  scp ~/fwknopinfo.txt tpf@admin:/tmp
+  ```
 
   * From *tpf-admin*, as *root*:
     * We need to add the client information to the *fwknop* server config.
@@ -3161,11 +3161,34 @@ The name of the *SPA* server and client we're going to be using is *fwknop*, whi
           ```
 
         * Remove the two lines for *KEY_BASE64* and *HMAC_KEY_BASE64*.
+        * In the *SOURCE* line, change *ANY* to the IP address of the *tpf-work* VM, so something like this:
+          * Replace *TPF-WORKVM-IP* below with the correct IP address.
+          * `SOURCE              TPF-WORKVM-IP`
         * Now, directly below the *SOURCE* line, where we just deleted the other two lines, we need to read in the file that we just transferred from *tpf-work*, or just copy and paste the information.
           * The instructions for this vary from text editor to text editor.  For *vm/vim* you can do the following:
             * `:read /tmp/fwknopinfo.txt`
-
-      
+* Now start the *fwknop* server:
+  * `systemctl start fwknopd`
+* Let's try it... from *tpf-work* (**not** as *root*):
+  * You should now **NOT** be able to SSH to *tpf-admin*:
+    * `ssh tpf@admin`
+  * To open the connection for this client, do the following:
+    * Replace *TPF-ADMINVM-IP* below with the correct IP address.
+    * `fwknop -n TPF-ADMINVM-IP`
+  * You should now have a window of 60 seconds to be able to SSH to *tpf-admin* from *tpf-work*. 
+    * `ssh tpf@admin`
+    * Note that *tpf-admin* should only be accessible from *tpf-work* during this window.  Attempting to SSH to *tpf-admin* from any other VM should **NOT** work!
+* If everything went well, let's set the *fwknop* service to start on boot:
+  * From *tpf-admin*, as *root*:
+    * `systemctl enable fwknopd`
+* At this point you must now generate *fwknop* keys for any client that you wish to allow access to *tpf-admin*.
+  * There are clients for Windows, MacOS, Linux, Android, and iPhone.
+* Next, we must set this up so it works from the outside world.  *fwknop* monitors network port 62201 for activity.  While we do **not** need to open that port on *tpf-admin*, *fwknop* handles that internally, we **do** need to open that port on **tpf-firewall** and **sys-net** so that the *knock* requests make it to *tpf-admin*.
+  * On *tpf-firewall*, edit the file */rw/config/qubes-firewall-user-script*
+    * We need to find the section in which we originally enabled access to SSH on port 22, search for `dport 22`.
+    * There should be two lines in which `dport 22` appears.  Beneath each of these two lines we need to add another line very similar to the line with `dport 22`.  Therefore, the easiest thing to do would be to copy and paste the line under itself (keeping the original line but adding a 2nd copy).  
+      * Then edit the new line and change `tcp` to `udp` and change `22` to `62201`
+      * Do this for both of the lines in which `dport 22` appears!!!  There should be **TWO**!
 
 
 [Return to TOC](#toc)
