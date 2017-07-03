@@ -2722,6 +2722,8 @@ Follow this process:
 <a name="tpfdb"/></a>
 ## Create TPF DB VM
 
+⚠ **_IMPORTANT NOTE!_**  If you do not wish to place your DB services in a separate VM, then all steps related to *tpf-db* are **optional**!!
+
 The TPF DB VM provides database services to *tpf-primary*.  For TPF, we're going to set up *MySQL* (for RDBMS) and *Neo4j* (for graphs).
 
 [Return to TOC](#toc)
