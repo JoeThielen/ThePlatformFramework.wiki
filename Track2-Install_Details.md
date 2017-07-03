@@ -3180,6 +3180,7 @@ The name of the *SPA* server and client we're going to be using is *fwknop*, whi
     * `fwknop -n TPF-ADMINVM-IP`
   * You should now have a window of 60 seconds to be able to SSH to *tpf-admin* from *tpf-work*. 
     * `ssh tpf@admin`
+    * ⚠ **_NOTE!_** If it doesn't work, wait a few seconds after the knock, then try again.  It's possible the firewall rules on *tpf-admin* weren't adjusted fast enough.
     * Note that *tpf-admin* should only be accessible from *tpf-work* during this window.  Attempting to SSH to *tpf-admin* from any other VM should **NOT** work!
 * If everything went well, let's set the *fwknop* service to start on boot:
   * From *tpf-admin*, as *root*:
@@ -3315,6 +3316,17 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
 
   * Now save the file and restart the *fwknop* service:
     * `systemctl restart fwknopd`
+
+  * Now, on *tpf-firewall* as the *TPFCmd* user, we should be able to use *fwknop* and access *tpf-admin* via SSH:
+    * Replace *TPF-ADMINVM-IP* below with the correct IP address.
+    * This will fail:
+      * `ssh tpf@TPF-ADMINVM-IP`
+    * So issue a *knock*:
+      * `knock -n TPF-ADMINVM-IP`
+    * Then try it again...
+      * `ssh tpf@TPF-ADMINVM-IP`
+    * If all is well, you should be able to log in!
+      ⚠ **_NOTE!_** If it doesn't work, wait a few seconds after the knock, then try again.  It's possible the firewall rules on *tpf-admin* weren't adjusted fast enough.
 
 
 [Return to TOC](#toc)
