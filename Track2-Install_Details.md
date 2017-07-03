@@ -3314,10 +3314,12 @@ Of course, by doing this, we are somewhat exposing more attack surface, but the 
             cmdLog $cmd                                                             
             ;;                                                                      
         'shutdown-tpf')                                                             
-            cmdLog 'shutdown-tpf'                                                   
+            cmd='shutdown-tpf'
+            cmdLog $cmd
             ;;                                                                      
         'update-tpf')
-            cmdLog 'update-tpf'                                                     
+            cmd='update-tpf'
+            cmdLog $cmd
             ;;                                                                      
         'help' | *)                                                                 
             echo "Syntax:                                                           
