@@ -75,8 +75,8 @@ These are the detailed steps required to set up a track2 install.
   * [Setup MySQL](#tpfdb_mysql)
   * [Setup Neo4j](#tpfdb_neo4j)
 * [Set up Single Packet Authorization (SPA) on tpf-admin](#tpfadminspa)
-* [Set up simple remote management of basic Qubes functions)[#tpfqubesremote]
-  * [Enable *tpf-firewall* SSH access to *tpf-admin*)[#tpfqubesremote_ssh]
+* [Set up simple remote management of basic Qubes functions](#tpfqubesremote)
+  * [Enable *tpf-firewall* SSH access to *tpf-admin*](#tpfqubesremote_ssh)
 * Create eSig VM
 
 <a name="beforestarting"/></a>
