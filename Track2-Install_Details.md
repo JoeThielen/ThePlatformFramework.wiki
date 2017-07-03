@@ -3190,7 +3190,8 @@ The name of the *SPA* server and client we're going to be using is *fwknop*, whi
       * Then edit the new line and change `tcp` to `udp` and change `22` to `62201`
       * Do this for both of the lines in which `dport 22` appears!!!  There should be **TWO**!
     * We should end up with the first section looking something like this:
-      * *TPF-FIREWALLVM-IP* below should be replaced with the correct IP address:
+      * *TPF-FIREWALLVM-IP* below should be replaced with the correct IP address.
+      * *TPF-SSH* is the name of the firewall rule and should be as-is, it should **not** be changed.
 
       ```sh
       iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 22 -d TPF-FIREWALLVM-IP -j TPF-SSH
@@ -3206,6 +3207,38 @@ The name of the *SPA* server and client we're going to be using is *fwknop*, whi
       ```
 
   * Now we're basically going to do the exact same thing on the *sys-net* VM...
+    * On *sys-net*, edit the file */rw/config/qubes-firewall-user-script*
+      * We need to find the section in which we originally enabled access to SSH on port 22, search for `dport 22`.
+      * There should be two lines in which `dport 22` appears.  Beneath each of these two lines we need to add another line very similar to the line with `dport 22`.  Therefore, the easiest thing to do would be to copy and paste the line under itself (keeping the original line but adding a 2nd copy).  
+      * Then edit the new line and change `tcp` to `udp` and change `22` to `62201`
+      * Do this for both of the lines in which `dport 22` appears!!!  There should be **TWO**!
+    * We should end up with the first section looking something like this:
+      * *QUBES-EXTIP* and *QUBES-SYSNET-IFNAME* below should be replaced with the correct information:
+      * *TPF-PORTS* is the name of the firewall rule and should be as-is, it should **not** be changed.
+
+        ```sh
+        iptables -t nat -A PREROUTING -i QUBES-SYSNET-IFNAME -p tcp --dport 22 -d QUBES-EXTIP -j TPF-PORTS
+        iptables -t nat -A PREROUTING -i QUBES-SYSNET-IFNAME -p udp --dport 62201 -d QUBES-EXTIP -j TPF-PORTS
+        ```
+
+    * We should end up with the second section looking something like this:
+      * *TPF-FIREWALLVM-IP* below should be replaced with the correct IP address:
+      * *TPF-PORTS* is the name of the firewall rule and should be as-is, it should **not** be changed.
+
+        ```sh
+        iptables -I FORWARD 2 -d TPF-FIREWALLVM-IP -p tcp --dport 22 -m conntrack --ctstate NEW -j TPF-PORTS
+        iptables -I FORWARD 2 -d TPF-FIREWALLVM-IP -p udp --dport 62201 -m conntrack --ctstate NEW -j TPF-PORTS
+        ```
+
+* We should now have everything we need.  However, at this point a complete reboot of the Qubes system is in order, as we need to ensure that all the changes we've made are permanent and function correctly upon reboot!
+  * ⟳ Reboot Qubes!
+  * After Qubes fully reboots, SSH access to *tpf-admin* should **not** work unless you use *fwknop* to send a *knock*!
+  * Ensure to install the *fwknop* client on any device you wish to access *tpf-admin*.
+  * Test access from the outside world!
+    * For each new client, you will need to add the client info to the */etc/fwknop/access.conf* file on *tpf-admin* and then restart the *fwknopd* service.
+    * For clients coming in from the outside world, unless they have a static IP, you may use the following line for the *SOURCE* line in *access.conf*:
+      * `SOURCE              ANY`
+
 
 
 
