@@ -76,6 +76,7 @@ These are the detailed steps required to set up a track2 install.
   * [Setup Neo4j](#tpfdb_neo4j)
 * [Set up Single Packet Authorization (SPA) on tpf-admin](#tpfadminspa)
 * [Set up simple remote management of basic Qubes functions](#tpfqubesremote)
+  * [*tpf-firewall* per-requisite work](#tpfqubesremote_prereq)
   * [Create *TPFCmd* user and script on *tpf-admin*](#tpfqubesremote_adminscript)
   * [Enable *tpf-firewall* SSH access to *tpf-admin*](#tpfqubesremote_ssh)
   * [Create script on *tpf-firewall*](#tpfqubesremote_firewallscript)
@@ -3280,8 +3281,37 @@ Of course, by doing this, we are somewhat exposing more attack surface, but the 
 [Return to TOC](#toc)
 
 
+<a name="tpfqubesremote_prereq"/></a>
+### *tpf-firewall* per-requisite work
+
+Although our *CentOS* HVMs are standard installations, *tpf-firewall* is not.  It is based off a Qubes *template VM*.  Because of this, we can not just create users nor install software on a *template VM*.  Actually we can, but if we were to reboot it or the system as a whole those changes would be lost.  This can be done, but it must be done in a certain manner specific to Qubes.
+
+* Enable the *crond* service on *tpf-firewall*:
+  * This one is fairly simple... from a terminal in *dom0* do:
+    `qvm-service -e tpf-firewall crond`
+* Then we want to permanently install the *fwknop* package.  
+  * In order to do this, we must start the original template that the *tpf-firewall* template was created with.  This is the *fedora-23* template.
+  * Start the *fedora-23* template.  
+    * This is just like any other VM... in the Qubes-VM Manager GUI, find *fedora-23*, right-click on it, and select *Start/Resume VM*.  
+  * Once started, start a terminal in the *fedora-23* template.  
+    * This is also just like any other Qubes VM... click on the *Application Launcher Menu*, click on *Template: fedora-23*, then click on *fedora-23: Terminal*
+  * Install the *fwknop* package
+    * `sudo yum install -y fwknop`
+  * Stop the *fedora-23* VM.
+    * `sudo shutdown -h now`
+* The last item is not hard, but needs some explanation.  Just as above, in relation to the software packages, if we just created a user in *tpf-firewall* it would go away during a reboot.  However, the users home directory **would** still be there after a reboot, because anything in **/home** is saved.  Therefore, we're going to set up the system so that it creates the *TPFCmd* user upon each boot.  We don't need a password for this user, since we're using it for an automated function only.
+  * Start a terminal in the *tpf-firewall* VM.
+  * Edit the file */rw/config/rc.local*
+    * Add this line:
+      * `useradd TPFCmd`
+* Now the stage should be set.  However, in order for all this to work, the *tpf-firewall* VM must be restarted.  If we only restarted the *tpf-firewall* VM, it would wreck havoc with the networking in our other VMs.  Therefore, it is recommended that the entire system be rebooted at this point.
+  * ⟳ Reboot Qubes!
+
+[Return to TOC](#toc)
+
+
 <a name="tpfqubesremote_adminscript"/></a>
-## Create *TPFCmd* user and script on *tpf-admin*
+### Create *TPFCmd* user and script on *tpf-admin*
 
 * First we need to create the *TPFCmd* user on *tpf-admin*:
   * On *tpf-admin* as *root*:
@@ -3339,7 +3369,7 @@ Of course, by doing this, we are somewhat exposing more attack surface, but the 
 
 
 <a name="tpfqubesremote_ssh"/></a>
-## Enable *tpf-firewall* SSH access to *tpf-admin*
+### Enable *tpf-firewall* SSH access to *tpf-admin*
 
 The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-admin*.  This means setting up *tpf-firewall* as a *fwknop* client.
 
@@ -3406,7 +3436,7 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
 
 
 <a name="tpfqubesremote_firewallscript"/></a>
-## Create script on *tpf-firewall*
+### Create script on *tpf-firewall*
 
 What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd* user which will automatedly copy the contents of the */home/TPFCmd/tpfqueue.dat* file then remove it.  This file will then be available on *tpf-firewall*, from which *dom0* will be able to automatedly grab it.
 
