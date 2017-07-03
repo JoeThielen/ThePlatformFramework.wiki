@@ -3294,6 +3294,9 @@ Of course, by doing this, we are somewhat exposing more attack surface, but the 
     ```sh
     ```
 
+  * Set the new script to be executable only by the *TPFCmd* user:
+    * `chmod 700 tpfcmd.sh`
+
 [Return to TOC](#toc)
 
 
