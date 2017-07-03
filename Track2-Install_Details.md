@@ -78,6 +78,7 @@ These are the detailed steps required to set up a track2 install.
 * [Set up simple remote management of basic Qubes functions](#tpfqubesremote)
   * [Create *TPFCmd* user and script on *tpf-admin*](#tpfqubesremote_adminscript)
   * [Enable *tpf-firewall* SSH access to *tpf-admin*](#tpfqubesremote_ssh)
+  * [Create script on *tpf-firewall*](#tpfqubesremote_firewallscript)
 * Create eSig VM
 
 <a name="beforestarting"/></a>
@@ -3401,8 +3402,34 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
         * `ssh TPFCmd@TPF-ADMINVM-IP`
           * **THIS SHOULD NOT ASK FOR A PASSWORD!!!**
 
+[Return to TOC](#toc)
 
-        
+
+<a name="tpfqubesremote_firewallscript"/></a>
+## Create script on *tpf-firewall*
+
+What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd* user which will automatedly copy the contents of the */home/TPFCmd/tpfqueue.dat* file then remove it.  This file will then be available on *tpf-firewall*, from which *dom0* will be able to automatedly grab it.
+
+* On *tpf-firewall* as the *TPFCmd* user:
+  * Create a file named */home/TPFCmd/tpfgetqueue.sh* and add these contents (copy and paste is your friend here!):
+    * Replace *TPF-ADMINVM-IP* below with the correct IP address.
+
+    ```sh
+    #!/bin/bash
+    
+    tpfdir='/home/TPFCmd'
+    tpfqueue="$tpfdir"'/tpfqueue.dat'
+    tpfadminvmip='TPF-ADMINVM-IP'
+    
+    fwknop -n $tpfadminvmip
+    sleep 2
+    data=`ssh TPFCmd@"$tpfadminvmip" 'if test -f ~/tpfqueue.dat; then cat ~/tpfqueue.dat; \rm -f ~/tpfqueue.dat; fi'`
+    
+    if test "$data" != ""
+    then
+            echo $data >> $tpfqueue
+    fi
+    ```  
 
 
 [Return to TOC](#toc)
