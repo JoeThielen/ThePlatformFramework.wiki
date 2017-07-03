@@ -3282,6 +3282,18 @@ Of course, by doing this, we are somewhat exposing more attack surface, but the 
 <a name="tpfqubesremote_adminscript"/></a>
 ## Create *TPFCmd* user and script on *tpf-admin*
 
+* First we need to create the *TPFCmd* user on *tpf-admin*:
+  * On *tpf-admin* as *root*:
+    * `useradd TPFCmd`
+  * Become the *TPFCmd* user:
+    * `su TPFCmd`
+  * Go to your home user directory:
+    * `cd`
+  * Now create a new file named */home/TPFCmd/tpfcmd.sh* and add these contents (copy and paste is your friend here!):
+
+    ```sh
+    ```
+
 [Return to TOC](#toc)
 
 
