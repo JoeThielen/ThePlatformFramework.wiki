@@ -3292,6 +3292,41 @@ Of course, by doing this, we are somewhat exposing more attack surface, but the 
   * Now create a new file named */home/TPFCmd/tpfcmd.sh* and add these contents (copy and paste is your friend here!):
 
     ```sh
+    #!/bin/bash                                                                     
+                                                                                    
+    tpfdir='/home/TPFCmd'                                                           
+    tpfqueue="$tpfdir"'/tpfqueue.dat'                                               
+    tpflog="$tpfdir"'/tpfqueue.log'                                                 
+                                                                                
+    cmdLog ()                                                                       
+    {                                                                               
+        echo $cmd >> $tpfqueue                                                      
+        echo `date +%Y%m%d_%H%M%S`" ("`echo $SSH_CLIENT | awk '{print $1}'`"): $cmd" >> $tpflog
+    }                                                                               
+                                                                                    
+    case $1 in                                                                      
+        'reboot-tpf')                                                               
+            cmd='reboot-tpf'                                                        
+            cmdLog $cmd                                                             
+            ;;                                                                      
+        'shutdown-tpf')                                                             
+            cmdLog 'shutdown-tpf'                                                   
+            ;;                                                                      
+        'update-tpf')
+            cmdLog 'update-tpf'                                                     
+            ;;                                                                      
+        'help' | *)                                                                 
+            echo "Syntax:                                                           
+            $0 <COMMAND>                                                            
+                                                                                
+    List of commands:                                                               
+    reboot-tpf:  Reboot the entire TPF server.                                      
+    shutdown-tpf:  Shutdown the entire TPF server.                                  
+    update-tpf:  Install TPF dom0 updates.                                          
+    help:  This help text.                                                          
+    ";                                                                              
+            ;;                                                                      
+    esac                                                                            
     ```
 
   * Set the new script to be executable only by the *TPFCmd* user:
