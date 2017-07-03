@@ -75,6 +75,7 @@ These are the detailed steps required to set up a track2 install.
   * [Setup MySQL](#tpfdb_mysql)
   * [Setup Neo4j](#tpfdb_neo4j)
 * Create eSig VM
+* [Set up Single Packet Authorization (SPA) on tpf-admin](#tpfadminspa)
 
 
 <a name="beforestarting"/></a>
@@ -3111,5 +3112,60 @@ We're going to install and configure MySQL.  We're going to change the default M
   * You will then be asked to supply a new password.
     * ⛔⚠ **_IMPORTANT NOTE!_**  **Do not skip this step!!!**
     * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-DBVM-NEO4JPASS_** setting value.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfadminspa"/></a>
+## Set up *Single Packet Authorization (SPA)* on *tpf-admin*
+
+⚠ **_IMPORTANT NOTE!_**  This step is **optional**.  However, it is **highly recommended** that you set this up, or set up some other way of protecting *SSH* access to *tpf-admin*!
+
+What is *Single Packet Authorization (SPA)*?  It's a way of protecting network access so that only authorized clients may access a resource.  For our purposes, we want to protect SSH on *tpf-admin*.  With *SPA* we can set it up so that anyone scanning *tpf-admin* will not see the SSH port (22) open.  Only when using a specially crafted packet, also called a *knock*, will that client (based on client IP address) then be allowed to establish a connection.  There is a small window of time in which the initial connection can be established.  After the client has connected, there is no further time-limit on the connection specified by the SPA server.
+
+More information about *SPA* can be found [here](http://www.cipherdyne.org/fwknop/docs/SPA.html).
+
+*SPA* is a different, and more advanced, form of [*port-knocking*](https://en.wikipedia.org/wiki/Port_knocking). 
+
+The name of the *SPA* server and client we're going to be using is *fwknop*, which stands for *Firewall Knock Operator*.  
+
+* Install the *fwknop* server: 
+  * From the *tpf-admin* VM as *root*:
+    * `yum install -y fwknop`
+* Install the *fwknop* client on *tpf-work*:
+  * `sudo yum install -y fwknop`
+  * ⛔⚠ **_IMPORTANT NOTE!_**  Do **NOT** attempt to start the *fwknop* service yet!!!
+* Next we need to generate the client keys which the *fwknop* server on *tpf-admin* will use to authorize the *fwknop* client on *tpf-work*.
+  * From *tpf-work* (**not** as *root*):
+    * Replace *TPF-WORKVM-IP* and *TPF-ADMINVM-IP* below with the correct IP addresses.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet) use the referenced setting values!
+    * `fwknop -A tcp/22 -a TPF-WORKVM-IP -D TPF-ADMINVM-IP --key-gen --use-hmac --save-rc-stanza`
+    * A file named *~/.fwknoprc* should have been created which contains a section for the *tpf-admin* server (by it's IP).  There are two important settings here, **KEY_BASE64** and **HMAC_KEY_BASE64**.  These are what will be used by the server to authenticate this client.
+    * We must now get this information to *tpf-admin*.  The easiest way to do this is to put the information in a file and SSH it to *tpf-admin*.
+      * Replace *TPF-WORKVM-IP* and *TPF-ADMINVM-IP* below with the correct IP addresses.
+      
+        ```sh
+        fwknop -k TPF-ADMINVM-IP > ~/fwknopinfo.txt
+        scp ~/fwknopinfo.txt tpf@admin:/tmp
+        ```
+
+  * From *tpf-admin*, as *root*:
+    * We need to add the client information to the *fwknop* server config.
+      * Edit the file */etc/fwknop/access.conf*: 
+        * Find the following section:
+
+          ```
+          SOURCE              ANY
+          KEY_BASE64          __CHANGEME__
+          HMAC_KEY_BASE64     __CHANGEME__
+          ```
+
+        * Remove the two lines for *KEY_BASE64* and *HMAC_KEY_BASE64*.
+        * Now, directly below the *SOURCE* line, where we just deleted the other two lines, we need to read in the file that we just transferred from *tpf-work*, or just copy and paste the information.
+          * The instructions for this vary from text editor to text editor.  For *vm/vim* you can do the following:
+            * `:read /tmp/fwknopinfo.txt`
+
+      
+
 
 [Return to TOC](#toc)
