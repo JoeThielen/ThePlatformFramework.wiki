@@ -74,9 +74,10 @@ These are the detailed steps required to set up a track2 install.
   * [Enable VM autostart on boot and crash](#tpfdb_autostart)
   * [Setup MySQL](#tpfdb_mysql)
   * [Setup Neo4j](#tpfdb_neo4j)
-* Create eSig VM
 * [Set up Single Packet Authorization (SPA) on tpf-admin](#tpfadminspa)
-
+* [Set up simple remote management of basic Qubes functions)[#tpfqubesremote]
+  * [Enable *tpf-firewall* SSH access to *tpf-admin*)[#tpfqubesremote_ssh]
+* Create eSig VM
 
 <a name="beforestarting"/></a>
 ## Before starting...
@@ -3146,7 +3147,7 @@ The name of the *SPA* server and client we're going to be using is *fwknop*, whi
   * Replace *TPF-WORKVM-IP* and *TPF-ADMINVM-IP* below with the correct IP addresses.
       
   ```sh
-  fwknop -k TPF-ADMINVM-IP > ~/fwknopinfo.txt
+  cat ~/.fwknoprc | grep BASE64 > ~/fwknopinfo.txt
   scp ~/fwknopinfo.txt tpf@admin:/tmp
   ```
 
@@ -3168,6 +3169,7 @@ The name of the *SPA* server and client we're going to be using is *fwknop*, whi
         * Now, directly below the *SOURCE* line, where we just deleted the other two lines, we need to read in the file that we just transferred from *tpf-work*, or just copy and paste the information.
           * The instructions for this vary from text editor to text editor.  For *vm/vim* you can do the following:
             * `:read /tmp/fwknopinfo.txt`
+         * You may also wish to put in a comment ABOVE the *SOURCE* line to note what this section is for... i.e., something like `#TPF-Work`.
 * Now start the *fwknop* server:
   * `systemctl start fwknopd`
 * Let's try it... from *tpf-work* (**not** as *root*):
@@ -3255,5 +3257,64 @@ The name of the *SPA* server and client we're going to be using is *fwknop*, whi
     ```
 
   * This is helpful for situations where you need to add new client info by transferring the info from the client to *tpf-admin*!
+
+[Return to TOC](#toc)
+
+
+<a name="tpfqubesremote"/></a>
+## Set up simple remote management of basic Qubes functions
+
+Assuming *TPF* will be installed on a server in a rack or closet somewhere, it's highly likely that, especially after initial testing/configuring, you won't be able to access the Qubes GUI any longer.  That means no direct access to *dom0*.  This, in turn, means you will not be able to do certain things like reboot or shutdown the machine remotely and/or perform Qubes updates.  Therefore, we need to create a simple, yet secure, way to do this.
+
+There are other methods out there which can enable access to *dom0*.  [The GitHub user *Rudd-O* has a number of projects to make this possible](https://github.com/Rudd-O?tab=repositories&q=qubes).  However, they involve exposing *dom0* to the outside world via *SSH* and networking (except, of course, the *VPN* methods).
+
+Since we have already created, and protected, a method to access SSH on *tpf-admin* from the outside world, why not continue to use it?
+
+As mentioned before Qubes *dom0* has the capability of reading files from another VM directly.  But also noted is the fact that this does not work with our *CentOS* VMs.  It does, however, work for *tpf-work*.  But this VM is not meant to be always running.  And in *production*, it might not even exist as it is completely optional. However, *dom* **can** access *tpf-firewall*.  And we can set up *tpf-firewall* so it can access *tpf-admin*.  Therefore, we can create method where certain commands initiated on *tpf-admin* could be received by *dom0*, causing certain actions to be performed.
+
+Of course, by doing this, we are somewhat exposing more attack surface, but the trade-off is that we can actually do some *vital* Qubes functions remotely.
+
+[Return to TOC](#toc)
+
+<a name="tpfqubesremote_ssh"/></a>
+## Enable *tpf-firewall* SSH access to *tpf-admin*
+
+The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-admin*.  This means setting up *tpf-firewall* as a *fwknop* client.
+
+* On *tpf-firewall*, **not** as a *root* user:
+  * First install *fwknop*:
+    * `yum install -y fwknop`
+  * We're now going to create a new user (*TPFCmd*) on *tpf-firewall* to keep this functionality somewhat separate.
+    * `sudo useradd TPFCmd`
+  * Now become the new *TPFCmd* user:
+    * `sudo su TPFCmd`
+  * Then create the client information for *tpf-firewall*:
+    * Replace *TPF-NETWORK-GW* and *TPF-ADMINVM-IP* below with the correct IP addresses.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet) use the referenced setting values!
+    * `fwknop -A tcp/22 -a TPF-NETWORK-GW -D TPF-ADMINVM-IP --key-gen --use-hmac --save-rc-stanza`
+  * Now we need to copy this information to *tpf-admin*.  The easiest way to do this would be to open a terminal in *tpf-work*, then ssh to *tpf-admin*, that way we can use the [Qubes copy and paste functionality](https://www.qubes-os.org/doc/copy-paste/) between VMs as well as make use of it's already set up *fwknop* client for the *tpf-admin* VM.
+    * Open a terminal in *tpf-work*.
+    * Send a *knock*:
+      * `fwknop -n 10.137.3.13`
+    * SSH to *tpf-admin*
+      * `ssh tpf@admin`
+    * Now become root and edit the file */etc/fwknop/access.conf*
+  * Back on *tpf-firewall*, let's display the necessary info:
+    * `cat ~/.fwknoprc | grep BASE64`
+  * Now copy the two resulting lines (i.e., *KEY_BASE64* and *HMAC_KEY_BASE64*).
+  * Flip back to *tpf-admin* where we should already be editing */etc/fwknop/access.conf*.
+  * Under our already existing lines for *tpf-work*, we need to create a new section, starting with a *SOURCE* line.  Then paste the two *KEY_BASE64* and *HMAC_KEY_BASE64* lines underneath the *SOURCE* line.  
+    * When finished we should have something that looks like:
+
+      ```
+      # TPF-Firewall (TPFCmd)
+      SOURCE TPF-NETWORK-GW                                                               
+      KEY_BASE64                  BASE64GibberishHere
+      HMAC_KEY_BASE64             BASE64GibberishHere
+      ```
+
+  * Now save the file and restart the *fwknop* service:
+    * `systemctl restart fwknopd`
+
 
 [Return to TOC](#toc)
