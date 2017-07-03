@@ -435,6 +435,7 @@ But wait, doesn't Qubes already come with a firewall VM (*sys-firewall*)?  Yes, 
         * **_IMPORTANT NOTE_**:  Using this method will save you a LOT of time in the very next section, where we are creating systemd scripts in dom0.  These scripts are not by any means short nor quick to type!  And one single error could render them useless, causing you many hours of pain and frustration during debugging!!!  Just copy and paste the file contents into a file in the */home/user* directory of the *tpf-work* VM, then using the following example to copy that file!
         * For example, to copy a file from the */home/user* directory of *tpf-work* to the */tmp/* directory of *Dom0*, you can issue this command in *Dom0*:
             * `qvm-run --pass-io tpf-work 'cat /home/user/FILENAME' > /tmp/FILENAME`
+        * **_IMPORTANT NOTE_**:  Unfortunately, this method does not work for the *CentOS* VMs we've created, it only works with Qubes VM's that we've cloned... i.e., *tpf-work*.
 
 [Return to TOC](#toc)
 
