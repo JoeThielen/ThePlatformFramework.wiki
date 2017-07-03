@@ -3239,9 +3239,21 @@ The name of the *SPA* server and client we're going to be using is *fwknop*, whi
     * For each new client, you will need to add the client info to the */etc/fwknop/access.conf* file on *tpf-admin* and then restart the *fwknopd* service.
     * For clients coming in from the outside world, unless they have a static IP, you may use the following line for the *SOURCE* line in *access.conf*:
       * `SOURCE              ANY`
+* ⚠ **_IMPORTANT NOTE!_**  To temporarily disable *fwknop* and allow access to SSH, you can stop both *fwknop* and *firewalld* for a **very short** amount of time, just the time needed to transfer whatever you need to transfer:
+  * On *tpf-admin* as *root*:
 
+    ```sh
+    systemctl stop fwknopd
+    systemctl stop firewalld
+    ```
 
+  * When done, to re-enable the *fwknop* service and *firewalld*:
 
+    ```sh
+    systemctl start firewalld
+    systemctl start fwknopd
+    ```
 
+  * This is helpful for situations where you need to add new client info by transferring the info from the client to *tpf-admin*!
 
 [Return to TOC](#toc)
