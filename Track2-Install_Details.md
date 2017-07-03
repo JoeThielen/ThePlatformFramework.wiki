@@ -3460,6 +3460,18 @@ What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd*
             echo $data >> $tpfqueue
     fi
     ```  
+* Make the script executable only by the *TPFCmd* user...
+  * `chmod 700 tpfcmd.sh`
+* Now we want to automate it so this script runs every minute via *cron*.
+  * `crontab -e`
+  * This will open a text editor.
+  * Add this line:
+    
+    ```
+    * * * * * /home/TPFCmd/tpfgetqueue.sh
+    ```
 
+  * Save the file.
+* Now we want to test this whole thing.
 
 [Return to TOC](#toc)
