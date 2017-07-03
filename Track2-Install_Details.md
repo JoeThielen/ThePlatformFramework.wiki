@@ -76,6 +76,7 @@ These are the detailed steps required to set up a track2 install.
   * [Setup Neo4j](#tpfdb_neo4j)
 * [Set up Single Packet Authorization (SPA) on tpf-admin](#tpfadminspa)
 * [Set up simple remote management of basic Qubes functions](#tpfqubesremote)
+  * [Create *TPFCmd* user and script on *tpf-admin*](#tpfqubesremote_adminscript)
   * [Enable *tpf-firewall* SSH access to *tpf-admin*](#tpfqubesremote_ssh)
 * Create eSig VM
 
@@ -3276,6 +3277,13 @@ As mentioned before Qubes *dom0* has the capability of reading files from anothe
 Of course, by doing this, we are somewhat exposing more attack surface, but the trade-off is that we can actually do some *vital* Qubes functions remotely.
 
 [Return to TOC](#toc)
+
+
+<a name="tpfqubesremote_adminscript"/></a>
+## Create *TPFCmd* user and script on *tpf-admin*
+
+[Return to TOC](#toc)
+
 
 <a name="tpfqubesremote_ssh"/></a>
 ## Enable *tpf-firewall* SSH access to *tpf-admin*
