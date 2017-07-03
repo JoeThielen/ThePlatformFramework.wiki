@@ -30,6 +30,7 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-ADMINVM-IP** | TPF Admin VM IP ||
 | **TPF-ADMINVM-ROOTPASS** | TPF Admin VM Root Password ||
 | **TPF-ADMINVM-TPFPASS** | TPF Admin VM TPF User Password ||
+| **TPF-ADMINVM-TPFCMDPASS** | TPF Admin VM TPFCmd User Password ||
 | **TPF-DBVM-IP** | TPF DB VM IP ||
 | **TPF-DBVM-ROOTPASS** | TPF DB VM Root Password ||
 | **TPF-DBVM-TPFPASS** | TPF DB VM TPF User Password ||
