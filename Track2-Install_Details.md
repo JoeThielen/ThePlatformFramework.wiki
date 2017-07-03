@@ -3285,6 +3285,10 @@ Of course, by doing this, we are somewhat exposing more attack surface, but the 
 * First we need to create the *TPFCmd* user on *tpf-admin*:
   * On *tpf-admin* as *root*:
     * `useradd TPFCmd`
+  * Create a password for the new *TPFCmd* user:
+   * `passwd TPFCmd`
+        * ⛔⚠ **_IMPORTANT NOTE!_ Use established best practices here.**
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ADMINVM-TPFCMDPASS_** setting value.
   * Become the *TPFCmd* user:
     * `su TPFCmd`
   * Go to your home user directory:
