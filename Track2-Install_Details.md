@@ -3381,6 +3381,7 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
     * Replace *TPF-ADMINVM-IP* below with the correct IP address.
     * This will fail:
       * `ssh tpf@TPF-ADMINVM-IP`
+        * **NOTE:** If this does **not** fail, you may still be within the window from a previous *knock*.  Wait a full 60 seconds and try again, ensuring it fails.
     * So issue a *knock*:
       * `knock -n TPF-ADMINVM-IP`
     * Then try it again...
