@@ -3285,10 +3285,6 @@ Of course, by doing this, we are somewhat exposing more attack surface, but the 
 * First we need to create the *TPFCmd* user on *tpf-admin*:
   * On *tpf-admin* as *root*:
     * `useradd TPFCmd`
-  * Create a password for the new *TPFCmd* user:
-   * `passwd TPFCmd`
-        * ⛔⚠ **_IMPORTANT NOTE!_ Use established best practices here.**  
-        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ADMINVM-TPFCMDPASS_** setting value.
   * Become the *TPFCmd* user:
     * `su TPFCmd`
   * Go to your home user directory:
@@ -3391,6 +3387,21 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
       * `ssh tpf@TPF-ADMINVM-IP`
     * If all is well, you should be able to log in!
       ⚠ **_NOTE!_** If it doesn't work, wait a few seconds after the knock, then try again.  It's possible the firewall rules on *tpf-admin* weren't adjusted fast enough.
+  * Next, let's set up SSH access from *tpf-firewall* to *tpf-admin* for the *TPFCmd* user using SSH keys.
+    * Still on *tpf-firewall* as the *TPFCmd* user...
+      * `ssh-keygen -t rsa -f .ssh/id_rsa -P ""`
+    * Now copy the keys to the *TPFCmd* user on *tpf-admin*.  Of course, we will need to issue a *knock* here...
+      * Replace *TPF-ADMINVM-IP* below with the correct IP address.
+        * `knock -n TPF-ADMINVM-IP`
+        * `ssh-copy-id TPFCmd@TPF-ADMINVM-IP`    
+    * We should now be able to SSH from the *TPFCmd* user on *tpf-firewall* to *tpf-admin* as its *TPFCmd* user without a password...
+      * Replace *TPF-ADMINVM-IP* below with the correct IP address.
+        * `knock -n TPF-ADMINVM-IP`
+        * `ssh TPFCmd@TPF-ADMINVM-IP`
+          * **THIS SHOULD NOT ASK FOR A PASSWORD!!!**
+
+
+        
 
 
 [Return to TOC](#toc)
