@@ -3480,7 +3480,27 @@ What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd*
     ```
 
   * Save the file.
-* Now we want to test this whole thing.
-  * **_TO BE CONTINUED!_**
+* Now we want to test this whole thing!
+  * We want to have two terminals open... one in *tpf-firewall* as the *TPFCmd* user, and one in *tpf-admin* as the *TPFCmd* user.  Both should be in the *TPFCmd* users home directory (*/home/TPFCmd*).
+  * In the *tpf-firewall* terminal, issue these commands:
+
+    ```sh
+    cd ~
+    \rm -f tpfqueue.dat
+    watch -n1 ls -l
+    ```
+
+  * This will show all the files in the *TPFCmd* users home directory, refreshing once per second. 
+    * Note that there should **not** be a file named *tpfqueue.dat*.
+  * In the *tpf-admin* terminal issue these commands:
+
+    ```sh
+    cd ~
+    \rm -f tpfqueue.dat
+    ./tpfcmd.sh update-tpf
+    watch -n1 ls -l
+    ```
+
+
 
 [Return to TOC](#toc)
