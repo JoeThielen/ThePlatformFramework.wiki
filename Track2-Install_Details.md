@@ -3348,7 +3348,7 @@ Although our *CentOS* HVMs are standard installations, *tpf-firewall* is not.  I
     cmdLog ()                                                                       
     {                                                                               
         echo $cmd >> $tpfqueue                                                      
-        echo `date +%Y%m%d_%H%M%S`" ("`echo $SSH_CLIENT | awk '{print $1}'`"): $cmd" >> $tpflog
+        echo `date -Is`" ("`echo $SSH_CLIENT | awk '{print $1}'`"): $cmd" >> $tpflog
     }                                                                               
                                                                                     
     case $1 in                                                                      
@@ -3528,6 +3528,70 @@ What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd*
   * Now create a file named *tpfcmd.sh* and add these contents to it:
 
     ```sh
+    #!/bin/bash
+    
+    tpfdir='/home/tpfadmin/TPFCmd'
+    tpffile="$tpfdir"'/tpfqueue.dat'
+    tpflog="$tpfdir"'/tpfqueue.log'
+    tpfoutput="$tpfdir"'/tpfqueueoutput.log'
+    
+    startlogoutput ()
+    {
+            echo "" >> $tpfoutput
+            echo "------------------------------" >> $tpfoutput
+            echo `date -Is`': '"$cmd" >> $tpfoutput
+    }
+    
+    endlogoutput ()
+    {
+            echo "" >> $tpfoutput
+            echo `date -Is`': (FINISHED) '"$cmd" >> $tpfoutput
+            echo "------------------------------" >> $tpfoutput
+            echo `date -Is`': (FINISHED) '"$cmd" >> $tpflog
+    }
+    
+    shutdowmvs ()
+    {
+            exec qvm-shutdown --all --wait --wait-time=120 --force 1>>$tpfoutput 2>>$tpfoutput
+    }
+    
+    # We are sleeping here for 15 seconds as we want to give time for the file
+    # transfer to happen from tpf-admin to tpf-firewall.
+    sleep 15
+    
+    \rm -f $tpffile
+    qvm-run --pass-io tpf-firewall 'sudo cat /home/TPFCmd/tpfqueue.dat' > $tpffile 2>/dev/null
+    qvm-run tpf-firewall 'sudo \rm -f /home/TPFCmd/tpfqueue.dat' 2>/dev/null
+    
+    if test -f $tpffile
+    then
+            cmds=`cat $tpffile`
+            \rm -f $tpffile
+    
+            for cmd in $cmds
+            do
+                    echo '-'$cmd
+                    echo `date -Is`': '"$cmd" >> $tpflog
+    
+                    case $cmd in
+                            'reboot-tpf')
+                                    startlogoutput
+                                    sudo shutdown -r now
+                                    endlogoutput
+                            ;;
+                            'shutdown-tpf')
+                                    startlogoutput
+                                    sudo shutdown -h now
+                                    endlogoutput
+                            ;;
+                            'update-tpf')
+                                    startlogoutput
+                                    sudo qubes-dom0-update -y 1>>$tpfoutput 2>>$tpfoutput
+                                    endlogoutput
+                            ;;
+                    esac
+            done
+    fi
     ```
 
   * Make the file executable: 
