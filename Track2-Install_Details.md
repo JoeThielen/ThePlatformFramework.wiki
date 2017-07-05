@@ -3532,8 +3532,43 @@ What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd*
 
   * Make the file executable: 
     * `chmod 700 tpfcmd.sh`
+* Now we want to automate it so this script runs every minute via *cron*.
+  * `crontab -e`
+  * This will open a text editor.
+  * Add this line:
+    
+    ```
+    * * * * * /home/TPFCmd/tpfcmd.sh
+    ```
 
+  * Save the file.
+* At this point, we should now be able to do a full test.  We'll start with just asking TPF/Qubes to do a system update.
+  * Open a terminal to *tpf-admin* (don't forget to issue the *knock* via *fwknop*!)
+  * Become root
+  * Then become the *TPFCmd* user
+    * `su TPFCmd`
+  * Now go to the *TPFCmd* users home directory then issue the command to do a system update:
 
+    ```sh
+    cd ~
+    ./tpfcmd.sh update-tpf
+    ```
 
+   * Now open a *dom0* terminal and go to the *TPFCmd* directory.
+     * `cd ~/TPFCmd`
+   * Within one and a half minutes our command should execute.
+   * When our script gets a command, it will create a log entry before executing the command itself.
+     * These log entries are in the *tpfqueue.log* file.  
+   * While the command is running, if there is any output, that will be sent to the *tpfqueueoutput.log* file.
+   * So, when the command first executes, there should be a line in *tpfqueue.log* which looks something like this:
+     * NOTE:  The first set of numbers is the year, month, and day.  The second set of numbers (after the underscore) is the hour, minute, and second.
+     * `2017-07-05T14:43:23+0000: update-tpf`
+     * This notes that on the specified date and time, the *update-tpf* command was received and the corresponding action was initiated by our script. 
+     * In this case, the action is the command to update *dom0*.
+   * When the command finishes execution there will be another line in *tpfqueue.log* which looks something like this:
+     * `2017-07-05T14:43:55+0000: (FINISHED) update-tpf`
+     * This notes that on the specified date and time, the command associated with *update-tpf* finished execution.
+     * ⚠ **_IMPORTANT NOTE!_  The *shutdown-tpf* and *reboot-tpf* commands will not create a second entry, as those commands don't actually finish until the machine is shutdown or rebooted!
+   * Additionally, any output given by these commands should be in the *tpfqueueoutput.log* file for review.
 
 [Return to TOC](#toc)
