@@ -3521,8 +3521,6 @@ What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd*
 [Return to TOC](#toc)
 
 
-  * [Test it!](#tpfqubesremote_testit)
-
 <a name="tpfqubesremote_dom0script"/></a>
 ### Create script on *dom0*
 
