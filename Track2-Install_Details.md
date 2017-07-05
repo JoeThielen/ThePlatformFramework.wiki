@@ -76,7 +76,7 @@ These are the detailed steps required to set up a track2 install.
   * [Setup Neo4j](#tpfdb_neo4j)
 * [Set up Single Packet Authorization (SPA) on tpf-admin](#tpfadminspa)
 * [Set up simple remote management of basic Qubes functions](#tpfqubesremote)
-  * [*tpf-firewall* pre-requisite work](#tpfqubesremote_prereq)
+  * [*tpf-firewall* prerequisite work](#tpfqubesremote_prereq)
   * [Create *TPFCmd* user and script on *tpf-admin*](#tpfqubesremote_adminscript)
   * [Enable *tpf-firewall* SSH access to *tpf-admin*](#tpfqubesremote_ssh)
   * [Create script on *tpf-firewall*](#tpfqubesremote_firewallscript)
@@ -3282,7 +3282,7 @@ Of course, by doing this, we are somewhat exposing more attack surface, but the 
 
 
 <a name="tpfqubesremote_prereq"/></a>
-### *tpf-firewall* pre-requisite work
+### *tpf-firewall* prerequisite work
 
 Although our *CentOS* HVMs are standard installations, *tpf-firewall* is not.  It is based off a Qubes *template VM*.  Because of this, we can not just create users nor install software on a *template VM*.  Actually we can, but if we were to reboot it or the system as a whole those changes would be lost.  This can be done, but it must be done in a certain manner specific to Qubes.
 
