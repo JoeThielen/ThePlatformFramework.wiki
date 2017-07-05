@@ -3501,6 +3501,32 @@ What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd*
     watch -n1 ls -l
     ```
 
+  * This will show all the files in the *TPFCmd* users home directory, refreshing once per second. 
+    * Note that there **should** be a file named *tpfqueue.dat*.
+  * At the start of the next minute the *cron* service on *tpf-firewall* should automatically run the */home/TPFCmd/tpfgetqueue.sh* script, which should copy the file */home/TPFCmd/tpfqueue.dat* (if it exists) from *tpf-admin*, then delete it from *tpf-admin*, leaving it only on *tpf-firewall*.
+    * So, you should notice the file disappear from the *tpf-admin* terminal then appear on the *tpf-firewall* terminal. 
+      * If you missed it, or just want to watch it again, re-run the same commands above in both terminals.
+      * ⚠ If you don't know how to exit the *watch* process, hit *CTRL-C*.
+  * ⛔⚠ **_IMPORTANT NOTE!_**  If this process is not working then you must stop, fix the issue, and verify it is working before continuing!!!
+* At this point we have a way to run our new script to issue commands, and we have a process in place to get the resulting commands transferred from *tpf-admin* to *tpf-firewall*.  Next we need to create a process in *dom0* to now fetch these commands from *tpf-admin* and then act upon them.
+  * Open a terminal in *dom0*.
+  * Issue the following commands:
+
+    ```sh
+    cd
+    mkdir TPFCmd
+    cd TPFCmd
+    ```
+
+  * Now create a file named *tpfcmd.sh* and add these contents to it:
+
+    ```sh
+    ```
+
+  * Make the file executable: 
+    * `chmod 700 tpfcmd.sh`
+
+
 
 
 [Return to TOC](#toc)
