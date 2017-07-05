@@ -2501,6 +2501,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
         ```
         TPF-ADMINVM-IP  admin.tpf.local admin
         ```
+
 [Return to TOC](#toc)
 
 
@@ -3144,7 +3145,7 @@ The name of the *SPA* server and client we're going to be using is *fwknop*, whi
   * From *tpf-work* (**not** as *root*):
     * Replace *TPF-WORKVM-IP* and *TPF-ADMINVM-IP* below with the correct IP addresses.
       * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet) use the referenced setting values!
-    * `fwknop -A tcp/22 -a TPF-WORKVM-IP -D TPF-ADMINVM-IP --key-gen --use-hmac --save-rc-stanza`
+    * `fwknop -A tcp/22 -a TPF-WORKVM-IP -D admin --key-gen --use-hmac --save-rc-stanza`
     * A file named *~/.fwknoprc* should have been created which contains a section for the *tpf-admin* server (by it's IP).  There are two important settings here, **KEY_BASE64** and **HMAC_KEY_BASE64**.  These are what will be used by the server to authenticate this client.
 * We must now get this information to *tpf-admin*.  The easiest way to do this is to put the information in a file and SSH it to *tpf-admin*.
   * Replace *TPF-WORKVM-IP* and *TPF-ADMINVM-IP* below with the correct IP addresses.
@@ -3179,8 +3180,7 @@ The name of the *SPA* server and client we're going to be using is *fwknop*, whi
   * You should now **NOT** be able to SSH to *tpf-admin*:
     * `ssh tpf@admin`
   * To open the connection for this client, do the following:
-    * Replace *TPF-ADMINVM-IP* below with the correct IP address.
-    * `fwknop -n TPF-ADMINVM-IP`
+    * `fwknop -n admin`
   * You should now have a window of 60 seconds to be able to SSH to *tpf-admin* from *tpf-work*. 
     * `ssh tpf@admin`
     * ⚠ **_NOTE!_** If it doesn't work, wait a few seconds after the knock, then try again.  It's possible the firewall rules on *tpf-admin* weren't adjusted fast enough.
@@ -3289,6 +3289,15 @@ Although our *CentOS* HVMs are standard installations, *tpf-firewall* is not.  I
 * Enable the *crond* service on *tpf-firewall*:
   * This one is fairly simple... from a terminal in *dom0* do:
     `qvm-service -e tpf-firewall crond`
+* Add *tpf-admin* VM IP to */etc/hosts*
+  * Edit the file */etc/hosts*
+    * Don't forget to replace the value for **TPF-ADMINVM-IP** below!
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-ADMINVM-IP_** setting value.
+
+        ```
+        TPF-ADMINVM-IP  admin.tpf.local admin
+        ```
+
 * Then we want to permanently install the *fwknop* package.  
   * In order to do this, we must start the original template that the *tpf-firewall* template was created with.  This is the *fedora-23* template.
   * Start the *fedora-23* template.  
@@ -3381,13 +3390,13 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
   * Now become the new *TPFCmd* user:
     * `sudo su TPFCmd`
   * Then create the client information for *tpf-firewall*:
-    * Replace *TPF-NETWORK-GW* and *TPF-ADMINVM-IP* below with the correct IP addresses.
+    * Replace *TPF-NETWORK-GW* below with the correct IP address.
       * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet) use the referenced setting values!
-    * `fwknop -A tcp/22 -a TPF-NETWORK-GW -D TPF-ADMINVM-IP --key-gen --use-hmac --save-rc-stanza`
-  * Now we need to copy this information to *tpf-admin*.  The easiest way to do this would be to open a terminal in *tpf-work*, then ssh to *tpf-admin*, that way we can use the [Qubes copy and paste functionality](https://www.qubes-os.org/doc/copy-paste/) between VMs as well as make use of it's already set up *fwknop* client for the *tpf-admin* VM.
+    * `fwknop -A tcp/22 -a TPF-NETWORK-GW -D admin --key-gen --use-hmac --save-rc-stanza`
+  * Now we need to copy this information to *tpf-admin*.  The easiest way to do this would be to open a new terminal in *tpf-work*, then ssh to *tpf-admin*, that way we can use the [Qubes copy and paste functionality](https://www.qubes-os.org/doc/copy-paste/) between VMs as well as make use of it's already set up *fwknop* client for the *tpf-admin* VM.
     * Open a terminal in *tpf-work*.
     * Send a *knock*:
-      * `fwknop -n TPF-ADMINVM-IP`
+      * `fwknop -n admin`
     * SSH to *tpf-admin*
       * `ssh tpf@admin`
     * Now become root and edit the file */etc/fwknop/access.conf*
@@ -3410,14 +3419,13 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
     * `systemctl restart fwknopd`
 
   * Now, on *tpf-firewall* as the *TPFCmd* user, we should be able to use *fwknop* and access *tpf-admin* via SSH:
-    * Replace *TPF-ADMINVM-IP* below with the correct IP address.
     * This will fail:
-      * `ssh tpf@TPF-ADMINVM-IP`
+      * `ssh tpf@admin`
         * **NOTE:** If this does **not** fail, you may still be within the window from a previous *knock*.  Wait a full 60 seconds and try again, ensuring it fails.
     * So issue a *knock*:
-      * `knock -n TPF-ADMINVM-IP`
+      * `knock -n admin`
     * Then try it again...
-      * `ssh tpf@TPF-ADMINVM-IP`
+      * `ssh tpf@admin`
     * If all is well, you should be able to log in!
       ⚠ **_NOTE!_** If it doesn't work, wait a few seconds after the knock, then try again.  It's possible the firewall rules on *tpf-admin* weren't adjusted fast enough.
   * Next, let's set up SSH access from *tpf-firewall* to *tpf-admin* for the *TPFCmd* user using SSH keys.
@@ -3425,12 +3433,12 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
       * `ssh-keygen -t rsa -f .ssh/id_rsa -P ""`
     * Now copy the keys to the *TPFCmd* user on *tpf-admin*.  Of course, we will need to issue a *knock* here...
       * Replace *TPF-ADMINVM-IP* below with the correct IP address.
-        * `knock -n TPF-ADMINVM-IP`
-        * `ssh-copy-id TPFCmd@TPF-ADMINVM-IP`    
+        * `knock -n admin`
+        * `ssh-copy-id TPFCmd@admin`    
     * We should now be able to SSH from the *TPFCmd* user on *tpf-firewall* to *tpf-admin* as its *TPFCmd* user without a password...
       * Replace *TPF-ADMINVM-IP* below with the correct IP address.
-        * `knock -n TPF-ADMINVM-IP`
-        * `ssh TPFCmd@TPF-ADMINVM-IP`
+        * `knock -n admin`
+        * `ssh TPFCmd@admin`
           * **THIS SHOULD NOT ASK FOR A PASSWORD!!!**
 
 [Return to TOC](#toc)
@@ -3443,14 +3451,13 @@ What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd*
 
 * On *tpf-firewall* as the *TPFCmd* user:
   * Create a file named */home/TPFCmd/tpfgetqueue.sh* and add these contents (copy and paste is your friend here!):
-    * Replace *TPF-ADMINVM-IP* below with the correct IP address.
 
     ```sh
     #!/bin/bash
     
     tpfdir='/home/TPFCmd'
     tpfqueue="$tpfdir"'/tpfqueue.dat'
-    tpfadminvmip='TPF-ADMINVM-IP'
+    tpfadminvmip='admin'
     
     fwknop -n $tpfadminvmip
     sleep 2
