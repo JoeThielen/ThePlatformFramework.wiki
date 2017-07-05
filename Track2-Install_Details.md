@@ -3310,11 +3310,16 @@ Although our *CentOS* HVMs are standard installations, *tpf-firewall* is not.  I
     * `sudo yum install -y fwknop`
   * Stop the *fedora-23* VM.
     * `sudo shutdown -h now`
-* The last item is not hard, but needs some explanation.  Just as above, in relation to the software packages, if we just created a user in *tpf-firewall* it would go away during a reboot.  However, the users home directory **would** still be there after a reboot, because anything in **/home** is saved.  Therefore, we're going to set up the system so that it creates the *TPFCmd* user upon each boot.  We don't need a password for this user, since we're using it for an automated function only.
+* The last item is not hard, but needs some explanation.  Just as above, in relation to the software packages, if we just created a user in *tpf-firewall* it would go away during a reboot.  However, the users home directory **would** still be there after a reboot, because anything in **/home** is saved.  Therefore, we're going to set up the system so that it creates the *TPFCmd* user upon each boot.  We don't need a password for this user, since we're using it for an automated function only.  Additionally we want to ensure the ownership of the /home/TPFCmd directory is correct, as well as the /var/spool/cron/TPFCmd cron file (to be created in a later step below).
   * Start a terminal in the *tpf-firewall* VM.
   * Edit the file */rw/config/rc.local*
-    * Add this line:
-      * `useradd TPFCmd`
+    * Add these lines:
+      
+      ```sh
+      useradd TPFCmd
+      chown -R TPFCmd /home/TPFCmd /var/spool/cron/TPFCmd
+      ```
+
 * Now the stage should be set.  However, in order for all this to work, the *tpf-firewall* VM must be restarted.  If we only restarted the *tpf-firewall* VM, it would wreck havoc with the networking in our other VMs.  Therefore, it is recommended that the entire system be rebooted at this point.
   * ⟳ Reboot Qubes!
 
