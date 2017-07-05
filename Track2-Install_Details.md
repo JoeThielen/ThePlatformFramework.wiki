@@ -80,6 +80,8 @@ These are the detailed steps required to set up a track2 install.
   * [Create *TPFCmd* user and script on *tpf-admin*](#tpfqubesremote_adminscript)
   * [Enable *tpf-firewall* SSH access to *tpf-admin*](#tpfqubesremote_ssh)
   * [Create script on *tpf-firewall*](#tpfqubesremote_firewallscript)
+  * [Create script on *dom0*](#tpfqubesremote_dom0script)
+  * [Test it!](#tpfqubesremote_testit)
 * Create eSig VM
 
 <a name="beforestarting"/></a>
@@ -3515,87 +3517,97 @@ What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd*
       * If you missed it, or just want to watch it again, re-run the same commands above in both terminals.
       * ⚠ If you don't know how to exit the *watch* process, hit *CTRL-C*.
   * ⛔⚠ **_IMPORTANT NOTE!_**  If this process is not working then you must stop, fix the issue, and verify it is working before continuing!!!
-* At this point we have a way to run our new script to issue commands, and we have a process in place to get the resulting commands transferred from *tpf-admin* to *tpf-firewall*.  Next we need to create a process in *dom0* to now fetch these commands from *tpf-admin* and then act upon them.
-  * Open a terminal in *dom0*.
-  * Issue the following commands:
 
-    ```sh
-    cd
-    mkdir TPFCmd
-    cd TPFCmd
-    ```
+[Return to TOC](#toc)
 
-  * Now create a file named *tpfcmd.sh* and add these contents to it:
 
-    ```sh
-    #!/bin/bash
-    
-    tpfdir='/home/tpfadmin/TPFCmd'
-    tpffile="$tpfdir"'/tpfqueue.dat'
-    tpflog="$tpfdir"'/tpfqueue.log'
-    tpfoutput="$tpfdir"'/tpfqueueoutput.log'
-    
-    startlogoutput ()
-    {
-            echo "" >> $tpfoutput
-            echo "------------------------------" >> $tpfoutput
-            echo `date -Is`': '"$cmd" >> $tpfoutput
-    }
-    
-    endlogoutput ()
-    {
-            echo "" >> $tpfoutput
-            echo `date -Is`': (FINISHED) '"$cmd" >> $tpfoutput
-            echo "------------------------------" >> $tpfoutput
-            echo `date -Is`': (FINISHED) '"$cmd" >> $tpflog
-    }
-    
-    shutdowmvs ()
-    {
-            exec qvm-shutdown --all --wait --wait-time=120 --force 1>>$tpfoutput 2>>$tpfoutput
-    }
-    
-    # We are sleeping here for 15 seconds as we want to give time for the file
-    # transfer to happen from tpf-admin to tpf-firewall.
-    sleep 15
-    
-    \rm -f $tpffile
-    qvm-run --pass-io tpf-firewall 'sudo cat /home/TPFCmd/tpfqueue.dat' > $tpffile 2>/dev/null
-    qvm-run tpf-firewall 'sudo \rm -f /home/TPFCmd/tpfqueue.dat' 2>/dev/null
-    
-    if test -f $tpffile
-    then
-            cmds=`cat $tpffile`
-            \rm -f $tpffile
-    
-            for cmd in $cmds
-            do
-                    echo '-'$cmd
-                    echo `date -Is`': '"$cmd" >> $tpflog
-    
-                    case $cmd in
-                            'reboot-tpf')
-                                    startlogoutput
-                                    sudo shutdown -r now
-                                    endlogoutput
-                            ;;
-                            'shutdown-tpf')
-                                    startlogoutput
-                                    sudo shutdown -h now
-                                    endlogoutput
-                            ;;
-                            'update-tpf')
-                                    startlogoutput
-                                    sudo qubes-dom0-update -y 1>>$tpfoutput 2>>$tpfoutput
-                                    endlogoutput
-                            ;;
-                    esac
-            done
-    fi
-    ```
+  * [Test it!](#tpfqubesremote_testit)
 
-  * Make the file executable: 
-    * `chmod 700 tpfcmd.sh`
+<a name="tpfqubesremote_dom0script"/></a>
+### Create script on *dom0*
+
+At this point we have a way to run our new script to issue commands, and we have a process in place to get the resulting commands transferred from *tpf-admin* to *tpf-firewall*.  Next we need to create a process in *dom0* to now fetch these commands from *tpf-admin* and then act upon them.
+
+* Open a terminal in *dom0*.
+* Issue the following commands:
+
+  ```sh
+  cd
+  mkdir TPFCmd
+  cd TPFCmd
+  ```
+
+* Now create a file named *tpfcmd.sh* and add these contents to it:
+
+  ```sh
+  #!/bin/bash
+  
+  tpfdir='/home/tpfadmin/TPFCmd'
+  tpffile="$tpfdir"'/tpfqueue.dat'
+  tpflog="$tpfdir"'/tpfqueue.log'
+  tpfoutput="$tpfdir"'/tpfqueueoutput.log'
+    
+  startlogoutput ()
+  {
+          echo "" >> $tpfoutput
+          echo "------------------------------" >> $tpfoutput
+          echo `date -Is`': '"$cmd" >> $tpfoutput
+  }
+   
+  endlogoutput ()
+  {
+          echo "" >> $tpfoutput
+          echo `date -Is`': (FINISHED) '"$cmd" >> $tpfoutput
+          echo "------------------------------" >> $tpfoutput
+          echo `date -Is`': (FINISHED) '"$cmd" >> $tpflog
+  }
+  
+  shutdowmvs ()
+  {
+          exec qvm-shutdown --all --wait --wait-time=120 --force 1>>$tpfoutput 2>>$tpfoutput
+  }
+  
+  # We are sleeping here for 15 seconds as we want to give time for the file
+  # transfer to happen from tpf-admin to tpf-firewall.
+  sleep 15
+  
+  \rm -f $tpffile
+  qvm-run --pass-io tpf-firewall 'sudo cat /home/TPFCmd/tpfqueue.dat' > $tpffile 2>/dev/null
+  qvm-run tpf-firewall 'sudo \rm -f /home/TPFCmd/tpfqueue.dat' 2>/dev/null
+  
+  if test -f $tpffile
+  then
+          cmds=`cat $tpffile`
+          \rm -f $tpffile
+  
+          for cmd in $cmds
+          do
+                  echo '-'$cmd
+                  echo `date -Is`': '"$cmd" >> $tpflog
+  
+                  case $cmd in
+                          'reboot-tpf')
+                                  startlogoutput
+                                  sudo shutdown -r now
+                                  endlogoutput
+                          ;;
+                          'shutdown-tpf')
+                                  startlogoutput
+                                  sudo shutdown -h now
+                                  endlogoutput
+                          ;;
+                          'update-tpf')
+                                  startlogoutput
+                                  sudo qubes-dom0-update -y 1>>$tpfoutput 2>>$tpfoutput
+                                  endlogoutput
+                          ;;
+                  esac
+          done
+  fi
+  ```
+
+* Make the file executable: 
+  * `chmod 700 tpfcmd.sh`
 * Now we want to automate it so this script runs every minute via *cron*.
   * `crontab -e`
   * This will open a text editor.
@@ -3606,33 +3618,41 @@ What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd*
     ```
 
   * Save the file.
-* At this point, we should now be able to do a full test.  We'll start with just asking TPF/Qubes to do a system update.
-  * Open a terminal to *tpf-admin* (don't forget to issue the *knock* via *fwknop*!)
-  * Become root
-  * Then become the *TPFCmd* user
-    * `su TPFCmd`
-  * Now go to the *TPFCmd* users home directory then issue the command to do a system update:
 
-    ```sh
-    cd ~
-    ./tpfcmd.sh update-tpf
-    ```
+[Return to TOC](#toc)
 
-   * Now open a *dom0* terminal and go to the *TPFCmd* directory.
-     * `cd ~/TPFCmd`
-   * Within one and a half minutes our command should execute.
-   * When our script gets a command, it will create a log entry before executing the command itself.
-     * These log entries are in the *tpfqueue.log* file.  
-   * While the command is running, if there is any output, that will be sent to the *tpfqueueoutput.log* file.
-   * So, when the command first executes, there should be a line in *tpfqueue.log* which looks something like this:
-     * NOTE:  The first set of numbers is the year, month, and day.  The second set of numbers (after the underscore) is the hour, minute, and second.
-     * `2017-07-05T14:43:23+0000: update-tpf`
-     * This notes that on the specified date and time, the *update-tpf* command was received and the corresponding action was initiated by our script. 
-     * In this case, the action is the command to update *dom0*.
-   * When the command finishes execution there will be another line in *tpfqueue.log* which looks something like this:
-     * `2017-07-05T14:43:55+0000: (FINISHED) update-tpf`
-     * This notes that on the specified date and time, the command associated with *update-tpf* finished execution.
-     * ⚠ **_IMPORTANT NOTE!_  The *shutdown-tpf* and *reboot-tpf* commands will not create a second entry, as those commands don't actually finish until the machine is shutdown or rebooted!
+
+<a name="tpfqubesremote_testit"/></a>
+### Test it!
+
+We should now be able to do a full test.  We'll start with just asking TPF/Qubes to do a system update.
+
+* Open a terminal to *tpf-admin* (don't forget to issue the *knock* via *fwknop*!)
+* Become root
+* Then become the *TPFCmd* user
+  * `su TPFCmd`
+* Now go to the *TPFCmd* users home directory then issue the command to do a system update:
+
+  ```sh
+  cd ~
+  ./tpfcmd.sh update-tpf
+  ```
+
+* Now open a *dom0* terminal and go to the *TPFCmd* directory.
+  * `cd ~/TPFCmd`
+* Within one and a half minutes our command should execute.
+  * When our script gets a command, it will create a log entry before executing the command itself.
+    * These log entries are in the *tpfqueue.log* file.  
+  * While the command is running, if there is any output, that will be sent to the *tpfqueueoutput.log* file.
+  * So, when the command first executes, there should be a line in *tpfqueue.log* which looks something like this:
+    * NOTE:  The first set of numbers is the year, month, and day.  The second set of numbers (after the underscore) is the hour, minute, and second.
+    * `2017-07-05T14:43:23+0000: update-tpf`
+    * This notes that on the specified date and time, the *update-tpf* command was received and the corresponding action was initiated by our script. 
+      * In this case, the action is the command to update *dom0*.
+ * When the command finishes execution there will be another line in *tpfqueue.log* which looks something like this:
+   * `2017-07-05T14:43:55+0000: (FINISHED) update-tpf`
+   * This notes that on the specified date and time, the command associated with *update-tpf* finished execution.
+   * ⚠ **_IMPORTANT NOTE!_  The *shutdown-tpf* and *reboot-tpf* commands will not create a second entry, as those commands don't actually finish until the machine is shutdown or rebooted!
    * Additionally, any output given by these commands should be in the *tpfqueueoutput.log* file for review.
 * *Congratulations!*  We now have some very basic remote control over our *TPF* server.
   * To run our script remotely, SSH into the server (into the *tpf-admin*, not forgetting to *knock*!).
@@ -3648,8 +3668,5 @@ What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd*
 
   * If you run the *tpfcmd.sh* script above without arguments it will give you a list of available commands.
 * You should now attempt to remotely reboot the server.  Remember, there may be a lag of up to a minute and a half between the time you execute the *tpfcmd.sh* command on *tpf-admin*, and the time it is actually run by *dom0*!
-
-
-
 
 [Return to TOC](#toc)
