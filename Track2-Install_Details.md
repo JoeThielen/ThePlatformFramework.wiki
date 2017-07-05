@@ -3570,5 +3570,22 @@ What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd*
      * This notes that on the specified date and time, the command associated with *update-tpf* finished execution.
      * ⚠ **_IMPORTANT NOTE!_  The *shutdown-tpf* and *reboot-tpf* commands will not create a second entry, as those commands don't actually finish until the machine is shutdown or rebooted!
    * Additionally, any output given by these commands should be in the *tpfqueueoutput.log* file for review.
+* *Congratulations!*  We now have some very basic remote control over our *TPF* server.
+  * To run our script remotely, SSH into the server (into the *tpf-admin*, not forgetting to *knock*!).
+  * Become the root user
+  * Become the *TPFCmd* user
+    * `su TPFCmd`
+  * Then go to the *TPFCmd* users home directory and run the *tpfcmd.sh* script.
+
+    ```sh
+    cd ~
+    ./tpfcmd.sh
+    ```
+
+  * If you run the *tpfcmd.sh* script above without arguments it will give you a list of available commands.
+* You should now attempt to remotely reboot the server.  Remember, there may be a lag of up to a minute and a half between the time you execute the *tpfcmd.sh* command on *tpf-admin*, and the time it is actually run by *dom0*!
+
+
+
 
 [Return to TOC](#toc)
