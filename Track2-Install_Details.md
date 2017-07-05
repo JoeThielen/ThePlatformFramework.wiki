@@ -3387,10 +3387,11 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
   * Now we need to copy this information to *tpf-admin*.  The easiest way to do this would be to open a terminal in *tpf-work*, then ssh to *tpf-admin*, that way we can use the [Qubes copy and paste functionality](https://www.qubes-os.org/doc/copy-paste/) between VMs as well as make use of it's already set up *fwknop* client for the *tpf-admin* VM.
     * Open a terminal in *tpf-work*.
     * Send a *knock*:
-      * `fwknop -n 10.137.3.13`
+      * `fwknop -n TPF-ADMINVM-IP`
     * SSH to *tpf-admin*
       * `ssh tpf@admin`
     * Now become root and edit the file */etc/fwknop/access.conf*
+      * Leave this open for the next step.
   * Back on *tpf-firewall*, let's display the necessary info:
     * `cat ~/.fwknoprc | grep BASE64`
   * Now copy the two resulting lines (i.e., *KEY_BASE64* and *HMAC_KEY_BASE64*).
