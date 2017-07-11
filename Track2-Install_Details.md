@@ -3891,5 +3891,39 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
 <a name="tpfbackups_kc_backup"/></a>
 #### Keycloak backup
 
+Now that we have an automated process in place to get the backup files on *tpf-keycloak* to *tpf-admin*, we can create a method to backup Keycloak.
+
+Keycloak is strange in that in order to back it up, it can't actually be running.  BUT, to do backups, you have to start Keycloak with some special arguments.  Then, you have to stop Keycloak, then start it again without those arguments in order for it to work once again as normal.
+
+What we can do is modify the Keycloak systemd scripts to recognize a special environmental variable.  If that variable is set to a certain value, then Keycloak will be triggered with the arguments needed for backup/export.
+
+* On *tpf-keycloak* as the *root* user:
+  * Edit /etc/systemd/system/keycloak.service
+    * Find this line:
+      * `ExecStart=/opt/keycloak/bin/launch.sh $WILDFLY_MODE $WILDFLY_CONFIG $WILDFLY_BIND`
+    * Add $WILDFLY_BACKUP to the end of it.
+      * `ExecStart=/opt/keycloak/bin/launch.sh $WILDFLY_MODE $WILDFLY_CONFIG $WILDFLY_BIND $WILDFLY_BACKUP`
+  * Save the file, then run this command to tell systemd you've changed the file:
+    * `systemctl daemon-reload`
+  * Edit /opt/keycloak/bin/launch.sh
+    * Find this line:
+      * `$WILDFLY_HOME/bin/standalone.sh -c $2 -b $3`
+    * Replace that one line with the following lines:
+
+      ```sh
+      if test $# -eq 4
+      then
+          if test "$4" -eq "1"
+          then
+              mkdir $WILDFLY_HOME/backups 1>/dev/null 2>/dev/null
+              bkdir="$WILDFLY_HOME""/backups/"`date +%Y%m%d%H%M%S`
+              $WILDFLY_HOME/bin/standalone.sh -c $2 -b $3 -Dkeycloak.migration.action=export -Dkeycloak.migration.provider=dir -Dkeycloak.migration.dir="$bkdir"
+          fi
+      else
+          $WILDFLY_HOME/bin/standalone.sh -c $2 -b $3
+      fi
+      ```
+
+
 [Return to TOC](#toc)
 
