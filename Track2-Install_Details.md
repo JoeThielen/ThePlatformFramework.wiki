@@ -3746,12 +3746,10 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
   * Now we need to create a *fwknop* key to enable *tpf-keycloak* to access *tpf-admin*.
     * We want to do this as the new *tpfbackup* user, so let's become that user:
       * `su tpfbackup`
-    * Execute these commands:
+    * Execute this commands:
+      * Don't forget to replace the values for **TPF-KCVM-IP** below!
+        * `fwknop -A tcp/22 -a TPF-KCVM-IP -D admin --key-gen --use-hmac --save-rc-stanza`
 
-      ```sh
-      cd
-      fwknop -A tcp/22 -D admin --key-gen --use-hmac --save-rc-stanza
-      ```
   * The keys are saved in */home/tpfbackup/.fwknoprc* in the `KEY_BASE64` and `HMAC_KEY_BASE64` lines.
   * These lines now need to be copied and added to the file */etc/fwknop/fwknopd.conf* on *tpf-admin*.
     * This procedure is covered in a previous section.  If you do not recall how to do this, please see the appropriate section above.
