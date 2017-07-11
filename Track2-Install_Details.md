@@ -3776,6 +3776,17 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
         sftp backup-keycloak@admin
         ```
 
+      * Another test:
+
+        ```sh
+        date > test
+        fwknop -n admin
+        echo "mput test" | sftp backup-keycloak@admin
+        ```
+
+        * After running this test, the file *test* should now be on *tpf-admin* in the */home/backup-keycloak/uploads* directory.
+
+
 * **NOTES:** 
   * As mentioned above, you can not use *SSH* nor *SCP* for the *backup-keycloak* user on *tpf-admin*.  
     * You may only use *SFTP*!
