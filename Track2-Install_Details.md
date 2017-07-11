@@ -3864,7 +3864,18 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
     ```
 
   * Make the file executable
-    * `chmod 700 tpfbackup.sh`
+    * `chmod 700 /home/tpfbackup/tpfbackup.sh`
+  * We want to automate it so this script runs every hour via *cron*.
+    * `crontab -e`
+    * This will open a text editor.
+    * Add this line:
+    
+      ```
+      55 * * * * /home/tpfbackup/tpfbackup.sh 1>>/home/tpfbackup/tpfbackup.log 2>>/home/tpfbackup/tpfbackup.log
+      ```
+
+  * Save the file.
+
 
 [Return to TOC](#toc)
 
