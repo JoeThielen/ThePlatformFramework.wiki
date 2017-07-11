@@ -3691,8 +3691,8 @@ Since our *TPF* server has a lot of stuff going on, it'd be nice to be able to c
 Since we're going to be allowing logins from VMs to *tpf-admin*, we'll want to restrict them as much as possible.    Therefore we're going to set up a user group on *tpf-admin* named *sftponly*.  Any user who is a member of this group will only be able to use*sftp*, and NOT *SSH* nor *SCP* and will further be limited via [chroot](https://en.wikipedia.org/wiki/Chroot) to their home directory.  This should help create a more controlled environment.
 
 * **_NOTE:_** Helpful information taken from:
-** [https://serverfault.com/questions/83856/allow-scp-but-not-actual-login-using-ssh](https://serverfault.com/questions/83856/allow-scp-but-not-actual-login-using-ssh)
-** [https://debian-administration.org/article/590/OpenSSH_SFTP_chroot_with_ChrootDirectory](https://debian-administration.org/article/590/OpenSSH_SFTP_chroot_with_ChrootDirectory)
+  * [https://serverfault.com/questions/83856/allow-scp-but-not-actual-login-using-ssh](https://serverfault.com/questions/83856/allow-scp-but-not-actual-login-using-ssh)
+  * [https://debian-administration.org/article/590/OpenSSH_SFTP_chroot_with_ChrootDirectory](https://debian-administration.org/article/590/OpenSSH_SFTP_chroot_with_ChrootDirectory)
 
 The first thing we need to do is modify *SSH* on *tpf-admin* to put these restrictions in place:
 * On *tpf-admin* as the *root* user:
