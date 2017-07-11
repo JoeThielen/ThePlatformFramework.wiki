@@ -3923,7 +3923,25 @@ What we can do is modify the Keycloak systemd scripts to recognize a special env
           $WILDFLY_HOME/bin/standalone.sh -c $2 -b $3
       fi
       ```
+  * Create a script named */opt/keycloak/keycloak_backup.sh* and add the following contents:
 
+    ```sh
+    # Stop keycloak
+    systemctl stop keycloak
+    # Set the environmental var we use to trigger a keycloak backup
+    systemctl set-environment WILDFLY_BACKUP=1
+    # Start keycloak.  It should make a backup.
+    systemctl start keycloak
+    # If running this script automatedly, extend the sleep time below to 60 for safety?  i.e., as time goes on for BIG DB...
+    sleep 30
+    # Stop keycloak
+    systemctl stop keycloak
+    # Unset the env var we used to trigger a keycloak backup
+    systemctl set-environment WILDFLY_BACKUP=0
+    systemctl unset-environment WILDFLY_BACKUP
+    # Start keycloak again as normal.
+    systemctl start keycloak
+    ```
 
 [Return to TOC](#toc)
 
