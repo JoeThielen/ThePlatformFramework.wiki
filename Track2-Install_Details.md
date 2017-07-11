@@ -85,6 +85,8 @@ These are the detailed steps required to set up a track2 install.
 * Create eSig VM
 * [Create automated backups from VMs to *tpf-admin*](#tpfbackups)
   * [Backup *tpf-keycloak*](#tpfbackups_kc)
+    * [*tpf-keycloak* prerequisite work](#tpfbackups_kc_prereq)
+    * [Keycloak backup](#tpfbackups_kc_backup)
   * Backup *tpf-primary*
   * Backup *tpf-db*
 
@@ -3715,7 +3717,6 @@ The first thing we need to do is modify *SSH* on *tpf-admin* to put these restri
   * Restart the *SSH* service
     * `systemctl restart sshd`
 
-
 [Return to TOC](#toc)
 
 
@@ -3723,6 +3724,12 @@ The first thing we need to do is modify *SSH* on *tpf-admin* to put these restri
 ### Backup *tpf-keycloak* 
 
 On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak provides a method to export the DB to a set of files.  These files can then easily be archived.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfbackups_kc_prereq"/></a>
+#### *tpf-keycloak* prerequisite work](#tpfbackups_kc_prereq)
 
 * Create *backup-keycloak* user on *tpf-admin*
   * On *tpf-admin*, as the *root* user:
@@ -3795,7 +3802,11 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
   * *SFTP* on *tpf-admin* has been restricted to the users *uploads* subdirectory.
     * The user is automatically placed in this directory upon login (*/home/backup-keycloak/uploads*)
 
+[Return to TOC](#toc)
 
 
+<a name="tpfbackups_kc_backup"/></a>
+#### Keycloak backup](#tpfbackups_kc_backup)
 
 [Return to TOC](#toc)
+
