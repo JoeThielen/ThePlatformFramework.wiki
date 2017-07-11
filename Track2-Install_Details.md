@@ -3806,7 +3806,7 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
 
 
 <a name="tpfbackups_kc_backup"/></a>
-#### Keycloak backup](#tpfbackups_kc_backup)
+#### Keycloak backup
 
 [Return to TOC](#toc)
 
