@@ -3811,6 +3811,60 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
     chmod 700 upload_ready upload_temp
     ```
 
+ * Create a new new script named */home/tpfbackup/tpfbackup.sh* and add the following contents to it:
+
+    ```
+    #!/bin/bash
+    
+    tpfbkdir="/home/tpfbackup/upload_ready"
+    
+    if test -d $tpfbkdir
+    then
+        cd $tpfbkdir
+    
+        fl=`ls -c1d * 2>/dev/null`
+        for fn in $fl
+        do
+            # Echo date for logging purposes.
+            date
+    
+            # FILES
+            if test -f $fn
+            then
+                # Send a "knock", then wait a couple of seconds to ensure it worked.
+                fwknop -n admin
+                sleep 2
+    
+                echo "mput ""$fn" | sftp backup-keycloak@admin
+                if test $? -eq 0
+                then
+                    \rm -f "$tpfbkdir""/""$fn"
+                fi
+            fi
+    
+            # DIRECTORIES
+            # Due to strange sftp issue, directories can not be recursively
+            # transferred unless the directory already exists on the other
+            # end!  But subdirectories will copy OK... weird.
+            if test -d $fn
+            then
+                # Send a "knock", then wait a couple of seconds to ensure it worked.
+                fwknop -n admin
+                sleep 2
+    
+                echo "mkdir ""$fn" | sftp backup-keycloak@admin
+                echo "mput -r ""$fn" | sftp backup-keycloak@admin
+                if test $? -eq 0
+                then
+                    \rm -rf "$tpfbkdir""/""$fn""/"
+                fi
+            fi
+        done
+    fi
+    ```
+
+  * Make the file executable
+    * `chmod 700 tpfbackup.sh`
 
 [Return to TOC](#toc)
 
