@@ -3729,7 +3729,7 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
 
 
 <a name="tpfbackups_kc_prereq"/></a>
-#### *tpf-keycloak* prerequisite work](#tpfbackups_kc_prereq)
+#### *tpf-keycloak* prerequisite work
 
 * Create *backup-keycloak* user on *tpf-admin*
   * On *tpf-admin*, as the *root* user:
