@@ -3882,8 +3882,8 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
     * We created a temp directory named */home/tpfbackup/upload_temp*.
       * This is a *staging* area of sorts.
       * When creating the backup files themselves, place them into this directory first.  That way they won't be copied accidentally by the *tpfbackup.sh* script!  Once the backup process is complete, then move the file to *upload_ready*.
-    * **_IMPORTANT NOTE:_** Ensure to set the file ownership on any backup files you create in *upload_ready* as *tpfbackup:sftponly*!  Otherwise the script may not be able to see, copy, and/or remove the files!
-      * `chown -r tpfbackup:sftponly /home/tpfbackup/upload_temp/*` 
+    * **_IMPORTANT NOTE:_** Ensure to set the file ownership on any backup files you create in *upload_ready* as *tpfbackup:tpfbackup*!  Otherwise the script may not be able to see, copy, and/or remove the files!
+      * `chown -R tpfbackup:tpfbackup/home/tpfbackup/upload_temp/*` 
 
 [Return to TOC](#toc)
 
