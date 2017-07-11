@@ -3916,7 +3916,7 @@ What we can do is modify the Keycloak systemd scripts to recognize a special env
           if test "$4" -eq "1"
           then
               mkdir $WILDFLY_HOME/backups 1>/dev/null 2>/dev/null
-              bkdir="$WILDFLY_HOME""/backups/"`date +%Y%m%d%H%M%S`
+              bkdir="$WILDFLY_HOME""/backups/"`date +%Y%m%d%H%M%S`"_keycloak"
               $WILDFLY_HOME/bin/standalone.sh -c $2 -b $3 -Dkeycloak.migration.action=export -Dkeycloak.migration.provider=dir -Dkeycloak.migration.dir="$bkdir"
           fi
       else
@@ -3933,7 +3933,7 @@ What we can do is modify the Keycloak systemd scripts to recognize a special env
     # Start keycloak.  It should make a backup.
     systemctl start keycloak
     # If running this script automatedly, extend the sleep time below to 60 for safety?  i.e., as time goes on for BIG DB...
-    sleep 30
+    sleep 60
     # Stop keycloak
     systemctl stop keycloak
     # Unset the env var we used to trigger a keycloak backup
@@ -3954,12 +3954,15 @@ What we can do is modify the Keycloak systemd scripts to recognize a special env
     * `crontab -e`
     * This will open a text editor.
     * Add this line:
+      * **IMPORTANT NOTE:** If your *tpf-keycloak* VM is set to use the *UTC* time zone, you may want to adjust the *1* below to whatever your local 1AM is in *UTC*.  Of course, you can also set it to whatever you wish.
     
       ```
       00 1 * * * /opt/keycloak/keycloak_backup.sh
       ```
+
     * Save the file.
 
+We should now have a script which runs at 1AM every night (or whenever you set it to).  That script will make a backup of the Keycloak databases.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-keycloak/uploads* directory.
 
 [Return to TOC](#toc)
 
