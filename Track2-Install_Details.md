@@ -3704,11 +3704,12 @@ The first thing we need to do is modify *SSH* on *tpf-admin* to put these restri
     * Add the following to the end of the file:
 
       ```
-Match group sftponly
-    ChrootDirectory /home/%u
-    X11Forwarding no
-    AllowTcpForwarding no
-    ForceCommand internal-sftp -u 0077 -d /uploads
+      Match group sftponly
+          ChrootDirectory /home/%u
+          X11Forwarding no
+          AllowTcpForwarding no
+          ForceCommand internal-sftp -u 0077 -d /uploads
+          PasswordAuthentication no
       ```
 
   * Restart the *SSH* service
