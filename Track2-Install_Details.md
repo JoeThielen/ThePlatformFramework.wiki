@@ -6,7 +6,7 @@ These are the detailed steps required to set up a track2 install.
 ***
 
 **Legend:**
-* The ⛔ symbol indicates a very important warning, something you must not ignore.
+* The ⛔ symbol indicates a very icmportant warning, something you must not ignore.
 * The ⚠ symbol indicates an important note or warning, something you should pay attention to. 
 * The 📝 symbol indicates a reference to a setting in the [Track2-Settings Cheat Sheet](track2-settings_cheat_sheet).
 * The ⟳ symbol indicates a full Qubes machine reboot is required. 
@@ -3801,6 +3801,16 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
   * You must use *fwknop* to send a *knock* to *tpf-admin* before attempting to *sftp*.
   * *SFTP* on *tpf-admin* has been restricted to the users *uploads* subdirectory.
     * The user is automatically placed in this directory upon login (*/home/backup-keycloak/uploads*)
+
+* Next let's create an automated method of transferring files from *tpf-keycloak* to *tpf-admin*.
+  * On *tpf-keycloak* as the *tpfbackup* user:
+
+    ```sh
+    cd
+    mkdir upload_ready upload_temp
+    chmod 700 upload_ready upload_temp
+    ```
+
 
 [Return to TOC](#toc)
 
