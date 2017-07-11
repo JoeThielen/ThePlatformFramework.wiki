@@ -3751,7 +3751,7 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
         * `fwknop -A tcp/22 -a TPF-KCVM-IP -D admin --key-gen --use-hmac --save-rc-stanza`
 
   * The keys are saved in */home/tpfbackup/.fwknoprc* in the `KEY_BASE64` and `HMAC_KEY_BASE64` lines.
-  * These lines now need to be copied and added to the file */etc/fwknop/fwknopd.conf* on *tpf-admin*.
+  * These lines now need to be copied and added to the file */etc/fwknop/access.conf* on *tpf-admin*.
     * This procedure is covered in a previous section.  If you do not recall how to do this, please see the appropriate section above.
     * Don't forget to restart the *fwknopd* service afterwards!
 
