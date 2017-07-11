@@ -83,6 +83,11 @@ These are the detailed steps required to set up a track2 install.
   * [Create script on *dom0*](#tpfqubesremote_dom0script)
   * [Test it!](#tpfqubesremote_testit)
 * Create eSig VM
+* [Create automated backups from VMs to *tpf-admin*](#tpfbackups)
+  * [Backup *tpf-keycloak*](#tpfbackups_kc)
+  * Backup *tpf-primary*
+  * Backup *tpf-db*
+
 
 <a name="beforestarting"/></a>
 ## Before starting...
@@ -3674,5 +3679,27 @@ We should now be able to do a full test.  We'll start with just asking TPF/Qubes
 
   * If you run the *tpfcmd.sh* script above without arguments it will give you a list of available commands.
 * You should now attempt to remotely reboot the server.  Remember, there may be a lag of up to a minute and a half between the time you execute the *tpfcmd.sh* command on *tpf-admin*, and the time it is actually run by *dom0*!
+
+[Return to TOC](#toc)
+
+
+<a name="tpfbackups"/></a>
+## Create automated backups from VMs to *tpf-admin*
+
+Since our *TPF* server has a lot of stuff going on, it'd be nice to be able to create an automated backup strategy.  All VMs which need to backup their important data can do so by sending it to *tpf-admin* periodically.  Basically what we'll do is create a user on *tpf-admin* for each VM, then have each VM send their backup to that user via *SCP/SSH*.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfbackups_kc"/></a>
+### Backup *tpf-keycloak* 
+
+On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak provides a method to export the DB to a set of files.  These files can then easily be archived.
+
+* Create *backup-keycloak* user on *tpf-admin*
+  * On *tpf-admin*, as the *root* user:
+
+
+
 
 [Return to TOC](#toc)
