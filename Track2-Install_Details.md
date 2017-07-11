@@ -3873,8 +3873,15 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
       ```
       55 * * * * /home/tpfbackup/tpfbackup.sh 1>>/home/tpfbackup/tpfbackup.log 2>>/home/tpfbackup/tpfbackup.log
       ```
-
-  * Save the file.
+    * Save the file.
+  * So what exactly did we just do?
+    * We created a script on *tpf-keycloak* to automatedly *sftp* anything in the */home/tpfbackup/upload_ready* directory to *tpf-admin* in the */home/backup-keycloak/uploads* directory, then remove it from *tpf-keycloak*.
+    * This script runs at 55 minutes past the hour, every hour.  
+      * i.e., *10:55*, *11:55*, *12:55*, etc...
+      * *WHY 55?*  We don't want it to run at the start of the hour, as our backup script(s) will probably run then.  This allows time (55 minutes) for the backup script to run to run.
+    * We created a temp directory named */home/tpfbackup/upload_temp*.
+      * This is a *staging* area of sorts.
+      * When creating the backup files themselves, place them into this directory first.  That way they won't be copied accidentally by the *tpfbackup.sh* script!  Once the backup process is complete, then move the file to *upload_ready*.
 
 
 [Return to TOC](#toc)
