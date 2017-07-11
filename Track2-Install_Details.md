@@ -3948,5 +3948,18 @@ What we can do is modify the Keycloak systemd scripts to recognize a special env
     chown -R tpfbackup:tpfbackup/home/tpfbackup/upload_temp/*
     ```
 
+  * Make the file executable
+    * `chmod 700 /opt/keycloak/keycloak_backup.sh`
+  * We want to automate it so this script runs every hour via *cron*.
+    * `crontab -e`
+    * This will open a text editor.
+    * Add this line:
+    
+      ```
+      00 1 * * * /opt/keycloak/keycloak_backup.sh
+      ```
+    * Save the file.
+
+
 [Return to TOC](#toc)
 
