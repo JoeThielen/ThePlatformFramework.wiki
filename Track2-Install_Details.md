@@ -3445,7 +3445,7 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
       * `ssh tpf@admin`
         * **NOTE:** If this does **not** fail, you may still be within the window from a previous *knock*.  Wait a full 60 seconds and try again, ensuring it fails.
     * So issue a *knock*:
-      * `knock -n admin`
+      * `fwknop -n admin`
     * Then try it again...
       * `ssh tpf@admin`
     * If all is well, you should be able to log in!
@@ -3455,11 +3455,11 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
       * `ssh-keygen -t rsa -f .ssh/id_rsa -P ""`
     * Now copy the keys to the *TPFCmd* user on *tpf-admin*.  Of course, we will need to issue a *knock* here...
       * Replace *TPF-ADMINVM-IP* below with the correct IP address.
-        * `knock -n admin`
+        * `fwknop -n admin`
         * `ssh-copy-id TPFCmd@admin`    
     * We should now be able to SSH from the *TPFCmd* user on *tpf-firewall* to *tpf-admin* as its *TPFCmd* user without a password...
       * Replace *TPF-ADMINVM-IP* below with the correct IP address.
-        * `knock -n admin`
+        * `fwknop -n admin`
         * `ssh TPFCmd@admin`
           * **THIS SHOULD NOT ASK FOR A PASSWORD!!!**
 
