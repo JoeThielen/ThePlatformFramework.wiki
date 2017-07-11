@@ -3703,6 +3703,16 @@ The first thing we need to do is modify *SSH* on *tpf-admin* to put these restri
       * `Subsystem  sftp    /usr/libexec/openssh/sftp-server`
     * Change it to:
       * `Subsystem   sftp    internal-sftp`
+    * Add the following to the end of the file:
+
+      ```
+Match group sftponly
+    ChrootDirectory /home/%u
+    X11Forwarding no
+    AllowTcpForwarding no
+    ForceCommand internal-sftp -u 0077 -d /uploads
+      ```
+
   * Restart the *SSH* service
     * `systemctl restart sshd`
 
@@ -3717,6 +3727,15 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
 
 * Create *backup-keycloak* user on *tpf-admin*
   * On *tpf-admin*, as the *root* user:
+
+    ```sh
+    useradd backup-keycloak -g sftponly -s /bin/false
+    chown -R root.sftponly /home/backup-keycloak/
+    chmod g+x /home/backup-keycloak/
+    mkdir /home/backup-keycloak/uploads
+    chown backup-keycloak.sftponly /home/backup-keycloak/uploads/
+    ```
+
 
 
 
