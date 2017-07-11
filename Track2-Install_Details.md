@@ -3736,8 +3736,22 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
     chown backup-keycloak.sftponly /home/backup-keycloak/uploads/
     ```
 
+* Create *tpfbackup* user on *tpf-keycloak*
+  * On *tpf-keycloak*, as the *root* user:
 
+    ```sh
+    useradd tpfbackup
+    ```
 
+  * Now we need to create a *fwknop* key to enable *tpf-keycloak* to access *tpf-admin*.
+    * We want to do this as the new *tpfbackup* user, so let's become that user:
+      * `su tpfbackup`
+    * Execute these commands:
+
+      ```sh
+      cd
+      fwknop -A tcp/22 -D admin --key-gen --use-hmac --save-rc-stanza
+      ```
 
 
 [Return to TOC](#toc)
