@@ -3743,17 +3743,49 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
     useradd tpfbackup
     ```
 
-  * Now we need to create a *fwknop* key to enable *tpf-keycloak* to access *tpf-admin*.
-    * We want to do this as the new *tpfbackup* user, so let's become that user:
-      * `su tpfbackup`
-    * Execute this commands:
-      * Don't forget to replace the values for **TPF-KCVM-IP** below!
-        * `fwknop -A tcp/22 -a TPF-KCVM-IP -D admin --key-gen --use-hmac --save-rc-stanza`
-
+* Now we need to create a *fwknop* key to enable *tpf-keycloak* to access *tpf-admin*.
+  * We want to do this as the new *tpfbackup* user, so let's become that user:
+    * `su tpfbackup`
+  * Execute this commands:
+    * Don't forget to replace the values for **TPF-KCVM-IP** below!
+      * `fwknop -A tcp/22 -a TPF-KCVM-IP -D admin --key-gen --use-hmac --save-rc-stanza`
   * The keys are saved in */home/tpfbackup/.fwknoprc* in the `KEY_BASE64` and `HMAC_KEY_BASE64` lines.
   * These lines now need to be copied and added to the file */etc/fwknop/access.conf* on *tpf-admin*.
     * This procedure is covered in a previous section.  If you do not recall how to do this, please see the appropriate section above.
     * Don't forget to restart the *fwknopd* service afterwards!
+* Set up SSH keys for password-less login from *tpfbackup* user on *tpf-keycloak* to *backup-keycloak* user on *tpf-admin*.
+  * First generate key on *tpf-keycloak*, still as the *tpfbackup* user.
+    * `ssh-keygen -t rsa -f .ssh/id_rsa -P ""`
+  * Unfortunately we can not use the *ssh-copy-id* program to copy our key to *tpf-admin*.  We set up the *backup-keycloak* user on *tpf-admin* to use *sftp* only, and severely restricted what this user can do.
+    * However, we can manually copy the key.
+      * Still on *tpf-keycloak*, edit the file *~/.ssh/id_rsa.pub*, and copy it's contents.
+      * Next log into *tpf-admin* as the *root* user.
+        * This procedure has been covered in previous sections above.  You can use the *fwknop* knock and log in as the *tpf* user, then *su* to become *root*, or you can use whatever other method you prefer.
+      * Issue these commands:
+
+        ```sh
+        mkdir /home/backup-keycloak/.ssh
+        touch /home/backup-keycloak/.ssh/authorized_keys
+        chown -r backup-keycloak.sftponly /home/backup-keycloak
+        ```
+
+      * Edit the file */home/backup-keycloak/.ssh/authorized_keys* and paste the contents of the *id_rsa* file we just copied from *tpf-keycloak*.
+    * We should now be able to *sftp* (**NOT SSH *NOR* SCP!**)without a password from the *tpfbackup* user on *tpf-keycloak* to *tpf-admin* as the *backup-keycloak* user.
+      * On *tpf-keycloak* as the *tpfbackup* user:
+
+        ```sh
+        fwknop -n admin
+        sftp backup-keycloak@admin
+        ```
+
+* **NOTES:** 
+  * As mentioned above, you can not use *SSH* nor *SCP* for the *backup-keycloak* user on *tpf-admin*.  
+    * You may only use *SFTP*!
+  * You must use *knfwop* to send a *knock* to *tpf-admin* before attempting to *sftp*.
+  * *SFTP* on *tpf-admin* has been restricted to the users *uploads* subdirectory.
+    * The user is automatically placed in this directory upon login (*/home/backup-keycloak/uploads*)
+
+
 
 
 [Return to TOC](#toc)
