@@ -3454,14 +3454,12 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
     * Still on *tpf-firewall* as the *TPFCmd* user...
       * `ssh-keygen -t rsa -f .ssh/id_rsa -P ""`
     * Now copy the keys to the *TPFCmd* user on *tpf-admin*.  Of course, we will need to issue a *knock* here...
-      * Replace *TPF-ADMINVM-IP* below with the correct IP address.
-        * `fwknop -n admin`
-        * `ssh-copy-id TPFCmd@admin`    
+      * `fwknop -n admin`
+      * `ssh-copy-id TPFCmd@admin`    
     * We should now be able to SSH from the *TPFCmd* user on *tpf-firewall* to *tpf-admin* as its *TPFCmd* user without a password...
-      * Replace *TPF-ADMINVM-IP* below with the correct IP address.
-        * `fwknop -n admin`
-        * `ssh TPFCmd@admin`
-          * **THIS SHOULD NOT ASK FOR A PASSWORD!!!**
+      * `fwknop -n admin`
+      * `ssh TPFCmd@admin`
+        * **THIS SHOULD NOT ASK FOR A PASSWORD!!!**
 
 [Return to TOC](#toc)
 
@@ -3781,7 +3779,7 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
 * **NOTES:** 
   * As mentioned above, you can not use *SSH* nor *SCP* for the *backup-keycloak* user on *tpf-admin*.  
     * You may only use *SFTP*!
-  * You must use *knfwop* to send a *knock* to *tpf-admin* before attempting to *sftp*.
+  * You must use *fwknop* to send a *knock* to *tpf-admin* before attempting to *sftp*.
   * *SFTP* on *tpf-admin* has been restricted to the users *uploads* subdirectory.
     * The user is automatically placed in this directory upon login (*/home/backup-keycloak/uploads*)
 
