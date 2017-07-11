@@ -3941,6 +3941,11 @@ What we can do is modify the Keycloak systemd scripts to recognize a special env
     systemctl unset-environment WILDFLY_BACKUP
     # Start keycloak again as normal.
     systemctl start keycloak
+    
+    # Now copy any resulting backups to our tpfbackup backup directory.
+    mv /opt/keycloak/backups/* /home/tpfbackup/upload_ready/
+    # Fix the permissions on the tpfbackup files.
+    chown -R tpfbackup:tpfbackup/home/tpfbackup/upload_temp/*
     ```
 
 [Return to TOC](#toc)
