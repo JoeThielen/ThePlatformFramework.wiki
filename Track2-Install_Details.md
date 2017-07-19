@@ -3750,7 +3750,8 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
     ```sh
     useradd tpfbackup
     ```
-
+* Install the *fwknop* software:
+  * `yum -y install fwknop`
 * Now we need to create a *fwknop* key to enable *tpf-keycloak* to access *tpf-admin*.
   * We want to do this as the new *tpfbackup* user, so let's become that user:
     * `su tpfbackup`
@@ -3998,6 +3999,8 @@ On *tpf-primary* we're interested in backing up the */var/www* directory, as you
     useradd tpfbackup
     ```
 
+* Install the *fwknop* software:
+  * `yum -y install fwknop`
 * Now we need to create a *fwknop* key to enable *tpf-primary* to access *tpf-admin*.
   * We want to do this as the new *tpfbackup* user, so let's become that user:
     * `su tpfbackup`
