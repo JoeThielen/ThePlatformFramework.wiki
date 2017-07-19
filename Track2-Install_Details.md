@@ -4143,78 +4143,34 @@ On *tpf-primary* we're interested in backing up the */var/www* directory, as you
 <a name="tpfbackups_primary_backup"/></a>
 #### Primary backup
 
-Now that we have an automated process in place to get the backup files on *tpf-keycloak* to *tpf-admin*, we can create a method to backup Keycloak.
+Now that we have an automated process in place to get the backup files on *tpf-primary* to *tpf-admin*, we can create a method to backup your project on *tpf-primary*.
 
-Keycloak is strange in that in order to back it up, it can't actually be running.  BUT, to do backups, you have to start Keycloak with some special arguments.  Then, you have to stop Keycloak, then start it again without those arguments in order for it to work once again as normal.
+Your projects needs may differ.  For our purposes we're going to assume that your project resides in a subdirectory in */var/www/*.  The same procedure would suffice unchanged if your project resides in */var/www/html/* as well.
 
-What we can do is modify the Keycloak systemd scripts to recognize a special environmental variable.  If that variable is set to a certain value, then Keycloak will be triggered with the arguments needed for backup/export.
-
-* On *tpf-keycloak* as the *root* user:
-  * Edit /etc/systemd/system/keycloak.service
-    * Find this line:
-      * `ExecStart=/opt/keycloak/bin/launch.sh $WILDFLY_MODE $WILDFLY_CONFIG $WILDFLY_BIND`
-    * Add $WILDFLY_BACKUP to the end of it.
-      * `ExecStart=/opt/keycloak/bin/launch.sh $WILDFLY_MODE $WILDFLY_CONFIG $WILDFLY_BIND $WILDFLY_BACKUP`
-  * Save the file, then run this command to tell systemd you've changed the file:
-    * `systemctl daemon-reload`
-  * Edit /opt/keycloak/bin/launch.sh
-    * Find this line:
-      * `$WILDFLY_HOME/bin/standalone.sh -c $2 -b $3`
-    * Replace that one line with the following lines:
-
-      ```sh
-      if test $# -eq 4
-      then
-          if test "$4" -eq "1"
-          then
-              mkdir $WILDFLY_HOME/backups 1>/dev/null 2>/dev/null
-              bkdir="$WILDFLY_HOME""/backups/"`date +%Y%m%d%H%M%S`"_keycloak"
-              $WILDFLY_HOME/bin/standalone.sh -c $2 -b $3 -Dkeycloak.migration.action=export -Dkeycloak.migration.provider=dir -Dkeycloak.migration.dir="$bkdir"
-          fi
-      else
-          $WILDFLY_HOME/bin/standalone.sh -c $2 -b $3
-      fi
-      ```
-  * Create a script named */opt/keycloak/keycloak_backup.sh* and add the following contents:
+* On *tpf-primary* as the *root* user:
+  * Create a file named */etc/cron.daily/tpfbackup.sh* and add the following contents:
 
     ```sh
-    # Stop keycloak
-    systemctl stop keycloak
-    # Set the environmental var we use to trigger a keycloak backup
-    systemctl set-environment WILDFLY_BACKUP=1
-    # Start keycloak.  It should make a backup.
-    systemctl start keycloak
-    # If running this script automatedly, extend the sleep time below to 60 for safety?  i.e., as time goes on for BIG DB...
-    sleep 60
-    # Stop keycloak
-    systemctl stop keycloak
-    # Unset the env var we used to trigger a keycloak backup
-    systemctl set-environment WILDFLY_BACKUP=0
-    systemctl unset-environment WILDFLY_BACKUP
-    # Start keycloak again as normal.
-    systemctl start keycloak
+    #!/bin/bash
     
-    # Now copy any resulting backups to our tpfbackup backup directory.
-    mv /opt/keycloak/backups/* /home/tpfbackup/upload_ready/
+    # Init vars.
+    bkupdr='/home/tpfbackup/upload_temp/'
+    bkupfile="$bkupdir"'tpfprimarybackup_'`date +%Y%m%d%H%M%S`'.tar.gz'
+    
+    # Create the backup file.
+    # ADD ANY OTHER FILES/DIRECTORIES YOU WISH TO BACKUP TO THE END OF THE FOLLOWING COMMAND!!!
+    tar -czvf $bkupfile /var/www
+    
+    # Move the backup file from the upload_temp to upload_ready directory.
+    mv /home/tpfbackup/upload_temp/* /home/tpfbackup/upload_ready/
     # Fix the permissions on the tpfbackup files.
     chown -R tpfbackup:tpfbackup/home/tpfbackup/upload_temp/*
     ```
 
   * Make the file executable
-    * `chmod 700 /opt/keycloak/keycloak_backup.sh`
-  * We want to automate it so this script runs every hour via *cron*.
-    * `crontab -e`
-    * This will open a text editor.
-    * Add this line:
-      * **IMPORTANT NOTE:** If your *tpf-keycloak* VM is set to use the *UTC* time zone, you may want to adjust the *1* below to whatever your local 1AM is in *UTC*.  Of course, you can also set it to whatever you wish.
-    
-      ```
-      00 1 * * * /opt/keycloak/keycloak_backup.sh
-      ```
+    * `chmod 700 /etc/cron.daily/tpfbackup.sh`
 
-    * Save the file.
-
-We should now have a script which runs at 1AM every night (or whenever you set it to).  That script will make a backup of the Keycloak databases.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-keycloak/uploads* directory.
+We should now have a script which runs once daily.  That script will make a backup of all the files and subdirectories in the */var/www* directory.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-primary/uploads* directory.
 
 [Return to TOC](#toc)
 
