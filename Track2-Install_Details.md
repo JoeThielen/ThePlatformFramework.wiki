@@ -87,7 +87,9 @@ These are the detailed steps required to set up a track2 install.
   * [Backup *tpf-keycloak*](#tpfbackups_kc)
     * [*tpf-keycloak* prerequisite work](#tpfbackups_kc_prereq)
     * [Keycloak backup](#tpfbackups_kc_backup)
-  * Backup *tpf-primary*
+  * [Backup *tpf-primary*](#tpfbackups_primary)
+    * [*tpf-primary* prerequisite work](#tpfbackups_primary_prereq)
+    * [Primary backup](#tpfbackups_primary_backup)
   * Backup *tpf-db*
 
 
@@ -3890,6 +3892,253 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
 
 <a name="tpfbackups_kc_backup"/></a>
 #### Keycloak backup
+
+Now that we have an automated process in place to get the backup files on *tpf-keycloak* to *tpf-admin*, we can create a method to backup Keycloak.
+
+Keycloak is strange in that in order to back it up, it can't actually be running.  BUT, to do backups, you have to start Keycloak with some special arguments.  Then, you have to stop Keycloak, then start it again without those arguments in order for it to work once again as normal.
+
+What we can do is modify the Keycloak systemd scripts to recognize a special environmental variable.  If that variable is set to a certain value, then Keycloak will be triggered with the arguments needed for backup/export.
+
+* On *tpf-keycloak* as the *root* user:
+  * Edit /etc/systemd/system/keycloak.service
+    * Find this line:
+      * `ExecStart=/opt/keycloak/bin/launch.sh $WILDFLY_MODE $WILDFLY_CONFIG $WILDFLY_BIND`
+    * Add $WILDFLY_BACKUP to the end of it.
+      * `ExecStart=/opt/keycloak/bin/launch.sh $WILDFLY_MODE $WILDFLY_CONFIG $WILDFLY_BIND $WILDFLY_BACKUP`
+  * Save the file, then run this command to tell systemd you've changed the file:
+    * `systemctl daemon-reload`
+  * Edit /opt/keycloak/bin/launch.sh
+    * Find this line:
+      * `$WILDFLY_HOME/bin/standalone.sh -c $2 -b $3`
+    * Replace that one line with the following lines:
+
+      ```sh
+      if test $# -eq 4
+      then
+          if test "$4" -eq "1"
+          then
+              mkdir $WILDFLY_HOME/backups 1>/dev/null 2>/dev/null
+              bkdir="$WILDFLY_HOME""/backups/"`date +%Y%m%d%H%M%S`"_keycloak"
+              $WILDFLY_HOME/bin/standalone.sh -c $2 -b $3 -Dkeycloak.migration.action=export -Dkeycloak.migration.provider=dir -Dkeycloak.migration.dir="$bkdir"
+          fi
+      else
+          $WILDFLY_HOME/bin/standalone.sh -c $2 -b $3
+      fi
+      ```
+  * Create a script named */opt/keycloak/keycloak_backup.sh* and add the following contents:
+
+    ```sh
+    # Stop keycloak
+    systemctl stop keycloak
+    # Set the environmental var we use to trigger a keycloak backup
+    systemctl set-environment WILDFLY_BACKUP=1
+    # Start keycloak.  It should make a backup.
+    systemctl start keycloak
+    # If running this script automatedly, extend the sleep time below to 60 for safety?  i.e., as time goes on for BIG DB...
+    sleep 60
+    # Stop keycloak
+    systemctl stop keycloak
+    # Unset the env var we used to trigger a keycloak backup
+    systemctl set-environment WILDFLY_BACKUP=0
+    systemctl unset-environment WILDFLY_BACKUP
+    # Start keycloak again as normal.
+    systemctl start keycloak
+    
+    # Now copy any resulting backups to our tpfbackup backup directory.
+    mv /opt/keycloak/backups/* /home/tpfbackup/upload_ready/
+    # Fix the permissions on the tpfbackup files.
+    chown -R tpfbackup:tpfbackup/home/tpfbackup/upload_temp/*
+    ```
+
+  * Make the file executable
+    * `chmod 700 /opt/keycloak/keycloak_backup.sh`
+  * We want to automate it so this script runs every hour via *cron*.
+    * `crontab -e`
+    * This will open a text editor.
+    * Add this line:
+      * **IMPORTANT NOTE:** If your *tpf-keycloak* VM is set to use the *UTC* time zone, you may want to adjust the *1* below to whatever your local 1AM is in *UTC*.  Of course, you can also set it to whatever you wish.
+    
+      ```
+      00 1 * * * /opt/keycloak/keycloak_backup.sh
+      ```
+
+    * Save the file.
+
+We should now have a script which runs at 1AM every night (or whenever you set it to).  That script will make a backup of the Keycloak databases.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-keycloak/uploads* directory.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfbackups_primary"/></a>
+### Backup *tpf-primary* 
+
+On *tpf-primary* we're interested in backing up the */var/www* directory, as your project will likely either go here (or */var/www/html/*).  This process is nearly the same as we did for *tpf-keycloak*.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfbackups_primary_prereq"/></a>
+#### *tpf-primary* prerequisite work
+
+* Create *backup-primary* user on *tpf-admin*
+  * On *tpf-admin*, as the *root* user:
+
+    ```sh
+    useradd backup-primary -g sftponly -s /bin/false
+    chown -R root.sftponly /home/backup-primary/
+    chmod g+x /home/backup-primary/
+    mkdir /home/backup-primary/uploads
+    chown backup-primary.sftponly /home/backup-primary/uploads/
+    ```
+
+* Create *tpfbackup* user on *tpf-primary*
+  * On *tpf-primary*, as the *root* user:
+
+    ```sh
+    useradd tpfbackup
+    ```
+
+* Now we need to create a *fwknop* key to enable *tpf-primary* to access *tpf-admin*.
+  * We want to do this as the new *tpfbackup* user, so let's become that user:
+    * `su tpfbackup`
+  * Execute this commands:
+    * Don't forget to replace the values for **TPF-PRIMARYVM-IP** below!
+      * `fwknop -A tcp/22 -a TPF-PRIMARYVM-IP -D admin --key-gen --use-hmac --save-rc-stanza`
+  * The keys are saved in */home/tpfbackup/.fwknoprc* in the `KEY_BASE64` and `HMAC_KEY_BASE64` lines.
+  * These lines now need to be copied and added to the file */etc/fwknop/access.conf* on *tpf-admin*.
+    * This procedure is covered in a previous section.  If you do not recall how to do this, please see the appropriate section above.
+    * Don't forget to restart the *fwknopd* service afterwards!
+* Set up SSH keys for password-less login from *tpfbackup* user on *tpf-primary* to *backup-primary* user on *tpf-admin*.
+  * First generate key on *tpf-primary*, still as the *tpfbackup* user.
+    * `ssh-keygen -t rsa -f .ssh/id_rsa -P ""`
+  * Unfortunately we can not use the *ssh-copy-id* program to copy our key to *tpf-admin*.  We set up the *backup-primary* user on *tpf-admin* to use *sftp* only, and severely restricted what this user can do.
+    * However, we can manually copy the key.
+      * Still on *tpf-primary*, edit the file *~/.ssh/id_rsa.pub*, and copy it's contents.
+      * Next log into *tpf-admin* as the *root* user.
+        * This procedure has been covered in previous sections above.  You can use the *fwknop* knock and log in as the *tpf* user, then *su* to become *root*, or you can use whatever other method you prefer.
+      * Issue these commands:
+
+        ```sh
+        mkdir /home/backup-primary/.ssh
+        touch /home/backup-primary/.ssh/authorized_keys
+        chown -r backup-primary.sftponly /home/backup-primary
+        ```
+
+      * Edit the file */home/backup-primary/.ssh/authorized_keys* and paste the contents of the *id_rsa* file we just copied from *tpf-primary*.
+    * We should now be able to *sftp* (**NOT SSH *NOR* SCP!**)without a password from the *tpfbackup* user on *tpf-primary* to *tpf-admin* as the *backup-primary* user.
+      * On *tpf-primary* as the *tpfbackup* user:
+
+        ```sh
+        fwknop -n admin
+        sftp backup-primary@admin
+        ```
+
+      * Another test:
+
+        ```sh
+        date > test
+        fwknop -n admin
+        echo "mput test" | sftp backup-primary@admin
+        ```
+
+        * After running this test, the file *test* should now be on *tpf-admin* in the */home/backup-primary/uploads* directory.
+
+
+* **NOTES:** 
+  * As mentioned above, you can not use *SSH* nor *SCP* for the *backup-primary* user on *tpf-admin*.  
+    * You may only use *SFTP*!
+  * You must use *fwknop* to send a *knock* to *tpf-admin* before attempting to *sftp*.
+  * *SFTP* on *tpf-admin* has been restricted to the users *uploads* subdirectory.
+    * The user is automatically placed in this directory upon login (*/home/backup-primary/uploads*)
+
+* Next let's create an automated method of transferring files from *tpf-primary* to *tpf-admin*.
+  * On *tpf-primary* as the *tpfbackup* user:
+
+    ```sh
+    cd
+    mkdir upload_ready upload_temp
+    chmod 700 upload_ready upload_temp
+    ```
+
+ * Create a new new script named */home/tpfbackup/tpfbackup.sh* and add the following contents to it:
+
+    ```
+    #!/bin/bash
+    
+    tpfbkdir="/home/tpfbackup/upload_ready"
+    
+    if test -d $tpfbkdir
+    then
+        cd $tpfbkdir
+    
+        fl=`ls -c1d * 2>/dev/null`
+        for fn in $fl
+        do
+            # Echo date for logging purposes.
+            date
+    
+            # FILES
+            if test -f $fn
+            then
+                # Send a "knock", then wait a couple of seconds to ensure it worked.
+                fwknop -n admin
+                sleep 2
+    
+                echo "mput ""$fn" | sftp backup-primary@admin
+                if test $? -eq 0
+                then
+                    \rm -f "$tpfbkdir""/""$fn"
+                fi
+            fi
+    
+            # DIRECTORIES
+            # Due to strange sftp issue, directories can not be recursively
+            # transferred unless the directory already exists on the other
+            # end!  But subdirectories will copy OK... weird.
+            if test -d $fn
+            then
+                # Send a "knock", then wait a couple of seconds to ensure it worked.
+                fwknop -n admin
+                sleep 2
+    
+                echo "mkdir ""$fn" | sftp backup-primary@admin
+                echo "mput -r ""$fn" | sftp backup-primary@admin
+                if test $? -eq 0
+                then
+                    \rm -rf "$tpfbkdir""/""$fn""/"
+                fi
+            fi
+        done
+    fi
+    ```
+
+  * Make the file executable
+    * `chmod 700 /home/tpfbackup/tpfbackup.sh`
+  * We want to automate it so this script runs every hour via *cron*.
+    * `crontab -e`
+    * This will open a text editor.
+    * Add this line:
+    
+      ```
+      55 * * * * /home/tpfbackup/tpfbackup.sh 1>>/home/tpfbackup/tpfbackup.log 2>>/home/tpfbackup/tpfbackup.log
+      ```
+    * Save the file.
+  * So what exactly did we just do?
+    * We created a script on *tpf-primary* to automatedly *sftp* anything in the */home/tpfbackup/upload_ready* directory to *tpf-admin* in the */home/backup-primary/uploads* directory, then remove it from *tpf-primary*.
+    * This script runs at 55 minutes past the hour, every hour.  
+      * i.e., *10:55*, *11:55*, *12:55*, etc...
+      * *WHY 55?*  We don't want it to run at the start of the hour, as our backup script(s) will probably run then.  This allows time (55 minutes) for the backup script to run to run.
+    * We created a temp directory named */home/tpfbackup/upload_temp*.
+      * This is a *staging* area of sorts.
+      * When creating the backup files themselves, place them into this directory first.  That way they won't be copied accidentally by the *tpfbackup.sh* script!  Once the backup process is complete, then move the file to *upload_ready*.
+    * ⛔⚠ **_IMPORTANT NOTE:_** Ensure to set the file ownership on any backup files you create in *upload_ready* as *tpfbackup:tpfbackup*!  Otherwise the script may not be able to see, copy, and/or remove the files!
+      * `chown -R tpfbackup:tpfbackup/home/tpfbackup/upload_temp/*` 
+
+[Return to TOC](#toc)
+
+
+<a name="tpfbackups_primary_backup"/></a>
+#### Primary backup
 
 Now that we have an automated process in place to get the backup files on *tpf-keycloak* to *tpf-admin*, we can create a method to backup Keycloak.
 
