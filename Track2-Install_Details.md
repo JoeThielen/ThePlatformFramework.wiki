@@ -3775,7 +3775,7 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
         ```sh
         mkdir /home/backup-keycloak/.ssh
         touch /home/backup-keycloak/.ssh/authorized_keys
-        chown -R backup-keycloak.sftponly /home/backup-keycloak
+        chown -R root.sftponly /home/backup-keycloak
         ```
 
       * Edit the file */home/backup-keycloak/.ssh/authorized_keys* and paste the contents of the *id_rsa* file we just copied from *tpf-keycloak*.
@@ -4024,7 +4024,7 @@ On *tpf-primary* we're interested in backing up the */var/www* directory, as you
         ```sh
         mkdir /home/backup-primary/.ssh
         touch /home/backup-primary/.ssh/authorized_keys
-        chown -R backup-primary.sftponly /home/backup-primary
+        chown -R root.sftponly /home/backup-primary
         ```
 
       * Edit the file */home/backup-primary/.ssh/authorized_keys* and paste the contents of the *id_rsa* file we just copied from *tpf-primary*.
