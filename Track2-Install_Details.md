@@ -1925,6 +1925,8 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
           SecRuleRemoveById 931100
           # REQUEST-911-METHOD-ENFORCEMENT.conf
           SecRuleRemoveById 911100
+          # REQUEST-932-APPLICATION-ATTACK-RCE.conf
+          SecRuleRemoveById 932150
       </LocationMatch>                                                                
       ```
 
