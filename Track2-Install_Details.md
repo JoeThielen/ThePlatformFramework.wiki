@@ -3034,6 +3034,13 @@ We're going to install and configure MySQL.  We're going to change the default M
       firewall-cmd --add-port=3306/tcp --permanent
       ```
 
+  * Tell SELinux to allow httpd to connect to the db.
+    * `setsebool -P httpd_can_network_connect_db 1`
+
+  * On *tpf-primary* we need to run the SELinux command above as well so any web apps running there can connect to MySQL.
+    * On *tpf-primary*:
+      * `setsebool -P httpd_can_network_connect_db 1`
+
 ⛔⚠ **_IMPORTANT NOTE!_**  Remember, as noted at the start of this section, you can not actually access MySQL remotely until you create a user for your application!
 
 [Return to TOC](#toc)
@@ -3124,6 +3131,7 @@ We're going to install and configure MySQL.  We're going to change the default M
 
 * Tell SELinux to allow TCP connections from httpd to port 7474
   * `semanage port -a -t http_port_t -p tcp 7474`
+  * ⛔⚠ **IMPORTANT NOTE:** This command should *also* be run on *tpf-primary* too!  So any web apps can access *Neo4J*...
 * Enable the Neo4J service
 
   ```sh
