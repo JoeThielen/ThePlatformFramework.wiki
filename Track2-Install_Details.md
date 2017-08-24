@@ -74,6 +74,7 @@ These are the detailed steps required to set up a track2 install.
   * [Enable VM autostart on boot and crash](#tpfdb_autostart)
   * [Setup MySQL](#tpfdb_mysql)
   * [Setup Neo4j](#tpfdb_neo4j)
+  * [Increase *tpf-firewall* network connections](#tpfdb_conntrack)
 * [Set up Single Packet Authorization (SPA) on tpf-admin](#tpfadminspa)
 * [Set up simple remote management of basic Qubes functions](#tpfqubesremote)
   * [*tpf-firewall* prerequisite work](#tpfqubesremote_prereq)
@@ -3147,6 +3148,30 @@ We're going to install and configure MySQL.  We're going to change the default M
   * You will then be asked to supply a new password.
     * ⛔⚠ **_IMPORTANT NOTE!_**  **Do not skip this step!!!**
     * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-DBVM-NEO4JPASS_** setting value.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfdb_conntrack"/></a>
+### Increase *tpf-firewall* network connections
+
+Because we've separated our DBs from *tpf-primary*, this means there will likely be more network traffic occuring in the system as a whole, *especially* in the TPF network.  This traffic all goes through *tpf-firewall*, as the VMs are not allowed to connect directly to each other.  Due to this you may find that the system connections may max out what is allowed, and *tpf-firewall* may start dropping connections!  But thankfully we can remedy this with a few settings changes...
+
+* On *tpf-firewall*, edit */rw/config/rc.local*
+  * Add the following lines *above* the *sudo /rw/config/qubes-firewall-user-script* line:
+
+    ```sh
+    sysctl -w net.nf_conntrack_max=15000
+    sysctl -w net.netfilter.nf_conntrack_max=15000
+    echo "3750" >  /sys/module/nf_conntrack/parameters/hashsize
+    ```
+
+* ⛔⚠ **_IMPORTANT NOTE:_**  If you think you are running into issues relating to network connections, including the above connection tracking, rate limiting, or other firewall issues, you may want to try the following to help your troubleshooting:
+
+* On *tpf-firewall* run this command:
+  * `journalctl -f`
+* This will allow you to see/follow the system journal in real-time.  If any firewall issues pop up, you may see messages here!  If you are able to duplicate the issues on-demand then this can be extremely helpful to watch in real-time.
+
 
 [Return to TOC](#toc)
 
