@@ -3161,9 +3161,9 @@ Because we've separated our DBs from *tpf-primary*, this means there will likely
   * Add the following lines *above* the *sudo /rw/config/qubes-firewall-user-script* line:
 
     ```sh
-    sysctl -w net.nf_conntrack_max=15000
-    sysctl -w net.netfilter.nf_conntrack_max=15000
-    echo "3750" >  /sys/module/nf_conntrack/parameters/hashsize
+    sysctl -w net.nf_conntrack_max=30000
+    sysctl -w net.netfilter.nf_conntrack_max=30000
+    echo "7500" >  /sys/module/nf_conntrack/parameters/hashsize
     ```
 
 * ⛔⚠ **_IMPORTANT NOTE:_**  If you think you are running into issues relating to network connections, including the above connection tracking, rate limiting, or other firewall issues, you may want to try the following to help your troubleshooting:
