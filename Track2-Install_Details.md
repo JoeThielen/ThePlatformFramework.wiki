@@ -4392,11 +4392,20 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     # Init vars.
     bkupdir='/home/tpfbackup/upload_temp/'
     bkupfile="$bkupdir"'tpfcidmebackup_'`date +%Y%m%d%H%M%S`'.tar.gz'
-    
+    dbbkupfile="$bkupdir"'tpfcidmebackup_db_'`date +%Y%m%d%H%M%S`
+
     # Create the backup file.
     # ADD ANY OTHER FILES/DIRECTORIES YOU WISH TO BACKUP TO THE END OF THE FOLLOWING COMMAND!!!
     tar -czvf $bkupfile /var/www/html/cidme
     
+    # Back up Neo4j.  This can not be done while it is running so we must shut it down temporarily to do so.
+    systemctl stop neo4j
+    sleep 5
+    neo4j-admin dump --to="$dbbkupfile"
+    systemctl start neo4j
+    gzip "$dbbkupfile"
+    \rm -f "$dbbkupfile"
+
     # Move the backup file from the upload_temp to upload_ready directory.
     mv /home/tpfbackup/upload_temp/* /home/tpfbackup/upload_ready/
     # Fix the permissions on the tpfbackup files.
