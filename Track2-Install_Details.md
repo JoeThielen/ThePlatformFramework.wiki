@@ -3935,7 +3935,7 @@ Keycloak is strange in that in order to back it up, it can't actually be running
 
 What we can do is modify the Keycloak systemd scripts to recognize a special environmental variable.  If that variable is set to a certain value, then Keycloak will be triggered with the arguments needed for backup/export.
 
-**NOTE:  The following may only actually backup the Keycloak *master* realm and not the *TPF*, nor any other, realms!  This needs further research!**  *You may instead just want to backup all of the /opt/keycloak directory (while Keycloak is shutdown).*
+⛔⚠📌 **NOTE:  The following may only actually backup the Keycloak *master* realm and not the *TPF*, nor any other, realms!  This needs further research!**  *You may instead just want to backup all of the /opt/keycloak directory (while Keycloak is shutdown).*
 
 * On *tpf-keycloak* as the *root* user:
   * Edit /etc/systemd/system/keycloak.service
