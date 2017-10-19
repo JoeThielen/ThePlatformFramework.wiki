@@ -4219,7 +4219,7 @@ We should now have a script which runs once daily.  That script will make a back
 <a name="tpfbackups_cidme"/></a>
 ### Backup *tpf-cidme* 
 
-On *tpf-cidme* we're interested in backing up the */var/www/cidme* directory as well as the *Neo4j* graph DB.
+On *tpf-cidme* we're interested in backing up the */var/www/html/cidme* directory as well as the *Neo4j* graph DB.
 
 [Return to TOC](#toc)
 
@@ -4395,7 +4395,7 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     
     # Create the backup file.
     # ADD ANY OTHER FILES/DIRECTORIES YOU WISH TO BACKUP TO THE END OF THE FOLLOWING COMMAND!!!
-    tar -czvf $bkupfile /var/www/cidme
+    tar -czvf $bkupfile /var/www/html/cidme
     
     # Move the backup file from the upload_temp to upload_ready directory.
     mv /home/tpfbackup/upload_temp/* /home/tpfbackup/upload_ready/
