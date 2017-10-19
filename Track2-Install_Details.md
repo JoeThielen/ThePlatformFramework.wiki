@@ -3494,7 +3494,7 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
       ⚠ **_NOTE!_** If it doesn't work, wait a few seconds after the knock, then try again.  It's possible the firewall rules on *tpf-admin* weren't adjusted fast enough.
   * Next, let's set up SSH access from *tpf-firewall* to *tpf-admin* for the *TPFCmd* user using SSH keys.
     * Still on *tpf-firewall* as the *TPFCmd* user...
-      * `ssh-keygen -t rsa -f .ssh/id_rsa -P ""`
+      * `mkdir ~/.ssh;chmod 700 ~/.ssh;ssh-keygen -t rsa -f .ssh/id_rsa -P ""`
     * Now copy the keys to the *TPFCmd* user on *tpf-admin*.  Of course, we will need to issue a *knock* here...
       * `fwknop -n admin`
       * `ssh-copy-id TPFCmd@admin`    
@@ -3802,7 +3802,7 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
     * Don't forget to restart the *fwknopd* service afterwards!
 * Set up SSH keys for password-less login from *tpfbackup* user on *tpf-keycloak* to *backup-keycloak* user on *tpf-admin*.
   * First generate key on *tpf-keycloak*, still as the *tpfbackup* user.
-    * `ssh-keygen -t rsa -f .ssh/id_rsa -P ""`
+    * `mkdir ~/.ssh;chmod 700 ~/.ssh;ssh-keygen -t rsa -f .ssh/id_rsa -P ""`
   * Unfortunately we can not use the *ssh-copy-id* program to copy our key to *tpf-admin*.  We set up the *backup-keycloak* user on *tpf-admin* to use *sftp* only, and severely restricted what this user can do.
     * However, we can manually copy the key.
       * Still on *tpf-keycloak*, edit the file *~/.ssh/id_rsa.pub*, and copy it's contents.
@@ -4054,7 +4054,7 @@ On *tpf-primary* we're interested in backing up the */var/www* directory, as you
     * Don't forget to restart the *fwknopd* service afterwards!
 * Set up SSH keys for password-less login from *tpfbackup* user on *tpf-primary* to *backup-primary* user on *tpf-admin*.
   * First generate key on *tpf-primary*, still as the *tpfbackup* user.
-    * `ssh-keygen -t rsa -f .ssh/id_rsa -P ""`
+    * `mkdir ~/.ssh;chmod 700 ~/.ssh;ssh-keygen -t rsa -f .ssh/id_rsa -P ""`
   * Unfortunately we can not use the *ssh-copy-id* program to copy our key to *tpf-admin*.  We set up the *backup-primary* user on *tpf-admin* to use *sftp* only, and severely restricted what this user can do.
     * However, we can manually copy the key.
       * Still on *tpf-primary*, edit the file *~/.ssh/id_rsa.pub*, and copy it's contents.
@@ -4259,7 +4259,7 @@ On *tpf-cidme* we're interested in backing up the */var/www/cidme* directory as 
     * Don't forget to restart the *fwknopd* service afterwards!
 * Set up SSH keys for password-less login from *tpfbackup* user on *tpf-cidme* to *backup-cidme* user on *tpf-admin*.
   * First generate key on *tpf-cidme*, still as the *tpfbackup* user.
-    * `ssh-keygen -t rsa -f .ssh/id_rsa -P ""`
+    * `mkdir ~/.ssh;chmod 700 ~/.ssh;ssh-keygen -t rsa -f .ssh/id_rsa -P ""`
   * Unfortunately we can not use the *ssh-copy-id* program to copy our key to *tpf-admin*.  We set up the *backup-cidme* user on *tpf-admin* to use *sftp* only, and severely restricted what this user can do.
     * However, we can manually copy the key.
       * Still on *tpf-cidme*, edit the file *~/.ssh/id_rsa.pub*, and copy it's contents.
