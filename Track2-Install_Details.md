@@ -91,6 +91,9 @@ These are the detailed steps required to set up a track2 install.
   * [Backup *tpf-primary*](#tpfbackups_primary)
     * [*tpf-primary* prerequisite work](#tpfbackups_primary_prereq)
     * [Primary backup](#tpfbackups_primary_backup)
+  * [Backup *tpf-cidme*](#tpfbackups_cidme)
+    * [*tpf-cidme* prerequisite work](#tpfbackups_cidme_prereq)
+    * [CIDME backup](#tpfbackups_cidme_backup)
   * Backup *tpf-db*
 
 
