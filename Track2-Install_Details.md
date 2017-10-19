@@ -3924,7 +3924,7 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
       * This is a *staging* area of sorts.
       * When creating the backup files themselves, place them into this directory first.  That way they won't be copied accidentally by the *tpfbackup.sh* script!  Once the backup process is complete, then move the file to *upload_ready*.
     * ⛔⚠ **_IMPORTANT NOTE:_** Ensure to set the file ownership on any backup files you create in *upload_ready* as *tpfbackup:tpfbackup*!  Otherwise the script may not be able to see, copy, and/or remove the files!
-      * `chown -R tpfbackup:tpfbackup/home/tpfbackup/upload_ready/*` 
+      * `chown -R tpfbackup:tpfbackup /home/tpfbackup/upload_ready/*` 
 
 [Return to TOC](#toc)
 
@@ -4195,7 +4195,7 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     #!/bin/bash
     
     # Init vars.
-    bkupdr='/home/tpfbackup/upload_temp/'
+    bkupdir='/home/tpfbackup/upload_temp/'
     bkupfile="$bkupdir"'tpfprimarybackup_'`date +%Y%m%d%H%M%S`'.tar.gz'
     
     # Create the backup file.
@@ -4205,7 +4205,7 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     # Move the backup file from the upload_temp to upload_ready directory.
     mv /home/tpfbackup/upload_temp/* /home/tpfbackup/upload_ready/
     # Fix the permissions on the tpfbackup files.
-    chown -R tpfbackup:tpfbackup/home/tpfbackup/upload_ready/*
+    chown -R tpfbackup:tpfbackup /home/tpfbackup/upload_ready/*
     ```
 
   * Make the file executable
@@ -4390,7 +4390,7 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     #!/bin/bash
     
     # Init vars.
-    bkupdr='/home/tpfbackup/upload_temp/'
+    bkupdir='/home/tpfbackup/upload_temp/'
     bkupfile="$bkupdir"'tpfcidmebackup_'`date +%Y%m%d%H%M%S`'.tar.gz'
     
     # Create the backup file.
@@ -4400,7 +4400,7 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     # Move the backup file from the upload_temp to upload_ready directory.
     mv /home/tpfbackup/upload_temp/* /home/tpfbackup/upload_ready/
     # Fix the permissions on the tpfbackup files.
-    chown -R tpfbackup:tpfbackup/home/tpfbackup/upload_ready/*
+    chown -R tpfbackup:tpfbackup /home/tpfbackup/upload_ready/*
     ```
 
   * Make the file executable
