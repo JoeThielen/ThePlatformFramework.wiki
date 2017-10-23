@@ -3988,6 +3988,13 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
         quit
         ```
 
+  * Add SignServer required setting for MySQL:
+    * Edit */etc/my.cnf*
+      * In the *[mysqld]* section. add this:
+        ```binlog_format=row```
+    * Restart MySQL:
+      * ```systemctl restart mariadb```
+
   * Install other prerequisites:
     * Java JDK - OpenJDK 8 (1.8.0) / Apache Ant
 
