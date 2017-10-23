@@ -4015,7 +4015,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       * First create the appropriate directory for the MySQL config file and copy the MySQL Java connector file to it:
 
         ```sh
-        mkdir -p /opt/wildfly/modules/system/layers/base/org/mariadb/main/
+        mkdir -p /opt/wildfly/modules/system/layers/base/org/mysql/main
         cp /usr/share/java/mysql-connector-java.jar .
         ```
 
@@ -4033,6 +4033,30 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
           </dependencies>
         </module>
         ```
+
+      * Start SignServer
+        
+        ```sh
+        cd /opt/wildfly
+        bin/standalone.sh
+        ```
+
+      * Open another terminal (in *tpf-work* VM), then SSH into *tpf-esign*, become root, then do the following:
+        * Start the Wildfly CLI tool
+          
+          ```sh
+          cd /opt/wildfly
+          bin/jboss-cli.sh
+          ```
+
+        * Connect to the Wildfly 9 instance (running on the other terminal):
+          * ```connect```
+
+        * Issue the following command to configure MySQL in Wildfly.
+          * ```/subsystem=datasources/jdbc-driver=org.mysql.jdbc.Driver:add(driver-name=org.mysql.jdbc.Driver,driver-module-name=org.mysql,driver-xa-datasource-class-name=org.mysql.jdbc.jdbc.jdbc2.optional.MysqlXADataSource)```
+
+
+
 
   * Download SignServer
 
