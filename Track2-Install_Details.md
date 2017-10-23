@@ -4103,7 +4103,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
           data-source add --name=signserverds --driver-name="org.mysql.jdbc.Driver" --connection-url="jdbc:mysql://127.0.0.1:3306/signserver" --jndi-name="java:/SignServerDS" --use-ccm=true --driver-class="org.mysql.jdbc.Driver" --user-name="tpfadmin" --password="Test1234" --validate-on-match=true --background-validation=false --prepared-statements-cache-size=50 --share-prepared-statements=true --min-pool-size=5 --max-pool-size=150 --pool-prefill=true --transaction-isolation=TRANSACTION_READ_COMMITTED --check-valid-connection-sql="select 1;" --enabled=true
           ```
 
-        * Then issue the following commands to configure SignServer web interfaces:
+        * Then issue the following commands to configure Wildfly web interfaces:
 
           ```
           /interface=http:add(inet-address="0.0.0.0")
@@ -4116,7 +4116,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
           :reload
           ```
 
-        * Issue the following commands to configure SignServer for the keystore and trusttore files:
+        * Issue the following commands to configure Wildfly for the keystore and trusttore files:
 
           ```
           /socket-binding-group=standard-sockets/socket-binding=httpspriv:add(port="8443",interface="httpspriv")
@@ -4129,7 +4129,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
           :reload
           ```
 
-        * Issue the following commands to configure SignServer WDSL:
+        * Issue the following commands to configure Wildfly WDSL:
 
           ```
           /subsystem=webservices:write-attribute(name=wsdl-host, value=jbossws.undefined.host)
