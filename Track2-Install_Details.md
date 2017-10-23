@@ -4139,12 +4139,18 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
           ```
 
 
-  * Download SignServer
+  * Download & setup SignServer
 
     ```sh
     cd /opt
     wget https://downloads.sourceforge.net/project/signserver/signserver/4.0/signserver-ce-4.0.0-bin.zip -O signserver-ce-4.0.0-bin.zip
     unzip signserver-ce-4.0.0-bin.zip
+    ln -s /opt/signserver-ce-4.0.0 /opt/signserver
+    cd /opt/signserver
+    sed 's/#database.name=mysql/database.name=mysql/g' conf/signserver_deploy.properties.sample  > conf/signserver_deploy.properties
+    export APPSRV_HOME=/opt/wildfly
+    export SIGNSERVER_NODEID=node1
+    bin/ant deploy
     ```
 
 [Return to TOC](#toc)
