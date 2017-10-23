@@ -4036,6 +4036,43 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
         </module>
         ```
 
+      * Create the Wildfly keystore and truststore files.
+        * First create the directory where these two files will go:
+          * ```mkdir /opt/wildfly/standalone/configuration/keystore```
+        * For the keystore:
+          * ```keytool -genkey -alias localhost -keyalg RSA -keystore keystore.jks -validity 10950```
+
+          * Answer the questions with the following data:
+            * For the keystore password, create a password.  Then enter it again.
+              * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-KEYSTOREPASS_** setting value.
+            * What is your first and last name?
+              * Use: `SignServer Keystore`
+            * What is the name of your organizational unit?
+              * `SignServer`
+            * What is the name of your organization?
+              * Your company name or your name if that is not applicable
+                * *This can, of course, be made up.*
+            * For City/State/Country either enter the address data for your company (or you) or make it up.
+            * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
+            * Press ENTER when it asks for the key password.
+        * For the truststore:
+          * ```keytool -genkey -alias localhost -keyalg RSA -truststore keystore.jks -validity 10950```
+
+          * Answer the questions with the following data:
+            * For the truststore password, create a password.  Then enter it again.
+              * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-TRUSTSTOREPASS_** setting value.
+            * What is your first and last name?
+              * Use: `SignServer Truststore`
+            * What is the name of your organizational unit?
+              * `SignServer`
+            * What is the name of your organization?
+              * Your company name or your name if that is not applicable
+                * *This can, of course, be made up.*
+            * For City/State/Country either enter the address data for your company (or you) or make it up.
+            * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
+            * Press ENTER when it asks for the key password.
+
+
       * Start Wildfly
         
         ```sh
