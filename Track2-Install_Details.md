@@ -4103,7 +4103,31 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
           data-source add --name=signserverds --driver-name="org.mysql.jdbc.Driver" --connection-url="jdbc:mysql://127.0.0.1:3306/signserver" --jndi-name="java:/SignServerDS" --use-ccm=true --driver-class="org.mysql.jdbc.Driver" --user-name="tpfadmin" --password="Test1234" --validate-on-match=true --background-validation=false --prepared-statements-cache-size=50 --share-prepared-statements=true --min-pool-size=5 --max-pool-size=150 --pool-prefill=true --transaction-isolation=TRANSACTION_READ_COMMITTED --check-valid-connection-sql="select 1;" --enabled=true
           ```
 
+        * Then issue the following commands to configure SignServer web interfaces:
 
+          ```
+          /interface=http:add(inet-address="0.0.0.0")
+          /interface=httpspub:add(inet-address="0.0.0.0")
+          /interface=httpspriv:add(inet-address="0.0.0.0")
+          /subsystem=remoting/http-connector=http-remoting-connector:remove
+          /subsystem=remoting/http-connector=http-remoting-connector:add(connector-ref="remoting",security-realm="ApplicationRealm")
+          /socket-binding-group=standard-sockets/socket-binding=remoting:add(port="4447")
+          /subsystem=undertow/server=default-server/http-listener=remoting:add(socket-binding=remoting)
+          :reload
+          ```
+
+        * Issue the following commands to configure SignServer for the keystore and trusttore files:
+
+          ```
+          /socket-binding-group=standard-sockets/socket-binding=httpspriv:add(port="8443",interface="httpspriv")
+          /core-service=management/security-realm=SSLRealm:add()
+          /core-service=management/security-realm=SSLRealm/server-identity=ssl:add(keystore-path="keystore/keystore.jks", keystore-relative-to="jboss.server.config.dir", keystore-password="Test1234", alias="esign.tpf.local")
+          /core-service=management/security-realm=SSLRealm/authentication=truststore:add(keystore-path="keystore/truststore.jks", keystore-relative-to="jboss.server.config.dir", keystore-password="Test1234")
+          /subsystem=undertow/server=default-server/https-listener=httpspriv:add(socket-binding="httpspriv", security-realm="SSLRealm", verify-client=REQUIRED)
+          /socket-binding-group=standard-sockets/socket-binding=httpspub:add(port="8442",interface="httpspub")
+          /subsystem=undertow/server=default-server/https-listener=httpspub:add(socket-binding="httpspub", security-realm="SSLRealm")
+          :reload
+          ```
 
   * Download SignServer
 
