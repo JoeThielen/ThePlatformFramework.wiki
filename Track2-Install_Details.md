@@ -3967,7 +3967,28 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 ## Set up SignServer
 
 * On the *tpf-esign* VM, as the root user:
-  * Install prerequisites:
+  * Install & configure mariadb (mysql) and the JDBC driver
+
+      ```sh
+      yum install -y mariadb mariadb-server mysql-connector-java
+      systemctl start mariadb
+      systemctl enable mariadb
+      ```
+
+  * Remove extra *MySQL* root users, change root user password, and change root username to *tpfadmin*:
+    * Replace *TPF-ESIGNVM-MYSQLPASS* below with the new password you want.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-MYSQLPASS_** setting value.
+
+        ```sh
+        mysql mysql
+        DELETE FROM user WHERE user='root' AND host!='localhost';
+        SET PASSWORD FOR 'root'@'localhost' = PASSWORD('TPF-ESIGNVM-MYSQLPASS');
+        UPDATE user SET user='tpfadmin' WHERE user='root' AND host='localhost';
+        FLUSH PRIVILEGES;
+        quit
+        ```
+
+  * Install other prerequisites:
     * Java JDK - OpenJDK 8 (1.8.0) / Apache Ant
 
       ```sh
