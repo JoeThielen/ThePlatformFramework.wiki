@@ -4016,7 +4016,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
         ```sh
         mkdir -p /opt/wildfly/modules/system/layers/base/org/mysql/main
-        cp /usr/share/java/mysql-connector-java.jar .
+        cp /usr/share/java/mysql-connector-java.jar /opt/wildfly/modules/system/layers/base/org/mysql/main
         ```
 
       * Now create a file named *module.xml* in the directory we just created (*/opt/wildfly/modules/system/layers/base/org/mariadb/main/module.xml*) and add the following contents:
