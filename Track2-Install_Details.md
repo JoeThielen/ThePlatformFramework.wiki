@@ -3985,6 +3985,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
         SET PASSWORD FOR 'root'@'localhost' = PASSWORD('TPF-ESIGNVM-MYSQLPASS');
         UPDATE user SET user='tpfadmin' WHERE user='root' AND host='localhost';
         FLUSH PRIVILEGES;
+        CREATE DATABASE signserver;
         quit
         ```
 
