@@ -4022,19 +4022,21 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       * Now create a file named *module.xml* in the directory we just created (*/opt/wildfly/modules/system/layers/base/org/mysql/main/module.xml*) and add the following contents:
 
         ```
-        <?xml version="1.0" encoding="UTF-8"?>
-        <module xmlns="urn:jboss:module:1.0" name="com.mysql">
-          <resources>
-            <resource-root path="mysql.jar"/>
-          </resources>
-          <dependencies>
-            <module name="javax.api"/>
-            <module name="javax.transaction.api"/>
-          </dependencies>
+        <?xml version="1.0" ?>
+        <module xmlns="urn:jboss:module:1.3" name="org.mysql">
+
+            <resources>
+                <resource-root path="mysql-connector-java.jar"/>
+            </resources>
+
+            <dependencies>
+                <module name="javax.api"/>
+                <module name="javax.transaction.api"/>
+             </dependencies>
         </module>
         ```
 
-      * Start SignServer
+      * Start Wildfly
         
         ```sh
         cd /opt/wildfly
