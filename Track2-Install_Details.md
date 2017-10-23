@@ -4037,106 +4037,104 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       </module>
       ```
 
-    * Create the Wildfly keystore and truststore files.
-      * First create the directory where these two files will go:
-        * ```mkdir /opt/wildfly/standalone/configuration/keystore```
-      * For the keystore:
-        * ```keytool -genkey -alias localhost -keyalg RSA -keystore keystore.jks -validity 10950```
+  * Create the Wildfly keystore and truststore files.
+    * First create the directory where these two files will go:
+      * ```mkdir /opt/wildfly/standalone/configuration/keystore```
+    * For the keystore:
+      * ```keytool -genkey -alias localhost -keyalg RSA -keystore keystore.jks -validity 10950```
 
-        * Answer the questions with the following data:
-          * For the keystore password, create a password.  Then enter it again.
-            * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-KEYSTOREPASS_** setting value.
-          * What is your first and last name?
-            * Use: `SignServer Keystore`
-          * What is the name of your organizational unit?
-            * `SignServer`
-          * What is the name of your organization?
-            * Your company name or your name if that is not applicable
-              * *This can, of course, be made up.*
-          * For City/State/Country either enter the address data for your company (or you) or make it up.
-          * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
-          * Press ENTER when it asks for the key password.
-      * For the truststore:
-        * ```keytool -genkey -alias localhost -keyalg RSA -truststore keystore.jks -validity 10950```
-
-        * Answer the questions with the following data:
-          * For the truststore password, create a password.  Then enter it again.
-            * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-TRUSTSTOREPASS_** setting value.
-          * What is your first and last name?
-            * Use: `SignServer Truststore`
-          * What is the name of your organizational unit?
-            * `SignServer`
-          * What is the name of your organization?
-            * Your company name or your name if that is not applicable
-              * *This can, of course, be made up.*
-          * For City/State/Country either enter the address data for your company (or you) or make it up.
-          * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
-          * Press ENTER when it asks for the key password.
-
-      * Start Wildfly
+      * Answer the questions with the following data:
+        * For the keystore password, create a password.  Then enter it again.
+          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-KEYSTOREPASS_** setting value.
+        * What is your first and last name?
+          * Use: `SignServer Keystore`
+        * What is the name of your organizational unit?
+          * `SignServer`
+        * What is the name of your organization?
+          * Your company name or your name if that is not applicable
+            * *This can, of course, be made up.*
+        * For City/State/Country either enter the address data for your company (or you) or make it up.
+        * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
+        * Press ENTER when it asks for the key password.
+    * For the truststore:
+      * ```keytool -genkey -alias localhost -keyalg RSA -truststore keystore.jks -validity 10950```
+       * Answer the questions with the following data:
+        * For the truststore password, create a password.  Then enter it again.
+          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-TRUSTSTOREPASS_** setting value.
+        * What is your first and last name?
+          * Use: `SignServer Truststore`
+        * What is the name of your organizational unit?
+          * `SignServer`
+        * What is the name of your organization?
+          * Your company name or your name if that is not applicable
+            * *This can, of course, be made up.*
+        * For City/State/Country either enter the address data for your company (or you) or make it up.
+        * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
+        * Press ENTER when it asks for the key password.
+    * Start Wildfly
         
+      ```sh
+      cd /opt/wildfly
+      bin/standalone.sh
+      ```
+
+    * Open another terminal (in *tpf-work* VM), then SSH into *tpf-esign*, become root, then do the following:
+      * Start the Wildfly CLI tool
+          
         ```sh
         cd /opt/wildfly
-        bin/standalone.sh
+        bin/jboss-cli.sh
         ```
 
-      * Open another terminal (in *tpf-work* VM), then SSH into *tpf-esign*, become root, then do the following:
-        * Start the Wildfly CLI tool
-          
-          ```sh
-          cd /opt/wildfly
-          bin/jboss-cli.sh
-          ```
+      * Connect to the Wildfly 9 instance (running on the other terminal):
+        * ```connect```
+       * Issue the following command to configure MySQL in Wildfly.
+         ```
+        /subsystem=datasources/jdbc-driver=org.mysql:add(driver-name=org.mysql,driver-module-name=org.mysql,driver-xa-datasource-class-name=org.mysql)
+        ```
 
-        * Connect to the Wildfly 9 instance (running on the other terminal):
-          * ```connect```
+      * Then issue the following command to configure the MySQL DB that SignServer will be using.
 
-        * Issue the following command to configure MySQL in Wildfly.
+        ```
+        data-source add --name=signserverds --driver-name="org.mysql" --connection-url="jdbc:mysql://localhost/signserver" --jndi-name="java:/SignServerDS" --use-ccm=true --user-name="tpfadmin" --password="Test1234" --validate-on-match=true --background-validation=false --prepared-statements-cache-size=50 --share-prepared-statements=true --min-pool-size=5 --max-pool-size=150 --pool-prefill=true --transaction-isolation=TRANSACTION_READ_COMMITTED --check-valid-connection-sql="select 1;" --enabled=true
+        ```
 
-          ```
-          /subsystem=datasources/jdbc-driver=org.mysql:add(driver-name=org.mysql,driver-module-name=org.mysql,driver-xa-datasource-class-name=org.mysql)
-          ```
+      * Then issue the following commands to configure Wildfly web interfaces:
 
-        * Then issue the following command to configure the MySQL DB that SignServer will be using.
+        ```
+        /interface=http:add(inet-address="0.0.0.0")
+        /interface=httpspub:add(inet-address="0.0.0.0")
+        /interface=httpspriv:add(inet-address="0.0.0.0")
+        /subsystem=remoting/http-connector=http-remoting-connector:remove
+        /subsystem=remoting/http-connector=http-remoting-connector:add(connector-ref="remoting",security-realm="ApplicationRealm")
+        /socket-binding-group=standard-sockets/socket-binding=remoting:add(port="4447")
+        /subsystem=undertow/server=default-server/http-listener=remoting:add(socket-binding=remoting)
+        :reload
+        ```
 
-          ```
-          data-source add --name=signserverds --driver-name="org.mysql" --connection-url="jdbc:mysql://localhost/signserver" --jndi-name="java:/SignServerDS" --use-ccm=true --user-name="tpfadmin" --password="Test1234" --validate-on-match=true --background-validation=false --prepared-statements-cache-size=50 --share-prepared-statements=true --min-pool-size=5 --max-pool-size=150 --pool-prefill=true --transaction-isolation=TRANSACTION_READ_COMMITTED --check-valid-connection-sql="select 1;" --enabled=true
-          ```
+      * Issue the following commands to configure Wildfly for the keystore and trusttore files:
 
-        * Then issue the following commands to configure Wildfly web interfaces:
+        ```
+        /socket-binding-group=standard-sockets/socket-binding=httpspriv:add(port="8443",interface="httpspriv")
+        /core-service=management/security-realm=SSLRealm:add()
+        /core-service=management/security-realm=SSLRealm/server-identity=ssl:add(keystore-path="keystore/keystore.jks", keystore-relative-to="jboss.server.config.dir", keystore-password="Test1234", alias="localhost")
+        /core-service=management/security-realm=SSLRealm/authentication=truststore:add(keystore-path="keystore/truststore.jks", keystore-relative-to="jboss.server.config.dir", keystore-password="Test1234")
+        /subsystem=undertow/server=default-server/https-listener=httpspriv:add(socket-binding="httpspriv", security-realm="SSLRealm", verify-client=REQUIRED)
+        /socket-binding-group=standard-sockets/socket-binding=httpspub:add(port="8442",interface="httpspub")
+        /subsystem=undertow/server=default-server/https-listener=httpspub:add(socket-binding="httpspub", security-realm="SSLRealm")
+        :reload
+        ```
 
-          ```
-          /interface=http:add(inet-address="0.0.0.0")
-          /interface=httpspub:add(inet-address="0.0.0.0")
-          /interface=httpspriv:add(inet-address="0.0.0.0")
-          /subsystem=remoting/http-connector=http-remoting-connector:remove
-          /subsystem=remoting/http-connector=http-remoting-connector:add(connector-ref="remoting",security-realm="ApplicationRealm")
-          /socket-binding-group=standard-sockets/socket-binding=remoting:add(port="4447")
-          /subsystem=undertow/server=default-server/http-listener=remoting:add(socket-binding=remoting)
-          :reload
-          ```
+      * Issue the following commands to configure Wildfly WDSL:
 
-        * Issue the following commands to configure Wildfly for the keystore and trusttore files:
+        ```
+        /subsystem=webservices:write-attribute(name=wsdl-host, value=jbossws.undefined.host)
+        /subsystem=webservices:write-attribute(name=modify-wsdl-address, value=true)
+        :reload
+        ```
 
-          ```
-          /socket-binding-group=standard-sockets/socket-binding=httpspriv:add(port="8443",interface="httpspriv")
-          /core-service=management/security-realm=SSLRealm:add()
-          /core-service=management/security-realm=SSLRealm/server-identity=ssl:add(keystore-path="keystore/keystore.jks", keystore-relative-to="jboss.server.config.dir", keystore-password="Test1234", alias="localhost")
-          /core-service=management/security-realm=SSLRealm/authentication=truststore:add(keystore-path="keystore/truststore.jks", keystore-relative-to="jboss.server.config.dir", keystore-password="Test1234")
-          /subsystem=undertow/server=default-server/https-listener=httpspriv:add(socket-binding="httpspriv", security-realm="SSLRealm", verify-client=REQUIRED)
-          /socket-binding-group=standard-sockets/socket-binding=httpspub:add(port="8442",interface="httpspub")
-          /subsystem=undertow/server=default-server/https-listener=httpspub:add(socket-binding="httpspub", security-realm="SSLRealm")
-          :reload
-          ```
-
-        * Issue the following commands to configure Wildfly WDSL:
-
-          ```
-          /subsystem=webservices:write-attribute(name=wsdl-host, value=jbossws.undefined.host)
-          /subsystem=webservices:write-attribute(name=modify-wsdl-address, value=true)
-          :reload
-          ```
-
+      * Quit the CLI
+        * ```quit```
 
   * Download & setup SignServer
 
