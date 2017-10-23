@@ -4011,6 +4011,29 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       ln -s /opt/wildfly-9.0.2.Final /opt/wildfly
       ```
 
+    * Configure Wildfly 9 to use MySQL
+      * First create the appropriate directory for the MySQL config file and copy the MySQL Java connector file to it:
+
+        ```sh
+        mkdir -p /opt/wildfly/modules/system/layers/base/org/mariadb/main/
+        cp /usr/share/java/mysql-connector-java.jar .
+        ```
+
+      * Now create a file named *module.xml* in the directory we just created (*/opt/wildfly/modules/system/layers/base/org/mariadb/main/module.xml*) and add the following contents:
+
+        ```
+        <?xml version="1.0" encoding="UTF-8"?>
+        <module xmlns="urn:jboss:module:1.0" name="com.mysql">
+          <resources>
+            <resource-root path="mysql.jar"/>
+          </resources>
+          <dependencies>
+            <module name="javax.api"/>
+            <module name="javax.transaction.api"/>
+          </dependencies>
+        </module>
+        ```
+
   * Download SignServer
 
     ```sh
