@@ -4055,8 +4055,16 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
           * ```connect```
 
         * Issue the following command to configure MySQL in Wildfly.
-          * ```/subsystem=datasources/jdbc-driver=org.mysql.jdbc.Driver:add(driver-name=org.mysql.jdbc.Driver,driver-module-name=org.mysql,driver-xa-datasource-class-name=org.mysql.jdbc.jdbc.jdbc2.optional.MysqlXADataSource)```
 
+          ```
+          /subsystem=datasources/jdbc-driver=org.mysql.jdbc.Driver:add(driver-name=org.mysql.jdbc.Driver,driver-module-name=org.mysql,driver-xa-datasource-class-name=org.mysql.jdbc.jdbc.jdbc2.optional.MysqlXADataSource)
+          ```
+
+        * Then issue the following command to configure the MySQL DB that SignServer will be using.
+
+          ```
+          data-source add --name=signserverds --driver-name="org.mysql.jdbc.Driver" --connection-url="jdbc:mysql://127.0.0.1:3306/signserver" --jndi-name="java:/SignServerDS" --use-ccm=true --driver-class="org.mysql.jdbc.Driver" --user-name="tpfadmin" --password="Test1234" --validate-on-match=true --background-validation=false --prepared-statements-cache-size=50 --share-prepared-statements=true --min-pool-size=5 --max-pool-size=150 --pool-prefill=true --transaction-isolation=TRANSACTION_READ_COMMITTED --check-valid-connection-sql="select 1;" --enabled=true
+          ```
 
 
 
