@@ -4044,7 +4044,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
       ```sh
       cd /opt/wildfly/standalone/configuration/keystore
-      keytool -genkey -alias localhost -keyalg RSA -keystore keystore.jks -validity 10950
+      keytool -genkey -alias localhost -keyalg RSA -keystore keystore.jks -validity 10950 -storetype PKCS12
       ```
 
       * Answer the questions with the following data:
@@ -4064,7 +4064,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
       ```sh
       cd /opt/wildfly/standalone/configuration/keystore
-      keytool -genkey -alias localhost -keyalg RSA -keystore truststore.jks -validity 10950
+      keytool -genkey -alias localhost -keyalg RSA -keystore truststore.jks -validity 10950 -storetype PKCS12
       ```
 
        * Answer the questions with the following data:
