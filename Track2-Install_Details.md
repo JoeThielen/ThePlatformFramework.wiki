@@ -83,11 +83,11 @@ These are the detailed steps required to set up a track2 install.
   * [Create script on *tpf-firewall*](#tpfqubesremote_firewallscript)
   * [Create script on *dom0*](#tpfqubesremote_dom0script)
   * [Test it!](#tpfqubesremote_testit)
-* [Create TPF eSig VM](#tpfesig)
-  * [Clone stock CentOS HVM to new eSig VM](#tpfesig_clone)
-  * [Configure networking / hostname / hosts](#tpfesig_net)
-  * [Enable networking between *tpf-esig*, *tpf-admin*, *tpf-primary*, and *tpf-work*](#tpfesig_worknet)
-  * [Enable VM autostart on boot and crash](#tpfesig_autostart)
+* [Create TPF eSign VM](#tpfesig)
+  * [Clone stock CentOS HVM to new eSign VM](#tpfesign_clone)
+  * [Configure networking / hostname / hosts](#tpfesign_net)
+  * [Enable networking between *tpf-esign*, *tpf-admin*, *tpf-primary*, and *tpf-work*](#tpfesign_worknet)
+  * [Enable VM autostart on boot and crash](#tpfesign_autostart)
 * [Create automated backups from VMs to *tpf-admin*](#tpfbackups)
   * [Backup *tpf-keycloak*](#tpfbackups_kc)
     * [*tpf-keycloak* prerequisite work](#tpfbackups_kc_prereq)
@@ -3727,51 +3727,51 @@ We should now be able to do a full test.  We'll start with just asking TPF/Qubes
 [Return to TOC](#toc)
 
 
-<a name="tpfesig"/></a>
-## Create TPF eSig VM
+<a name="tpfesign"/></a>
+## Create TPF eSign VM
 
-⚠ **_IMPORTANT NOTE!_**  If you do not need an e-signature VM, then all steps related to *tpf-esig* are **optional**!!
+⚠ **_IMPORTANT NOTE!_**  If you do not need an e-signature VM, then all steps related to *tpf-esign* are **optional**!!
 
-The TPF eSig VM provides database services to *tpf-primary*.  For TPF, we're going to set up the [*SignServer*](https://www.signserver.org) package.
+The TPF eSign VM provides database services to *tpf-primary*.  For TPF, we're going to set up the [*SignServer*](https://www.signserver.org) package.
 
 [Return to TOC](#toc)
 
 
-<a name="tpfesig_clone"/></a>
-### Clone stock CentOS HVM to new TPF eSig VM
+<a name="tpfesign_clone"/></a>
+### Clone stock CentOS HVM to new TPF eSign VM
 
 * From a terminal in *Dom0*:
-  * Clone the new HVM named *tpf-esig* from *tpf-stock_centos_7*
+  * Clone the new HVM named *tpf-esign* from *tpf-stock_centos_7*
 
       ```sh
-      qvm-clone tpf-stock_centos_7 tpf-esig
+      qvm-clone tpf-stock_centos_7 tpf-esign
       ```
 
   * Set the HVM's firewall to *tpf-firewall* and set the HVM label.
 
       ```sh
-      qvm-prefs -s tpf-esig netvm tpf-firewall
-      qvm-prefs -s tpf-esig label gray
+      qvm-prefs -s tpf-esign netvm tpf-firewall
+      qvm-prefs -s tpf-esign label gray
       ```
 
   * Get the IP address for the new VM:
 
       ```sh
-      qvm-ls -n tpf-esig
+      qvm-ls -n tpf-esign
       ```
 
     * The IP address is in the *ip* column
-      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGVM-IP_** setting value.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-IP_** setting value.
   * Start the HVM manually (unless you are going to reboot)
 
       ```sh
-      qvm-start tpf-esig
+      qvm-start tpf-esign
       ```
 
 [Return to TOC](#toc)
 
 
-<a name="tpfesig_net"/></a>
+<a name="tpfesign_net"/></a>
 ### Configure networking / hostname / hosts
 
 * From within the HVM, log in as the *root* user and perform the following operations.
@@ -3781,26 +3781,26 @@ The TPF eSig VM provides database services to *tpf-primary*.  For TPF, we're goi
     * Change these passwords:
       * `passwd root`
         * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
-        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGVM-ROOTPASS_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-ROOTPASS_** setting value.
       * `passwd tpf`
         * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
-        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGVM-TPFPASS_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-TPFPASS_** setting value.
   * Change the hostname
     * Run the `nmtui` command.  Choose the option to *Set system hostname*.
-      * Set the hostname to *esig.tpf.local*
+      * Set the hostname to *esign.tpf.local*
   * Change the IP address
     * Run the `nmtui` command again.  Choose the option to *Edit a connection*. 
       * Choose the connection *eth0* and then *Edit...*.
       * Change the IP address to the address we found above.  
         * In *IPv4 CONFIGURATION* in *Addresses*
-          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-ESIGVM-IP_** setting.
+          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-ESIGNVM-IP_** setting.
           * ⚠ *Ensure to append `/32` to the end of the IP Address!*
             * ⛔ NOT `/24`, otherwise Qubes networking will have issues!
         * The other information should remain the same.
   * Update the */etc/hosts* file
     * Edit the */etc/hosts* file
       * Change the line for *stock.tpf.local*
-        * Change the hostname from *stock* to *esig* (should be done twice on that line, for each instance of the hostname *stock*).
+        * Change the hostname from *stock* to *esign* (should be done twice on that line, for each instance of the hostname *stock*).
         * Change the IP address to what we just set up.
       * Also add a new line for the following HVMs:
         * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the referenced values.
@@ -3810,33 +3810,33 @@ The TPF eSig VM provides database services to *tpf-primary*.  For TPF, we're goi
           TPF-ADMINVM-IP  admin.tpf.local primary
           ```
 
-* Now reboot the eSig HVM.  
+* Now reboot the eSign HVM.  
   * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
 
 [Return to TOC](#toc)
 
 
-<a name="tpfesig_worknet"/></a>
-### Enable networking between *tpf-esig*, *tpf-admin*, *tpf-primary*, and *tpf-work*.
+<a name="tpfesign_worknet"/></a>
+### Enable networking between *tpf-esign*, *tpf-admin*, *tpf-primary*, and *tpf-work*.
 
-Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf-admin*, *tpf-work*, and *tpf-primary* to talk to *tpf-esig*.
+Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf-admin*, *tpf-work*, and *tpf-primary* to talk to *tpf-esign*.
 
 * Start a new terminal in *tpf-firewall*.
 * Edit the file */rw/config/qubes-firewall-user-script*
   * Add the following rules:
-    * Don't forget to replace the values for **TPF-WORKVM-IP**, **TPF-PRIMARYVM-IP**, **TPF-ADMINVM-IP**, and **TPF-ESIGVM-IP** below!
+    * Don't forget to replace the values for **TPF-WORKVM-IP**, **TPF-PRIMARYVM-IP**, **TPF-ADMINVM-IP**, and **TPF-ESIGNVM-IP** below!
         * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the referenced values.
 
         ```sh
-        # Allow tpf-work and tpf-esig to talk to each other.
-        iptables -I FORWARD 2 -s TPF-WORKVM-IP -d TPF-ESIGVM-IP -j ACCEPT
-        iptables -I FORWARD 2 -s TPF-ESIGVM-IP -d TPF-WORKVM-IP -j ACCEPT
-        # Allow tpf-primary and tpf-esig to talk to each other.
-        iptables -I FORWARD 2 -s TPF-PRIMARYVM-IP -d TPF-ESIGVM-IP -j ACCEPT
-        iptables -I FORWARD 2 -s TPF-ESIGVM-IP -d TPF-PRIMARYVM-IP -j ACCEPT
-        # Allow tpf-admin and tpf-esig to talk to each other.
-        iptables -I FORWARD 2 -s TPF-ADMINVM-IP -d TPF-ESIGVM-IP -j ACCEPT
-        iptables -I FORWARD 2 -s TPF-ESIGVM-IP -d TPF-ADMINVM-IP -j ACCEPT
+        # Allow tpf-work and tpf-esign to talk to each other.
+        iptables -I FORWARD 2 -s TPF-WORKVM-IP -d TPF-ESIGNVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-ESIGNVM-IP -d TPF-WORKVM-IP -j ACCEPT
+        # Allow tpf-primary and tpf-esign to talk to each other.
+        iptables -I FORWARD 2 -s TPF-PRIMARYVM-IP -d TPF-ESIGNVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-ESIGNVM-IP -d TPF-PRIMARYVM-IP -j ACCEPT
+        # Allow tpf-admin and tpf-esign to talk to each other.
+        iptables -I FORWARD 2 -s TPF-ADMINVM-IP -d TPF-ESIGNVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-ESIGNVM-IP -d TPF-ADMINVM-IP -j ACCEPT
         ```
 
 * Now run the */rw/config/qubes-firewall-user-script* script to enable the rules right now for the current session, as this file only runs on bootup.
@@ -3845,21 +3845,21 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
     sudo /rw/config/qubes-firewall-user-script
     ```
 
-* The *tpf-esig* VM and *tpf-primary*, *tpf-work* and *tpf-admin* HVMs should now to be able to talk to each other.
-* Next we want to add a hostname entry in */etc/hosts* on *tpf-work*, *tpf-admin*, and *tpf-primary* for *tpf-esig*.
-  * Repeat the following directions on each of the above mentioned HVMs (except *tpf-esig* itself):
+* The *tpf-esign* VM and *tpf-primary*, *tpf-work* and *tpf-admin* HVMs should now to be able to talk to each other.
+* Next we want to add a hostname entry in */etc/hosts* on *tpf-work*, *tpf-admin*, and *tpf-primary* for *tpf-esign*.
+  * Repeat the following directions on each of the above mentioned HVMs (except *tpf-esign* itself):
   * From a terminal in the appropriate HVM edit the */etc/hosts* file.
     * Add a line like the following:
-      * Don't forget to replace the value for **TPF-ESIGVM-IP** below!
-        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-ESIGVM-IP_** setting value.
+      * Don't forget to replace the value for **TPF-ESIGNVM-IP** below!
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-ESIGNVM-IP_** setting value.
 
         ```
-        TPF-ESIGVM-IP  esig.tpf.local db
+        TPF-ESIGNVM-IP  esign.tpf.local db
         ```
 [Return to TOC](#toc)
 
 
-<a name="tpfesig_autostart"/></a>
+<a name="tpfesign_autostart"/></a>
 ### Enable VM autostart on boot and crash
 
 Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
@@ -3867,11 +3867,11 @@ Because this VM is custom we need a custom way to have it automatically start on
 Unfortunately, for several reasons related to how services/sessions in Qubes work, we need to create separate systemd service files for startup and shutdown in order to ensure reliable operation.  In particular we need to create a systemd timer to ensure the HVM does not start until the GUI is fully up and running.
 
 * In a terminal in *dom0*:
-  * Create a file named `/usr/lib/systemd/system/tpf-esig-hvm-startup.service` with the following contents:
+  * Create a file named `/usr/lib/systemd/system/tpf-esign-hvm-startup.service` with the following contents:
 
       ```
       [Unit]
-      Description=Start the tpf-esig HVM, restart on HVM crash/shutdown.
+      Description=Start the tpf-esign HVM, restart on HVM crash/shutdown.
       # We require (and start after) user-1000.slice because that's the user
       # (tpfadmin) that is set for autologin. We also want to make sure the
       # lightdm.service is running.
@@ -3883,7 +3883,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       Type=forking
       # We need to set a DISPLAY or the HVM won't show up on the GUI.
       Environment=DISPLAY=:0
-      ExecStart=/bin/qvm-start tpf-esig
+      ExecStart=/bin/qvm-start tpf-esign
       # We need to specify a dummy handler for ExecStop, as we handle HVM shutdown in 
       # a systemd user service, so we do not want this service to potentially mess 
       # with that.
@@ -3896,17 +3896,17 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       RestartSec=120
       # We are monitoring the PID of the following process/file, NOT the status of
       # the qvm-start process itself.
-      PIDFile=/var/run/qubes/qubesdb.tpf-esig.pid
+      PIDFile=/var/run/qubes/qubesdb.tpf-esign.pid
       
       [Install]
       WantedBy=graphical.target
       ```
 
-  * Create a file named `/usr/lib/systemd/system/tpf-esig-hvm-startup.timer` with the following contents:
+  * Create a file named `/usr/lib/systemd/system/tpf-esign-hvm-startup.timer` with the following contents:
 
       ```
       [Unit]
-      Description=Start the tpf-esig HVM with a timer, ensuring it starts when the GUI has been fully loaded.
+      Description=Start the tpf-esign HVM with a timer, ensuring it starts when the GUI has been fully loaded.
       # We require (and start after) user-1000.slice because that's the user
       # (tpfadmin) that is set for autologin.  We also want to make sure the
       # lightdm.service is running.
@@ -3918,19 +3918,19 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       # our HVM.
       OnActiveSec=20
       # This is the HVM systemd service we want to start.
-      Unit=tpf-esig-hvm-startup.service
+      Unit=tpf-esign-hvm-startup.service
       
       [Install]
       WantedBy=graphical.target
       ```
 
-  * Create a file named `/usr/lib/systemd/user/tpf-esig-hvm-shutdown.service` with the following contents:
+  * Create a file named `/usr/lib/systemd/user/tpf-esign-hvm-shutdown.service` with the following contents:
 
       ```
       [Unit]
       # This script ensures that the HVM will be stopped at user logout/shutdown, 
       # otherwise the system will hang on shutdown/reboot.
-      Description=Stop the tpf-esig VM on user logout/system shutdown.
+      Description=Stop the tpf-esign VM on user logout/system shutdown.
       Before=systemd-exit.service
 
       [Service]
@@ -3944,7 +3944,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       # In order for the service to "stay running" we need to set "RemainAfterExit".
       RemainAfterExit=yes
       # This is what actually shuts down the HVM.
-      ExecStop=/bin/sudo /bin/qvm-shutdown tpf-esig --force --wait
+      ExecStop=/bin/sudo /bin/qvm-shutdown tpf-esign --force --wait
 
       [Install]
       WantedBy=default.target
@@ -3954,9 +3954,9 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     * ⛔⚠ **_IMPORTANT NOTE!_**  These commands should be executed in the *dom0* terminal when **NOT** in **sudo** nor **su** mode (*i.e., not as root or a user with elevated privileges*)!  This is because the second command needs to run as the *tpfadmin* user itself.
 
       ```sh
-      systemctl enable tpf-esig-hvm-startup.timer
-      systemctl --user enable tpf-esig-hvm-shutdown
-      systemctl --user start tpf-esig-hvm-shutdown
+      systemctl enable tpf-esign-hvm-startup.timer
+      systemctl --user enable tpf-esign-hvm-shutdown
+      systemctl --user start tpf-esign-hvm-shutdown
       ```
 
 [Return to TOC](#toc)
