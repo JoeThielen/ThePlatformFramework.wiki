@@ -3980,6 +3980,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       cd /opt
       wget http://download.jboss.org/wildfly/9.0.2.Final/wildfly-9.0.2.Final.tar.gz
       tar -xzvf wildfly-9.0.2.Final.tar.gz
+      ln -s /opt/wildfly-9.0.2.Final /opt/wildfly
       ```
 
   * Download SignServer
