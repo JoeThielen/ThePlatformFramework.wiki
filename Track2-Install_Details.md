@@ -4012,67 +4012,66 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       ln -s /opt/wildfly-9.0.2.Final /opt/wildfly
       ```
 
-    * Configure Wildfly 9 to use MySQL
-      * First create the appropriate directory for the MySQL config file and copy the MySQL Java connector file to it:
+  * Configure Wildfly 9 to use MySQL
+    * First create the appropriate directory for the MySQL config file and copy the MySQL Java connector file to it:
 
-        ```sh
-        mkdir -p /opt/wildfly/modules/system/layers/base/org/mysql/main
-        cp /usr/share/java/mysql-connector-java.jar /opt/wildfly/modules/system/layers/base/org/mysql/main
-        ```
+      ```sh
+      mkdir -p /opt/wildfly/modules/system/layers/base/org/mysql/main
+      cp /usr/share/java/mysql-connector-java.jar /opt/wildfly/modules/system/layers/base/org/mysql/main
+      ```
 
-      * Now create a file named *module.xml* in the directory we just created (*/opt/wildfly/modules/system/layers/base/org/mysql/main/module.xml*) and add the following contents:
+    * Now create a file named *module.xml* in the directory we just created (*/opt/wildfly/modules/system/layers/base/org/mysql/main/module.xml*) and add the following contents:
 
-        ```
-        <?xml version="1.0" ?>
-        <module xmlns="urn:jboss:module:1.3" name="org.mysql">
+      ```
+      <?xml version="1.0" ?>
+      <module xmlns="urn:jboss:module:1.3" name="org.mysql">
 
-            <resources>
-                <resource-root path="mysql-connector-java.jar"/>
-            </resources>
+          <resources>
+              <resource-root path="mysql-connector-java.jar"/>
+          </resources>
 
-            <dependencies>
-                <module name="javax.api"/>
-                <module name="javax.transaction.api"/>
-             </dependencies>
-        </module>
-        ```
+          <dependencies>
+              <module name="javax.api"/>
+              <module name="javax.transaction.api"/>
+           </dependencies>
+      </module>
+      ```
 
-      * Create the Wildfly keystore and truststore files.
-        * First create the directory where these two files will go:
-          * ```mkdir /opt/wildfly/standalone/configuration/keystore```
-        * For the keystore:
-          * ```keytool -genkey -alias localhost -keyalg RSA -keystore keystore.jks -validity 10950```
+    * Create the Wildfly keystore and truststore files.
+      * First create the directory where these two files will go:
+        * ```mkdir /opt/wildfly/standalone/configuration/keystore```
+      * For the keystore:
+        * ```keytool -genkey -alias localhost -keyalg RSA -keystore keystore.jks -validity 10950```
 
-          * Answer the questions with the following data:
-            * For the keystore password, create a password.  Then enter it again.
-              * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-KEYSTOREPASS_** setting value.
-            * What is your first and last name?
-              * Use: `SignServer Keystore`
-            * What is the name of your organizational unit?
-              * `SignServer`
-            * What is the name of your organization?
-              * Your company name or your name if that is not applicable
-                * *This can, of course, be made up.*
-            * For City/State/Country either enter the address data for your company (or you) or make it up.
-            * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
-            * Press ENTER when it asks for the key password.
-        * For the truststore:
-          * ```keytool -genkey -alias localhost -keyalg RSA -truststore keystore.jks -validity 10950```
+        * Answer the questions with the following data:
+          * For the keystore password, create a password.  Then enter it again.
+            * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-KEYSTOREPASS_** setting value.
+          * What is your first and last name?
+            * Use: `SignServer Keystore`
+          * What is the name of your organizational unit?
+            * `SignServer`
+          * What is the name of your organization?
+            * Your company name or your name if that is not applicable
+              * *This can, of course, be made up.*
+          * For City/State/Country either enter the address data for your company (or you) or make it up.
+          * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
+          * Press ENTER when it asks for the key password.
+      * For the truststore:
+        * ```keytool -genkey -alias localhost -keyalg RSA -truststore keystore.jks -validity 10950```
 
-          * Answer the questions with the following data:
-            * For the truststore password, create a password.  Then enter it again.
-              * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-TRUSTSTOREPASS_** setting value.
-            * What is your first and last name?
-              * Use: `SignServer Truststore`
-            * What is the name of your organizational unit?
-              * `SignServer`
-            * What is the name of your organization?
-              * Your company name or your name if that is not applicable
-                * *This can, of course, be made up.*
-            * For City/State/Country either enter the address data for your company (or you) or make it up.
-            * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
-            * Press ENTER when it asks for the key password.
-
+        * Answer the questions with the following data:
+          * For the truststore password, create a password.  Then enter it again.
+            * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-TRUSTSTOREPASS_** setting value.
+          * What is your first and last name?
+            * Use: `SignServer Truststore`
+          * What is the name of your organizational unit?
+            * `SignServer`
+          * What is the name of your organization?
+            * Your company name or your name if that is not applicable
+              * *This can, of course, be made up.*
+          * For City/State/Country either enter the address data for your company (or you) or make it up.
+          * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
+          * Press ENTER when it asks for the key password.
 
       * Start Wildfly
         
