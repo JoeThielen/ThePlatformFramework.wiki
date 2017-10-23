@@ -4121,7 +4121,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
           ```
           /socket-binding-group=standard-sockets/socket-binding=httpspriv:add(port="8443",interface="httpspriv")
           /core-service=management/security-realm=SSLRealm:add()
-          /core-service=management/security-realm=SSLRealm/server-identity=ssl:add(keystore-path="keystore/keystore.jks", keystore-relative-to="jboss.server.config.dir", keystore-password="Test1234", alias="esign.tpf.local")
+          /core-service=management/security-realm=SSLRealm/server-identity=ssl:add(keystore-path="keystore/keystore.jks", keystore-relative-to="jboss.server.config.dir", keystore-password="Test1234", alias="localhost")
           /core-service=management/security-realm=SSLRealm/authentication=truststore:add(keystore-path="keystore/truststore.jks", keystore-relative-to="jboss.server.config.dir", keystore-password="Test1234")
           /subsystem=undertow/server=default-server/https-listener=httpspriv:add(socket-binding="httpspriv", security-realm="SSLRealm", verify-client=REQUIRED)
           /socket-binding-group=standard-sockets/socket-binding=httpspub:add(port="8442",interface="httpspub")
