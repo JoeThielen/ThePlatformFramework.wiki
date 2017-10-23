@@ -4088,13 +4088,6 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     ```
 
   * Open another terminal (in *tpf-work* VM), then SSH into *tpf-esign*, become root, then do the following:
-    * Start the Wildfly CLI tool
-          
-      ```sh
-      cd /opt/wildfly
-       bin/jboss-cli.sh
-      ```
-
     * Issue the following commands to configure Wildfly 9:
 
     ```sh
