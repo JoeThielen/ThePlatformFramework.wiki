@@ -3977,14 +3977,15 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     * Wildfly 9
 
       ```sh
-      cd /tmp
+      cd /opt
       wget http://download.jboss.org/wildfly/9.0.2.Final/wildfly-9.0.2.Final.tar.gz
+      tar -xzvf wildfly-9.0.2.Final.tar.gz
       ```
 
   * Download SignServer
 
     ```sh
-    cd /tmp
+    cd /opt
     wget https://downloads.sourceforge.net/project/signserver/signserver/4.0/signserver-ce-4.0.0-bin.zip -O signserver-ce-4.0.0-bin.zip
     unzip signserver-ce-4.0.0-bin.zip
     ```
