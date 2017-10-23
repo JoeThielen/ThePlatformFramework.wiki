@@ -4129,6 +4129,15 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
           :reload
           ```
 
+        * Issue the following commands to configure SignServer WDSL:
+
+          ```
+          /subsystem=webservices:write-attribute(name=wsdl-host, value=jbossws.undefined.host)
+          /subsystem=webservices:write-attribute(name=modify-wsdl-address, value=true)
+          :reload
+          ```
+
+
   * Download SignServer
 
     ```sh
