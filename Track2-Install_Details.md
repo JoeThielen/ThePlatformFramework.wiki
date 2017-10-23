@@ -83,7 +83,11 @@ These are the detailed steps required to set up a track2 install.
   * [Create script on *tpf-firewall*](#tpfqubesremote_firewallscript)
   * [Create script on *dom0*](#tpfqubesremote_dom0script)
   * [Test it!](#tpfqubesremote_testit)
-* Create eSig VM
+* [Create TPF eSig VM](#tpfesig)
+  * [Clone stock CentOS HVM to new eSig VM](#tpfesig_clone)
+  * [Configure networking / hostname / hosts](#tpfesig_net)
+  * [Enable networking between *tpf-esig*, *tpf-admin*, *tpf-primary*, and *tpf-work*](#tpfesig_worknet)
+  * [Enable VM autostart on boot and crash](#tpfesig_autostart)
 * [Create automated backups from VMs to *tpf-admin*](#tpfbackups)
   * [Backup *tpf-keycloak*](#tpfbackups_kc)
     * [*tpf-keycloak* prerequisite work](#tpfbackups_kc_prereq)
