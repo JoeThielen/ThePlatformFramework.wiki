@@ -4041,7 +4041,11 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     * First create the directory where these two files will go:
       * ```mkdir /opt/wildfly/standalone/configuration/keystore```
     * For the keystore:
-      * ```keytool -genkey -alias localhost -keyalg RSA -keystore keystore.jks -validity 10950```
+
+      ```sh
+      cd /opt/wildfly/standalone/configuration/keystore
+      keytool -genkey -alias localhost -keyalg RSA -keystore keystore.jks -validity 10950
+      ```
 
       * Answer the questions with the following data:
         * For the keystore password, create a password.  Then enter it again.
@@ -4057,7 +4061,12 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
         * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
         * Press ENTER when it asks for the key password.
     * For the truststore:
-      * ```keytool -genkey -alias localhost -keyalg RSA -truststore keystore.jks -validity 10950```
+
+      ```sh
+      cd /opt/wildfly/standalone/configuration/keystore
+      keytool -genkey -alias localhost -keyalg RSA -truststore keystore.jks -validity 10950
+      ```
+
        * Answer the questions with the following data:
         * For the truststore password, create a password.  Then enter it again.
           * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-TRUSTSTOREPASS_** setting value.
