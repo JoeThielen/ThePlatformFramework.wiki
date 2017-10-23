@@ -3968,10 +3968,10 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
 * On the *tpf-esign* VM, as the root user:
   * Install prerequisites:
-    * Java JDK - OpenJDK 8 (1.8.0)
+    * Java JDK - OpenJDK 8 (1.8.0) / Apache Ant
 
       ```sh
-      yum install java-1.8.0-openjdk
+      yum install -y java-1.8.0-openjdk ant
       ```
 
     * Wildfly 9
@@ -3981,6 +3981,13 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       wget http://download.jboss.org/wildfly/9.0.2.Final/wildfly-9.0.2.Final.tar.gz
       ```
 
+  * Download SignServer
+
+    ```sh
+    cd /tmp
+    wget https://downloads.sourceforge.net/project/signserver/signserver/4.0/signserver-ce-4.0.0-bin.zip -O signserver-ce-4.0.0-bin.zip
+    unzip signserver-ce-4.0.0-bin.zip
+    ```
 
 [Return to TOC](#toc)
 
