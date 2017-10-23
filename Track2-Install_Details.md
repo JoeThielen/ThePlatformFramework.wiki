@@ -88,6 +88,7 @@ These are the detailed steps required to set up a track2 install.
   * [Configure networking / hostname / hosts](#tpfesign_net)
   * [Enable networking between *tpf-esign*, *tpf-admin*, *tpf-primary*, and *tpf-work*](#tpfesign_worknet)
   * [Enable VM autostart on boot and crash](#tpfesign_autostart)
+  * [Set up SignServer](#tpfesign_signserver)
 * [Create automated backups from VMs to *tpf-admin*](#tpfbackups)
   * [Backup *tpf-keycloak*](#tpfbackups_kc)
     * [*tpf-keycloak* prerequisite work](#tpfbackups_kc_prereq)
@@ -3958,6 +3959,28 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       systemctl --user enable tpf-esign-hvm-shutdown
       systemctl --user start tpf-esign-hvm-shutdown
       ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpfesign_signserver"/></a>
+## Set up SignServer
+
+* On the *tpf-esign* VM, as the root user:
+  * Install prerequisites:
+    * Java JDK - OpenJDK 8 (1.8.0)
+
+      ```sh
+      yum install java-1.8.0-openjdk
+      ```
+
+    * Wildfly 9
+
+      ```sh
+      cd /tmp
+      wget http://download.jboss.org/wildfly/9.0.2.Final/wildfly-9.0.2.Final.tar.gz
+      ```
+
 
 [Return to TOC](#toc)
 
