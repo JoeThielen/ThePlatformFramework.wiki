@@ -4071,71 +4071,71 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
         * For City/State/Country either enter the address data for your company (or you) or make it up.
         * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
         * Press ENTER when it asks for the key password.
-    * Start Wildfly
+  * Start Wildfly server
         
+    ```sh
+    cd /opt/wildfly
+    bin/standalone.sh
+    ```
+
+  * Open another terminal (in *tpf-work* VM), then SSH into *tpf-esign*, become root, then do the following:
+    * Start the Wildfly CLI tool
+          
       ```sh
       cd /opt/wildfly
-      bin/standalone.sh
+       bin/jboss-cli.sh
       ```
 
-    * Open another terminal (in *tpf-work* VM), then SSH into *tpf-esign*, become root, then do the following:
-      * Start the Wildfly CLI tool
-          
-        ```sh
-        cd /opt/wildfly
-        bin/jboss-cli.sh
-        ```
+    * Connect to the Wildfly 9 instance (running on the other terminal):
+      * ```connect```
+    * Issue the following command to configure MySQL in Wildfly.
 
-      * Connect to the Wildfly 9 instance (running on the other terminal):
-        * ```connect```
-      * Issue the following command to configure MySQL in Wildfly.
+      ```
+      /subsystem=datasources/jdbc-driver=org.mysql:add(driver-name=org.mysql,driver-module-name=org.mysql,driver-xa-datasource-class-name=org.mysql)
+      ```
 
-        ```
-        /subsystem=datasources/jdbc-driver=org.mysql:add(driver-name=org.mysql,driver-module-name=org.mysql,driver-xa-datasource-class-name=org.mysql)
-        ```
+    * Issue the following command to configure the MySQL DB that SignServer will be using.
 
-      * Then issue the following command to configure the MySQL DB that SignServer will be using.
+      ```
+      data-source add --name=signserverds --driver-name="org.mysql" --connection-url="jdbc:mysql://localhost/signserver" --jndi-name="java:/SignServerDS" --use-ccm=true --user-name="tpfadmin" --password="Test1234" --validate-on-match=true --background-validation=false --prepared-statements-cache-size=50 --share-prepared-statements=true --min-pool-size=5 --max-pool-size=150 --pool-prefill=true --transaction-isolation=TRANSACTION_READ_COMMITTED --check-valid-connection-sql="select 1;" --enabled=true
+      ```
 
-        ```
-        data-source add --name=signserverds --driver-name="org.mysql" --connection-url="jdbc:mysql://localhost/signserver" --jndi-name="java:/SignServerDS" --use-ccm=true --user-name="tpfadmin" --password="Test1234" --validate-on-match=true --background-validation=false --prepared-statements-cache-size=50 --share-prepared-statements=true --min-pool-size=5 --max-pool-size=150 --pool-prefill=true --transaction-isolation=TRANSACTION_READ_COMMITTED --check-valid-connection-sql="select 1;" --enabled=true
-        ```
+    * Then issue the following commands to configure Wildfly web interfaces:
 
-      * Then issue the following commands to configure Wildfly web interfaces:
+      ```
+      /interface=http:add(inet-address="0.0.0.0")
+      /interface=httpspub:add(inet-address="0.0.0.0")
+      /interface=httpspriv:add(inet-address="0.0.0.0")
+      /subsystem=remoting/http-connector=http-remoting-connector:remove
+      /subsystem=remoting/http-connector=http-remoting-connector:add(connector-ref="remoting",security-realm="ApplicationRealm")
+      /socket-binding-group=standard-sockets/socket-binding=remoting:add(port="4447")
+      /subsystem=undertow/server=default-server/http-listener=remoting:add(socket-binding=remoting)
+      :reload
+      ```
 
-        ```
-        /interface=http:add(inet-address="0.0.0.0")
-        /interface=httpspub:add(inet-address="0.0.0.0")
-        /interface=httpspriv:add(inet-address="0.0.0.0")
-        /subsystem=remoting/http-connector=http-remoting-connector:remove
-        /subsystem=remoting/http-connector=http-remoting-connector:add(connector-ref="remoting",security-realm="ApplicationRealm")
-        /socket-binding-group=standard-sockets/socket-binding=remoting:add(port="4447")
-        /subsystem=undertow/server=default-server/http-listener=remoting:add(socket-binding=remoting)
-        :reload
-        ```
+    * Issue the following commands to configure Wildfly for the keystore and trusttore files:
 
-      * Issue the following commands to configure Wildfly for the keystore and trusttore files:
+      ```
+      /socket-binding-group=standard-sockets/socket-binding=httpspriv:add(port="8443",interface="httpspriv")
+      /core-service=management/security-realm=SSLRealm:add()
+      /core-service=management/security-realm=SSLRealm/server-identity=ssl:add(keystore-path="keystore/keystore.jks", keystore-relative-to="jboss.server.config.dir", keystore-password="Test1234", alias="localhost")
+      /core-service=management/security-realm=SSLRealm/authentication=truststore:add(keystore-path="keystore/truststore.jks", keystore-relative-to="jboss.server.config.dir", keystore-password="Test1234")
+      /subsystem=undertow/server=default-server/https-listener=httpspriv:add(socket-binding="httpspriv", security-realm="SSLRealm", verify-client=REQUIRED)
+      /socket-binding-group=standard-sockets/socket-binding=httpspub:add(port="8442",interface="httpspub")
+      /subsystem=undertow/server=default-server/https-listener=httpspub:add(socket-binding="httpspub", security-realm="SSLRealm")
+      :reload
+      ```
 
-        ```
-        /socket-binding-group=standard-sockets/socket-binding=httpspriv:add(port="8443",interface="httpspriv")
-        /core-service=management/security-realm=SSLRealm:add()
-        /core-service=management/security-realm=SSLRealm/server-identity=ssl:add(keystore-path="keystore/keystore.jks", keystore-relative-to="jboss.server.config.dir", keystore-password="Test1234", alias="localhost")
-        /core-service=management/security-realm=SSLRealm/authentication=truststore:add(keystore-path="keystore/truststore.jks", keystore-relative-to="jboss.server.config.dir", keystore-password="Test1234")
-        /subsystem=undertow/server=default-server/https-listener=httpspriv:add(socket-binding="httpspriv", security-realm="SSLRealm", verify-client=REQUIRED)
-        /socket-binding-group=standard-sockets/socket-binding=httpspub:add(port="8442",interface="httpspub")
-        /subsystem=undertow/server=default-server/https-listener=httpspub:add(socket-binding="httpspub", security-realm="SSLRealm")
-        :reload
-        ```
+    * Issue the following commands to configure Wildfly WDSL:
 
-      * Issue the following commands to configure Wildfly WDSL:
+      ```
+      /subsystem=webservices:write-attribute(name=wsdl-host, value=jbossws.undefined.host)
+      /subsystem=webservices:write-attribute(name=modify-wsdl-address, value=true)
+      :reload
+      ```
 
-        ```
-        /subsystem=webservices:write-attribute(name=wsdl-host, value=jbossws.undefined.host)
-        /subsystem=webservices:write-attribute(name=modify-wsdl-address, value=true)
-        :reload
-        ```
-
-      * Quit the CLI
-        * ```quit```
+    * Quit the CLI
+      * ```quit```
 
   * Download & setup SignServer
 
