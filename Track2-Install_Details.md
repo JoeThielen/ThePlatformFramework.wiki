@@ -4088,8 +4088,9 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
       * Connect to the Wildfly 9 instance (running on the other terminal):
         * ```connect```
-       * Issue the following command to configure MySQL in Wildfly.
-         ```
+      * Issue the following command to configure MySQL in Wildfly.
+
+        ```
         /subsystem=datasources/jdbc-driver=org.mysql:add(driver-name=org.mysql,driver-module-name=org.mysql,driver-xa-datasource-class-name=org.mysql)
         ```
 
