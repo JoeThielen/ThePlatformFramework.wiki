@@ -3019,15 +3019,17 @@ We're going to install and configure MySQL.  We're going to change the default M
       systemctl enable mariadb
       ```
 
-  * Remove extra *MySQL* root users, change root user password, and change root username to *tpfadmin*:
-    * Replace *TPF-DBVM-MYSQLPASS* below with the new password you want.
-      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-DBVM-MYSQLPASS_** setting value.
+  * Remove extra *MySQL* root users, change root user password, change root username to *tpfadmin*, and add a user named *tpfbackup* for backups (read-only):
+    * Replace *TPF-DBVM-MYSQLPASS* and *TPF-DBVM-BKUPMYSQLPASS' below with the new passwords you want.
+      * ⛔⚠ **_DO NOT USE THE SAME PASSWORDS!!!_**
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-DBVM-MYSQLPASS_** and **_TPF-DBVM-BKUPMYSQLPASS_** setting values.
 
         ```sh
         mysql mysql
         DELETE FROM user WHERE user='root' AND host!='localhost';
         SET PASSWORD FOR 'root'@'localhost' = PASSWORD('TPF-DBVM-MYSQLPASS');
         UPDATE user SET user='tpfadmin' WHERE user='root' AND host='localhost';
+        CREATE USER 'tpfbackup'@'localhost' IDENTIFIED BY 'TPF-DBVM-BKUPMYSQLPASS';
         FLUSH PRIVILEGES;
         quit
         ```
