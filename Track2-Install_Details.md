@@ -1373,16 +1373,19 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       systemctl enable mariadb
       ```
 
-  * Remove extra *MySQL* root users, change root user password, and change root username to *tpfadmin*:
-    * Replace *TPF-KCVM-MYSQLPASS* below with the new password you want.
-      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-MYSQLPASS_** setting value.
+  * Remove extra *MySQL* root users, change root user password, change root username to *tpfadmin*, and add a user named *tpfbackup* for backups (read-only):
+    * Replace *TPF-KCVM-MYSQLPASS* and *TPF-KCVM-BKUPMYSQLPASS' below with the new passwords you want.
+      * ⛔⚠ **_DO NOT USE THE SAME PASSWORDS!!!_**
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-MYSQLPASS_** and **_TPF-KCVM-BKUPMYSQLPASS_** setting values.
 
         ```sh
         mysql mysql
         DELETE FROM user WHERE user='root' AND host!='localhost';
         SET PASSWORD FOR 'root'@'localhost' = PASSWORD('TPF-KCVM-MYSQLPASS');
         UPDATE user SET user='tpfadmin' WHERE user='root' AND host='localhost';
-        FLUSH PRIVILEGES;
+        CREATE USER 'tpfbackup'@'localhost' IDENTIFIED BY 'TPF-KCVM-BKUPMYSQLPASS';
+        GRANT SELECT ON keycloak.* TO 'tpfbackup'@'localhost';
+        FLUSH PRIVILEGES;CREATE
         CREATE DATABASE keycloak;
         quit
         ```
@@ -3975,15 +3978,18 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       systemctl enable mariadb
       ```
 
-  * Remove extra *MySQL* root users, change root user password, and change root username to *tpfadmin*:
-    * Replace *TPF-ESIGNVM-MYSQLPASS* below with the new password you want.
-      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-MYSQLPASS_** setting value.
+  * Remove extra *MySQL* root users, change root user password, change root username to *tpfadmin*, and add a user named *tpfbackup* for backups (read-only):
+    * Replace *TPF-ESIGNVM-MYSQLPASS* and *TPF-ESIGN-BKUPMYSQLPASS' below with the new passwords you want.
+      * ⛔⚠ **_DO NOT USE THE SAME PASSWORDS!!!_**
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-MYSQLPASS_** and **_TPF-ESIGNVM-BKUPMYSQLPASS_** setting values.
 
         ```sh
         mysql mysql
         DELETE FROM user WHERE user='root' AND host!='localhost';
         SET PASSWORD FOR 'root'@'localhost' = PASSWORD('TPF-ESIGNVM-MYSQLPASS');
         UPDATE user SET user='tpfadmin' WHERE user='root' AND host='localhost';
+        CREATE USER 'tpfbackup'@'localhost' IDENTIFIED BY 'TPF-ESIGNVM-BKUPMYSQLPASS';
+        GRANT SELECT ON signserver.* TO 'tpfbackup'@'localhost';
         FLUSH PRIVILEGES;
         CREATE DATABASE signserver;
         quit
