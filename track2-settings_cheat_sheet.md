@@ -21,6 +21,7 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-KCVM-ROOTPASS** | TPF Keycloak VM Root Password ||
 | **TPF-KCVM-TPFPASS** | TPF Keycloak VM TPF User Password ||
 | **TPF-KCVM-MYSQLPASS** | TPF Keycloak VM MySQL TPF Admin User Password ||
+| **TPF-KCVM-BKUPMYSQLPASS** | TPF Keycloak VM MySQL TPF Backup User Password ||
 | **TPF-KCVM-KCKEYSTOREPASS** | TPF Keycloak VM Keycloak Keystore password ||
 | **TPF-KCVM-KCADMINPASS** | TPF Keycloak VM Keycloak Admin password ||
 | **TPF-KCVM-KCREALM** | TPF Keycloak VM Keycloak Realm name ||
@@ -35,4 +36,11 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-DBVM-ROOTPASS** | TPF DB VM Root Password ||
 | **TPF-DBVM-TPFPASS** | TPF DB VM TPF User Password ||
 | **TPF-DBVM-MYSQLPASS** | TPF DB VM MySQL Password ||
+| **TPF-DBVM-BKUPMYSQLPASS** | TPF DB VM MySQL TPF Backup User Password ||
 | **TPF-DBVM-NEO4JPASS** | TPF DB VM Neo4J Password ||
+| **TPF-CIDMEVM-IP** | TPF CIDME VM IP ||
+| **TPF-ESIGNVM-IP** | TPF eSign VM IP ||
+| **TPF-ESIGNVM-ROOTPASS** | TPF eSign VM Root Password ||
+| **TPF-ESIGNVM-TPFPASS** | TPF eSign VM TPF User Password ||
+| **TPF-ESIGNVM-MYSQLPASS** | TPF eSign VM MySQL Password ||
+| **TPF-ESIGNVM-BKUPMYSQLPASS** | TPF eSign VM MySQL TPF Backup User Password ||
