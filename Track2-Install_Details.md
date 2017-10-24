@@ -4651,7 +4651,7 @@ On *tpf-cidme* we're interested in backing up the */var/www/html/cidme* director
     * `su tpfbackup`
   * Execute this commands:
     * Don't forget to replace the values for **TPF-CIDMEVM-IP** below!
-      * `fwknop -A tcp/22 -a TPF-CIDME-IP -D admin --key-gen --use-hmac --save-rc-stanza`
+      * `fwknop -A tcp/22 -a TPF-CIDMEVM-IP -D admin --key-gen --use-hmac --save-rc-stanza`
   * The keys are saved in */home/tpfbackup/.fwknoprc* in the `KEY_BASE64` and `HMAC_KEY_BASE64` lines.
   * These lines now need to be copied and added to the file */etc/fwknop/access.conf* on *tpf-admin*.
     * This procedure is covered in a previous section.  If you do not recall how to do this, please see the appropriate section above.
