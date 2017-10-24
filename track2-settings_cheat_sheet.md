@@ -39,6 +39,8 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-DBVM-BKUPMYSQLPASS** | TPF DB VM MySQL TPF Backup User Password ||
 | **TPF-DBVM-NEO4JPASS** | TPF DB VM Neo4J Password ||
 | **TPF-CIDMEVM-IP** | TPF CIDME VM IP ||
+| **TPF-CIDMEVM-ROOTPASS** | TPF CIDME VM Root Password ||
+| **TPF-CIDMEVM-TPFPASS** | TPF CIDME VM TPF User Password ||
 | **TPF-ESIGNVM-IP** | TPF eSign VM IP ||
 | **TPF-ESIGNVM-ROOTPASS** | TPF eSign VM Root Password ||
 | **TPF-ESIGNVM-TPFPASS** | TPF eSign VM TPF User Password ||
