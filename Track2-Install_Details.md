@@ -4374,6 +4374,7 @@ What we can do is modify the Keycloak systemd scripts to recognize a special env
       fi
       ```
   * Create a script named */opt/keycloak/keycloak_backup.sh* and add the following contents:
+    * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-KCVM-BKUPMYSQLPASS_** setting.
 
     ```sh
     # Stop keycloak
@@ -4383,19 +4384,29 @@ What we can do is modify the Keycloak systemd scripts to recognize a special env
     # Start keycloak.  It should make a backup.
     systemctl start keycloak
     # If running this script automatedly, extend the sleep time below to 60 for safety?  i.e., as time goes on for BIG DB...
-    sleep 60
+    sleep 30
     # Stop keycloak
     systemctl stop keycloak
+
+    # Backup the keycloak MySQL database
+    dbbkup='/opt/keycloak/backups/keycloak_db_'`date +%Y%m%d%H%M%S`'.sql'
+    mysqldump -u tpfadmin -pTPF-KCVM-BKUPMYSQLPASS keycloak > $dbbkup
+    gzip $dbbkup
+
+    # Backup the entire keycloak directory
+    # ENSURE TO USE -h AS /opt/keycloak ITSELF IS A SYMLINK
+    tar -czhf '/home/tpfbackup/upload_ready/keycloak_'`date +%Y%m%d%H%M%S`.tar.gz /opt/keycloak
     # Unset the env var we used to trigger a keycloak backup
     systemctl set-environment WILDFLY_BACKUP=0
     systemctl unset-environment WILDFLY_BACKUP
     # Start keycloak again as normal.
     systemctl start keycloak
-    
+
     # Now copy any resulting backups to our tpfbackup backup directory.
     mv /opt/keycloak/backups/* /home/tpfbackup/upload_ready/
     # Fix the permissions on the tpfbackup files.
-    chown -R tpfbackup:tpfbackup /home/tpfbackup/upload_ready/*
+    chown -R tpfbackup:tpfbackup /home/tpfbackup/upload_temp
+    chown -R tpfbackup:tpfbackup /home/tpfbackup/upload_ready
     ```
 
     * **You may modify this script to suit your specific needs!!!**
