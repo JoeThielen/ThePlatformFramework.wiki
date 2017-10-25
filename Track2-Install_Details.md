@@ -4038,21 +4038,21 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     * Wildfly 9 - The *SignServer* install instructions state to use *Wildfly 9* specifically, even though Wildfly 10 and even Wildfly 11 are available.
 
       ```sh
-      cd /opt
+      cd /opt/signserver
       wget http://download.jboss.org/wildfly/9.0.2.Final/wildfly-9.0.2.Final.tar.gz
       tar -xzvf wildfly-9.0.2.Final.tar.gz
-      ln -s /opt/wildfly-9.0.2.Final /opt/wildfly
+      ln -s /opt/signserver/wildfly-9.0.2.Final /opt/signserver/wildfly
       ```
 
   * Configure Wildfly 9 to use MySQL
     * First create the appropriate directory for the MySQL config file and copy the MySQL Java connector file to it:
 
       ```sh
-      mkdir -p /opt/wildfly/modules/system/layers/base/org/mysql/main
-      cp /usr/share/java/mysql-connector-java.jar /opt/wildfly/modules/system/layers/base/org/mysql/main
+      mkdir -p /opt/signserver/wildfly/modules/system/layers/base/org/mysql/main
+      cp /usr/share/java/mysql-connector-java.jar /opt/signserver/wildfly/modules/system/layers/base/org/mysql/main
       ```
 
-    * Now create a file named `/opt/wildfly/modules/system/layers/base/org/mysql/main/module.xml` and add the following contents:
+    * Now create a file named `/opt/signserver/wildfly/modules/system/layers/base/org/mysql/main/module.xml` and add the following contents:
 
       ```
       <?xml version="1.0" ?>
@@ -4071,12 +4071,11 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
   * Create the Wildfly keystore and truststore files.
     * First create the directory where these two files will go:
-      * ```mkdir /opt/wildfly/standalone/configuration/keystore```
+      * ```mkdir /opt/signserver/wildfly/standalone/configuration/keystore```
     * For the keystore:
 
       ```sh
-      cd /opt/wildfly/standalone/configuration/keystore
-      keytool -genkey -alias localhost -keyalg RSA -keystore keystore.jks -validity 10950 -storetype PKCS12
+      keytool -genkey -alias localhost -keyalg RSA -keystore /opt/signserver/wildfly/standalone/configuration/keystore/keystore.jks -validity 10950 -storetype PKCS12
       ```
 
       * Answer the questions with the following data:
@@ -4095,8 +4094,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     * For the truststore:
 
       ```sh
-      cd /opt/wildfly/standalone/configuration/keystore
-      keytool -genkey -alias localhost -keyalg RSA -keystore truststore.jks -validity 10950 -storetype PKCS12
+      keytool -genkey -alias localhost -keyalg RSA -keystore /opt/signserver/wildfly/standalone/configuration/keystore/truststore.jks -validity 10950 -storetype PKCS12
       ```
 
        * Answer the questions with the following data:
@@ -4115,36 +4113,34 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
   * Start Wildfly server
         
     ```sh
-    cd /opt/wildfly
-    bin/standalone.sh
+    /opt/signserver/wildfly/bin/standalone.sh
     ```
 
   * Open another terminal (in *tpf-work* VM), then SSH into *tpf-esign*, become root, then do the following:
     * Issue the following commands to configure Wildfly 9:
 
     ```sh
-    /opt/wildfly/bin/jboss-cli.sh --connect "/subsystem=datasources/jdbc-driver=org.mysql:add(driver-name=org.mysql,driver-module-name=org.mysql,driver-xa-datasource-class-name=org.mysql)","data-source add --name=signserverds --driver-name=\"org.mysql\" --connection-url=\"jdbc:mysql://localhost/signserver\" --jndi-name=\"java:/SignServerDS\" --use-ccm=true --user-name=\"tpfadmin\" --password=\"Test1234\" --validate-on-match=true --background-validation=false --prepared-statements-cache-size=50 --share-prepared-statements=true --min-pool-size=5 --max-pool-size=150 --pool-prefill=true --transaction-isolation=TRANSACTION_READ_COMMITTED --check-valid-connection-sql=\"select 1;\" --enabled=true";
+    /opt/signserver/wildfly/bin/jboss-cli.sh --connect "/subsystem=datasources/jdbc-driver=org.mysql:add(driver-name=org.mysql,driver-module-name=org.mysql,driver-xa-datasource-class-name=org.mysql)","data-source add --name=signserverds --driver-name=\"org.mysql\" --connection-url=\"jdbc:mysql://localhost/signserver\" --jndi-name=\"java:/SignServerDS\" --use-ccm=true --user-name=\"tpfadmin\" --password=\"Test1234\" --validate-on-match=true --background-validation=false --prepared-statements-cache-size=50 --share-prepared-statements=true --min-pool-size=5 --max-pool-size=150 --pool-prefill=true --transaction-isolation=TRANSACTION_READ_COMMITTED --check-valid-connection-sql=\"select 1;\" --enabled=true";
 
-    /opt/wildfly/bin/jboss-cli.sh --connect "/interface=http:add(inet-address=\"0.0.0.0\")","/interface=httpspub:add(inet-address=\"0.0.0.0\")","/interface=httpspriv:add(inet-address=\"0.0.0.0\")","/subsystem=remoting/http-connector=http-remoting-connector:remove","/subsystem=remoting/http-connector=http-remoting-connector:add(connector-ref=\"remoting\",security-realm=\"ApplicationRealm\")","/socket-binding-group=standard-sockets/socket-binding=remoting:add(port=\"4447\")","/subsystem=undertow/server=default-server/http-listener=remoting:add(socket-binding=remoting)";
+    /opt/signserver/wildfly/bin/jboss-cli.sh --connect "/interface=http:add(inet-address=\"0.0.0.0\")","/interface=httpspub:add(inet-address=\"0.0.0.0\")","/interface=httpspriv:add(inet-address=\"0.0.0.0\")","/subsystem=remoting/http-connector=http-remoting-connector:remove","/subsystem=remoting/http-connector=http-remoting-connector:add(connector-ref=\"remoting\",security-realm=\"ApplicationRealm\")","/socket-binding-group=standard-sockets/socket-binding=remoting:add(port=\"4447\")","/subsystem=undertow/server=default-server/http-listener=remoting:add(socket-binding=remoting)";
 
-    /opt/wildfly/bin/jboss-cli.sh --connect "/socket-binding-group=standard-sockets/socket-binding=httpspriv:add(port=\"8443\",interface=\"httpspriv\")","/core-service=management/security-realm=SSLRealm:add()","/core-service=management/security-realm=SSLRealm/server-identity=ssl:add(keystore-path=\"keystore/keystore.jks\", keystore-relative-to=\"jboss.server.config.dir\", keystore-password=\"Test1234\", alias=\"localhost\")","/core-service=management/security-realm=SSLRealm/authentication=truststore:add(keystore-path=\"keystore/truststore.jks\", keystore-relative-to=\"jboss.server.config.dir\", keystore-password=\"Test1234\")","/subsystem=undertow/server=default-server/https-listener=httpspriv:add(socket-binding=\"httpspriv\", security-realm=\"SSLRealm\", verify-client=REQUIRED)","/socket-binding-group=standard-sockets/socket-binding=httpspub:add(port=\"8442\",interface=\"httpspub\")","/subsystem=undertow/server=default-server/https-listener=httpspub:add(socket-binding=\"httpspub\", security-realm=\"SSLRealm\")";
+    /opt/signserver/wildfly/bin/jboss-cli.sh --connect "/socket-binding-group=standard-sockets/socket-binding=httpspriv:add(port=\"8443\",interface=\"httpspriv\")","/core-service=management/security-realm=SSLRealm:add()","/core-service=management/security-realm=SSLRealm/server-identity=ssl:add(keystore-path=\"keystore/keystore.jks\", keystore-relative-to=\"jboss.server.config.dir\", keystore-password=\"Test1234\", alias=\"localhost\")","/core-service=management/security-realm=SSLRealm/authentication=truststore:add(keystore-path=\"keystore/truststore.jks\", keystore-relative-to=\"jboss.server.config.dir\", keystore-password=\"Test1234\")","/subsystem=undertow/server=default-server/https-listener=httpspriv:add(socket-binding=\"httpspriv\", security-realm=\"SSLRealm\", verify-client=REQUIRED)","/socket-binding-group=standard-sockets/socket-binding=httpspub:add(port=\"8442\",interface=\"httpspub\")","/subsystem=undertow/server=default-server/https-listener=httpspub:add(socket-binding=\"httpspub\", security-realm=\"SSLRealm\")";
 
-    /opt/wildfly/bin/jboss-cli.sh --connect "/subsystem=webservices:write-attribute(name=wsdl-host, value=jbossws.undefined.host)","/subsystem=webservices:write-attribute(name=modify-wsdl-address, value=true)";
+    /opt/signserver/wildfly/bin/jboss-cli.sh --connect "/subsystem=webservices:write-attribute(name=wsdl-host, value=jbossws.undefined.host)","/subsystem=webservices:write-attribute(name=modify-wsdl-address, value=true)";
 
-    /opt/wildfly/bin/jboss-cli.sh --connect ":reload";
+    /opt/signserver/wildfly/bin/jboss-cli.sh --connect ":reload";
     ```
 
   * Download & setup SignServer
 
     ```sh
-    cd /opt
+    cd /opt/signserver
     wget https://downloads.sourceforge.net/project/signserver/signserver/4.0/signserver-ce-4.0.0-bin.zip -O signserver-ce-4.0.0-bin.zip
     unzip signserver-ce-4.0.0-bin.zip
-    ln -s /opt/signserver-ce-4.0.0 /opt/signserver
-    cd /opt/signserver
+    ln -s /opt/signserver/signserver-ce-4.0.0 /opt/signserver/signserver
+    cd /opt/signserver/signserver
     sed 's/#database.name=mysql/database.name=mysql/g' conf/signserver_deploy.properties.sample  > conf/signserver_deploy.properties
-    export APPSRV_HOME=/opt/wildfly
-    export SIGNSERVER_NODEID=node1
+    source /opt/signserver/setenvvars.sh
     bin/ant deploy
     ```
 
