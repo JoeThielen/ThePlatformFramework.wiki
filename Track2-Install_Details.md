@@ -4139,10 +4139,9 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     wget https://downloads.sourceforge.net/project/signserver/signserver/4.0/signserver-ce-4.0.0-bin.zip -O signserver-ce-4.0.0-bin.zip
     unzip signserver-ce-4.0.0-bin.zip
     ln -s /opt/signserver/signserver-ce-4.0.0 /opt/signserver/signserver
-    cd /opt/signserver/signserver
-    sed 's/#database.name=mysql/database.name=mysql/g' conf/signserver_deploy.properties.sample  > conf/signserver_deploy.properties
+    sed 's/#database.name=mysql/database.name=mysql/g' /opt/signserver/signserver/conf/signserver_deploy.properties.sample  > /opt/signserver/signserver/conf/signserver_deploy.properties
     source /opt/signserver/setenvvars.sh
-    bin/ant deploy
+    /opt/signserver/signserver/bin/ant deploy
     ```
 
 * At this point, you should be able to access the SignServer web interface by opening a web browser in *tpf-work* (or *tpf-admin* if remoted in via SSH with X forwarded) and go to the following URL:
