@@ -4,7 +4,7 @@ These are the detailed steps required to set up a track2 install.
 ***
 ⚠ **_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.**
 ***
-
+s
 **Legend:**
 * The ⛔ symbol indicates a very important warning, something you must not ignore.
 * The ⚠ symbol indicates an important note or warning, something you should pay attention to. 
@@ -4139,7 +4139,8 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     wget https://downloads.sourceforge.net/project/signserver/signserver/4.0/signserver-ce-4.0.0-bin.zip -O signserver-ce-4.0.0-bin.zip
     unzip signserver-ce-4.0.0-bin.zip
     ln -s /opt/signserver/signserver-ce-4.0.0 /opt/signserver/signserver
-    sed 's/#database.name=mysql/database.name=mysql/g' /opt/signserver/signserver/conf/signserver_deploy.properties.sample  > /opt/signserver/signserver/conf/signserver_deploy.properties
+    sed 's/#database.name=mysql/database.name=mysql/g' /opt/signserver/signserver/conf/signserver_deploy.properties.sample  > /opt/signserver/signserver/conf/signserver_deploy.properties.old01
+    sed 's/#includemodulesinbuild=true/includemodulesinbuild=true/g' /opt/signserver/signserver/conf/signserver_deploy.properties.old01 > /opt/signserver/signserver/conf/signserver_deploy.properties
     source /opt/signserver/setenvvars.sh
     /opt/signserver/signserver/bin/ant deploy
     ```
