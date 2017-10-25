@@ -3971,6 +3971,8 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 <a name="tpfesign_signserver"/></a>
 ## Set up SignServer
 
+*SignServer* is a software package which is built on top of the [*Wildfly 9*](http://www.wildfly.org) package.  Before we can install and configure SignServer, we must get that other software installed and configured first.
+
 * On the *tpf-esign* VM, as the root user:
   * Install & configure mariadb (mysql) and the JDBC driver
 
