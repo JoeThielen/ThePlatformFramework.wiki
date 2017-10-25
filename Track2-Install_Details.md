@@ -4013,6 +4013,28 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       yum install -y java-1.8.0-openjdk ant
       ```
 
+    * Create a base directory for SignServer.  Note that SignServer and Wildfly 9 exist in separate directories.  Therefore, we're going to place them in their own base directory for cleanliness.
+      * `mkdir /opt/signserver`
+
+    * SignServer requires some environmental variables.  We're going to place these into an executable file in /opt/signserver for easy reference.
+      * NOTE!  When dealing with scripts which attempt to create environmental variables, you can't just run them as-is, as they won't actually create these variables in the environment.  Even if you `export` them.  You must `source` the script instead of running it, like this: `source /opt/signserver/setenvvars.sh`
+      * Create a file named `/opt/signserver/setenvvars.sh` and add the following contents:
+
+        ```sh
+        #!/bin/bash
+
+        export APPSRV_HOME=/opt/signserver/wildfly
+        export SIGNSERVER_NODEID=node1
+        export SIGNSERVER_HOME=/opt/signserver/signserver
+        ```
+
+      * Set the script to be executable, then go ahead and run it (via `source`) as explained above.
+
+        ```sh
+        chmod 770 /opt/signserver/setenvvars.sh
+        source /opt/signserver/setenvvars.sh
+        ```
+
     * Wildfly 9 - The *SignServer* install instructions state to use *Wildfly 9* specifically, even though Wildfly 10 and even Wildfly 11 are available.
 
       ```sh
