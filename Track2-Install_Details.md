@@ -4098,12 +4098,18 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
         * For the final question, *Is CN=Unknown...correct?* type `yes` and press `ENTER`.
 
     * Now we're going to remove the initial keys created in both the keystore and truststore files we just created so they're truly blank.
+      * These commands will ask for the keystore and truststore passwords you just created above.
+        * These commands need to be entered separately, as they each interactively ask for the password.
+      * Keystore:
 
-      ```sh
-      keytool -delete -alias localhost -keystore /opt/signserver/wildfly/standalone/configuration/keystore/keystore.jks -storetype PKCS12
-      keytool -delete -alias localhost -keystore /opt/signserver/wildfly/standalone/configuration/keystore/truststore.jks -storetype PKCS12
+        ```sh
+        keytool -delete -alias localhost -keystore /opt/signserver/wildfly/standalone/configuration/keystore/keystore.jks -storetype PKCS12
+        ```
 
-      ```
+      * Truststore:
+        ```sh
+        keytool -delete -alias localhost -keystore /opt/signserver/wildfly/standalone/configuration/keystore/truststore.jks -storetype PKCS12
+        ```
 
 
   * Start Wildfly server
