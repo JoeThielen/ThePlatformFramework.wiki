@@ -4083,7 +4083,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
           * For the keystore password, create a password.  Then enter it again.
             * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-KEYSTOREPASS_** setting value.
           * What is your first and last name?
-            * This is the FQDN of the machine, i.e.,: `signserver.tpf.local`
+            * This is the FQDN of the machine, i.e.,: `esign.tpf.local`
           * What is the name of your organizational unit?
             * `SignServer`
           * What is the name of your organization?
@@ -4146,7 +4146,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     ```
 
 * At this point, you should be able to access the SignServer web interface by opening a web browser in *tpf-work* (or *tpf-admin* if remoted in via SSH with X forwarded) and go to the following URL:
-  * `https://esign:8442/signserver/`
+  * `https://esign.tpf.local:8442/signserver/`
 
 [Return to TOC](#toc)
 
