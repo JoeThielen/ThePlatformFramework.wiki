@@ -4091,7 +4091,6 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
               * *This can, of course, be made up.*
           * For City/State/Country either enter the address data for your company (or you) or make it up.
           * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
-          * Press ENTER when it asks for the key password.
     * For the truststore:
 
       ```sh
