@@ -4013,7 +4013,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
       yum install -y java-1.8.0-openjdk ant
       ```
 
-    * Wildfly 9
+    * Wildfly 9 - The *SignServer* install instructions state to use *Wildfly 9* specifically, even though Wildfly 10 and even Wildfly 11 are available.
 
       ```sh
       cd /opt
