@@ -4075,23 +4075,23 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     * For the keystore:
       * The first key created will be used for the Wildfly SSL cert.
 
-      ```sh
-      keytool -genkey -alias localhost -keyalg RSA -keystore /opt/signserver/wildfly/standalone/configuration/keystore/keystore.jks  -validity 10950 -storetype PKCS12
-      ```
+        ```sh
+        keytool -genkey -alias localhost -keyalg RSA -keystore /opt/signserver/wildfly/standalone/configuration/keystore/keystore.jks  -validity 10950 -storetype PKCS12
+        ```
 
-          * Answer the questions with the following data:
-            * For the keystore password, create a password.  Then enter it again.
-              * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-KEYSTOREPASS_** setting value.
-            * What is your first and last name?
-              * This is the FQDN of the machine, i.e.,: `signserver.tpf.local`
-            * What is the name of your organizational unit?
-              * `SignServer`
-            * What is the name of your organization?
-              * Your company name or your name if that is not applicable
-                * *This can, of course, be made up.*
-            * For City/State/Country either enter the address data for your company (or you) or make it up.
-            * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
-            * Press ENTER when it asks for the key password.
+        * Answer the questions with the following data:
+          * For the keystore password, create a password.  Then enter it again.
+            * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-KEYSTOREPASS_** setting value.
+          * What is your first and last name?
+            * This is the FQDN of the machine, i.e.,: `signserver.tpf.local`
+          * What is the name of your organizational unit?
+            * `SignServer`
+          * What is the name of your organization?
+            * Your company name or your name if that is not applicable
+              * *This can, of course, be made up.*
+          * For City/State/Country either enter the address data for your company (or you) or make it up.
+          * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
+          * Press ENTER when it asks for the key password.
     * For the truststore:
 
       ```sh
