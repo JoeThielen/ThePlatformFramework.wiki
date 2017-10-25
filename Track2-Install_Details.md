@@ -4073,17 +4073,25 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     * First create the directory where these two files will go:
       * ```mkdir /opt/signserver/wildfly/standalone/configuration/keystore```
     * For the keystore:
+      * The first key created will be used for the Wildfly SSL cert.
 
       ```sh
-      keytool -genkey -alias localhost -keyalg RSA -keystore /opt/signserver/wildfly/standalone/configuration/keystore/keystore.jks -storetype PKCS12
+      keytool -genkey -alias localhost -keyalg RSA -keystore /opt/signserver/wildfly/standalone/configuration/keystore/keystore.jks  -validity 10950 -storetype PKCS12
       ```
 
-      * Answer the questions with the following data:
-        * For the keystore password, create a password.  Then enter it again.
-          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-KEYSTOREPASS_** setting value.
-        * For the next *6* questions just press `ENTER`.
-          * The questions all begin with the phrase *What is your ...*.
-        * For the final question, *Is CN=Unknown...correct?* type `yes` and press `ENTER`.
+          * Answer the questions with the following data:
+            * For the keystore password, create a password.  Then enter it again.
+              * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-KEYSTOREPASS_** setting value.
+            * What is your first and last name?
+              * This is the FQDN of the machine, i.e.,: `signserver.tpf.local`
+            * What is the name of your organizational unit?
+              * `SignServer`
+            * What is the name of your organization?
+              * Your company name or your name if that is not applicable
+                * *This can, of course, be made up.*
+            * For City/State/Country either enter the address data for your company (or you) or make it up.
+            * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
+            * Press ENTER when it asks for the key password.
     * For the truststore:
 
       ```sh
@@ -4095,22 +4103,14 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
           * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-TRUSTSTOREPASS_** setting value.
         * For the next *6* questions just press `ENTER`.
           * The questions all begin with the phrase *What is your ...*.
+          * This key will be removed, so it's of no consequence.
         * For the final question, *Is CN=Unknown...correct?* type `yes` and press `ENTER`.
+        * Remove the initial key created in the truststore file we just created so it's truly blank.
+          * This will ask for the truststore password you just created above.
 
-    * Now we're going to remove the initial keys created in both the keystore and truststore files we just created so they're truly blank.
-      * These commands will ask for the keystore and truststore passwords you just created above.
-        * These commands need to be entered separately, as they each interactively ask for the password.
-      * Keystore:
-
-        ```sh
-        keytool -delete -alias localhost -keystore /opt/signserver/wildfly/standalone/configuration/keystore/keystore.jks -storetype PKCS12
-        ```
-
-      * Truststore:
-        ```sh
-        keytool -delete -alias localhost -keystore /opt/signserver/wildfly/standalone/configuration/keystore/truststore.jks -storetype PKCS12
-        ```
-
+            ```sh
+            keytool -delete -alias localhost -keystore /opt/signserver/wildfly/standalone/configuration/keystore/truststore.jks -storetype PKCS12
+            ```
 
   * Start Wildfly server
         
