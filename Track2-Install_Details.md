@@ -1687,6 +1687,8 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
           <https-listener name="https" socket-binding="https" security-realm="UndertowRealm"/>
           ```
 
+        * There may or may not be another line which begins with *https-listener*, if there is, delete that line!  *NOT the one we just added*!
+
       * ⚠ NOTE: **Keycloak Version 2.2.x and _newer_ only!**
         * Edit the file */opt/keycloak/standalone/configuration/standalone.xml*
         * Find the section below (search for *HttpClient*):
