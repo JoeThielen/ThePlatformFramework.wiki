@@ -4414,9 +4414,9 @@ What we can do is modify the Keycloak systemd scripts to recognize a special env
     systemctl stop keycloak
 
     # Backup the keycloak MySQL database
-    dbbkup='/opt/keycloak/backups/keycloak_db_'`date +%Y%m%d%H%M%S`'.sql'
-    mysqldump -u tpfadmin -pTPF-KCVM-BKUPMYSQLPASS keycloak > $dbbkup
-    gzip $dbbkup
+    dbbkupfile='/opt/keycloak/backups/keycloak_db_'`date +%Y%m%d%H%M%S`'.sql'
+    mysqldump -u tpfadmin -pTPF-KCVM-BKUPMYSQLPASS keycloak > $dbbkupfile
+    gzip $dbbkupfile
 
     # Backup the entire keycloak directory
     # ENSURE TO USE -h AS /opt/keycloak ITSELF IS A SYMLINK
@@ -4835,7 +4835,7 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     # Init vars.
     bkupdir='/home/tpfbackup/upload_temp/'
     bkupfile="$bkupdir"'tpfcidmebackup_'`date +%Y%m%d%H%M%S`'.tar.gz'
-    dbbkupfile="$bkupdir"'tpfcidmebackup_db_'`date +%Y%m%d%H%M%S`
+    neobkupfile="$bkupdir"'tpfcidmebackup_neo4j_'`date +%Y%m%d%H%M%S`
 
     # Create the backup file.
     # ADD ANY OTHER FILES/DIRECTORIES YOU WISH TO BACKUP TO THE END OF THE FOLLOWING COMMAND!!!
@@ -4844,10 +4844,10 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     # Back up Neo4j.  This can not be done while it is running so we must shut it down temporarily to do so.
     systemctl stop neo4j
     sleep 5
-    neo4j-admin dump --to="$dbbkupfile"
+    neo4j-admin dump --to="$neobkupfile"
     systemctl start neo4j
-    gzip "$dbbkupfile"
-    \rm -f "$dbbkupfile"
+    gzip "$neobkupfile"
+    \rm -f "$neobkupfile"
 
     # Move the backup file from the upload_temp to upload_ready directory.
     mv /home/tpfbackup/upload_temp/* /home/tpfbackup/upload_ready/
@@ -5024,13 +5024,13 @@ On *tpf-db* we're interested in backing up the *Neo4j* and *MySQL* databases.
 
 
 <a name="tpfbackups_db_backup"/></a>
-#### DB backup
+#### DB backupc
 
 Now that we have an automated process in place to get the backup files on *tpf-db* to *tpf-admin*, we can create a method to backup your project DBs on *tpf-db*.
 
 Your projects needs may differ.  For our purposes we're going to assume that your project resides in a subdirectory in */var/www/*.  The same procedure would suffice unchanged if your project resides in */var/www/html/* as well.
 
-* On *tpf-cidme* as the *root* user:
+* On *tpf-db* as the *root* user:
   * Create a file named */etc/cron.daily/tpfbackup.sh* and add the following contents:
 
     ```sh
@@ -5038,8 +5038,8 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     
     # Init vars.
     bkupdir='/home/tpfbackup/upload_temp/'
-    dbbkupfile="$bkupdir"'tpfcidmebackup_db_'`date +%Y%m%d%H%M%S`
-    neobkupfile="$bkupdir"'tpfcidmebackup_neo4j_'`date +%Y%m%d%H%M%S`
+    dbbkupfile="$bkupdir"'tpfdbbackup_db_'`date +%Y%m%d%H%M%S`
+    neobkupfile="$bkupdir"'tpfdbbackup_neo4j_'`date +%Y%m%d%H%M%S`
    
     # Back up Neo4j.  This can not be done while it is running so we must shut it down temporarily to do so.
     systemctl stop neo4j
@@ -5048,6 +5048,10 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     systemctl start neo4j
     gzip "$neobkupfile"
     \rm -f "$neobkupfile"
+
+    # Backup the relevant MySQL databases
+    mysqldump -u tpfadmin -pTPF-KCVM-BKUPMYSQLPASS DB_NAMES_GO_HERE > $dbbkupfile
+    gzip $dbbkupfile
 
     # Move the backup file from the upload_temp to upload_ready directory.
     mv /home/tpfbackup/upload_temp/* /home/tpfbackup/upload_ready/
