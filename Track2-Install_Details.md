@@ -1378,7 +1378,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
       ```
 
   * Remove extra *MySQL* root users, change root user password, change root username to *tpfadmin*, and add a user named *tpfbackup* for backups (read-only):
-    * Replace *TPF-KCVM-MYSQLPASS* and *TPF-KCVM-BKUPMYSQLPASS' below with the new passwords you want.
+    * Replace *TPF-KCVM-MYSQLPASS* and *TPF-KCVM-BKUPMYSQLPASS* below with the new passwords you want.
       * ⛔⚠ **_DO NOT USE THE SAME PASSWORDS!!!_**
       * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-MYSQLPASS_** and **_TPF-KCVM-BKUPMYSQLPASS_** setting values.
 
@@ -5032,6 +5032,8 @@ Your projects needs may differ.  For our purposes we're going to assume that you
 
 * On *tpf-db* as the *root* user:
   * Create a file named */etc/cron.daily/tpfbackup.sh* and add the following contents:
+    * ⚠ **_IMPORTANT NOTE!_** In the section below where we're backing up the MySQL databases, *TPF* has not set up any, so this is only relevant if you have any set up!  If you DO have any, they need to be specified where **_MYSQL_DB_NAMES_GO_HERE_** is below.
+    * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-DBVM-BKUPMYSQLPASS_** setting.
 
     ```sh
     #!/bin/bash
@@ -5049,9 +5051,10 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     gzip "$neobkupfile"
     \rm -f "$neobkupfile"
 
-    # Backup the relevant MySQL databases
-    mysqldump -u tpfadmin -pTPF-KCVM-BKUPMYSQLPASS DB_NAMES_GO_HERE > $dbbkupfile
-    gzip $dbbkupfile
+    # Backup the relevant MySQL databases.  
+    # IF THERE ARE NONE TO BACK UP THEN THIS SECTION CAN BE SKIPPED!!!
+    #mysqldump -u tpfadmin -pTPF-DBVM-BKUPMYSQLPASS MYSQL_DB_NAMES_GO_HERE > $dbbkupfile
+    #gzip $dbbkupfile
 
     # Move the backup file from the upload_temp to upload_ready directory.
     mv /home/tpfbackup/upload_temp/* /home/tpfbackup/upload_ready/
