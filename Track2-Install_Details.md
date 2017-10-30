@@ -1900,7 +1900,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
   * ⚠ NOTE: You can now access the realm-specific login page via this URL using the web browser from the *tpf-work* domain:
     * `https://keycloak/auth/admin/TPF-KCVM-KCREALM/console`
       * Don't forget to replace TPF-KCVM-KCREALM with the correct realm name (_this **IS** case sensitive!_).
-            * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-KCVM-KCREALM_** setting value.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-KCVM-KCREALM_** setting value.
     * You can now log in using the *tpf* user we created for this realm.  You will be asked to create a new  password since we only assigned a temporary password.
       * Upon login you may see a page stating *Forbidden* and *You don't have access to the requested resource.*.  This is OK.  Normally users wouldn't log in via this page directly except to modify their own settings.  This can be done by clicking the user icon in the upper-right hand corner of the screen then selecting *Manage account*.
       * To log out, clicking the user icon in the upper-right hand corner of the screen then selecting *Sign Out*.
@@ -2090,8 +2090,9 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     * Test it:
       * Log into the Keycloak admin realm via this URL: `https://proxy/auth/admin/`
       * Log out.
-      * Log into the Keycloak *TPF* realm (or whatever you named your realm) via this URL: `https://proxy/auth/admin/TPF/console`
-        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCREALM_** setting value.
+      * Log into the Keycloak *TPF* realm (or whatever you named your realm) via this URL: `https://proxy/auth/admin/TPF-KCVM-KCREALM/console`
+      * Don't forget to replace TPF-KCVM-KCREALM with the correct realm name (_this **IS** case sensitive!_).
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-KCVM-KCREALM_** setting value.
         * ⚠ NOTE!  After logging in you may see a *Forbidden* message within the Keycloak page.  This is OK so long as the Keycloak header appears on top and you have the ability to log out in the upper-right hand corner.
       * Log out.
     * If you did not receive any apache errors then you have been successful and are now able to access Keycloak through the use of Apache and *mod_proxy* / *ModSecurity*! 
