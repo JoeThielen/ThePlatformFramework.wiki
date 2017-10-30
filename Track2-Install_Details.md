@@ -37,6 +37,10 @@ These are the detailed steps required to set up a track2 install.
   * [Further setup](#stockcentos_furthersetup)
   * [Wrapping up](#stockcentos_wrappingup)
   * [Enable networking between tpf-stock_centos_7 and tpf-work](#stockcentos_worknet)
+* [Create TPF Certificate Authority VM](#tpfca)
+  * [Clone stock CentOS HVM to new TPF Certificate Authority VM](#tpfca_clone)
+  * [Set up TPF Certificate Authority](#tpfca_setup)
+  * [Enable VM automatic shutdown on system shutdown](#tpfca_autoshutdown)
 * [Create TPF Proxy VM](#tpfproxy)
   * [Clone stock CentOS HVM to new TPF Proxy VM](#tpfproxy_clone)
   * [Configure networking / hostname / hosts](#tpfproxy_net)
@@ -885,6 +889,93 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 
       ```sh
       ssh tpf@stock
+      ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpfca"/></a>
+## Create TPF Certificate Authority VM
+
+[Return to TOC](#toc)
+
+
+<a name="tpfca_clone"/></a>
+### Clone stock CentOS HVM to new TPF Certificate Authority VM
+
+* Before we can clone a new HVM from an existing one, we must ensure the one we're copying is not actually running.
+  * Shutdown the *tpf-stock_centos_7* HVM.
+    * This can be done in one of two ways:
+      * From a terminal in *Dom0*:
+
+          ```sh
+          qvm-shutdown tpf-stock_centos_7
+          ```
+
+      * By right-clicking on the HVM in the *Qubes VM Manager* and selecting *Shutdown VM*.
+
+* From a terminal in *Dom0*:
+  * Clone the new HVM named *tpf-ca* from *tpf-stock_centos_7*
+
+      ```sh
+      qvm-clone tpf-stock_centos_7 tpf-ca
+      ```
+
+  * Start the HVM manually (unless you are going to reboot)
+
+      ```sh
+      qvm-start tpf-ca
+      ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpfca_setup"/></a>
+## Set up TPF Certificate Authority
+
+* ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
+
+[Return to TOC](#toc)
+
+
+<a name="tpfca_autoshutdown"/></a>
+### Enable VM automatic shutdown on system shutdown
+
+Qubes has an issue if certain VMs/HVMs are left running during system shutdown.  Therefore, we need a custom way to have it automatically shutdown properly.  We can achieve this via *systemd*.  
+
+* In a terminal in *dom0*:
+  * Create a file named `/usr/lib/systemd/user/tpf-ca-hvm-shutdown.service` with the following contents:
+
+      ```
+      [Unit]
+      # This script ensures that the HVM will be stopped at user logout/shutdown, 
+      # otherwise the system will hang on shutdown/reboot.
+      Description=Stop the tpf-ca VM on user logout/system shutdown.
+      Before=systemd-exit.service
+
+      [Service]
+      # This is a oneshot type of service, as we need it to pay attention to our
+      # "Before" requirement in the above "Unit" section.  A simple type of service
+      # will not do so.
+      Type=oneshot
+      # We need a dummy program to run at startup, as we're only actually focused on 
+      # shutdown.
+      ExecStart=/bin/true
+      # In order for the service to "stay running" we need to set "RemainAfterExit".
+      RemainAfterExit=yes
+      # This is what actually shuts down the HVM.
+      ExecStop=/bin/sudo /bin/qvm-shutdown tpf-ca --force --wait
+
+      [Install]
+      WantedBy=default.target
+      ```
+
+  * Then enable these service using this command:
+    * ⛔⚠ **_IMPORTANT NOTE!_**  These commands should be executed in the *dom0* terminal when **NOT** in **sudo** nor **su** mode (*i.e., not as root or a user with elevated privileges*)!  This is because the second command needs to run as the *tpfadmin* user itself.
+
+      ```sh
+      systemctl --user enable tpf-ca-hvm-shutdown
+      systemctl --user start tpf-ca-hvm-shutdown
       ```
 
 [Return to TOC](#toc)
@@ -3738,7 +3829,9 @@ We should now be able to do a full test.  We'll start with just asking TPF/Qubes
 <a name="tpfesign"/></a>
 ## Create TPF eSign VM
 
-⚠ **_IMPORTANT NOTE!_**  If you do not need an e-signature VM, then all steps related to *tpf-esign* are **optional**!!
+⚠ **_IMPORTANT NOTE!_**  If you do not need an e-signature VM, then all steps related to *tpf-esign* are **optional**!!  
+
+⚠ **_IMPORTANT NOTE!_**  If you do need an e-signature VM, and **you are not an _expert_ in regards to certificate authorities**, then ensure that you've followed the previous TPF Certificate Authority section!
 
 The TPF eSign VM provides database services to *tpf-primary*.  For TPF, we're going to set up the [*SignServer*](https://www.signserver.org) package.
 
