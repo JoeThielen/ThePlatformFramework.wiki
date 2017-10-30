@@ -932,6 +932,13 @@ Additionally, our CA will not be running full-time.  It will only be running whe
       qvm-clone tpf-stock_centos_7 tpf-ca
       ```
 
+  * Set the HVM's firewall to *none* and set the HVM label.
+
+      ```sh
+      qvm-prefs -s tpf-proxy netvm none
+      qvm-prefs -s tpf-proxy label green
+      ```
+
   * Start the HVM manually (unless you are going to reboot)
 
       ```sh
