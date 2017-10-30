@@ -5030,7 +5030,7 @@ Your projects needs may differ.  For our purposes we're going to assume that you
 
 * On *tpf-db* as the *root* user:
   * Create a file named */etc/cron.daily/tpfbackup.sh* and add the following contents:
-    * ⚠ **_IMPORTANT NOTE!_** In the section below where we're backing up the MySQL databases, *TPF* has not set up any, so this is only relevant if you have any set up!  If you DO have any, they need to be specified where **_MYSQL_DB_NAMES_GO_HERE_** is below.
+    * ⚠ **_IMPORTANT NOTE!_** In the section below where we're backing up the MySQL databases, *TPF* has not set up any, so this is only relevant if you have any set up!  If you DO have any, they need to be specified where **_MYSQL_DB_NAME_GOES_HERE_** is below (one line per DB dump, **_it can only be done one-at-a-time_**!).
     * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-DBVM-BKUPMYSQLPASS_** setting.
 
     ```sh
@@ -5051,7 +5051,9 @@ Your projects needs may differ.  For our purposes we're going to assume that you
 
     # Backup the relevant MySQL databases.  
     # IF THERE ARE NONE TO BACK UP THEN THIS SECTION CAN BE SKIPPED!!!
-    #mysqldump -u tpfadmin -pTPF-DBVM-BKUPMYSQLPASS MYSQL_DB_NAMES_GO_HERE > $dbbkupfile
+    # IF THERE ARE MORE THAN ONE TO BACK UP THEN THIS NEEDS TO BE RUN MULTIPLE TIMES, ONCE
+    # PER DATABASE!  EACH DATABASE NEEDS A DIFFERENT FILE NAME!!!
+    #mysqldump -u tpfadmin -pTPF-DBVM-BKUPMYSQLPASS MYSQL_DB_NAME_GOES_HERE > $dbbkupfile
     #gzip $dbbkupfile
 
     # Move the backup file from the upload_temp to upload_ready directory.
