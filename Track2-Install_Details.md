@@ -4877,7 +4877,7 @@ Your projects needs may differ.  For our purposes we're going to assume that you
       systemctl restart crond
       ```
 
-We should now have a script which runs once daily.  That script will make a backup of all the files and subdirectories in the */var/www* directory.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-cidme/uploads* directory.
+We should now have a script which runs once daily.  That script will make a backup of all the files and subdirectories in the */var/www* directory as well as the Neo4j graph DB.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-cidme/uploads* directory.
 
 [Return to TOC](#toc)
 
@@ -5043,7 +5043,7 @@ On *tpf-db* we're interested in backing up the *Neo4j* and *MySQL* databases.
 
 
 <a name="tpfbackups_db_backup"/></a>
-#### DB backupc
+#### DB backup
 
 Now that we have an automated process in place to get the backup files on *tpf-db* to *tpf-admin*, we can create a method to backup your project DBs on *tpf-db*.
 
