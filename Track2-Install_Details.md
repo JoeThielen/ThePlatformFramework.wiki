@@ -103,8 +103,6 @@ s
     * [*tpf-db* prerequisite work](#tpfdb_db_prereq)
     * [DB backup](#tpfbackups_db_backup)
 
-  * Backup *tpf-db*
-
 
 <a name="beforestarting"/></a>
 ## Before starting...
