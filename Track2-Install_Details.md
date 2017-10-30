@@ -39,6 +39,7 @@ These are the detailed steps required to set up a track2 install.
   * [Enable networking between tpf-stock_centos_7 and tpf-work](#stockcentos_worknet)
 * [Create TPF Certificate Authority VM](#tpfca)
   * [Clone stock CentOS HVM to new TPF Certificate Authority VM](#tpfca_clone)
+  * [Prerequisite work](#tpfca_prereq)
   * [Set up TPF Certificate Authority](#tpfca_setup)
   * [Enable VM automatic shutdown on system shutdown](#tpfca_autoshutdown)
 * [Create TPF Proxy VM](#tpfproxy)
@@ -936,6 +937,18 @@ Additionally, our CA will not be running full-time.  It will only be running whe
       ```sh
       qvm-start tpf-ca
       ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpfca_prereq)"/></a>
+## Prerequisite work
+
+* ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
+
+* Change *root* user password
+* Remove *tpf* user
+* Change hostname
 
 [Return to TOC](#toc)
 
