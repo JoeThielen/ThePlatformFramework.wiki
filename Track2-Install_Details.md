@@ -1113,13 +1113,6 @@ Qubes has an issue if certain VMs/HVMs are left running during system shutdown. 
       * Change the line for *stock.tpf.local*
         * Change the hostname from *stock* to *proxy* (should be done twice on that line, for each instance of the hostname *stock*).
         * Change the IP address to what we just set up.
-      * Also add a line for the *tpf-keycloak* VM!
-        * Don't forget to replace the value for **TPF-KCVM-IP** below!
-          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-KCVM-IP_** setting value.
-
-          ```
-          TPF-KCVM-IP  keycloak.tpf.local keycloak
-          ```
 
 * Now reboot the proxy HVM.  
   * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
