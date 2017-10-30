@@ -4105,7 +4105,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
   * Remove extra *MySQL* root users, change root user password, change root username to *tpfadmin*, and add a user named *tpfbackup* for backups (read-only):
     * Replace *TPF-ESIGNVM-MYSQLPASS* and *TPF-ESIGN-BKUPMYSQLPASS' below with the new passwords you want.
       * ⛔⚠ **_DO NOT USE THE SAME PASSWORDS!!!_**
-      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-MYSQLPASS_** and **_TPF-ESIGNVM-BKUPMYSQLPASS_** setting values.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write these down for the **_TPF-ESIGNVM-MYSQLPASS_** and **_TPF-ESIGNVM-BKUPMYSQLPASS_** setting values.
 
         ```sh
         mysql mysql
