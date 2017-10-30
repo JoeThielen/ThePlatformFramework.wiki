@@ -897,6 +897,16 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 <a name="tpfca"/></a>
 ## Create TPF Certificate Authority VM
 
+* ⛔⚠ **_IMPORTANT NOTE!_**  If you are an **expert** in the area of *Certificate Authorities*, and/or already maintain your own, then you may not necessarily need to create a TPF CA.  The various TPF VMs may benefit from having a central CA from which to issue SSL/TLS certs.  **If you are NOT an _expert_ in this area then _please complete this section!!!**
+
+A [Certificate Authority](https://en.wikipedia.org/wiki/Certificate_authority) (_CA_) creates / signs SSL/TLS certificates, which are what web browsers (and other things) use to ensure communication is encrypted between two parties.  Since the aim of *TPF* is to be secure, then even communication within *TPF* and between the various *TPF* VMs should be encrypted/secured, and especially authenticated, as well.
+
+Typically, a CA, especially a high-level one, should be created and only used on a computer which has **NO** network access (neither Internet nor local nor _anything_).  This is a task well-suited for the Qubes OS, as Qubes VMs can be set up to have no network access!  This is what we're going to do for our CA.  The only way to transfer files to/from our CA will be via Qubes mechanisms which do not require the CA VM to have any type of networking.  
+
+Additionally, our CA will not be running full-time.  It will only be running when we need to use it. 
+
+* ⛔⚠ **_IMPORTANT NOTE!_**  The *TPF CA* will require direct access to the *TPF* server!  This means monitor / keyboard / mouse!  If you plan on using your *TPF* server headlessly, this may be an issue, unless you have a method to manually connect these things when needed!!!
+
 [Return to TOC](#toc)
 
 
