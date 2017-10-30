@@ -3532,7 +3532,7 @@ What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd*
     tpfadminvmip='admin'
     
     fwknop -n $tpfadminvmip
-    sleep 2
+    sleep 5
     data=`ssh TPFCmd@"$tpfadminvmip" 'if test -f ~/tpfqueue.dat; then cat ~/tpfqueue.dat; \rm -f ~/tpfqueue.dat; fi'`
     
     if test "$data" != ""
@@ -4302,7 +4302,7 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
             then
                 # Send a "knock", then wait a couple of seconds to ensure it worked.
                 fwknop -n admin
-                sleep 2
+                sleep 5
     
                 echo "mput ""$fn" | sftp backup-keycloak@admin
                 if test $? -eq 0
@@ -4319,7 +4319,7 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
             then
                 # Send a "knock", then wait a couple of seconds to ensure it worked.
                 fwknop -n admin
-                sleep 2
+                sleep 5
     
                 echo "mkdir ""$fn" | sftp backup-keycloak@admin
                 echo "mput -r ""$fn" | sftp backup-keycloak@admin
@@ -4565,7 +4565,7 @@ On *tpf-primary* we're interested in backing up the */var/www* directory, as you
             then
                 # Send a "knock", then wait a couple of seconds to ensure it worked.
                 fwknop -n admin
-                sleep 2
+                sleep 5
     
                 echo "mput ""$fn" | sftp backup-primary@admin
                 if test $? -eq 0
@@ -4582,7 +4582,7 @@ On *tpf-primary* we're interested in backing up the */var/www* directory, as you
             then
                 # Send a "knock", then wait a couple of seconds to ensure it worked.
                 fwknop -n admin
-                sleep 2
+                sleep 5
     
                 echo "mkdir ""$fn" | sftp backup-primary@admin
                 echo "mput -r ""$fn" | sftp backup-primary@admin
@@ -4770,7 +4770,7 @@ On *tpf-cidme* we're interested in backing up the */var/www/html/cidme* director
             then
                 # Send a "knock", then wait a couple of seconds to ensure it worked.
                 fwknop -n admin
-                sleep 2
+                sleep 5
     
                 echo "mput ""$fn" | sftp backup-cidme@admin
                 if test $? -eq 0
@@ -4787,7 +4787,7 @@ On *tpf-cidme* we're interested in backing up the */var/www/html/cidme* director
             then
                 # Send a "knock", then wait a couple of seconds to ensure it worked.
                 fwknop -n admin
-                sleep 2
+                sleep 5
     
                 echo "mkdir ""$fn" | sftp backup-cidme@admin
                 echo "mput -r ""$fn" | sftp backup-cidme@admin
