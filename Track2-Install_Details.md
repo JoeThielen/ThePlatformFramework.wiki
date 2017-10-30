@@ -953,9 +953,21 @@ Additionally, our CA will not be running full-time.  It will only be running whe
 
 * ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
 
-* Change *root* user password
-* Remove *tpf* user
-* Change hostname
+* From within the HVM, log in as the *root* user and perform the following operations.
+  * Change the user passwords
+    * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same as those used in that HVM (*stock CentOS 7 HVM*).
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
+    * Change the root passwords:
+      * `passwd root`
+        * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-CAVM-ROOTPASS_** setting value.
+    * Delete the *tpf* user altogether.  This VM does not support networking, therefore we have no need for another user.
+      * `userdel -r tpf`
+  * Change the hostname
+    * Run the `nmtui` command.  Choose the option to *Set system hostname*.
+      * Set the hostname to *ca.tpf.local*
+
+* Now reboot the TPF HVM.  
 
 [Return to TOC](#toc)
 
@@ -2838,7 +2850,7 @@ Follow this process:
       iptables -I FORWARD 4 -d TPF-ADMIN-IP -p tcp --dport 22 -m conntrack --ctstate NEW -j TPF-SSH
       ```
 
-* Now reboot the system.  You may or may not be able to get these rules running without a reboot, but it'll be much cleaner to perform a full reboot.
+* ⟳ Now reboot the system.  You may or may not be able to get these rules running without a reboot, but it'll be much cleaner to perform a full reboot.
   * If all worked, you should be able to access the following URL from another computer on the network, i.e., *not a Qubes VM*!
     * Ensure to replace *QUBES-EXTIP* below with the appropriate value for the machine's external IP address.
       * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_QUBES-EXTIP_** setting value.
