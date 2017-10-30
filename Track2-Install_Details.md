@@ -948,7 +948,7 @@ Additionally, our CA will not be running full-time.  It will only be running whe
 [Return to TOC](#toc)
 
 
-<a name="tpfca_prereq)"/></a>
+<a name="tpfca_prereq"/></a>
 ## Prerequisite work
 
 * ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
