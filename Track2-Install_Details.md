@@ -935,8 +935,8 @@ Additionally, our CA will not be running full-time.  It will only be running whe
   * Set the HVM's firewall to *none* and set the HVM label.
 
       ```sh
-      qvm-prefs -s tpf-proxy netvm none
-      qvm-prefs -s tpf-proxy label green
+      qvm-prefs -s tpf-ca netvm none
+      qvm-prefs -s tpf-ca label green
       ```
 
   * Start the HVM manually (unless you are going to reboot)
