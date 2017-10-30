@@ -5050,7 +5050,15 @@ Now that we have an automated process in place to get the backup files on *tpf-d
 Your projects needs may differ.  For our purposes we're going to assume that your project resides in a subdirectory in */var/www/*.  The same procedure would suffice unchanged if your project resides in */var/www/html/* as well.
 
 * On *tpf-db* as the *root* user:
-  * Create a file named */etc/cron.daily/tpfbackup.sh* and add the following contents:
+  * Create a directory named */home/backup* and give it the appropriate permissions:
+
+    ```sh
+    mkdir /home/backup
+    chown root:root /home/backup
+    chmod 700 /home/backup
+    ```
+
+  * Create a file named */home/backup/dbbackup.sh* and add the following contents:
     * ⚠ **_IMPORTANT NOTE!_** In the section below where we're backing up the MySQL databases, *TPF* has not set up any, so this is only relevant if you have any set up!  If you DO have any, they need to be specified where **_MYSQL_DB_NAME_GOES_HERE_** is below (one line per DB dump, **_it can only be done one-at-a-time_**!).
     * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-DBVM-BKUPMYSQLPASS_** setting.
 
@@ -5084,7 +5092,21 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     ```
 
   * Make the file executable
-    * `chmod 700 /etc/cron.daily/tpfbackup.sh`
+    * `chmod 700 /home/backup/dbbackup.sh`
+
+  * Make sure this script runs every morning.
+    * Add the following to */etc/crontab*:
+
+      ```
+      00 01 *  *  * root /home/backup/dbbackup.sh
+      ```
+
+    * Now restart crond
+
+      ```sh
+      systemctl restart crond
+      ```
+
 
 We should now have a script which runs once daily.  That script will make a backup of all the files and subdirectories in the */var/www* directory.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-db/uploads* directory.
 
