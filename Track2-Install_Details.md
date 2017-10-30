@@ -99,6 +99,10 @@ s
   * [Backup *tpf-cidme*](#tpfbackups_cidme)
     * [*tpf-cidme* prerequisite work](#tpfbackups_cidme_prereq)
     * [CIDME backup](#tpfbackups_cidme_backup)
+  * [Backup *tpf-db*](#tpfbackups_db)
+    * [*tpf-db* prerequisite work](#tpfdb_db_prereq)
+    * [DB backup](#tpfbackups_db_backup)
+
   * Backup *tpf-db*
 
 
@@ -4855,5 +4859,205 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     * `chmod 700 /etc/cron.daily/tpfbackup.sh`
 
 We should now have a script which runs once daily.  That script will make a backup of all the files and subdirectories in the */var/www* directory.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-cidme/uploads* directory.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfbackups_db"/></a>
+### Backup *tpf-db* 
+
+On *tpf-db* we're interested in backing up the *Neo4j* and *MySQL* databases.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfbackups_db_prereq"/></a>
+#### *tpf-db* prerequisite work
+
+* Create *backup-db* user on *tpf-admin*
+  * On *tpf-admin*, as the *root* user:
+
+    ```sh
+    useradd backup-db -g sftponly -s /bin/false
+    chown -R root.sftponly /home/backup-db/
+    chmod g+x /home/backup-db/
+    mkdir /home/backup-db/uploads
+    chown backup-db.sftponly /home/backup-db/uploads/
+    ```
+
+* Create *tpfbackup* user on *tpf-db*
+  * On *tpf-db*, as the *root* user:
+
+    ```sh
+    useradd tpfbackup
+    ```
+
+* Install the *fwknop* software:
+  * `yum -y install fwknop`
+* Now we need to create a *fwknop* key to enable *tpf-db* to access *tpf-admin*.
+  * We want to do this as the new *tpfbackup* user, so let's become that user:
+    * `su tpfbackup`
+  * Execute this commands:
+    * Don't forget to replace the values for **TPF-DBVM-IP** below!
+      * `fwknop -A tcp/22 -a TPF-DBVM-IP -D admin --key-gen --use-hmac --save-rc-stanza`
+  * The keys are saved in */home/tpfbackup/.fwknoprc* in the `KEY_BASE64` and `HMAC_KEY_BASE64` lines.
+  * These lines now need to be copied and added to the file */etc/fwknop/access.conf* on *tpf-admin*.
+    * This procedure is covered in a previous section.  If you do not recall how to do this, please see the appropriate section above.
+    * Don't forget to restart the *fwknopd* service afterwards!
+* Set up SSH keys for password-less login from *tpfbackup* user on *tpf-db* to *backup-db* user on *tpf-admin*.
+  * First generate key on *tpf-db*, still as the *tpfbackup* user.
+    * `mkdir ~/.ssh;chmod 700 ~/.ssh;ssh-keygen -t rsa -f ~/.ssh/id_rsa -P ""`
+  * Unfortunately we can not use the *ssh-copy-id* program to copy our key to *tpf-admin*.  We set up the *backup-db* user on *tpf-admin* to use *sftp* only, and severely restricted what this user can do.
+    * However, we can manually copy the key.
+      * Still on *tpf-db*, edit the file *~/.ssh/id_rsa.pub*, and copy it's contents.
+      * Next log into *tpf-admin* as the *root* user.
+        * This procedure has been covered in previous sections above.  You can use the *fwknop* knock and log in as the *tpf* user, then *su* to become *root*, or you can use whatever other method you prefer.
+      * Issue these commands:
+
+        ```sh
+        mkdir /home/backup-db/.ssh
+        touch /home/backup-db/.ssh/authorized_keys
+        chown -R backup-db.sftponly /home/backup-db/.ssh
+        ```
+
+      * Edit the file */home/backup-db/.ssh/authorized_keys* and paste the contents of the *id_rsa* file we just copied from *tpf-db*.
+    * We should now be able to *sftp* (**NOT SSH *NOR* SCP!**)without a password from the *tpfbackup* user on *tpf-db* to *tpf-admin* as the *backup-db* user.
+      * On *tpf-db* as the *tpfbackup* user:
+
+        ```sh
+        fwknop -n admin
+        sftp backup-db@admin
+        ```
+
+      * Another test:
+
+        ```sh
+        date > test
+        fwknop -n admin
+        echo "mput test" | sftp backup-db@admin
+        ```
+
+        * After running this test, the file *test* should now be on *tpf-admin* in the */home/backup-db/uploads* directory.
+
+
+* **NOTES:** 
+  * As mentioned above, you can not use *SSH* nor *SCP* for the *backup-db* user on *tpf-admin*.  
+    * You may only use *SFTP*!
+  * You must use *fwknop* to send a *knock* to *tpf-admin* before attempting to *sftp*.
+  * *SFTP* on *tpf-admin* has been restricted to the users *uploads* subdirectory.
+    * The user is automatically placed in this directory upon login (*/home/backup-cidme/uploads*)
+
+* Next let's create an automated method of transferring files from *tpf-db* to *tpf-admin*.
+  * On *tpf-db* as the *tpfbackup* user:
+
+    ```sh
+    cd
+    mkdir upload_ready upload_temp
+    chmod 700 upload_ready upload_temp
+    ```
+
+ * Create a new new script named */home/tpfbackup/tpfbackup.sh* and add the following contents to it:
+
+    ```
+    #!/bin/bash
+    
+    tpfbkdir="/home/tpfbackup/upload_ready"
+    
+    if test -d $tpfbkdir
+    then
+        cd $tpfbkdir
+    
+        fl=`ls -c1d * 2>/dev/null`
+        for fn in $fl
+        do
+            # Echo date for logging purposes.
+            date
+    
+            # FILES
+            if test -f $fn
+            then
+                # Send a "knock", then wait a couple of seconds to ensure it worked.
+                fwknop -n admin
+                sleep 5
+    
+                echo "mput ""$fn" | sftp backup-db@admin
+                if test $? -eq 0
+                then
+                    \rm -f "$tpfbkdir""/""$fn"
+                fi
+            fi
+    
+            # DIRECTORIES
+            # Due to strange sftp issue, directories can not be recursively
+            # transferred unless the directory already exists on the other
+            # end!  But subdirectories will copy OK... weird.
+            if test -d $fn
+            then
+                # Send a "knock", then wait a couple of seconds to ensure it worked.
+                fwknop -n admin
+                sleep 5
+    
+                echo "mkdir ""$fn" | sftp backup-db@admin
+                echo "mput -r ""$fn" | sftp backup-db@admin
+                if test $? -eq 0
+                then
+                    \rm -rf "$tpfbkdir""/""$fn""/"
+                fi
+            fi
+        done
+    fi
+    ```
+
+  * Make the file executable
+    * `chmod 700 /home/tpfbackup/tpfbackup.sh`
+  * We want to automate it so this script runs every hour via *cron*.
+    * `crontab -e`
+    * This will open a text editor.
+    * Add this line:
+    
+      ```
+      55 * * * * /home/tpfbackup/tpfbackup.sh 1>>/home/tpfbackup/tpfbackup.log 2>>/home/tpfbackup/tpfbackup.log
+      ```
+    * Save the file.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfbackups_db_backup"/></a>
+#### DB backup
+
+Now that we have an automated process in place to get the backup files on *tpf-db* to *tpf-admin*, we can create a method to backup your project DBs on *tpf-db*.
+
+Your projects needs may differ.  For our purposes we're going to assume that your project resides in a subdirectory in */var/www/*.  The same procedure would suffice unchanged if your project resides in */var/www/html/* as well.
+
+* On *tpf-cidme* as the *root* user:
+  * Create a file named */etc/cron.daily/tpfbackup.sh* and add the following contents:
+
+    ```sh
+    #!/bin/bash
+    
+    # Init vars.
+    bkupdir='/home/tpfbackup/upload_temp/'
+    dbbkupfile="$bkupdir"'tpfcidmebackup_db_'`date +%Y%m%d%H%M%S`
+    neobkupfile="$bkupdir"'tpfcidmebackup_neo4j_'`date +%Y%m%d%H%M%S`
+   
+    # Back up Neo4j.  This can not be done while it is running so we must shut it down temporarily to do so.
+    systemctl stop neo4j
+    sleep 5
+    neo4j-admin dump --to="$neobkupfile"
+    systemctl start neo4j
+    gzip "$neobkupfile"
+    \rm -f "$neobkupfile"
+
+    # Move the backup file from the upload_temp to upload_ready directory.
+    mv /home/tpfbackup/upload_temp/* /home/tpfbackup/upload_ready/
+    # Fix the permissions on the tpfbackup files.
+    chown -R tpfbackup:tpfbackup /home/tpfbackup/upload_ready/*
+    ```
+
+  * Make the file executable
+    * `chmod 700 /etc/cron.daily/tpfbackup.sh`
+
+We should now have a script which runs once daily.  That script will make a backup of all the files and subdirectories in the */var/www* directory.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-db/uploads* directory.
 
 [Return to TOC](#toc)
