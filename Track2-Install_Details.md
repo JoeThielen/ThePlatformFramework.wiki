@@ -4737,7 +4737,15 @@ Now that we have an automated process in place to get the backup files on *tpf-p
 Your projects needs may differ.  For our purposes we're going to assume that your project resides in a subdirectory in */var/www/*.  The same procedure would suffice unchanged if your project resides in */var/www/html/* as well.
 
 * On *tpf-primary* as the *root* user:
-  * Create a file named */etc/cron.daily/tpfbackup.sh* and add the following contents:
+  * Create a directory named */home/backup* and give it the appropriate permissions:
+
+    ```sh
+    mkdir /home/backup
+    chown root:root /home/backup
+    chmod 700 /home/backup
+    ```
+
+  * Create a file named */home/backup/backup.sh* and add the following contents:
 
     ```sh
     #!/bin/bash
@@ -4757,7 +4765,21 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     ```
 
   * Make the file executable
-    * `chmod 700 /etc/cron.daily/tpfbackup.sh`
+    * `chmod 700 /home/backup/backup.sh`
+
+  * Make sure this script runs every morning.
+    * Add the following to */etc/crontab*:
+
+      ```
+      00 01 *  *  * root /home/backup/backup.sh
+      ```
+
+    * Now restart crond
+
+      ```sh
+      systemctl restart crond
+      ```
+
 
 We should now have a script which runs once daily.  That script will make a backup of all the files and subdirectories in the */var/www* directory.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-primary/uploads* directory.
 
