@@ -3604,7 +3604,7 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
 
 * On *tpf-firewall*, **not** as a *root* user:
   * First install *fwknop*:
-    * `yum install -y fwknop`
+    * `sudo yum install -y fwknop`
   * We're now going to create a new user (*TPFCmd*) on *tpf-firewall* to keep this functionality somewhat separate.
     * `sudo useradd TPFCmd`
   * Now become the new *TPFCmd* user:
