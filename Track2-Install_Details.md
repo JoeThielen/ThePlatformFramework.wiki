@@ -94,6 +94,11 @@ These are the detailed steps required to set up a track2 install.
   * [Enable networking between *tpf-esign*, *tpf-admin*, *tpf-primary*, and *tpf-work*](#tpfesign_worknet)
   * [Enable VM autostart on boot and crash](#tpfesign_autostart)
   * [Set up SignServer](#tpfesign_signserver)
+* [Create TPF File Storage VM](#tpffiles)
+  * [Clone stock CentOS HVM to new file storage VM](#tpffiles_clone)
+  * [Configure networking / hostname / hosts](#tpffiles_net)
+  * [Enable networking between *tpf-files*, *tpf-admin*, *tpf-primary*, and *tpf-work*](#tpffiles_worknet)
+  * [Enable VM autostart on boot and crash](#tpffiles_autostart)
 * [Create automated backups from VMs to *tpf-admin*](#tpfbackups)
   * [Backup *tpf-keycloak*](#tpfbackups_kc)
     * [*tpf-keycloak* prerequisite work](#tpfbackups_kc_prereq)
@@ -3133,7 +3138,6 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
-
 <a name="tpfdb_mysql"/></a>
 ### Set up MySQL
 
@@ -4314,6 +4318,175 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
 * At this point, you should be able to access the SignServer web interface by opening a web browser in *tpf-work* (or *tpf-admin* if remoted in via SSH with X forwarded) and go to the following URL:
   * `https://esign.tpf.local:8442/signserver/`
+
+[Return to TOC](#toc)
+
+
+<a name="tpffiles"/></a>
+## Create TPF File Storage VM
+
+⚠ **_IMPORTANT NOTE!_**  If you do not wish to create a separate VM for file storage, then all steps related to *tpf-files* are **optional**!!
+
+The TPF File Storage VM provides file storage services to *tpf-primary*.  
+
+[Return to TOC](#toc)
+
+
+<a name="tpffiles_clone"/></a>
+### Clone stock CentOS HVM to new TPF File Storage VM
+
+* From a terminal in *Dom0*:
+  * Clone the new HVM named *tpf-files* from *tpf-stock_centos_7*
+
+      ```sh
+      qvm-clone tpf-stock_centos_7 tpf-files
+      ```
+
+  * Set the HVM's firewall to *tpf-firewall* and set the HVM label.
+
+      ```sh
+      qvm-prefs -s tpf-files netvm tpf-firewall
+      qvm-prefs -s tpf-files label gray
+      ```
+
+  * Get the IP address for the new VM:
+
+      ```sh
+      qvm-ls -n tpf-files
+      ```
+
+    * The IP address is in the *ip* column
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-FILESVM-IP_** setting value.
+  * Start the HVM manually (unless you are going to reboot)
+
+      ```sh
+      qvm-start tpf-files
+      ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpffiles_net"/></a>
+### Configure networking / hostname / hosts
+
+* From within the HVM, log in as the *root* user and perform the following operations.
+  * Change the user passwords
+    * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same as those used in that HVM (*stock CentOS 7 HVM*).
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
+    * Change these passwords:
+      * `passwd root`
+        * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-FILESVM-ROOTPASS_** setting value.
+      * `passwd tpf`
+        * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-FILESVM-TPFPASS_** setting value.
+  * Change the hostname
+    * Run the `nmtui` command.  Choose the option to *Set system hostname*.
+      * Set the hostname to *files.tpf.local*
+  * Change the IP address
+    * Run the `nmtui` command again.  Choose the option to *Edit a connection*. 
+      * Choose the connection *eth0* and then *Edit...*.
+      * Change the IP address to the address we found above.  
+        * In *IPv4 CONFIGURATION* in *Addresses*
+          * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-FILESVM-IP_** setting.
+          * ⚠ *Ensure to append `/32` to the end of the IP Address!*
+            * ⛔ NOT `/24`, otherwise Qubes networking will have issues!
+        * The other information should remain the same.
+  * Update the */etc/hosts* file
+    * Edit the */etc/hosts* file
+      * Change the line for *stock.tpf.local*
+        * Change the hostname from *stock* to *files* (should be done twice on that line, for each instance of the hostname *stock*).
+        * Change the IP address to what we just set up.
+      * Also add a new line for the following HVMs:
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the referenced values.
+
+          ```
+          TPF-PRIMARYVM-IP  primary.tpf.local primary
+          TPF-ADMINVM-IP  admin.tpf.local admin
+          TPF-ESIGNVM-IP  esign.tpf.local esign
+          ```
+
+* Now reboot the DB HVM.  
+  * ⚠ Qubes doesn't actually allow VMs to be automatically rebooted, so just shut it down, then you'll have to start it again manually.
+
+[Return to TOC](#toc)
+
+
+<a name="tpffiles_worknet"/></a>
+### Enable networking between *tpf-files*, *tpf-admin*, *tpf-primary*, *tpf-esign*, and *tpf-work*.
+
+We're going to enable *tpf-admin*, *tpf-work*, *tpf-primary*, and *tpf-esign* to talk to *tpf-files*.
+
+* Start a new terminal in *tpf-firewall*.
+* Edit the file */rw/config/qubes-firewall-user-script*
+  * Add the following rules:
+    * Don't forget to replace the values for **TPF-WORKVM-IP**, **TPF-PRIMARYVM-IP**, **TPF-ADMINVM-IP**, **TPF-ESIGNVM-IP**, and **TPF-FILESVM-IP** below!
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the referenced values.
+
+        ```sh
+        # Allow tpf-work and tpf-files to talk to each other.
+        iptables -I FORWARD 2 -s TPF-WORKVM-IP -d TPF-FILESVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-FILESVM-IP -d TPF-WORKVM-IP -j ACCEPT
+        # Allow tpf-primary and tpf-files to talk to each other.
+        iptables -I FORWARD 2 -s TPF-PRIMARYVM-IP -d TPF-FILESVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-FILESVM-IP -d TPF-PRIMARYVM-IP -j ACCEPT
+        # Allow tpf-admin and tpf-files to talk to each other.
+        iptables -I FORWARD 2 -s TPF-ADMINVM-IP -d TPF-FILESVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-FILESVM-IP -d TPF-ADMINVM-IP -j ACCEPT
+        # Allow tpf-esign and tpf-files to talk to each other.
+        iptables -I FORWARD 2 -s TPF-ESIGNNVM-IP -d TPF-FILESVM-IP -j ACCEPT
+        iptables -I FORWARD 2 -s TPF-FILESVM-IP -d TPF-ESIGNVM-IP -j ACCEPT
+        ```
+
+* Now run the */rw/config/qubes-firewall-user-script* script to enable the rules right now for the current session, as this file only runs on bootup.
+
+    ```sh
+    sudo /rw/config/qubes-firewall-user-script
+    ```
+
+* The *tpf-files* VM and *tpf-primary*, *tpf-work*, *tpf-esign* and *tpf-admin* HVMs should now to be able to talk to each other.
+* Next we want to add a hostname entry in */etc/hosts* on *tpf-work*, *tpf-admin*, *tpf-esign*, and *tpf-primary* for *tpf-db*.
+  * Repeat the following directions on each of the above mentioned HVMs (except *tpf-files* itself):
+  * From a terminal in the appropriate HVM edit the */etc/hosts* file.
+    * Add a line like the following:
+      * Don't forget to replace the value for **TPF-FILESVM-IP** below!
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-FILESVM-IP_** setting value.
+
+        ```
+        TPF-FILESVM-IP  files.tpf.local files
+        ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpffiles_autostart"/></a>
+### Enable VM autostart on boot and crash
+
+Because this VM is custom we need a custom way to have it automatically start on boot, restart automatically on failure/crash, and shutdown properly.  We can achieve this via *systemd*.  
+
+* In a terminal in *dom0*:
+  * Run these commands:
+
+    ```sh
+    sudo cp /usr/lib/systemd/system/tpf-proxy-hvm-startup.service /usr/lib/systemd/system/tpf-files-hvm-startup.service
+    sudo cp /usr/lib/systemd/system/tpf-proxy-hvm-startup.timer /usr/lib/systemd/system/tpf-files-hvm-startup.timer
+    sudo cp /usr/lib/systemd/user/tpf-proxy-hvm-shutdown.service /usr/lib/systemd/user/tpf-files-hvm-shutdown.service
+    ```
+  * Now edit the new files we just created and replace **every** instance of the word **proxy** with **files**.
+    * **_IMPORTANT NOTE:_**  Ensure to do this completely and accurately for **ALL** instances of the word **proxy**!
+    * Files to edit:
+      * /usr/lib/systemd/system/tpf-files-hvm-startup.service
+      * /usr/lib/systemd/system/tpf-files-hvm-startup.timer
+      * /usr/lib/systemd/user/tpf-files-hvm-shutdown.service
+
+  * Then enable these service using this command:
+    * ⛔⚠ **_IMPORTANT NOTE!_**  These commands should be executed in the *dom0* terminal when **NOT** in **sudo** nor **su** mode (*i.e., not as root or a user with elevated privileges*)!  This is because the second command needs to run as the *tpfadmin* user itself.
+
+      ```sh
+      systemctl enable tpf-files-hvm-startup.timer
+      systemctl --user enable tpf-files-hvm-shutdown
+      systemctl --user start tpf-files-hvm-shutdown
+      ```
 
 [Return to TOC](#toc)
 
