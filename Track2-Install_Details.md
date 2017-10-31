@@ -4274,8 +4274,8 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 
   * Open another terminal (in *tpf-work* VM), then SSH into *tpf-esign*, become root, then do the following:
     * Issue the following commands to configure Wildfly 9:
-      * Be sure to replace the values for **_TPF-ESIGNVM-MYSQLPASS_**, **_TPF-ESIGNVM-KEYSTOREPASS_**, and **_TPF-ESIGNVM-KEYSTOREPASS_**.
-        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), these are the values for the **_TPF-ESIGNVM-MYSQLPASS_**, **_TPF-ESIGNVM-KEYSTOREPASS_**, and **_TPF-ESIGNVM-KEYSTOREPASS_** settings.
+      * Be sure to replace the values for **_TPF-ESIGNVM-MYSQLPASS_**, **_TPF-ESIGNVM-KEYSTOREPASS_**, and **_TPF-ESIGNVM-TRUSTSTOREPASS_**.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), these are the values for the **_TPF-ESIGNVM-MYSQLPASS_**, **_TPF-ESIGNVM-KEYSTOREPASS_**, and **_TPF-ESIGNVM-TRUSTSTOREPASS_** settings.
 
 
     ```sh
