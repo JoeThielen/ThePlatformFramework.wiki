@@ -3657,7 +3657,8 @@ The first thing we need to do is to enable *tpf-firewall* SSH access to *tpf-adm
       * `mkdir ~/.ssh;chmod 700 ~/.ssh;ssh-keygen -t rsa -f ~/.ssh/id_rsa -P ""`
     * Now copy the keys to the *TPFCmd* user on *tpf-admin*.  Of course, we will need to issue a *knock* here...
       * `fwknop -n admin`
-      * `ssh-copy-id TPFCmd@admin`    
+      * `ssh-copy-id TPFCmd@admin`
+        * If this step hangs, you may need to cancel it and ensure you can SSH to *tpf-admin* like we did above when we set up *fwknop* for the new *TPFCmd* user.  That way, the *tpf-admin* server keys are added to the new users SSH known hosts.  Once this is done, then re-run the above commands and it should work (don't forget to run the *fwknop* command too!).
     * We should now be able to SSH from the *TPFCmd* user on *tpf-firewall* to *tpf-admin* as its *TPFCmd* user without a password...
       * `fwknop -n admin`
       * `ssh TPFCmd@admin`
