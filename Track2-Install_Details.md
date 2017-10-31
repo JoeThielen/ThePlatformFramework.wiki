@@ -3504,7 +3504,7 @@ Although our *CentOS* HVMs are standard installations, *tpf-firewall* is not.  I
     * `qvm-service -e tpf-firewall crond`
 * Add *tpf-admin* VM IP to */etc/hosts*
   * Unfortunately, */etc/hosts* on *tpf-firewall* gets re-written upon reboot.  Therefore we must add an entry into */rw/config/rc.local* to do it for us upon each reboot.
-  * Edit the file */rw/config/rc.local*
+  * On *tpf-firewall*, edit the file */rw/config/rc.local*
   * Add the following line:
     * Don't forget to replace the value for **TPF-ADMINVM-IP** below!
       * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the **_TPF-ADMINVM-IP_** setting value.
