@@ -4303,6 +4303,15 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
     /opt/signserver/signserver/bin/ant deploy
     ```
 
+* Open up some ports on the firewall
+
+  ```sh
+  firewall-cmd --add-port=8442/tcp
+  firewall-cmd --add-port=8442/tcp --permanent
+  firewall-cmd --add-port=8443/tcp
+  firewall-cmd --add-port=8443/tcp --permanent
+  ```
+
 * At this point, you should be able to access the SignServer web interface by opening a web browser in *tpf-work* (or *tpf-admin* if remoted in via SSH with X forwarded) and go to the following URL:
   * `https://esign.tpf.local:8442/signserver/`
 
