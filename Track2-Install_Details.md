@@ -3864,7 +3864,7 @@ We should now be able to do a full test.  We'll start with just asking TPF/Qubes
  * When the command finishes execution there will be another line in *tpfqueue.log* which looks something like this:
    * `2017-07-05T14:43:55+0000: (FINISHED) update-tpf`
    * This notes that on the specified date and time, the command associated with *update-tpf* finished execution.
-   * ⚠ **_IMPORTANT NOTE!_  The *shutdown-tpf* and *reboot-tpf* commands will not create a second entry, as those commands don't actually finish until the machine is shutdown or rebooted!
+   * ⚠ **_IMPORTANT NOTE!_**  The *shutdown-tpf* and *reboot-tpf* commands will not create a second entry, as those commands don't actually finish until the machine is shutdown or rebooted!
    * Additionally, any output given by these commands should be in the *tpfqueueoutput.log* file for review.
 * *Congratulations!*  We now have some very basic remote control over our *TPF* server.
   * To run our script remotely, SSH into the server (into the *tpf-admin*, not forgetting to *knock*!).
