@@ -1526,7 +1526,7 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
         SET PASSWORD FOR 'root'@'localhost' = PASSWORD('TPF-KCVM-MYSQLPASS');
         UPDATE user SET user='tpfadmin' WHERE user='root' AND host='localhost';
         CREATE USER 'tpfbackup'@'localhost' IDENTIFIED BY 'TPF-KCVM-BKUPMYSQLPASS';
-        GRANT SELECT ON keycloak.* TO 'tpfbackup'@'localhost';
+        GRANT SELECT,LOCK TABLES ON keycloak.* TO 'tpfbackup'@'localhost';
         FLUSH PRIVILEGES;
         CREATE DATABASE keycloak;
         quit
@@ -4153,7 +4153,7 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
         SET PASSWORD FOR 'root'@'localhost' = PASSWORD('TPF-ESIGNVM-MYSQLPASS');
         UPDATE user SET user='tpfadmin' WHERE user='root' AND host='localhost';
         CREATE USER 'tpfbackup'@'localhost' IDENTIFIED BY 'TPF-ESIGNVM-BKUPMYSQLPASS';
-        GRANT SELECT ON signserver.* TO 'tpfbackup'@'localhost';
+        GRANT SELECT,LOCK TABLES ON signserver.* TO 'tpfbackup'@'localhost';
         FLUSH PRIVILEGES;
         CREATE DATABASE signserver;
         quit
