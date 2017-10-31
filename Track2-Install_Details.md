@@ -3380,6 +3380,8 @@ The name of the *SPA* server and client we're going to be using is *fwknop*, whi
           * The instructions for this vary from text editor to text editor.  For *vm/vim* you can do the following:
             * `:read /tmp/fwknopinfo.txt`
          * You may also wish to put in a comment ABOVE the *SOURCE* line to note what this section is for... i.e., something like `#TPF-Work`.
+* Before we start the *fwknop* server we must STOP the firewall from allowing SSH through.
+  * `firewall-cmd --remove-service=ssh`
 * Now start the *fwknop* server:
   * `systemctl start fwknopd`
 * Let's try it... from *tpf-work* (**not** as *root*):
@@ -3391,9 +3393,14 @@ The name of the *SPA* server and client we're going to be using is *fwknop*, whi
     * `ssh tpf@admin`
     * ⚠ **_NOTE!_** If it doesn't work, wait a few seconds after the knock, then try again.  It's possible the firewall rules on *tpf-admin* weren't adjusted fast enough.
     * Note that *tpf-admin* should only be accessible from *tpf-work* during this window.  Attempting to SSH to *tpf-admin* from any other VM should **NOT** work!
-* If everything went well, let's set the *fwknop* service to start on boot:
+* If everything went well, let's set the *fwknop* service to start on boot, as well as permanently stop the firewall from allowing SSH:
   * From *tpf-admin*, as *root*:
-    * `systemctl enable fwknopd`
+
+    ```sh
+    systemctl enable fwknopd
+    firewall-cmd --remove-service=ssh --permanent
+    ```
+
 * At this point you must now generate *fwknop* keys for any client that you wish to allow access to *tpf-admin*.
   * There are clients for Windows, MacOS, Linux, Android, and iPhone.
 * Next, we must set this up so it works from the outside world.  *fwknop* monitors network port 62201 for activity.  While we do **not** need to open that port on *tpf-admin*, *fwknop* handles that internally, we **do** need to open that port on **tpf-firewall** and **sys-net** so that the *knock* requests make it to *tpf-admin*.
