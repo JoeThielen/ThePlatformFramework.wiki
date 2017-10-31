@@ -99,6 +99,7 @@ These are the detailed steps required to set up a track2 install.
   * [Configure networking / hostname / hosts](#tpffiles_net)
   * [Enable networking between *tpf-files*, *tpf-admin*, *tpf-primary*, and *tpf-work*](#tpffiles_worknet)
   * [Enable VM autostart on boot and crash](#tpffiles_autostart)
+  * [Set up File Storage Service](#tpffiles_service)
 * [Create automated backups from VMs to *tpf-admin*](#tpfbackups)
   * [Backup *tpf-keycloak*](#tpfbackups_kc)
     * [*tpf-keycloak* prerequisite work](#tpfbackups_kc_prereq)
@@ -4487,6 +4488,14 @@ Because this VM is custom we need a custom way to have it automatically start on
       systemctl --user enable tpf-files-hvm-shutdown
       systemctl --user start tpf-files-hvm-shutdown
       ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpffiles_service"/></a>
+### Set up File Storage Service
+
+⛔⚠ **_IMPORTANT NOTE!_**  This section is NOT complete!!!
 
 [Return to TOC](#toc)
 
