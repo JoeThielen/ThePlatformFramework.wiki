@@ -4760,7 +4760,7 @@ What we can do is modify the Keycloak systemd scripts to recognize a special env
 
     # Backup the keycloak MySQL database
     dbbkupfile='/opt/keycloak/backups/keycloak_db_'`date +%Y%m%d%H%M%S`'.sql'
-    mysqldump -u tpfadmin -pTPF-KCVM-BKUPMYSQLPASS keycloak > $dbbkupfile
+    mysqldump -u tpfbackup -pTPF-KCVM-BKUPMYSQLPASS keycloak > $dbbkupfile
     gzip $dbbkupfile
 
     # Backup the entire keycloak directory
@@ -5453,7 +5453,7 @@ Your projects needs may differ.  For our purposes we're going to assume that you
     # IF THERE ARE NONE TO BACK UP THEN THIS SECTION CAN BE SKIPPED!!!
     # IF THERE ARE MORE THAN ONE TO BACK UP THEN THIS NEEDS TO BE RUN MULTIPLE TIMES, ONCE
     # PER DATABASE!  EACH DATABASE NEEDS A DIFFERENT FILE NAME!!!
-    #mysqldump -u tpfadmin -pTPF-DBVM-BKUPMYSQLPASS MYSQL_DB_NAME_GOES_HERE > $dbbkupfile
+    #mysqldump -u tpfbackup -pTPF-DBVM-BKUPMYSQLPASS MYSQL_DB_NAME_GOES_HERE > $dbbkupfile
     #gzip $dbbkupfile
 
     # Move the backup file from the upload_temp to upload_ready directory.
