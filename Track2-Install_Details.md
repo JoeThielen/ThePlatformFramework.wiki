@@ -3826,7 +3826,7 @@ At this point we have a way to run our new script to issue commands, and we have
   * Add this line:
     
     ```
-    * * * * * /home/TPFCmd/tpfcmd.sh
+    * * * * * /home/tpfadmin/TPFCmd/tpfcmd.sh
     ```
 
   * Save the file.
