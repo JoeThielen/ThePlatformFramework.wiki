@@ -3692,7 +3692,7 @@ What we're going to do now is create a script on *tpf-firewall* for the *TPFCmd*
     fi
     ```  
 * Make the script executable only by the *TPFCmd* user...
-  * `chmod 700 tpfcmd.sh`
+  * `chmod 700 tpfgetqueue.sh`
 * Now we want to automate it so this script runs every minute via *cron*.
   * `crontab -e`
   * This will open a text editor.
