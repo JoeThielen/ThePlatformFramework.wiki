@@ -3545,6 +3545,10 @@ Although our *CentOS* HVMs are standard installations, *tpf-firewall* is not.  I
 * First we need to create the *TPFCmd* user on *tpf-admin*:
   * On *tpf-admin* as *root*:
     * `useradd TPFCmd`
+  * Give the *TPFCmd* user a password.
+    * ⛔⚠ **_IMPORTANT NOTE!_ This user will be capable of remotely shutting down / rebooting the entire system.  It needs an appropriate password!  Use established best practices here.**
+    * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ADMINVM-TPFCMDPASS_** setting value.
+    * `passwd TPFCmd`
   * Become the *TPFCmd* user:
     * `su TPFCmd`
   * Go to your home user directory:
