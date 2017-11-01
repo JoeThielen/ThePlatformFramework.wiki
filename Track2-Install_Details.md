@@ -29,7 +29,7 @@ These are the detailed steps required to set up a track2 install.
   * [Enable VM automatic shutdown on system shutdown](#tpfwork_autoshutdown)
 * [Create TPF Certificate Authority VM](#tpfca)
   * [Clone Qubes fedora-23 VM to new TPF Certificate Authority VM](#tpfca_clone)
-  * [Set up TPF Certificate Authority](#tpfca_setup)
+  * [Set up Organization TPF Certificate Authority](#tpfca_orgsetup)
   * [Enable VM automatic shutdown on system shutdown](#tpfca_autoshutdown)
 * [Create stock CentOS HVM](#stockcentos)
   * [Obtain CentOS 7 Minimal ISO and put on work VM.](#stockcentos_obtain)
@@ -903,9 +903,18 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 <a name="tpfca"/></a>
 ## Create TPF Certificate Authority VM
 
-* ⛔⚠ **_IMPORTANT NOTE!_**  If you are an **expert** in the area of *Certificate Authorities*, and/or already maintain your own, then you may not necessarily need to create a TPF CA.  The various TPF VMs may benefit from having a central CA from which to issue SSL/TLS certs.  **If you are NOT an _expert_ in this area then _please complete this section!!!**
+* ⛔⚠ **_IMPORTANT NOTE!_**  If you are an **expert** in the area of *Certificate Authorities*, and/or already maintain your own, then you may not necessarily need to create a TPF CA.  The various TPF VMs may benefit from having a central CA from which to issue SSL/TLS certs.  **If you are NOT an _expert_ in this area then complete this section!!!**
 
 A [Certificate Authority](https://en.wikipedia.org/wiki/Certificate_authority) (_CA_) creates / signs SSL/TLS certificates, which are what web browsers (and other things) use to ensure communication is encrypted between two parties.  Since the aim of *TPF* is to be secure, then even communication within *TPF* and between the various *TPF* VMs should be encrypted/secured, and especially authenticated, as well.
+
+Additionally these certificates can be used by individuals to sign documents!  This will be handled in another section in this *track*.  
+
+In this section we'll be creating we will be creating three Certificate Authorities, in a *chain*:
+* One is for your organization as a whole.  This will be the top-level CA, called your *root CA*.  This will be non-specific to *TPF*.  This can also be used for other purposes outside of *TPF* if you so wish!
+  * **_IMPORTANT NOTE!_** If your organization already has its own CA, and you're able to get certs signed with it (i.e., you can figure out who to talk to and/or make it happen), then you can skip this CA.  **However, the following two are still necessary!**
+* Next is for *TPF*-specific items.  This is below your *root* CA.  We will use this to create any other *TPF*-related CA.
+* The final CA in this section will be for creating certificates for the various *TPF* VMs, so they can communicate with each other in an authenticated and/or encrypted manner.  This is below your *TPF* CA.
+* In another section in this track we will (*optionally*) create a fourth CA, used for signing documents.
 
 Typically, a CA, especially a high-level one, should be created and only used on a computer which has **NO** network access (neither Internet nor local nor _anything_).  This is a task well-suited for the Qubes OS, as Qubes VMs can be set up to have no network access!  This is what we're going to do for our CA.  The only way to transfer files to/from our CA will be via Qubes mechanisms which do not require the CA VM to have any type of networking.
 
@@ -945,10 +954,16 @@ Additionally, our CA will not be running full-time.  It will only be running whe
 [Return to TOC](#toc)
 
 
-<a name="tpfca_setup"/></a>
-## Set up TPF Certificate Authority
+<a name="tpfca_orgsetup"/></a>
+## Set up Organization TPF Certificate Authority
 
 * ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
+
+This first CA is for your organization as a whole.  You and/or this *TPF* installation may not be associated with an *organization*.  In that case, it still needs to be created, you will just consider this as the highest-level CA in the chain.
+
+This CA will be used to sign the *TPF*-specific CA certs, including one for creating SSL/TLS certs for the *TPF* VMs, as well as an (*optional*) CA for use with creating certs for signing documents electronically/digitally.
+
+* ⛔⚠ **_IMPORTANT NOTE!_**  If you or your organization already have a functional CA, and you are able to get certs signed by it, and you wish to use that one, then you may skip this section.  You can have the *TPF*-specific CA cert signed by your existing CA.
 
 [Return to TOC](#toc)
 
