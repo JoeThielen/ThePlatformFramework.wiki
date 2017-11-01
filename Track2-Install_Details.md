@@ -29,7 +29,8 @@ These are the detailed steps required to set up a track2 install.
   * [Enable VM automatic shutdown on system shutdown](#tpfwork_autoshutdown)
 * [Create TPF Certificate Authority VM](#tpfca)
   * [Clone Qubes fedora-23 VM to new TPF Certificate Authority VM](#tpfca_clone)
-  * [Set up Organization TPF Certificate Authority](#tpfca_orgsetup)
+  * [Set up Organization Certificate Authority](#tpfca_orgsetup)
+  * [Set up *TPF*-specific Certficate Authority](#tpfca_tpfsetup)
   * [Enable VM automatic shutdown on system shutdown](#tpfca_autoshutdown)
 * [Create stock CentOS HVM](#stockcentos)
   * [Obtain CentOS 7 Minimal ISO and put on work VM.](#stockcentos_obtain)
@@ -955,7 +956,7 @@ Additionally, our CA will not be running full-time.  It will only be running whe
 
 
 <a name="tpfca_orgsetup"/></a>
-## Set up Organization TPF Certificate Authority
+## Set up Organization Certificate Authority
 
 * ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
 
@@ -964,6 +965,14 @@ This first CA is for your organization as a whole.  You and/or this *TPF* instal
 This CA will be used to sign the *TPF*-specific CA certs, including one for creating SSL/TLS certs for the *TPF* VMs, as well as an (*optional*) CA for use with creating certs for signing documents electronically/digitally.
 
 * ⛔⚠ **_IMPORTANT NOTE!_**  If you or your organization already have a functional CA, and you are able to get certs signed by it, and you wish to use that one, then you may skip this section.  You can have the *TPF*-specific CA cert signed by your existing CA.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfca_tpfsetup"/></a>
+### Set up *TPF*-specific Certficate Authority
+
+* ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
 
 [Return to TOC](#toc)
 
