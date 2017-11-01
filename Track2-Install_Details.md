@@ -31,6 +31,7 @@ These are the detailed steps required to set up a track2 install.
   * [Clone Qubes fedora-23 VM to new TPF Certificate Authority VM](#tpfca_clone)
   * [Set up Organization Certificate Authority](#tpfca_orgsetup)
   * [Set up *TPF*-specific Certficate Authority](#tpfca_tpfsetup)
+  * [Set up *TPF* Server Cert Certficate Authority](#tpfca_tpfsrvsetup)
   * [Enable VM automatic shutdown on system shutdown](#tpfca_autoshutdown)
 * [Create stock CentOS HVM](#stockcentos)
   * [Obtain CentOS 7 Minimal ISO and put on work VM.](#stockcentos_obtain)
@@ -973,6 +974,18 @@ This CA will be used to sign the *TPF*-specific CA certs, including one for crea
 ### Set up *TPF*-specific Certficate Authority
 
 * ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
+
+This CA is below your organization CA, and is the overall CA for *TPF*-specific certificates.  This CA will only be used to facilitate the final two CAs.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfca_tpfsrvsetup"/></a>
+### Set up *TPF* Server Cert Certficate Authority
+
+* ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
+
+This CA will be used to sign certificates for individual *TPF* VMs.  i.e., for the various VMs which have web servers secured by HTTPS, the SSL/TLS certs used for that HTTPS will be signed by this CA.  Creating a centralized method to ensure each VM is who they say they are, and each VM knows who they are talking to, when using communications involving HTTPS.
 
 [Return to TOC](#toc)
 
