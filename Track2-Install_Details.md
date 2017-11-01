@@ -27,6 +27,10 @@ These are the detailed steps required to set up a track2 install.
 * [Create TPF Firewall VM](#tpffirewall)
 * [Create TPF Work VM](#tpfwork)
   * [Enable VM automatic shutdown on system shutdown](#tpfwork_autoshutdown)
+* [Create TPF Certificate Authority VM](#tpfca)
+  * [### Clone Qubes fedora-23 VM to new TPF Certificate Authority VM](#tpfca_clone)
+  * [Set up TPF Certificate Authority](#tpfca_setup)
+  * [Enable VM automatic shutdown on system shutdown](#tpfca_autoshutdown)
 * [Create stock CentOS HVM](#stockcentos)
   * [Obtain CentOS 7 Minimal ISO and put on work VM.](#stockcentos_obtain)
   * [Create a blank Qubes HVM](#stockcentos_createhvm)
@@ -37,11 +41,6 @@ These are the detailed steps required to set up a track2 install.
   * [Further setup](#stockcentos_furthersetup)
   * [Wrapping up](#stockcentos_wrappingup)
   * [Enable networking between tpf-stock_centos_7 and tpf-work](#stockcentos_worknet)
-* [Create TPF Certificate Authority VM](#tpfca)
-  * [Clone stock CentOS HVM to new TPF Certificate Authority VM](#tpfca_clone)
-  * [Prerequisite work](#tpfca_prereq)
-  * [Set up TPF Certificate Authority](#tpfca_setup)
-  * [Enable VM automatic shutdown on system shutdown](#tpfca_autoshutdown)
 * [Create TPF Proxy VM](#tpfproxy)
   * [Clone stock CentOS HVM to new TPF Proxy VM](#tpfproxy_clone)
   * [Configure networking / hostname / hosts](#tpfproxy_net)
@@ -908,7 +907,9 @@ By default, VMs/HVMs in Qubes are not allowed to talk to each other.  They can o
 
 A [Certificate Authority](https://en.wikipedia.org/wiki/Certificate_authority) (_CA_) creates / signs SSL/TLS certificates, which are what web browsers (and other things) use to ensure communication is encrypted between two parties.  Since the aim of *TPF* is to be secure, then even communication within *TPF* and between the various *TPF* VMs should be encrypted/secured, and especially authenticated, as well.
 
-Typically, a CA, especially a high-level one, should be created and only used on a computer which has **NO** network access (neither Internet nor local nor _anything_).  This is a task well-suited for the Qubes OS, as Qubes VMs can be set up to have no network access!  This is what we're going to do for our CA.  The only way to transfer files to/from our CA will be via Qubes mechanisms which do not require the CA VM to have any type of networking.  
+Typically, a CA, especially a high-level one, should be created and only used on a computer which has **NO** network access (neither Internet nor local nor _anything_).  This is a task well-suited for the Qubes OS, as Qubes VMs can be set up to have no network access!  This is what we're going to do for our CA.  The only way to transfer files to/from our CA will be via Qubes mechanisms which do not require the CA VM to have any type of networking.
+
+**_IMPORTANT NOTE!_** The CA VM will require network access initially so we can get the CA software installed and setup.  After that we will totally disable network access to the CA VM!
 
 Additionally, our CA will not be running full-time.  It will only be running when we need to use it. 
 
@@ -918,62 +919,28 @@ Additionally, our CA will not be running full-time.  It will only be running whe
 
 
 <a name="tpfca_clone"/></a>
-### Clone stock CentOS HVM to new TPF Certificate Authority VM
+### Clone Qubes fedora-23 VM to new TPF Certificate Authority VM
 
-* Before we can clone a new HVM from an existing one, we must ensure the one we're copying is not actually running.
-  * Shutdown the *tpf-stock_centos_7* HVM.
-    * This can be done in one of two ways:
-      * From a terminal in *Dom0*:
+* Clone the system *fedora-23 VM* and **_TEMPORARILY_** set netvm to *tpf-firewall*
 
-          ```sh
-          qvm-shutdown tpf-stock_centos_7
-          ```
-
-      * By right-clicking on the HVM in the *Qubes VM Manager* and selecting *Shutdown VM*.
-
-* From a terminal in *Dom0*:
-  * Clone the new HVM named *tpf-ca* from *tpf-stock_centos_7*
+  * From *dom0* console:
 
       ```sh
-      qvm-clone tpf-stock_centos_7 tpf-ca
+      qvm-clone fedora-23 tpf-work
       ```
 
-  * Set the HVM's firewall to *none* and set the HVM label.
+  * **_TEMPORARILY_** Set the VM's firewall to *tpf-firewall* and set the VM label.
 
       ```sh
-      qvm-prefs -s tpf-ca netvm none
+      qvm-prefs -s tpf-ca netvm tpf-firewall
       qvm-prefs -s tpf-ca label green
       ```
 
-  * Start the HVM manually (unless you are going to reboot)
+  * Start the VM manually (unless you are going to reboot)
 
       ```sh
       qvm-start tpf-ca
       ```
-
-[Return to TOC](#toc)
-
-
-<a name="tpfca_prereq"/></a>
-## Prerequisite work
-
-* ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
-
-* From within the HVM, log in as the *root* user and perform the following operations.
-  * Change the user passwords
-    * Because we just cloned the *stock CentOS 7 HVM*, The *root* and *tpf* user passwords are the same as those used in that HVM (*stock CentOS 7 HVM*).
-      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), these are the values for the **_TPF-STOCKVM-ROOTPASS_** and **_TPF-STOCKVM-TPFPASS_** settings.
-    * Change the root passwords:
-      * `passwd root`
-        * ⛔⚠ **_IMPORTANT NOTE!_ DO NOT USE THE SAME PASSWORDS!  Each and every VM password should be unique.  Use established best practices here.**
-        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-CAVM-ROOTPASS_** setting value.
-    * Delete the *tpf* user altogether.  This VM does not support networking, therefore we have no need for another user.
-      * `userdel -r tpf`
-  * Change the hostname
-    * Run the `nmtui` command.  Choose the option to *Set system hostname*.
-      * Set the hostname to *ca.tpf.local*
-
-* Now reboot the TPF HVM.  
 
 [Return to TOC](#toc)
 
