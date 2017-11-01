@@ -28,7 +28,7 @@ These are the detailed steps required to set up a track2 install.
 * [Create TPF Work VM](#tpfwork)
   * [Enable VM automatic shutdown on system shutdown](#tpfwork_autoshutdown)
 * [Create TPF Certificate Authority VM](#tpfca)
-  * [### Clone Qubes fedora-23 VM to new TPF Certificate Authority VM](#tpfca_clone)
+  * [Clone Qubes fedora-23 VM to new TPF Certificate Authority VM](#tpfca_clone)
   * [Set up TPF Certificate Authority](#tpfca_setup)
   * [Enable VM automatic shutdown on system shutdown](#tpfca_autoshutdown)
 * [Create stock CentOS HVM](#stockcentos)
@@ -949,6 +949,28 @@ Additionally, our CA will not be running full-time.  It will only be running whe
 ## Set up TPF Certificate Authority
 
 * ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
+
+The TPF CA will be using the [Dogtag Certificate System_](pki.fedoraproject.org) software.  
+
+* Install Dogtag and pre-requisites
+  * From a terminal in the *tpf-ca* VM:
+
+    ```sh
+    yum install 389-ds dogtag-pki
+    ```
+
+  * Shutdown the *tpf-ca* VM so we can disable networking.
+
+  * Disable networking to the *tpf-ca* VM!
+    * From a *Dom0* terminal:
+
+      ```sh
+      qvm-prefs -s tpf-ca netvm none
+      ```
+  
+  * Start the *tpf-ca*.
+
+
 
 [Return to TOC](#toc)
 
