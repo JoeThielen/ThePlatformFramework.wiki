@@ -926,7 +926,7 @@ Additionally, our CA will not be running full-time.  It will only be running whe
   * From *dom0* console:
 
       ```sh
-      qvm-clone fedora-23 tpf-work
+      qvm-clone fedora-23 tpf-ca
       ```
 
   * **_TEMPORARILY_** Set the VM's firewall to *tpf-firewall* and set the VM label.
@@ -949,24 +949,6 @@ Additionally, our CA will not be running full-time.  It will only be running whe
 ## Set up TPF Certificate Authority
 
 * ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
-
-The TPF CA will be using the [Dogtag Certificate System_](pki.fedoraproject.org) software.  
-
-* Install Dogtag and pre-requisites then shut down the *tpf-ca* so we can disable networking.
-  * From a terminal in the *tpf-ca* VM:
-
-    ```sh
-    yum install 389-ds dogtag-pki
-    shutdown -h now
-    ```
-
-  * Disable networking to the *tpf-ca* VM then re-start it.
-    * From a *Dom0* terminal:
-
-      ```sh
-      qvm-prefs -s tpf-ca netvm none
-      qvm-start tpf-ca
-      ```
 
 [Return to TOC](#toc)
 
