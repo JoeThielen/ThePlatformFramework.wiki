@@ -1089,10 +1089,14 @@ This CA will be used to sign the *TPF*-specific CA certs, including one for crea
 * Create *private* root CA key
   * This will ask for a new password.  This password is extremely important, as it's the password to your top-level CA.  You may only use this once - In the next step to create the *TPF* Intermediate CA.  However, you may need to use this at some point in the future - possibly the far future.  So keep all CA passwords somewhere safe!
     * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-CAVM-ORGROOTCAKEYPASS_** setting value.
-  * After key creation we're fixing the file permissions.
 
   ```sh    
   openssl genrsa -aes256 -out private/ca-org-root.key.pem 4096
+  ```
+
+* After key creation we're fixing the file permissions.
+
+  ```sh    
   chmod 400 private/ca-org-root.key.pem
   ```
 
@@ -1245,10 +1249,14 @@ This CA is below your organization CA, and is the overall CA for *TPF*-specific 
 * Create *private* intermediate CA key
   * This will ask for a new password.  This password is also extremely important, as it's the password to your *TPF*-related CA.  This will likely only be used to create additional CAs.  However, you may need to use this at some point in the future - possibly the far future.  So keep all CA passwords somewhere safe!
     * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-CAVM-TPFCAKEYPASS_** setting value.
-  * After key creation we're fixing the file permissions.
 
   ```sh    
   openssl genrsa -aes256 -out private/ca-tpf-intermediate.key.pem 4096
+  ```
+
+* After key creation we're fixing the file permissions.
+
+  ```sh
   chmod 400 private/ca-tpf-intermediate.key.pem
   ```
 
@@ -1431,13 +1439,17 @@ This CA will be used to sign certificates for individual *TPF* VMs.  i.e., for t
   extendedKeyUsage = critical, OCSPSigning
   ```
 
-* Create *private* *TPF* servere CA key
+* Create *private* *TPF* server CA key
   * This will ask for a new password.  This password is also extremely important, as it's the password to your *TPF* server CA, which will be used to sign certificates for nearly all *TPF* VMs.   Always keep all CA passwords somewhere safe!
     * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-CAVM-TPFSERVERCAKEYPASS_** setting value.
-  * After key creation we're fixing the file permissions.
 
   ```sh
   openssl genrsa -aes256 -out private/ca-tpf-server.key.pem 4096
+  ```
+
+* After key creation we're fixing the file permissions.
+
+  ```sh
   chmod 400 private/ca-tpf-server.key.pem
   ```
 
