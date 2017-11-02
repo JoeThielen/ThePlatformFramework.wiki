@@ -2076,7 +2076,7 @@ The Keycloak server does not run traditional *Apache* web server, instead it use
     chmod 444 keycloak.tpf.local.csr.pem
     ```
 
-* Next we need to copy our CSR to the *tpf-ca*.  Recall that the *tpf-ca* does not have any networking!  Therefore we must use *Qubes* utilities to copy the file.
+* Next we need to copy our CSR to the *tpf-ca*.  Recall that the *tpf-ca* does not have any networking!  Therefore we must use *Qubes* utilities to copy the file.  This process is somewhat tedious, as it involves shuffling around files between multiple VMs.  But it is a a safe way of doing things, as keeping the *CA* away from networking is extremely important!
   * Qubes is not able to directly copy files to/from *tpf-keycloak*.  We must use an intermediary.  We will use *tpf-work*, as *tpf-work* is able to *SSH/SCP* files to/from *tpf-keycloak*, and Qubes is able to talk to *tpf-work*.
   * Still on *tpf-keycloak* we need to copy our CSR to a publically accessible directory, we'll use `/tmp`.
 
@@ -2115,6 +2115,8 @@ The Keycloak server does not run traditional *Apache* web server, instead it use
     ```
 
   * Have the *TPF* server CA sign the CSR
+    * You will be asked for the *TPF* server CA password.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the value for the  for the **_TPF-CAVM-TPFSERVERCAKEYPASS_** setting.
 
     ```sh
     openssl ca -config ca-tpf-server.conf -extensions server_cert -notext -in csr/keycloak.tpf.local.csr.pem -out newcerts/keycloak.tpf.local.cert.pem
@@ -2128,21 +2130,69 @@ The Keycloak server does not run traditional *Apache* web server, instead it use
     openssl verify -CAfile certs/ca-tpf-server-chain.cert.pem newcerts/keycloak.tpf.local.cert.pem
     ```
 
-* Next we need to copy our signed public certificate back to *tpf-keycloak*.  Recall that the *tpf-ca* does not have any networking!  Therefore we must use *Qubes* utilities to copy the file.
+* Next we need to copy our signed public certificate back to *tpf-keycloak*.  We must do this through the *tpf-work* VM.
   * Switch back to the terminal in *dom0*
-  * Copy our file from *tpf-ca* to *tpf-keycloak*
+  * Copy our file from *tpf-ca* to *tpf-work* then remove both the *CSR* and public cert from *tpf-work*
 
     ```sh
     qvm-run --pass-io tpf-ca 'sudo cat /home/root/ca-tpf-server/newcerts/keycloak.tpf.local.cert.pem' > keycloak.tpf.local.cert.pem
     qvm-copy-to-vm tpf-work keycloak.tpf.local.cert.pem
+    \rm -f keycloak.tpf.local.csr.pem keycloak.tpf.local.cert.pem
+    ```
+  * Switch back to the terminal in *tpf-work*
+    * *SCP* the file to *tpf-keycloak*
+
+      ```sh
+      scp QubesIncoming/Dom0/keycloak.tpf.local.cert.pem tpf@keycloak:/tmp
+      ```
+
+    * Then remove the CSR and certificate files from *tpf-work*:
+
+      ```sh
+      \rm -f QubesIncoming/Dom0/keycloak.tpf.local.cert.pem keycloak.tpf.local.csr.pem
+      ```
+
+* Finally we need to switch back to *tpf-keycloak* and put the files where they belong.
+  * Switch back to *tpf-keycloak* as the root user...
+  * Move the signed public certificate to `/etc/pki/tls/certs` and fix it's file permission.
+
+    ```sh
+    cd /etc/pki/tls
+    mv /tmp/keycloak.tpf.local.cert.pem certs
+    chmod 444 certs/keycloak.tpf.local.cert.pem
+    ```
+  
+  * Go to the `/etc/pki/tls/private` directory then make a backup of the current private key
+
+    ```sh
+    cd /etc/pki/tls/private
+    \mv -f localhost.key localhost.key.old01
+    chmod 400 localhost.key.old01
     ```
 
+  * Link the new private key localhost.key, and fix permissions
 
+    ```sh
+    ln -s keycloak.tpf.local.key.pem localhost.key
+    chmod 400 localhost.key keycloak.tpf.local.key.pem
+    ```
 
-  
+  * Go to the `/etc/pki/tls/certs` directory then make a backup of the current public cert
 
+    ```sh
+    cd /etc/pki/tls/certs
+    \mv -f localhost.crt localhost.crt.old01
+    chmod 400 localhost.crt.old01
+    ```
 
+  * Link the new public cert to localhost.crt, and fix permissions
 
+    ```sh
+    ln -s keycloak.tpf.local.cert.pem localhost.crt
+    chmod 400 localhost.crt keycloak.tpf.local.cert.pem
+    ```
+
+The new private key and public certificates are now installed and available for use.
 
 [Return to TOC](#toc)
 
