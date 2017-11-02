@@ -926,6 +926,8 @@ Additionally, our CA will not be running full-time.  It will only be running whe
 
 * ⛔⚠ **_IMPORTANT NOTE!_**  The *TPF CA* will require direct access to the *TPF* server!  This means monitor / keyboard / mouse!  If you plan on using your *TPF* server headlessly, this may be an issue, unless you have a method to manually connect these things when needed!!!
 
+* ⛔⚠ **_IMPORTANT NOTE!_**  Please do not change the file names involved unless otherwise instructed.  For example, all key, certificate, and certificate request (CSR) files.  Unless you are an **expert**, leave them as stated, otherwise you may wind up lost.  When all CAs are completed there will be instructions on copying the files to be more aptly named for distribution!
+
 [Return to TOC](#toc)
 
 
