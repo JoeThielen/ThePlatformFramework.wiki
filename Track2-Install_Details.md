@@ -29,8 +29,8 @@ These are the detailed steps required to set up a track2 install.
   * [Enable VM automatic shutdown on system shutdown](#tpfwork_autoshutdown)
 * [Create TPF Certificate Authority VM](#tpfca)
   * [Clone Qubes fedora-23 VM to new TPF Certificate Authority VM](#tpfca_clone)
-  * [Set up Organization Certificate Authority](#tpfca_orgsetup)
-  * [Set up *TPF*-specific Certficate Authority](#tpfca_tpfsetup)
+  * [Set up Organization *root* Certificate Authority](#tpfca_orgsetup)
+  * [Set up *TPF*-specific *intermediate* Certficate Authority](#tpfca_tpfsetup)
   * [Set up *TPF* Server Cert Certficate Authority](#tpfca_tpfsrvsetup)
   * [Enable VM automatic shutdown on system shutdown](#tpfca_autoshutdown)
 * [Create stock CentOS HVM](#stockcentos)
@@ -959,7 +959,7 @@ Additionally, our CA will not be running full-time.  It will only be running whe
 
 
 <a name="tpfca_orgsetup"/></a>
-## Set up Organization Certificate Authority
+## Set up Organization *root* Certificate Authority
 
 This first CA is for your organization as a whole.  You and/or this *TPF* installation may not be associated with an *organization*.  In that case, it still needs to be created, you will just consider this as the highest-level CA in the chain.
 
@@ -1119,7 +1119,7 @@ We now have a functional *top-level* organization Root CA.  You are free to use 
 
 
 <a name="tpfca_tpfsetup"/></a>
-### Set up *TPF*-specific Certficate Authority
+### Set up *TPF*-specific *intermediate* Certficate Authority
 
 This CA is below your organization CA, and is the overall CA for *TPF*-specific certificates.  This CA will only be used to facilitate the final two CAs (*TPF* Server CA and later on for digital signatures).
 
