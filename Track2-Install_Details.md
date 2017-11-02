@@ -922,8 +922,6 @@ In this section we'll be creating we will be creating three Certificate Authorit
 
 Typically, a CA, especially a high-level one, should be created and only used on a computer which has **NO** network access (neither Internet nor local nor _anything_).  This is a task well-suited for the Qubes OS, as Qubes VMs can be set up to have no network access!  This is what we're going to do for our CA.  The only way to transfer files to/from our CA will be via Qubes mechanisms which do not require the CA VM to have any type of networking.
 
-**_IMPORTANT NOTE!_** The CA VM will require network access initially so we can get the CA software installed and setup.  After that we will totally disable network access to the CA VM!
-
 Additionally, our CA will not be running full-time.  It will only be running when we need to use it. 
 
 * ⛔⚠ **_IMPORTANT NOTE!_**  The *TPF CA* will require direct access to the *TPF* server!  This means monitor / keyboard / mouse!  If you plan on using your *TPF* server headlessly, this may be an issue, unless you have a method to manually connect these things when needed!!!
@@ -942,10 +940,10 @@ Additionally, our CA will not be running full-time.  It will only be running whe
       qvm-clone fedora-23 tpf-ca
       ```
 
-  * **_TEMPORARILY_** Set the VM's firewall to *tpf-firewall* and set the VM label.
+  * Set the VM's firewall to *none* (*no networking*) and set the VM label.
 
       ```sh
-      qvm-prefs -s tpf-ca netvm tpf-firewall
+      qvm-prefs -s tpf-ca netvm none
       qvm-prefs -s tpf-ca label green
       ```
 
