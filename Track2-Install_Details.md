@@ -55,6 +55,7 @@ These are the detailed steps required to set up a track2 install.
   * [Clone stock CentOS HVM to new TPF Keycloak VM](#tpfkc_clone)
   * [Configure networking / hostname / hosts](#tpfkc_net)
   * [Enable networking between *tpf-keycloak* and *tpf-work* and *tpf-proxy*](#tpfkc_worknet)
+  * [Create SSL/TLS certificate for this server](#tpfkc_ssl)
   * [Set up Keycloak](#tpfkc_kc)
   * [Enable VM autostart on boot and crash](#tpfkc_autostart)
   * [Set up proxy VM for access to Keycloak](#tpfkc_proxy)
@@ -2033,6 +2034,115 @@ Just like we did previously with *tpf-stock_centos_7* we're going to enable *tpf
         ```
         TPF-KCVM-IP  keycloak.tpf.local keycloak
         ```
+
+[Return to TOC](#toc)
+
+
+<a name="tpfkc_ssl"/></a>
+### Create SSL/TLS certificate for this server
+
+The Keycloak server does not run traditional *Apache* web server, instead it uses the *Wildfly* platform.   Regardless, it can make use of an SSL/TLS certificate.  We've already set up our own CA for generating SSL/TLS certificates for our servers, so we can go ahead and generate the certificate to be used.
+
+**_IMPORTANT NOTES:_** For the rest of this section, *target server* refers to the *Keycloak* VM.
+
+* On *tpf-keycloak* as the *root* user...
+  * Move to the */etc/pki/tls/* directory, where *SSL/TLS* certs are made/stored.
+
+    ```sh
+    cd /etc/pki/tls/
+    ```
+
+  * Generate private key and fix the file permission
+    * This will not ask for a password.  Certs used for servers should not require a password, otherwise the server will fail to automatically start on reboot without assistance.
+
+    ```sh
+    openssl genrsa -out private/keycloak.tpf.local.key.pem 2048
+    chmod 400 private/keycloak.tpf.local.key.pem
+    ```
+
+  * Generate *Certificate Signing Request* (*CSR*)
+    * The country, state, locality, and organization name MUST match what was entered above for the *top-level* organization Root CA.
+    * For *Organizational Unit Name* use `TPF` - This is for intra-*TPF* use only and will not be viewed by any end-users.
+    * For *Common Name* use `keycloak.tpf.local`
+    * Then enter the e-mail address of someone who would have knowledge of these CAs.  For an organization with more than one IT staff it would make sense to use a generic alias and not a persons direct e-mail, due to staff turnover.  This e-mail address may be more specific to the *TPF*-related project, if that is applicable.
+
+    ```sh
+    openssl req -config openssl.cnf -key private/keycloak.tpf.local.key.pem -new -sha256 -out certs/keycloak.tpf.local.csr.pem
+    ```
+
+  * Fix the file permission of the CSR
+
+    ```sh
+    chmod 444 keycloak.tpf.local.csr.pem
+    ```
+
+* Next we need to copy our CSR to the *tpf-ca*.  Recall that the *tpf-ca* does not have any networking!  Therefore we must use *Qubes* utilities to copy the file.
+  * Qubes is not able to directly copy files to/from *tpf-keycloak*.  We must use an intermediary.  We will use *tpf-work*, as *tpf-work* is able to *SSH/SCP* files to/from *tpf-keycloak*, and Qubes is able to talk to *tpf-work*.
+  * Still on *tpf-keycloak* we need to copy our CSR to a publically accessible directory, we'll use `/tmp`.
+
+    ```sh
+    cp /etc/pki/tls/certs/keycloak.tpf.local.csr.pem /tmp
+    ```
+
+  * Start a terminal in *tpf-work*
+  * Copy the file to *tpf-work* from *tpf-keycloak* via *scp*
+
+    ```sh
+    scp tpf@keycloak:/tmp/keycloak.tpf.local.csr.pem .
+    ```
+
+  * Start a terminal in *dom0*
+  * Ensure that the *tpf-ca* VM is running...
+
+    ```sh
+    qvm-start tpf-ca
+    ```
+
+  * Now copy our file from *tpf-keycloak* to *tpf-ca*
+
+    ```sh
+    qvm-run --pass-io tpf-work 'sudo cat /home/user/keycloak.tpf.local.csr.pem' > keycloak.tpf.local.csr.pem
+    qvm-copy-to-vm tpf-ca keycloak.tpf.local.csr.pem
+    \rm -f keycloak.tpf.local.csr.pem
+    ```
+
+* Next open a terminal on *tpf-ca* and become the *root* user...
+  * First move the CSR to the *TPF* server CA CSR directory, then go there...
+
+    ```sh
+    mv /home/user/QubesIncoming/Dom0/keycloak.tpf.local.csr.pem ~/ca-tpf-server/csr
+    cd ~/ca-tpf-server
+    ```
+
+  * Have the *TPF* server CA sign the CSR
+
+    ```sh
+    openssl ca -config ca-tpf-server.conf -extensions server_cert -notext -in csr/keycloak.tpf.local.csr.pem -out newcerts/keycloak.tpf.local.cert.pem
+    ```
+
+  * Fix the permission of the new public certificate and verify it has a valid chain of trust by comparing it with the *TPF* server CA chain.
+    * It should say *OK* when finished!
+
+    ```sh
+    chmod 444 newcerts/keycloak.tpf.local.cert.pem
+    openssl verify -CAfile certs/ca-tpf-server-chain.cert.pem newcerts/keycloak.tpf.local.cert.pem
+    ```
+
+* Next we need to copy our signed public certificate back to *tpf-keycloak*.  Recall that the *tpf-ca* does not have any networking!  Therefore we must use *Qubes* utilities to copy the file.
+  * Switch back to the terminal in *dom0*
+  * Copy our file from *tpf-ca* to *tpf-keycloak*
+
+    ```sh
+    qvm-run --pass-io tpf-ca 'sudo cat /home/root/ca-tpf-server/newcerts/keycloak.tpf.local.cert.pem' > keycloak.tpf.local.cert.pem
+    qvm-copy-to-vm tpf-work keycloak.tpf.local.cert.pem
+    ```
+
+
+
+  
+
+
+
 
 [Return to TOC](#toc)
 
