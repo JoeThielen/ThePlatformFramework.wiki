@@ -1101,7 +1101,7 @@ This CA will be used to sign the *TPF*-specific CA certs, including one for crea
   * Nothing related to this CA is necessarily *TPF*-related!  This is more of a *top-level* CA, above *TPF* itself.   The next CA we create will be specifically for *TPF*.  That *TPF* CA will sit *below* this *top-level* CA.
   * This will also ask for location and organization info.  This is all specific to your organization, so fill it out appropriately.  For the organization name use the full and proper name of the organization.  If there is no organization involved you may fill in something else appropriate or meaningful, including your name if you wish.
     * ⛔⚠ **_IMPORTANT NOTE!_** The organization name and country must match **exactly** across **ALL** three CAs we will be creating!
-  * For *Organizational Unit Name* you may simple use *Root Certificate Authority*.
+  * For *Organizational Unit Name* you may simply use *Root Certificate Authority*.
   * For *Common Name* you may use a shortened version and/or abbreviation of the organization name then append it with the text *Root CA*.
   * Then enter the e-mail address of someone who would have knowledge of these CAs.  For an organization with more than one IT staff it would make sense to use a generic alias and not a persons direct e-mail, due to staff turnover.
 
