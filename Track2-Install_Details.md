@@ -959,7 +959,7 @@ Additionally, our CA will not be running full-time.  It will only be running whe
 
 
 <a name="tpfca_orgsetup"/></a>
-## Set up Organization *root* Certificate Authority
+### Set up Organization *root* Certificate Authority
 
 This first CA is for your organization as a whole.  You and/or this *TPF* installation may not be associated with an *organization*.  In that case, it still needs to be created, you will just consider this as the highest-level CA in the chain.
 
