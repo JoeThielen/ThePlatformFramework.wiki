@@ -5502,6 +5502,12 @@ This section contains various useful reference information.
 ### Importing SSL/TLS certificates
 
 * Importing a certificate into Mozilla Firefox
+ * Windows - via CLI
+   * **_IMPORTANT NOTE!_** This must be done via a command prompt **with administrator privileges**!
+   * `certutil -addstore -f Root CERT_FILE`
+ * Windows - via GUI
+   * *Start* -> *certlm.msc* (type this in) - **requires administrator privilages**
+     * Find *Trusted Root Certification Authorities* folder -> right-click -> *All Tasks* -> *import* -> *Local Machine* (may already be selected and grayed out) -> *Next* -> *Browse* (choose cert file - may need hit drop-down for *All Files* due to PEM format) -> *Next* -> *Next* -> *Finish* -> *OK*
  * Linux - via CLI
    * `certutil -A -n "CERT_NICKNAME" -t "CT,C,C" -i CERT_FILE -d MOZILLA_PROFILE_DIR`
      * Where:
