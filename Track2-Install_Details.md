@@ -1121,8 +1121,6 @@ We now have a functional *top-level* organization Root CA.  You are free to use 
 <a name="tpfca_tpfsetup"/></a>
 ### Set up *TPF*-specific Certficate Authority
 
-* ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
-
 This CA is below your organization CA, and is the overall CA for *TPF*-specific certificates.  This CA will only be used to facilitate the final two CAs (*TPF* Server CA and later on for digital signatures).
 
 * Open a terminal in the *tpf-ca* VM and become the *root* user (*if you are not there already*).
@@ -1285,7 +1283,7 @@ This CA is below your organization CA, and is the overall CA for *TPF*-specific 
     * Here you will use the password for the *root CA*, **NOT** the *intermediate CA*!!!
     * `openssl ca -config ca-org-root.conf -extensions v3_ca -notext -in csr/ca-tpf-intermediate.csr.pem -out newcerts/ca-tpf-intermediate.cert.pem`
 
-  * Now move new signed cert back to the intermediate CA dir, go there, then fix the file permissions on the new certificate.
+  * Now move new signed public cert back to the intermediate CA dir, go there, then fix the file permissions on the new certificate.
 
     ```sh
     mv newcerts/ca-tpf-intermediate.cert.pem /root/ca-tpf-intermediate/certs
@@ -1297,7 +1295,7 @@ This CA is below your organization CA, and is the overall CA for *TPF*-specific 
   * Then fix the permission on the file.
 
     ```sh
-    cat certs/ca-tpf-intermediate.cert.pem certs/ca-org-root.cert.pem > certs/ca-tpf-intermediate-chain.cert.pem
+    cat certs/ca-tpf-intermediate.cert.pem ../ca-org-root/certs/ca-org-root.cert.pem > certs/ca-tpf-intermediate-chain.cert.pem
     chmod 444 certs/ca-tpf-intermediate-chain.cert.pem
     ```
 
@@ -1310,9 +1308,187 @@ We now have a functional *intermediate* *TPF*-specific CA.  This CA is specifica
 <a name="tpfca_tpfsrvsetup"/></a>
 ### Set up *TPF* Server Cert Certficate Authority
 
-* ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
-
 This CA will be used to sign certificates for individual *TPF* VMs.  i.e., for the various VMs which have web servers secured by HTTPS, the SSL/TLS certs used for that HTTPS will be signed by this CA.  Creating a centralized method to ensure each VM is who they say they are, and each VM knows who they are talking to, when using communications involving HTTPS.
+
+* Open a terminal in the *tpf-ca* VM and become the *root* user (*if you are not there already*).
+
+* Setup the directory structure and initialize some files.
+
+  ```sh
+  mkdir /root/ca-tpf-server
+  chmod 700 /root/ca-tpf-server
+  cd /root/ca-tpf-server
+  mkdir certs crl csr newcerts private
+  chmod 700 private
+  touch index.txt
+  echo 1000 > serial
+  echo 1000 > crlnumber
+  ```
+
+* Next create a file named `/root/ca-tpf-server/ca-tpf-server.conf` and add the following contents:
+
+  ```sh
+  # OpenSSL intermediate CA configuration file.
+  # Pieces of this were taken from the following links:
+  # http://pki-tutorial.readthedocs.io/en/latest/expert/network-ca.conf.html
+  # http://pki-tutorial.readthedocs.io/en/latest/expert/component-ca.conf.html
+  # https://jamielinux.com/docs/openssl-certificate-authority/_downloads/root-config.txt
+
+  [ ca ]
+  # `man ca`
+  default_ca = CA_default
+
+  [ CA_default ]
+  ca                = ca-tpf-server
+  # Directory and file locations.
+  dir               = .
+  certs             = $dir/certs
+  crl_dir           = $dir/crl
+  new_certs_dir     = $dir/newcerts
+  database          = $dir/index.txt
+  serial            = $dir/serial
+  RANDFILE          = $dir/private/.rand
+  name_opt          = multiline,-esc_msb,utf8 # Display UTF-8 characters
+
+  # The root key and root certificate.
+  private_key       = $dir/private/$ca.key.pem
+  certificate       = $dir/certs/$ca.cert.pem
+
+  # For certificate revocation lists.
+  crlnumber         = $dir/crlnumber
+  crl               = $dir/crl/$ca.crl.pem
+  crl_extensions    = crl_ext
+  default_crl_days  = 30
+
+  # SHA-1 is deprecated, so use SHA-2 instead.
+  default_md        = sha256
+
+  cert_opt          = ca_default
+  default_days      = 7300
+  preserve          = no
+  policy            = policy_strict
+  copy_extensions   = copy
+  x509_extensions   = server_cert
+
+  [ policy_strict ]
+  # The root CA should only sign certificates that match.
+  # See the POLICY FORMAT section of `man ca`.
+  countryName             = match
+  stateOrProvinceName     = optional
+  localityName            = optional
+  organizationName        = match
+  organizationalUnitName  = optional
+  commonName              = supplied
+  emailAddress            = optional
+
+  [ req ]
+  # Options for the `req` tool (`man req`).
+  default_bits        = 2048
+  distinguished_name  = req_distinguished_name
+  string_mask         = utf8only
+  utf8                = yes
+
+  # SHA-1 is deprecated, so use SHA-2 instead.
+  default_md          = sha256
+
+  [ req_distinguished_name ]
+  # See <https://en.wikipedia.org/wiki/Certificate_signing_request>.
+  countryName                     = Country Name (2 letter code)
+  stateOrProvinceName             = State or Province Name
+  localityName                    = Locality Name
+  organizationName                = Organization Name
+  organizationalUnitName          = Organizational Unit Name
+  commonName                      = Common Name
+  emailAddress                    = Email Address
+
+  # Optionally, specify some defaults.
+  countryName_default             = US
+  stateOrProvinceName_default     =
+  localityName_default            =
+  organizationName_default        = (Your Full Organization Name Here)
+  organizationalUnitName_default  = (Project Short/Abbr Name Here) Server Certificate Authority
+  commonName_default              = (Short/Abbr Organization Name Here) (Project Short/Abbr Name Here) Server CA
+  emailAddress_default            = 
+
+  [ server_cert ]
+  # Extensions for server certificates (`man x509v3_config`).
+  basicConstraints = CA:FALSE
+  subjectKeyIdentifier = hash
+  authorityKeyIdentifier = keyid,issuer:always
+  keyUsage = critical, digitalSignature, keyEncipherment
+  extendedKeyUsage = serverAuth
+
+  [ crl_ext ]
+  # Extension for CRLs (`man x509v3_config`).
+  authorityKeyIdentifier=keyid:always
+
+  [ ocsp ]
+  # Extension for OCSP signing certificates (`man ocsp`).
+  basicConstraints = CA:FALSE
+  subjectKeyIdentifier = hash
+  authorityKeyIdentifier = keyid,issuer
+  keyUsage = critical, digitalSignature
+  extendedKeyUsage = critical, OCSPSigning
+  ```
+
+* Create *private* *TPF* servere CA key
+  * This will ask for a new password.  This password is also extremely important, as it's the password to your *TPF* server CA, which will be used to sign certificates for nearly all *TPF* VMs.   Always keep all CA passwords somewhere safe!
+    * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-CAVM-TPFSERVERCAKEYPASS_** setting value.
+  * After key creation we're fixing the file permissions.
+
+  ```sh
+  openssl genrsa -aes256 -out private/ca-tpf-server.key.pem 4096
+  chmod 400 private/ca-tpf-server.key.pem
+  ```
+
+* Next we will create the *certificate signing request* (*CSR*).
+  * It will ask for the password we just created.
+  * This CA *TPF*-specific.  This CA will reference the *TPF* name.  Therefore, if you are using *TPF* to build a branded system/product and you want to hide *TPF* related names, then, only when specifically instructed below, you may replace *TPF* with your project name, so your project and/or product name is displayed instead of *TPF*.
+  * The country and organization name MUST match what was entered above for both the root and *TPF* intermediate CAs.  However the state and locality do not need to match.
+  * For *Organizational Unit Name* you should enter a short and/or abbreviated version of your project/brand name, followed by the text *Server Certificate Authority*.  This identifies that the certificates signed and/or generated by this CA are not associated with the Root CA (but are subordinate to it) and are directly associated with one aspect of the specific project.
+  * For *Common Name* you should use the following three things, one after another (separated by a space):
+    * A short and/or abbreviated version of your organization name (does NOT need to match the full one we just typed in).
+    * A short and/or abbreviated version of your project/brand name.
+    * The text "Server CA"
+    * For example:
+      * Short organization name: **NASA** (as opposed to what the acronym *NASA** stands for)
+      * Short project/brand name: **ISS** (as opposed to what the acronym **ISS** stands for)
+      * This would result in a *Common Name* of: *NASA ISS Server CA*.
+  * Then enter the e-mail address of someone who would have knowledge of these CAs.  For an organization with more than one IT staff it would make sense to use a generic alias and not a persons direct e-mail, due to staff turnover.  This e-mail address may be more specific to the *TPF*-related project, if that is applicable.
+
+  ```sh
+  openssl req -config ca-tpf-server.conf -new -sha256 -key private/ca-tpf-server.key.pem -out csr/ca-tpf-server.csr.pem
+  ```
+
+* Now we need to have our *TPF*-specific intermediate CA sign the *CSR* we just created.
+  * Copy the CSR to the tpf intermediate CA CSR dir, then go there.
+
+    ```sh
+    cp csr/ca-tpf-server.csr.pem /root/ca-tpf-intermediate/csr
+    cd /root/ca-tpf-intermediate
+    ```
+
+  * Have the intermediate CA sign the new server CA CSR.
+    * Here you will use the password for the *intermediateCA*, **NOT** the *server CA*!!!
+    * `openssl ca -config ca-tpf-intermediate.conf -extensions v3_ca -notext -in csr/ca-tpf-server.csr.pem -out newcerts/ca-tpf-server.cert.pem`
+
+  * Now move new signed public cert back to the server CA dir, go there, then fix the file permissions on the new certificate.
+
+    ```sh
+    mv newcerts/ca-tpf-server.cert.pem /root/ca-tpf-server/certs
+    cd /root/ca-tpf-server
+    chmod 444 certs/ca-tpf-server.cert.pem
+    ```
+
+* Create what is called a *PEM bundle* or *CA chain*.  This is a file which contains the public *server* CA certificate, the public *Intermediate* CA certificate, as well as the public *Root* CA certificate.  This is useful in situations where you just want to distribute one file as opposed to two or more.  
+  * Then fix the permission on the file.
+
+    ```sh
+    cat certs/ca-tpf-server.cert.pem ../ca-tpf-intermediate/certs/ca-tpf-intermediate.cert.pem ../ca-org-root/certs/ca-org-root.cert.pem > certs/ca-tpf-server-chain.cert.pem
+    chmod 444 certs/ca-tpf-server-chain.cert.pem
+    ```
+
+We now have a functional *TPF*-specific CA for specific use with server certs.  This CA is specifically for use with *TPF* and should not be used for anything not related to *TPF*.  This *CA* is specifically to be used for signing / creating certificates, unline the root and intermediate CAs we created previously.  After creating new VMs, if they will be providing any type of web services and/or other types of communication, we may be using this CA to create certificates for them.
 
 [Return to TOC](#toc)
 
