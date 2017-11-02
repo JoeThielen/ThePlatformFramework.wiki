@@ -32,6 +32,7 @@ These are the detailed steps required to set up a track2 install.
   * [Set up Organization *root* Certificate Authority](#tpfca_orgsetup)
   * [Set up *TPF*-specific *intermediate* Certficate Authority](#tpfca_tpfsetup)
   * [Set up *TPF* Server Cert Certficate Authority](#tpfca_tpfsrvsetup)
+  * [Copy important certificates to *tpf-work*](#tpfca_copycerts)
   * [Enable VM automatic shutdown on system shutdown](#tpfca_autoshutdown)
 * [Create stock CentOS HVM](#stockcentos)
   * [Obtain CentOS 7 Minimal ISO and put on work VM.](#stockcentos_obtain)
@@ -1501,6 +1502,26 @@ This CA will be used to sign certificates for individual *TPF* VMs.  i.e., for t
     ```
 
 We now have a functional *TPF*-specific CA for specific use with server certs.  This CA is specifically for use with *TPF* and should not be used for anything not related to *TPF*.  This *CA* is specifically to be used for signing / creating certificates, unline the root and intermediate CAs we created previously.  After creating new VMs, if they will be providing any type of web services and/or other types of communication, we may be using this CA to create certificates for them.
+
+[Return to TOC](#toc)
+
+<a name="tpfca_copycerts"/></a>
+### Copy important certificates to *tpf-work*
+
+At this point we have some public certificates we're probably going to make use of in the future.  But, due to *tpf-ca* lacking networking, we should copy these to somewhere more accessible.  Because these are public certificates, there is no concern about where we put them.  For now we will copy them to *tpf-work*, which will have access to all VMs.
+
+* Start a terminal in *dom0*
+* Run these commands:
+  
+  ```sh
+  qvm-run --pass-io tpf-ca 'sudo cat /root/ca-org-root/certs/ca-org-root.cert.pem' > ca-org-root.cert.pem
+  qvm-run --pass-io tpf-ca 'sudo cat /root/ca-tpf-server/certs/ca-tpf-server-chain.cert.pem' > ca-tpf-server-chain.cert.pem
+  qvm-copy-to-vm tpf-work *.pem
+  ```
+
+The *ca-org-root.cert.pem* file is for the *top-level* organization root CA.  This will only come into play if you use the CA for non-*TPF* purposes.  But none-the-less if you are installing public keys anywhere, then you might as well install this for future use.
+
+The *ca-tpf-server-chain.cert.pem* file has the public certs for all three CAs.  This will likely only be needed by *TPF* VMs for intra-*TPF* communications.
 
 [Return to TOC](#toc)
 
