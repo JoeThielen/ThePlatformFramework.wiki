@@ -969,6 +969,83 @@ This CA will be used to sign the *TPF*-specific CA certs, including one for crea
 
 * ⛔⚠ **_IMPORTANT NOTE!_**  If you or your organization already have a functional CA, and you are able to get certs signed by it, and you wish to use that one, then you may skip this section.  You can have the *TPF*-specific CA cert signed by your existing CA.
 
+* Open a terminal in the *tpf-ca* VM and become the *root* user.
+
+* Setup the directory structure and initialize some files.
+
+  ```sh
+  mkdir /root/ca-org-root
+  chmod 700 /root/ca-org-root
+  cd /root/ca-org-root
+  mkdir certs crl csr newcerts private
+  chmod 700 private
+  touch index.txt
+  echo 1000 > serial
+  echo 1000 > crlnumber
+  ```
+
+* Next create a file named `/root/ca-org-root/ca-org-root.conf` and add the following contents:
+
+  ```
+  # OpenSSL root CA configuration file.                                           
+  # Pieces of this were taken from the following links:                           
+  # http://pki-tutorial.readthedocs.io/en/latest/expert/root-ca.conf.html         
+  # https://jamielinux.com/docs/openssl-certificate-authority/_downloads/root-config.txt
+                                                                                
+  [ ca ]                                                                          
+  # `man ca`                                                                      
+  default_ca = CA_default                                                         
+                                                                                
+  [ CA_default ]                                                                  
+  ca                = ca-org-root                                                 
+  # Directory and file locations.                                                 
+  dir               = .                                                           
+  certs             = $dir/certs                                                  
+  crl_dir           = $dir/crl                                                    
+  new_certs_dir     = $dir/newcerts                                               
+  database          = $dir/index.txt                                              
+  serial            = $dir/serial                                                 
+  RANDFILE          = $dir/private/.rand                                          
+  name_opt          = multiline,-esc_msb,utf8 # Display UTF-8 characters          
+                                                                                
+  # The root key and root certificate.                                            
+  private_key       = $dir/private/$ca.key.pem                                    
+  certificate       = $dir/certs/$ca.cert.pem                                     
+                                                                                
+  # For certificate revocation lists.                                             
+  crlnumber         = $dir/crlnumber                                              
+  crl               = $dir/crl/$ca.crl.pem                                        
+  crl_extensions    = crl_ext                                                     
+  default_crl_days  = 30                                                          
+                                                                                
+  # SHA-1 is deprecated, so use SHA-2 instead.                                    
+  default_md        = sha256                                                      
+                                                                                
+  cert_opt          = ca_default                                                  
+  default_days      = 7300                                                        
+  preserve          = no                                                          
+  policy            = policy_strict                                               
+                                                                                
+  [ policy_strict ]                                                               
+  # The root CA should only sign intermediate certificates that match.            
+  # See the POLICY FORMAT section of `man ca`.                                    
+  countryName             = match                                                 
+  stateOrProvinceName     = match                                                 
+  localityName            = match                                                 
+  organizationName        = match                                                 
+  ```
+
+* Create root CA key
+  *  This will ask for a new password.  This password is extremely important, as it's the password to your top-level CA.  You may only use this once - In the next step to create the *TPF* Intermediate CA.  However, you may need to use this at some point in the future - possibly the far future.  So keep all CA passwords somewhere safe!
+    * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-CAVM-ORGROOTCAKEYPASS_** setting value.
+  * After key creation we're fixing the file permissions
+
+  ```sh    
+  openssl genrsa -aes256 -out private/ca-org-root.key.pem 4096
+  chmod 400 private/ca-org-root.key.pem
+  ```
+
+
 [Return to TOC](#toc)
 
 
