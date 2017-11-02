@@ -114,6 +114,8 @@ These are the detailed steps required to set up a track2 install.
   * [Backup *tpf-db*](#tpfbackups_db)
     * [*tpf-db* prerequisite work](#tpfdb_db_prereq)
     * [DB backup](#tpfbackups_db_backup)
+* [APPENDIX](#appendix)
+  * [Importing SSL/TLS certificates](#certimport)
 
 
 <a name="beforestarting"/></a>
@@ -5484,5 +5486,31 @@ Your projects needs may differ.  For our purposes we're going to assume that you
 
 
 We should now have a script which runs once daily.  That script will make a backup of all the files and subdirectories in the */var/www* directory.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-db/uploads* directory.
+
+[Return to TOC](#toc)
+
+
+<a name="appendix"/></a>
+## APPENDIX
+
+This section contains various useful reference information.
+
+[Return to TOC](#toc)
+
+
+<a name="certimport"/></a>
+### Importing SSL/TLS certificates
+
+* Importing a certificate into Mozilla Firefox
+ * Linux - via CLI
+   * `certutil -A -n "CERT_NICKNAME" -t "CT,C,C" -i CERT_FILE -d MOZILLA_PROFILE_DIR`
+     * Where:
+       * *CERT_NICKNAME* is the certificate nickname.  This can be anything, it's not critical to be accurate, and only shows up when you are looking at the list of certificates within Firefox.  So if importing the *TPF Server CA*, just use *TPF Server CA* or whatever.
+       * *CERT_FILE* is the path to the certificate to import - **MUST BE IN PEM FORMAT!**
+       * *MOZILLA_PROFILE_DIR* the path to the current users Firefox profile directory.  This is something like 
+`~/.mozilla/firefox/dwgjrbx8.default`
+  * Linux - via GUI
+    * In Firefox (as of V45) - *Edit* -> *Preferences* -> *Advanced* -> *Certificates* -> *View Certificates* -> *Authorities* (tab) -> *Import* (button). 
+    * Choose the file, then mark all three checkboxes.
 
 [Return to TOC](#toc)
