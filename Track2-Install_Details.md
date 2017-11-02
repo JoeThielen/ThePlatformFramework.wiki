@@ -1033,17 +1033,90 @@ This CA will be used to sign the *TPF*-specific CA certs, including one for crea
   stateOrProvinceName     = match                                                 
   localityName            = match                                                 
   organizationName        = match                                                 
+  organizationalUnitName  = optional
+  commonName              = supplied
+  emailAddress            = optional
+
+  [ req ]
+  # Options for the `req` tool (`man req`).
+  default_bits        = 2048
+  distinguished_name  = req_distinguished_name
+  string_mask         = utf8only
+
+  # SHA-1 is deprecated, so use SHA-2 instead.
+  default_md          = sha256
+
+  # Extension to add when the -x509 option is used.
+  x509_extensions     = v3_ca
+
+  [ req_distinguished_name ]
+  # See <https://en.wikipedia.org/wiki/Certificate_signing_request>.
+  countryName                     = Country Name (2 letter code)
+  stateOrProvinceName             = State or Province Name
+  localityName                    = Locality Name
+  organizationName                = Organization Name
+  organizationalUnitName          = Organizational Unit Name
+  commonName                      = Common Name
+  emailAddress                    = Email Address
+
+  # Optionally, specify some defaults.
+  countryName_default             = US
+  stateOrProvinceName_default     =
+  localityName_default            =
+  organizationName_default        = (Your Full Organization Name Here)
+  organizationalUnitName_default  = Root Certificate Authority
+  commonName_default              = (Short/Abbr Organization Name Here) Root CA
+  emailAddress_default            =
+
+  [ v3_ca ]
+  # Extensions for a typical CA (`man x509v3_config`).
+  subjectKeyIdentifier = hash
+  authorityKeyIdentifier = keyid:always,issuer
+  basicConstraints = critical, CA:true
+  keyUsage = critical, cRLSign, keyCertSign
+
+  [ crl_ext ]
+  # Extension for CRLs (`man x509v3_config`).
+  authorityKeyIdentifier=keyid:always
+
+  [ ocsp ]
+  # Extension for OCSP signing certificates (`man ocsp`).
+  basicConstraints = CA:FALSE
+  subjectKeyIdentifier = hash
+  authorityKeyIdentifier = keyid,issuer
+  keyUsage = critical, digitalSignature
+  extendedKeyUsage = critical, OCSPSigning
   ```
 
-* Create root CA key
-  *  This will ask for a new password.  This password is extremely important, as it's the password to your top-level CA.  You may only use this once - In the next step to create the *TPF* Intermediate CA.  However, you may need to use this at some point in the future - possibly the far future.  So keep all CA passwords somewhere safe!
+* Create *private* root CA key
+  * This will ask for a new password.  This password is extremely important, as it's the password to your top-level CA.  You may only use this once - In the next step to create the *TPF* Intermediate CA.  However, you may need to use this at some point in the future - possibly the far future.  So keep all CA passwords somewhere safe!
     * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-CAVM-ORGROOTCAKEYPASS_** setting value.
-  * After key creation we're fixing the file permissions
+  * After key creation we're fixing the file permissions.
 
   ```sh    
   openssl genrsa -aes256 -out private/ca-org-root.key.pem 4096
   chmod 400 private/ca-org-root.key.pem
   ```
+
+* Next we will create the public *certificate*.
+  * It will ask for the password we just created.
+  * Nothing related to this CA is necessarily *TPF*-related!  This is more of a *top-level* CA, above *TPF* itself.   The next CA we create will be specifically for *TPF*.  That *TPF* CA will sit *below* this *top-level* CA.
+  * This will also ask for location and organization info.  This is all specific to your organization, so fill it out appropriately.  For the organization name use the full and proper name of the organization.  If there is no organization involved you may fill in something else appropriate or meaningful, including your name if you wish.
+    * ⛔⚠ **_IMPORTANT NOTE!_** The organization name and country must match **exactly** across **ALL** three CAs we will be creating!
+  * For *Organizational Unit Name* you may simple use *Root Certificate Authority*.
+  * For *Common Name* you may use a shortened version and/or abbreviation of the organization name then append it with the text *Root CA*.
+  * Then enter the e-mail address of someone who would have knowledge of these CAs.  For an organization with more than one IT staff it would make sense to use a generic alias and not a persons direct e-mail, due to staff turnover.
+
+  ```sh
+  openssl req -config ca-org-root.conf -key private/ca-org-root.key.pem -new -x509 -sha256 -extensions v3_ca -out certs/ca-org-root.cert.pem
+  ```
+
+* Fix the file permissions
+  * `chmod 444 certs/ca-org-root.cert.pem`
+
+
+We now have a functional *top-level* organization Root CA.  Please note that if you are free to use this CA for other purposes than just *TPF*!  This is why we've created this multi-level structure.  It is recommended that you do not use this CA for directly signing certificates, instead it should only be used to create subordinate / *intermediate* CAs (like we do with the following two).  Those intermediate CAs should then be used to directly sign and/or create certificates.
+
 
 
 [Return to TOC](#toc)
