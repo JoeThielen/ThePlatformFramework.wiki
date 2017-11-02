@@ -961,8 +961,6 @@ Additionally, our CA will not be running full-time.  It will only be running whe
 <a name="tpfca_orgsetup"/></a>
 ## Set up Organization Certificate Authority
 
-* ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
-
 This first CA is for your organization as a whole.  You and/or this *TPF* installation may not be associated with an *organization*.  In that case, it still needs to be created, you will just consider this as the highest-level CA in the chain.
 
 This CA will be used to sign the *TPF*-specific CA certs, including one for creating SSL/TLS certs for the *TPF* VMs, as well as an (*optional*) CA for use with creating certs for signing documents electronically/digitally.
@@ -1115,9 +1113,7 @@ This CA will be used to sign the *TPF*-specific CA certs, including one for crea
   * `chmod 444 certs/ca-org-root.cert.pem`
 
 
-We now have a functional *top-level* organization Root CA.  Please note that if you are free to use this CA for other purposes than just *TPF*!  This is why we've created this multi-level structure.  It is recommended that you do not use this CA for directly signing certificates, instead it should only be used to create subordinate / *intermediate* CAs (like we do with the following two).  Those intermediate CAs should then be used to directly sign and/or create certificates.
-
-
+We now have a functional *top-level* organization Root CA.  You are free to use this CA for other purposes than just *TPF*!  This is why we've created this multi-level structure.  It is recommended that you do not use this CA for directly signing certificates, instead it should only be used to create subordinate / *intermediate* CAs (like we do with the following two).  Those intermediate CAs should then be used to directly sign and/or create certificates.
 
 [Return to TOC](#toc)
 
@@ -1127,7 +1123,137 @@ We now have a functional *top-level* organization Root CA.  Please note that if 
 
 * ⛔⚠ **_IMPORTANT NOTE!_**  This section is not yet complete!
 
-This CA is below your organization CA, and is the overall CA for *TPF*-specific certificates.  This CA will only be used to facilitate the final two CAs.
+This CA is below your organization CA, and is the overall CA for *TPF*-specific certificates.  This CA will only be used to facilitate the final two CAs (*TPF* Server CA and later on for digital signatures).
+
+* Open a terminal in the *tpf-ca* VM and become the *root* user (*if you are not there already*).
+
+* Setup the directory structure and initialize some files.
+
+  ```sh
+  mkdir /root/ca-tpf-intermediate
+  chmod 700 /root/ca-tpf-intermediate
+  cd /root/ca-tpf-intermediate
+  mkdir certs crl csr newcerts private
+  chmod 700 private
+  touch index.txt
+  echo 1000 > serial
+  echo 1000 > crlnumber
+  ```
+
+* Next create a file named `/root/ca-tpf-intermediate/ca-tpf-intermediate.conf` and add the following contents:
+
+  ```sh
+  # OpenSSL intermediate CA configuration file.
+  # Pieces of this were taken from the following links:
+  # http://pki-tutorial.readthedocs.io/en/latest/expert/network-ca.conf.html
+  # https://jamielinux.com/docs/openssl-certificate-authority/_downloads/root-config.txt
+
+  [ ca ]
+  # `man ca`
+  default_ca = CA_default
+
+  [ CA_default ]
+  ca                = ca-tpf-intermediate
+  # Directory and file locations.
+  dir               = .
+  certs             = $dir/certs
+  crl_dir           = $dir/crl
+  new_certs_dir     = $dir/newcerts
+  database          = $dir/index.txt
+  serial            = $dir/serial
+  RANDFILE          = $dir/private/.rand
+  name_opt          = multiline,-esc_msb,utf8 # Display UTF-8 characters
+
+  # The root key and root certificate.
+  private_key       = $dir/private/$ca.key.pem
+  certificate       = $dir/certs/$ca.cert.pem
+
+  # For certificate revocation lists.
+  crlnumber         = $dir/crlnumber
+  crl               = $dir/crl/$ca.crl.pem
+  crl_extensions    = crl_ext
+  default_crl_days  = 30
+
+  # SHA-1 is deprecated, so use SHA-2 instead.
+  default_md        = sha256
+  
+  cert_opt          = ca_default
+  default_days      = 7300
+  preserve          = no
+  policy            = policy_strict
+
+  [ policy_strict ]
+  # The root CA should only sign intermediate certificates that match.
+  # See the POLICY FORMAT section of `man ca`.
+  countryName             = match
+  stateOrProvinceName     = match
+  localityName            = match
+  organizationName        = match
+  organizationalUnitName  = optional
+  commonName              = supplied
+  emailAddress            = optional
+
+  [ req ]
+  # Options for the `req` tool (`man req`).
+  default_bits        = 2048
+  distinguished_name  = req_distinguished_name
+  string_mask         = utf8only
+
+  # SHA-1 is deprecated, so use SHA-2 instead.
+  default_md          = sha256
+
+  # Extension to add when the -x509 option is used.
+  x509_extensions     = v3_ca
+
+  [ req_distinguished_name ]
+  # See <https://en.wikipedia.org/wiki/Certificate_signing_request>.
+  countryName                     = Country Name (2 letter code)
+  stateOrProvinceName             = State or Province Name
+  localityName                    = Locality Name
+  organizationName                = Organization Name
+  organizationalUnitName          = Organizational Unit Name
+  commonName                      = Common Name
+  emailAddress                    = Email Address
+
+  # Optionally, specify some defaults.
+  countryName_default             = US
+  stateOrProvinceName_default     =
+  localityName_default            =
+  organizationName_default        = (Your Full Organization Name Here)
+  organizationalUnitName_default  = (Project Short/Abbr Name Here) Intermediate Certificate Authority
+  commonName_default              = (Short/Abbr Organization Name Here) (Project Short/Abbr Name Here) CA
+  emailAddress_default            =
+
+  [ v3_ca ]
+  # Extensions for a typical CA (`man x509v3_config`).
+  subjectKeyIdentifier = hash
+  authorityKeyIdentifier = keyid:always,issuer
+  basicConstraints = critical, CA:true
+  keyUsage = critical, cRLSign, keyCertSign
+
+  [ crl_ext ]
+  # Extension for CRLs (`man x509v3_config`).
+  authorityKeyIdentifier=keyid:always
+
+  [ ocsp ]
+  # Extension for OCSP signing certificates (`man ocsp`).
+  basicConstraints = CA:FALSE
+  subjectKeyIdentifier = hash
+  authorityKeyIdentifier = keyid,issuer
+  keyUsage = critical, digitalSignature
+  extendedKeyUsage = critical, OCSPSigning
+  ```
+
+* Create *private* intermediate CA key
+  * This will ask for a new password.  This password is also extremely important, as it's the password to your *TPF*-related CA.  This will likely only be used to create additional CAs.  However, you may need to use this at some point in the future - possibly the far future.  So keep all CA passwords somewhere safe!
+    * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-CAVM-TPFCAKEYPASS_** setting value.
+  * After key creation we're fixing the file permissions.
+
+  ```sh    
+  openssl genrsa -aes256 -out private/ca-tpf-intermediate.key.pem 4096
+  chmod 400 private/ca-tpf-intermediate.key.pem
+  ```
+
 
 [Return to TOC](#toc)
 
