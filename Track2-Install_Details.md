@@ -5518,5 +5518,6 @@ This section contains various useful reference information.
   * Linux - via GUI
     * In Firefox (as of V45) - *Edit* -> *Preferences* -> *Advanced* -> *Certificates* -> *View Certificates* -> *Authorities* (tab) -> *Import* (button). 
     * Choose the file, then mark all three checkboxes.
-
+  * Android - view GUI
+    * *Settings* -> *Lock screen and security* -> *Other security settings* -> *CREDENTIAL STORAGE* -> *Install from device storage* -> Choose cert file -> *DONE* -> Add certificate name - This can be anything, it's not critical to be accurate, and only shows up when you are looking at the list of certificates within Android.  So if importing the *TPF Server CA*, just use *TPF Server CA* or whatever. -> In *Used for* choose *VPN and apps* -> *OK*
 [Return to TOC](#toc)
