@@ -2073,7 +2073,7 @@ The Keycloak server does not run traditional *Apache* web server, instead it use
   * Fix the file permission of the CSR
 
     ```sh
-    chmod 444 keycloak.tpf.local.csr.pem
+    chmod 444 certs/keycloak.tpf.local.csr.pem
     ```
 
 * Next we need to copy our CSR to the *tpf-ca*.  Recall that the *tpf-ca* does not have any networking!  Therefore we must use *Qubes* utilities to copy the file.  This process is somewhat tedious, as it involves shuffling around files between multiple VMs.  But it is a a safe way of doing things, as keeping the *CA* away from networking is extremely important!
