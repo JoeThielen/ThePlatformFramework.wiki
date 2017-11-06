@@ -4946,8 +4946,8 @@ At the heart of our electronic/digital signature system lie our *certificate aut
   stateOrProvinceName_default     =
   localityName_default            =
   organizationName_default        = (Your Full Organization Name Here)
-  organizationalUnitName_default  = (Project Short/Abbr Name Here) Server Certificate Authority
-  commonName_default              = (Short/Abbr Organization Name Here) (Project Short/Abbr Name Here) Server CA
+  organizationalUnitName_default  = (Project Short/Abbr Name Here) eSign Certificate Authority
+  commonName_default              = (Short/Abbr Organization Name Here) (Project Short/Abbr Name Here) eSign CA
   emailAddress_default            = 
 
   [ usr_cert ]
@@ -5018,7 +5018,7 @@ At the heart of our electronic/digital signature system lie our *certificate aut
     cd /root/ca-tpf-intermediate
     ```
 
-  * Have the intermediate CA sign the new server CA CSR.
+  * Have the intermediate CA sign the new eSign CA CSR.
     * Here you will use the password for the *intermediateCA*, **NOT** the *eSign CA*!!!
     * `openssl ca -config ca-tpf-intermediate.conf -extensions v3_ca -notext -in csr/ca-tpf-esign.csr.pem -out newcerts/ca-tpf-esign.cert.pem`
 
@@ -5032,10 +5032,10 @@ At the heart of our electronic/digital signature system lie our *certificate aut
 
   * **_TODO_** Instructions fo copying signed cert and CA chain files back to *tpf-esign*!
 
-  * Now move new signed public cert to the server CA dir, go there, then fix the file permissions on the new certificate.
+  * Now move new signed public cert to the eSign CA dir, go there, then fix the file permissions on the new certificate.
 
     ```sh
-    mv /tmp/ca-tpf-server.cert.pem /tmp/ca-tpf-esign-chain.cert.pem /home/caadmin/ca-tpf-esign/certs
+    mv /tmp/ca-tpf-esign.cert.pem /tmp/ca-tpf-esign-chain.cert.pem /home/caadmin/ca-tpf-esign/certs
     cd /home/caadmin/ca-tpf-esign
     chmod 444 certs/ca-tpf-esign.cert.pem certs/ca-tpf-esign-chain.cert.pem
     ```
