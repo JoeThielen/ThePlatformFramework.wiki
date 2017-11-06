@@ -2347,32 +2347,29 @@ The new private key and public certificates are now installed and available for 
 
       * And change `127.0.0.1` to `0.0.0.0`.
   * Set up SSL for HTTPS
-    * Generate the self-signed certificate:
-      * Do this from the Keycloak distribution top directory.
+    * Here we're going to import the SSL/TLS certificate we created in a previous section for keycloak.tpf.local.
+    * Before we can import the certificates, we must put them in a format that Keycloak is capable of importing.
+      * For the export password, create a password. Then enter it again.  This password will be used here as well as for the keystore we're going to create shortly.
+        * 📝 If you're using the track2 settings cheat sheet, write this down for the TPF-KCVM-KCKEYSTOREPASS setting value.
 
-          ```sh
-          cd /opt/keycloak
-          keytool -genkey -alias localhost -keyalg RSA -keystore keycloak.jks -validity 10950
-          ```
+      ```sh
+      /etc/pki/tls
+      openssl pkcs12 -export -name localhost -in certs/keycloak.tpf.local.cert.pem -inkey private/keycloak.tpf.local.key.pem > private/keycloak.tpf.local.p12
+      ```
 
-          * Answer the questions with the following data:
-            * For the keystore password, create a password.  Then enter it again.
-              * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-KCVM-KCKEYSTOREPASS_** setting value.
-            * What is your first and last name?
-              * This is the FQDN of the machine, i.e.,: `keycloak.tpf.local`
-            * What is the name of your organizational unit?
-              * `Keycloak`
-            * What is the name of your organization?
-              * Your company name or your name if that is not applicable
-                * *This can, of course, be made up.*
-            * For City/State/Country either enter the address data for your company (or you) or make it up.
-            * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
-            * Press ENTER when it asks for the key password.
-    * Move the created keystore to the standalone/configuration directory of the Keycloak distribution.
+    * Fix the file permissions on this file.
 
-        ```sh
-        mv keycloak.jks /opt/keycloak/standalone/configuration
-        ```
+      ```sh
+      chmod 400 private/keycloak.tpf.local.p12
+      ```
+
+    * Now move to the Keycloak configuration directory `/opt/keycloak/standalone/configuration` and create a new keystore by importing the SSL/TLS certs we just exported.
+      * This will ask you for a new password for the keystore, then it will ask for the password of the file we just created.  Use the same password for all, as this is all for the same purpose.
+
+      ```sh
+      cd /opt/keycloak/standalone/configuration
+      keytool -importkeystore -srckeystore /etc/pki/tls/private/keycloak.tpf.local.p12 -destkeystore keycloak.jks
+      ```
 
     * Edit the file */opt/keycloak/standalone/configuration/standalone.xml*
       * Search for the first instance of `<security-realms>` and add the following directly below it (above whatever line was under it):
