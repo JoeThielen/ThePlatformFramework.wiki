@@ -47,6 +47,7 @@ It deserves to be said that writing down passwords can create a security issue. 
 | **TPF-ESIGNVM-IP** | TPF eSign VM IP ||
 | **TPF-ESIGNVM-ROOTPASS** | TPF eSign VM Root Password ||
 | **TPF-ESIGNVM-TPFPASS** | TPF eSign VM TPF User Password ||
+| **TPF-ESIGNVM-TPFESIGNCAKEYPASS**| TPF eSign VM TPF eSign CA Key Pass ||
 | **TPF-ESIGNVM-MYSQLPASS** | TPF eSign VM MySQL Password ||
 | **TPF-ESIGNVM-BKUPMYSQLPASS** | TPF eSign VM MySQL TPF Backup User Password ||
 | **TPF-ESIGNVM-KEYSTOREPASS** | TPF eSign VM Wildfly keystore password ||
