@@ -4851,8 +4851,8 @@ At the heart of our electronic/digital signature system lie our *certificate aut
     ```sh
     cd
     mkdir ca-tpf-esign
-    chmod 700 esign
-    cd esign
+    chmod 700 ca-tpf-esign
+    cd ca-tpf-esign
     ```
 
 * Setup the directory structure and initialize some files.
