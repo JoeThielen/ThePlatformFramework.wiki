@@ -5042,6 +5042,8 @@ At the heart of our electronic/digital signature system lie our *certificate aut
 
 We now have a functional *TPF*-specific CA for specific use with creating user certs.  Those certs can then be used to sign and/or encrypt files.
 
+**_IMPORTANT NOTE_** Now would be a good time to copy *ca-tpf-esign-chain.cert.pem* to *tpf-work* and likely *tpf-admin* too for easy access.  This file is meant for distribution outside of IMSFAY.  i.e., this is what should be imported into web browsers and other things like Acrobat PDF reader, as it's involved in verifying digital signatures.  This file can and likely should be renamed for distribution, something like *TPF_digital_signature_verification_cert.pem*.    Replace *TPF* with a short and/or abbreviated version of your project.  You may also put your organization name in there to add further significance.
+
 [Return to TOC](#toc)
 
 
