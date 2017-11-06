@@ -2190,6 +2190,7 @@ The Keycloak server does not run traditional *Apache* web server, instead it use
     ```sh
     ln -s keycloak.tpf.local.cert.pem localhost.crt
     chmod 400 localhost.crt keycloak.tpf.local.cert.pem
+    chown root:root localhost.crt keycloak.tpf.local.cert.pem
     ```
 
 The new private key and public certificates are now installed and available for use.
