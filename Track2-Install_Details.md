@@ -4855,7 +4855,192 @@ At the heart of our electronic/digital signature system lie our *certificate aut
     cd esign
     ```
 
+* Setup the directory structure and initialize some files.
 
+  ```sh
+  mkdir certs crl csr newcerts private
+  chmod 700 private
+  touch index.txt
+  echo 1000 > serial
+  echo 1000 > crlnumber
+  ```
+
+* Next create a file named `/home/caadmin/ca-tpf-esign/ca-tpf-esign.conf` and add the following contents:
+
+  ```
+  # OpenSSL intermediate CA configuration file.
+  # Pieces of this were taken from the following links:
+  # http://pki-tutorial.readthedocs.io/en/latest/expert/network-ca.conf.html
+  # http://pki-tutorial.readthedocs.io/en/latest/expert/component-ca.conf.html
+  # https://jamielinux.com/docs/openssl-certificate-authority/_downloads/root-config.txt
+
+  [ ca ]
+  # `man ca`
+  default_ca = CA_default
+
+  [ CA_default ]
+  ca                = ca-tpf-esign
+  # Directory and file locations.
+  dir               = .
+  certs             = $dir/certs
+  crl_dir           = $dir/crl
+  new_certs_dir     = $dir/newcerts
+  database          = $dir/index.txt
+  serial            = $dir/serial
+  RANDFILE          = $dir/private/.rand
+  name_opt          = multiline,-esc_msb,utf8 # Display UTF-8 characters
+
+  # The root key and root certificate.
+  private_key       = $dir/private/$ca.key.pem
+  certificate       = $dir/certs/$ca.cert.pem
+
+  # For certificate revocation lists.
+  crlnumber         = $dir/crlnumber
+  crl               = $dir/crl/$ca.crl.pem
+  crl_extensions    = crl_ext
+  default_crl_days  = 30
+
+  # SHA-1 is deprecated, so use SHA-2 instead.
+  default_md        = sha256
+
+  cert_opt          = ca_default
+  default_days      = 7300
+  preserve          = no
+  policy            = policy_strict
+  copy_extensions   = copy
+  x509_extensions   = usr_cert
+
+  [ policy_strict ]
+  # The root CA should only sign certificates that match.
+  # See the POLICY FORMAT section of `man ca`.
+  countryName             = match
+  stateOrProvinceName     = optional
+  localityName            = optional
+  organizationName        = match
+  organizationalUnitName  = optional
+  commonName              = supplied
+  emailAddress            = optional
+
+  [ req ]
+  # Options for the `req` tool (`man req`).
+  default_bits        = 2048
+  distinguished_name  = req_distinguished_name
+  string_mask         = utf8only
+  utf8                = yes
+
+  # SHA-1 is deprecated, so use SHA-2 instead.
+  default_md          = sha256
+
+  [ req_distinguished_name ]
+  # See <https://en.wikipedia.org/wiki/Certificate_signing_request>.
+  countryName                     = Country Name (2 letter code)
+  stateOrProvinceName             = State or Province Name
+  localityName                    = Locality Name
+  organizationName                = Organization Name
+  organizationalUnitName          = Organizational Unit Name
+  commonName                      = Common Name
+  emailAddress                    = Email Address
+
+  # Optionally, specify some defaults.
+  countryName_default             = US
+  stateOrProvinceName_default     =
+  localityName_default            =
+  organizationName_default        = (Your Full Organization Name Here)
+  organizationalUnitName_default  = (Project Short/Abbr Name Here) Server Certificate Authority
+  commonName_default              = (Short/Abbr Organization Name Here) (Project Short/Abbr Name Here) Server CA
+  emailAddress_default            = 
+
+  [ usr_cert ]
+  # Extensions for client certificates (`man x509v3_config`).
+  basicConstraints = CA:FALSE
+  nsCertType = client, email
+  nsComment = "OpenSSL Generated Client Certificate"
+  subjectKeyIdentifier = hash
+  authorityKeyIdentifier = keyid,issuer
+  keyUsage = critical, nonRepudiation, digitalSignature, keyEncipherment
+  extendedKeyUsage = clientAuth, emailProtection
+
+  [ crl_ext ]
+  # Extension for CRLs (`man x509v3_config`).
+  authorityKeyIdentifier=keyid:always
+
+  [ ocsp ]
+  # Extension for OCSP signing certificates (`man ocsp`).
+  basicConstraints = CA:FALSE
+  subjectKeyIdentifier = hash
+  authorityKeyIdentifier = keyid,issuer
+  keyUsage = critical, digitalSignature
+  extendedKeyUsage = critical, OCSPSigning
+  ```
+
+* Create *private* *TPF* server CA key
+  * This will ask for a new password.  This password is also extremely important, as it's the password to your *TPF* esign CA, which will be used to sign certificates for nearly all *TPF* users.   Always keep all CA passwords somewhere safe!
+    * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-TPFESIGNCAKEYPASS_** setting value.
+
+  ```sh
+  openssl genrsa -aes256 -out private/ca-tpf-esign.key.pem 4096
+  ```
+
+* After key creation we're fixing the file permissions.
+
+  ```sh
+  chmod 400 private/ca-tpf-esign.key.pem
+  ```
+
+* Next we will create the *certificate signing request* (*CSR*).
+  * It will ask for the password we just created.
+  * This CA *TPF*-specific.  This CA will reference the *TPF* name.  Therefore, if you are using *TPF* to build a branded system/product and you want to hide *TPF* related names, then, only when specifically instructed below, you may replace *TPF* with your project name, so your project and/or product name is displayed instead of *TPF*.
+    * **_THIS IS IMPORTANT!_**  Unlike the other CAs we've created so far, none of them will be seen much by the outside world.  The certificates generated/signed by the esign CA *will* be seen by other people, especially when digital signatures are reviewed and/or checked!  Therefore it is important they represent your organization and/or product!
+  * The country and organization name MUST match what was entered above for both the root and *TPF* intermediate CAs.  However the state and locality do not need to match.
+  * For *Organizational Unit Name* you should enter a short and/or abbreviated version of your project/brand name, followed by the text *eSign Certificate Authority*.  This identifies that the certificates signed and/or generated by this CA are not associated with the Root CA (but are subordinate to it) and are directly associated with one aspect of the specific project.
+  * For *Common Name* you should use the following three things, one after another (separated by a space):
+    * A short and/or abbreviated version of your organization name (does NOT need to match the full one we just typed in).
+    * A short and/or abbreviated version of your project/brand name.
+    * The text "eSign CA"
+    * For example:
+      * Short organization name: **NASA** (as opposed to what the acronym *NASA** stands for)
+      * Short project/brand name: **ISS** (as opposed to what the acronym **ISS** stands for)
+      * This would result in a *Common Name* of: *NASA ISS eSign CA*.
+  * Then enter the e-mail address of someone who would have knowledge of these CAs.  For an organization with more than one IT staff it would make sense to use a generic alias and not a persons direct e-mail, due to staff turnover.  This e-mail address may be more specific to the *TPF*-related project, if that is applicable.  This e-mail address may receive inquiries about digital signatures, as it will be listed in the cert itself.
+
+  ```sh
+  openssl req -config ca-tpf-esign.conf -new -sha256 -key private/ca-tpf-esign.key.pem -out csr/ca-tpf-esign.csr.pem
+  ```
+
+* Now we need to have our *TPF*-specific intermediate CA sign the *CSR* we just created.  This means we will need to copy our CSR to *tpf-ca*, which will require going to/from *tpf-work*. Recall that *tpf-ca* has no networking of it's own, so we must make use of Qubes functionality to copy files.  However, Qubes can not directly talk to the *tpf-esign* VM, therefore we must use *tpf-work* to first grab the file, then use *dom0* to get the file transferred to *tpf-ca*.  Then we need to make the reverse trip to get the signed CA cert back to *tpf-esign*!
+
+  * **_TODO_** Instructions fo copying CSR file to *tpf-ca*!
+
+  * On *tpf-ca* as the root user...
+  * Go to the `/root/ca-tpf-intermediate` directory.
+
+    ```sh
+    cd /root/ca-tpf-intermediate
+    ```
+
+  * Have the intermediate CA sign the new server CA CSR.
+    * Here you will use the password for the *intermediateCA*, **NOT** the *eSign CA*!!!
+    * `openssl ca -config ca-tpf-intermediate.conf -extensions v3_ca -notext -in csr/ca-tpf-esign.csr.pem -out newcerts/ca-tpf-esign.cert.pem`
+
+  * Create what is called a *PEM bundle* or *CA chain*.  This is a file which contains the public *esign* CA certificate, the public *Intermediate* CA certificate, as well as the public *Root* CA certificate.  This is useful in situations where you just want to distribute one file as opposed to two or more.  
+    * Then fix the permission on the file.
+
+    ```sh
+    cat newcerts/ca-tpf-esign.cert.pem ../ca-tpf-intermediate/certs/ca-tpf-intermediate.cert.pem ../ca-org-root/certs/ca-org-root.cert.pem > certs/ca-tpf-esign-chain.cert.pem
+    chmod 444 certs/ca-tpf-esign-chain.cert.pem
+    ```
+
+  * **_TODO_** Instructions fo copying signed cert and CA chain files back to *tpf-esign*!
+
+  * Now move new signed public cert to the server CA dir, go there, then fix the file permissions on the new certificate.
+
+    ```sh
+    mv /tmp/ca-tpf-server.cert.pem /tmp/ca-tpf-esign-chain.cert.pem /home/caadmin/ca-tpf-esign/certs
+    cd /home/caadmin/ca-tpf-esign
+    chmod 444 certs/ca-tpf-esign.cert.pem certs/ca-tpf-esign-chain.cert.pem
+    ```
+
+We now have a functional *TPF*-specific CA for specific use with creating user certs.  Those certs can then be used to sign and/or encrypt files.
 
 [Return to TOC](#toc)
 
