@@ -2353,7 +2353,7 @@ The new private key and public certificates are now installed and available for 
         * 📝 If you're using the track2 settings cheat sheet, write this down for the TPF-KCVM-KCKEYSTOREPASS setting value.
 
       ```sh
-      /etc/pki/tls
+      cd /etc/pki/tls
       openssl pkcs12 -export -name localhost -in certs/keycloak.tpf.local.cert.pem -inkey private/keycloak.tpf.local.key.pem > private/keycloak.tpf.local.p12
       ```
 
