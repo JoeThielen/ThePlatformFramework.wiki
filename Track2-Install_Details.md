@@ -96,6 +96,7 @@ These are the detailed steps required to set up a track2 install.
   * [Configure networking / hostname / hosts](#tpfesign_net)
   * [Enable networking between *tpf-esign*, *tpf-admin*, *tpf-primary*, and *tpf-work*](#tpfesign_worknet)
   * [Enable VM autostart on boot and crash](#tpfesign_autostart)
+  * [Set up *TPF* Digital Signature CA](tpfesign_ca)
   * [Set up SignServer](#tpfesign_signserver)
 * [Create TPF File Storage VM](#tpffiles)
   * [Clone stock CentOS HVM to new file storage VM](#tpffiles_clone)
@@ -4824,8 +4825,43 @@ Unfortunately, for several reasons related to how services/sessions in Qubes wor
 [Return to TOC](#toc)
 
 
+<a name="tpfesign_ca"/></a>
+### Set up *TPF* Digital Signature CA
+
+⛔⚠ **_IMPORTANT NOTE!_**  This section is NOT complete!!!
+
+At the heart of our electronic/digital signature system lie our *certificate authority* (*CA*).  Recall that previously we set up three CAs already.  The last one was for signing certificates related to *TPF* VM HTTPS communications.  This new one will be for generating *and* signing certificates used by individual people, i.e., the users of your application(s).  
+
+* Start a terminal session in *tpf-esign* and become the *root* user.
+* The first thing we want to do is create a new user.  The CA will be created and maintained by this user.  
+  * This user will be named *caadmin*.
+
+    ```sh
+    adduser caadmin
+    ```
+
+* Now become the new user.
+
+    ```sh
+    su caadmin
+    ```
+
+* Go to the *caadmin* users home directory and create a new sub directory for the CA.
+
+    ```sh
+    cd
+    mkdir ca-tpf-esign
+    chmod 700 esign
+    cd esign
+    ```
+
+
+
+[Return to TOC](#toc)
+
+
 <a name="tpfesign_signserver"/></a>
-## Set up SignServer
+### Set up SignServer
 
 ⛔⚠ **_IMPORTANT NOTE!_**  This section is NOT complete!!!
 
