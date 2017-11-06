@@ -119,6 +119,7 @@ These are the detailed steps required to set up a track2 install.
     * [DB backup](#tpfbackups_db_backup)
 * [APPENDIX](#appendix)
   * [Importing SSL/TLS certificates](#certimport)
+  * [Create a client certificate](#createclientcert)
 
 
 <a name="beforestarting"/></a>
