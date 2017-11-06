@@ -2135,7 +2135,7 @@ The Keycloak server does not run traditional *Apache* web server, instead it use
   * Copy our file from *tpf-ca* to *tpf-work* then remove both the *CSR* and public cert from *tpf-work*
 
     ```sh
-    qvm-run --pass-io tpf-ca 'sudo cat /home/root/ca-tpf-server/newcerts/keycloak.tpf.local.cert.pem' > keycloak.tpf.local.cert.pem
+    qvm-run --pass-io tpf-ca 'sudo cat /root/ca-tpf-server/newcerts/keycloak.tpf.local.cert.pem' > keycloak.tpf.local.cert.pem
     qvm-copy-to-vm tpf-work keycloak.tpf.local.cert.pem
     \rm -f keycloak.tpf.local.csr.pem keycloak.tpf.local.cert.pem
     ```
