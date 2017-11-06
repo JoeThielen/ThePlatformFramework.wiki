@@ -96,7 +96,7 @@ These are the detailed steps required to set up a track2 install.
   * [Configure networking / hostname / hosts](#tpfesign_net)
   * [Enable networking between *tpf-esign*, *tpf-admin*, *tpf-primary*, and *tpf-work*](#tpfesign_worknet)
   * [Enable VM autostart on boot and crash](#tpfesign_autostart)
-  * [Set up *TPF* Digital Signature CA](tpfesign_ca)
+  * [Set up *TPF* Digital Signature CA](#tpfesign_ca)
   * [Set up SignServer](#tpfesign_signserver)
 * [Create TPF File Storage VM](#tpffiles)
   * [Clone stock CentOS HVM to new file storage VM](#tpffiles_clone)
