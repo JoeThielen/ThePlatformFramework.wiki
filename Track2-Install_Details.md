@@ -2110,7 +2110,7 @@ The Keycloak server does not run traditional *Apache* web server, instead it use
   * First move the CSR to the *TPF* server CA CSR directory, then go there...
 
     ```sh
-    mv /home/user/QubesIncoming/Dom0/keycloak.tpf.local.csr.pem ~/ca-tpf-server/csr
+    mv /home/user/QubesIncoming/dom0/keycloak.tpf.local.csr.pem ~/ca-tpf-server/csr
     cd ~/ca-tpf-server
     ```
 
@@ -2143,13 +2143,13 @@ The Keycloak server does not run traditional *Apache* web server, instead it use
     * *SCP* the file to *tpf-keycloak*
 
       ```sh
-      scp QubesIncoming/Dom0/keycloak.tpf.local.cert.pem tpf@keycloak:/tmp
+      scp QubesIncoming/dom0/keycloak.tpf.local.cert.pem tpf@keycloak:/tmp
       ```
 
     * Then remove the CSR and certificate files from *tpf-work*:
 
       ```sh
-      \rm -f QubesIncoming/Dom0/keycloak.tpf.local.cert.pem keycloak.tpf.local.csr.pem
+      \rm -f QubesIncoming/dom0/keycloak.tpf.local.cert.pem keycloak.tpf.local.csr.pem
       ```
 
 * Finally we need to switch back to *tpf-keycloak* and put the files where they belong.
