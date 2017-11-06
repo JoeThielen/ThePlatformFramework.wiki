@@ -5070,6 +5070,8 @@ This file can and likely should be renamed for distribution, something like *TPF
 <a name="tpfesign_ssl"/></a>
 ### Create SSL/TLS certificate for this server
 
+**_IMPORTANT NOTE!_** This is different than the *TPF* eSign CA we just created.  This section will make use of the *TPF* Server CA instead.
+
 The SignServer server, just like the Keycloak server, does not run traditional *Apache* web server, instead it uses the *Wildfly* platform.   Regardless, it can make use of an SSL/TLS certificate.  We've already set up our own CA for generating SSL/TLS certificates for our servers, so we can go ahead and generate the certificate to be used.
 
 **_IMPORTANT NOTES:_** For the rest of this section, *target server* refers to the *eSign* VM.
