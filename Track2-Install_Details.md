@@ -5040,6 +5040,18 @@ At the heart of our electronic/digital signature system lie our *certificate aut
     chmod 444 certs/ca-tpf-esign.cert.pem certs/ca-tpf-esign-chain.cert.pem
     ```
 
+* Finally, we can edit the `/home/caadmin/ca-tpf-esign.conf` file to add some defaults for use when generating new certificates.
+  * Edit the file `/home/caadmin/ca-tpf-esign.conf`.
+  * Find the line which begins `countryName_default`.
+    * Change this to match your country.
+  * For `stateOrProvinceName_default` and `localityName_default` put in the most common settings.  If you will be generating certificates for people in different cities/states, just choose the one city/state which be used the most.
+    * These are not *hard-coded* settings, they're just default items which come up when generating the new certificates, and these settings can be overridden.
+  * For `organizationName_default` and `organizationalUnitName_default` put in the same settings that you used when creating the eSign CA itself.
+  * For `commonName_default` put in `Full name of client/person` (do *not* replace it with an actual name here).
+  * For `emailAddress_default` put in `The e-mail address of this client/person` (do *not* replace it with an actual e-mail address here).
+* Now, when certificates are generated using this config file, most of the prompts will be defaulted, and for the ones which require manual entry there are helpful prompts.
+
+
 We now have a functional *TPF*-specific CA for specific use with creating user certs.  Those certs can then be used to sign and/or encrypt files.
 
 **_IMPORTANT NOTE_** Now would be a good time to copy *ca-tpf-esign-chain.cert.pem* to *tpf-work* and likely *tpf-admin* too for easy access.  This file is meant for distribution outside of IMSFAY.  i.e., this is what should be imported into web browsers and other things like Acrobat PDF reader, as it's involved in verifying digital signatures.    For further information regarding importing these certificates see the [Importing SSL/TLS certificates](#certimport) section in the appendix to this document.
