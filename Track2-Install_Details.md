@@ -4973,7 +4973,7 @@ At the heart of our electronic/digital signature system lie our *certificate aut
   extendedKeyUsage = critical, OCSPSigning
   ```
 
-* Create *private* *TPF* server CA key
+* Create *private* *TPF* esign CA key
   * This will ask for a new password.  This password is also extremely important, as it's the password to your *TPF* esign CA, which will be used to sign certificates for nearly all *TPF* users.   Always keep all CA passwords somewhere safe!
     * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-TPFESIGNCAKEYPASS_** setting value.
 
