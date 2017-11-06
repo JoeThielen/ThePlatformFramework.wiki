@@ -6437,4 +6437,8 @@ This section contains various useful reference information.
     * Choose the file, then mark all three checkboxes.
   * Android - view GUI
     * *Settings* -> *Lock screen and security* -> *Other security settings* -> *CREDENTIAL STORAGE* -> *Install from device storage* -> Choose cert file -> *DONE* -> Add certificate name - This can be anything, it's not critical to be accurate, and only shows up when you are looking at the list of certificates within Android.  So if importing the *TPF Server CA*, just use *TPF Server CA* or whatever. -> In *Used for* choose *VPN and apps* -> *OK*
+  * Adobe Acrobat PDF Reader
+    * *Edit* -> *Preferences* -> *Signatures* (in left-hand *Categories*) -> *Identities & Trusted Certificates* (in right-hand menu) -> *More* -> *Trusted Certificates* (in left-hand menu) -> *Import* -> *Browse* (in top *Contacts* section) -> Choose cert file -> In *Contacts* click on the certificate -> In bottom *Certificates* section click on the certificate -> *Trust* -> Check the *Use this certificate as a trusted root* checkbox. -> *OK* -> *Import* -< *OK*
+
+
 [Return to TOC](#toc)
