@@ -1504,7 +1504,7 @@ This CA will be used to sign certificates for individual *TPF* VMs.  i.e., for t
     chmod 444 certs/ca-tpf-server-chain.cert.pem
     ```
 
-We now have a functional *TPF*-specific CA for specific use with server certs.  This CA is specifically for use with *TPF* and should not be used for anything not related to *TPF*.  This *CA* is specifically to be used for signing / creating certificates, unline the root and intermediate CAs we created previously.  After creating new VMs, if they will be providing any type of web services and/or other types of communication, we may be using this CA to create certificates for them.
+We now have a functional *TPF*-specific CA for specific use with server certs.  This CA is specifically for use with *TPF* and should not be used for anything not related to *TPF*.  This *CA* is specifically to be used for signing / creating certificates, unlike the root and intermediate CAs we created previously.  After creating new VMs, if they will be providing any type of web services and/or other types of communication, we may be using this CA to create certificates for them.
 
 [Return to TOC](#toc)
 
