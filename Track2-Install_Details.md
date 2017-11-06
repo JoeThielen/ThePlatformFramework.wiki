@@ -97,6 +97,7 @@ These are the detailed steps required to set up a track2 install.
   * [Enable networking between *tpf-esign*, *tpf-admin*, *tpf-primary*, and *tpf-work*](#tpfesign_worknet)
   * [Enable VM autostart on boot and crash](#tpfesign_autostart)
   * [Set up *TPF* Digital Signature CA](#tpfesign_ca)
+  * [Create SSL/TLS certificate for this server](#tpfesign_ssl)
   * [Set up SignServer](#tpfesign_signserver)
 * [Create TPF File Storage VM](#tpffiles)
   * [Clone stock CentOS HVM to new file storage VM](#tpffiles_clone)
@@ -5062,6 +5063,119 @@ The first certificate you should create should be a default one for the *TPF* sy
 **_IMPORTANT NOTE_** Now would be a good time to copy *ca-tpf-esign-chain.cert.pem* to *tpf-work* and likely *tpf-admin* too for easy access.  This file is meant for distribution outside of IMSFAY.  i.e., this is what should be imported into web browsers and other things like Acrobat PDF reader, as it's involved in verifying digital signatures.    For further information regarding importing these certificates see the [Importing SSL/TLS certificates](#certimport) section in the appendix to this document.
 
 This file can and likely should be renamed for distribution, something like *TPF_digital_signature_verification_cert.pem*.    Replace *TPF* with a short and/or abbreviated version of your project.  You may also put your organization name in there to add further significance.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfesign_ssl"/></a>
+### Create SSL/TLS certificate for this server
+
+The SignServer server, just like the Keycloak server, does not run traditional *Apache* web server, instead it uses the *Wildfly* platform.   Regardless, it can make use of an SSL/TLS certificate.  We've already set up our own CA for generating SSL/TLS certificates for our servers, so we can go ahead and generate the certificate to be used.
+
+**_IMPORTANT NOTES:_** For the rest of this section, *target server* refers to the *eSign* VM.
+
+* On *tpf-esign* as the *root* user...
+  * Move to the */etc/pki/tls/* directory, where *SSL/TLS* certs are made/stored.
+
+    ```sh
+    cd /etc/pki/tls/
+    ```
+
+  * Generate private key and fix the file permission
+    * This will not ask for a password.  Certs used for servers should not require a password, otherwise the server will fail to automatically start on reboot without assistance.
+
+    ```sh
+    openssl genrsa -out private/esign.tpf.local.key.pem 2048
+    chmod 400 private/esign.tpf.local.key.pem
+    ```
+
+  * Generate *Certificate Signing Request* (*CSR*)
+    * The country, state, locality, and organization name MUST match what was entered above for the *top-level* organization Root CA.
+    * For *Organizational Unit Name* use `TPF` - This is for intra-*TPF* use only and will not be viewed by any end-users.
+    * For *Common Name* use `esign.tpf.local`
+    * Then enter the e-mail address of someone who would have knowledge of these CAs.  For an organization with more than one IT staff it would make sense to use a generic alias and not a persons direct e-mail, due to staff turnover.  This e-mail address may be more specific to the *TPF*-related project, if that is applicable.
+
+    ```sh
+    openssl req -config openssl.cnf -key private/esign.tpf.local.key.pem -new -sha256 -out certs/esign.tpf.local.csr.pem
+    ```
+
+  * Fix the file permission of the CSR
+
+    ```sh
+    chmod 444 certs/esign.tpf.local.csr.pem
+    ```
+
+* Now we must copy the *esign.tpf.local.csr.pem* file to the *tpf-ca* VM.  This has been covered in previous sections (see [the Keycloak SSL/TLS cert section](#tpfkc_ssl) for reference!).
+
+* Next open a terminal on *tpf-ca* and become the *root* user...
+  * First move the CSR to the *TPF* server CA CSR directory, then go there...
+
+    ```sh
+    mv /home/user/QubesIncoming/dom0/esign.tpf.local.csr.pem ~/ca-tpf-server/csr
+    cd ~/ca-tpf-server
+    ```
+
+  * Have the *TPF* server CA sign the CSR
+    * You will be asked for the *TPF* server CA password.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the value for the  for the **_TPF-CAVM-TPFSERVERCAKEYPASS_** setting.
+
+    ```sh
+    openssl ca -config ca-tpf-server.conf -extensions server_cert -notext -in csr/esign.tpf.local.csr.pem -out newcerts/esign.tpf.local.cert.pem
+    ```
+
+  * Fix the permission of the new public certificate and verify it has a valid chain of trust by comparing it with the *TPF* server CA chain.
+    * It should say *OK* when finished!
+
+    ```sh
+    chmod 444 newcerts/esign.tpf.local.cert.pem
+    openssl verify -CAfile certs/ca-tpf-server-chain.cert.pem newcerts/esign.tpf.local.cert.pem
+    ```
+
+* Now we must copy the *esign.tpf.local.csr.pem* file from *tpf-ca* back to the *tpf-esign* VM.  This has been covered in previous sections (see [the Keycloak SSL/TLS cert section](#tpfkc_ssl) for reference!).
+  * **_IMPORTANT NOTE!_** Place the file in the */tmp* directory!
+
+* Finally we need to switch back to *tpf-esign* and put the files where they belong.
+  * Switch back to *tpf-esign* as the root user...
+  * Move the signed public certificate to `/etc/pki/tls/certs` and fix it's file permission.
+
+    ```sh
+    cd /etc/pki/tls
+    mv /tmp/esign.tpf.local.cert.pem certs
+    chmod 444 certs/esign.tpf.local.cert.pem
+    ```
+  
+  * Go to the `/etc/pki/tls/private` directory then make a backup of the current private key
+
+    ```sh
+    cd /etc/pki/tls/private
+    \mv -f localhost.key localhost.key.old01
+    chmod 400 localhost.key.old01
+    ```
+
+  * Link the new private key localhost.key, and fix permissions
+
+    ```sh
+    ln -s esign.tpf.local.key.pem localhost.key
+    chmod 400 localhost.key esign.tpf.local.key.pem
+    ```
+
+  * Go to the `/etc/pki/tls/certs` directory then make a backup of the current public cert
+
+    ```sh
+    cd /etc/pki/tls/certs
+    \mv -f localhost.crt localhost.crt.old01
+    chmod 400 localhost.crt.old01
+    ```
+
+  * Link the new public cert to localhost.crt, and fix permissions
+
+    ```sh
+    ln -s esign.tpf.local.cert.pem localhost.crt
+    chmod 400 localhost.crt esign.tpf.local.cert.pem
+    chown root:root localhost.crt esign.tpf.local.cert.pem
+    ```
+
+The new private key and public certificates are now installed and available for use.
 
 [Return to TOC](#toc)
 
