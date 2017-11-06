@@ -6452,5 +6452,73 @@ This section contains various useful reference information.
   * Adobe Acrobat PDF Reader
     * *Edit* -> *Preferences* -> *Signatures* (in left-hand *Categories*) -> *Identities & Trusted Certificates* (in right-hand menu) -> *More* -> *Trusted Certificates* (in left-hand menu) -> *Import* -> *Browse* (in top *Contacts* section) -> Choose cert file -> In *Contacts* click on the certificate -> In bottom *Certificates* section click on the certificate -> *Trust* -> Check the *Use this certificate as a trusted root* checkbox. -> *OK* -> *Import* -< *OK*
 
+[Return to TOC](#toc)
+
+
+<a name="createclientcert"/></a>
+### Create a client certificate
+
+A *client* may or may not be an actual person.  Real people can have certificates as well as the program itself.  In our case the program will have a default certificate too.
+
+* For the remainder of this section, replace **CLIENT.FULL.NAME** with the clients actual full name.  For a person this would be their full name (including middle, if applicable).  For the program this would just be the program name.  
+  * **_IMPORTANT NOTE!_** Replace spaces in the name with periods!
+  * i.e., *William Jefferson Clinton* would become `William.Jefferson.Clinton`.
+
+* Open a terminal into the *tpf-esign* VM.
+* Become the *caadmin* user.
+* Go to the `/home/caadmin/ca-tpf-esign` directory.
+
+  ```sh
+  cd /home/caadmin/ca-tpf-esign
+  ```
+
+* Create the new private key for this client then fix it's file permission.
+
+  ```sh
+  openssl genrsa -out private/CLIENT.FULL.NAME-Default.key.pem 2048
+  chmod 400 private/CLIENT.FULL.NAME-Default.key.pem
+  ```
+
+* Create the certificate signing request for this client.
+  * Previously we should have added helpful defaults in our eSign CA config file.  
+  * If this *TPF* install is for a small company in one location, then *Country*, *State*, and *Locality* (*City*) you might just be able to press `ENTER` and accept the defaults.
+    * **_IMPORTANT NOTE_** If this client is based in a different location than the default, please enter in the   location for this specific client!
+  * For *Organization* and *Organizational Unit* just press `ENTER` to accept the defaults we added previously.
+  * For *Common Name* enter the clients full name - NO PERIODS NEEDED HERE.  Enter the full name as you would expect it to be seen.  For programs, enter the program name.
+    * i.e., `William Jefferson Cliniton`
+  * For *E-Mail address*, enter the clients e-mail address.  
+    * i.e., the e-mail address which belongs to that specific client.
+
+  ```sh
+  openssl req -config ca-tpf-esign.conf -key private/CLIENT.FULL.NAME-Default.key.pem -new -sha256 -out csr/CLIENT.FULL.NAME-Default.csr.pem
+  ```
+
+* Fix the permission for the CSR file.
+
+  ```sh
+  chmod 444 csr/CLIENT.FULL.NAME-Default.csr.pem
+  ```
+
+* Have the *TPF* eSign CA sign the CSR, creating the clients public certificate.
+  * This will require the password for the *TPF* eSign CA. 
+    * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), use the value for the **_TPF-ESIGNVM-TPFESIGNCAKEYPASS_** setting.
+
+  ```sh
+  openssl ca -config ca-tpf-esign.conf -extensions usr_cert -notext -in csr/CLIENT.FULL.NAME-Default.csr.pem -out newcerts/CLIENT.FULL.NAME-Default.cert.pem
+  ```
+
+* Fix the permission for the public certificate file.
+
+  ```sh
+  chmod 444 newcerts/CLIENT.FULL.NAME-Default.cert.pem
+  ```
+
+* The key pair for this client is now stored in two files:
+  * The private key (*KEEP SAFE!*) is in the private directory
+    * i.e.: `private/CLIENT.FULL.NAME-Default.key.pem`
+  * The public key (*may be distributed publically*) is in the newcerts directory
+    * i.e.: `newcerts/CLIENT.FULL.NAME-Default.cert.pem`
+
+
 
 [Return to TOC](#toc)
