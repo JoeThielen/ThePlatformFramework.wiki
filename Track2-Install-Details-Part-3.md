@@ -1,4 +1,4 @@
-These are part **3** of **3** of the detailed steps required to set up a track2 install.
+cThese are part **3** of **3** of the detailed steps required to set up a track2 install.
 
 
 ***
@@ -939,7 +939,7 @@ The new private key and public certificates are now installed and available for 
 
       ```sh
       cd /opt/signserver/signserver/conf/keystore
-      keytool -importkeystore -srckeystore /home/caadmin/ca-tpf-esign/private/TPF-Defaulte.p12 -destkeystore tpfKeystore.p12 -srcstoretype pkcs12
+      keytool -importkeystore -srckeystore /home/caadmin/ca-tpf-esign/private/TPF-Default.p12 -destkeystore tpfKeystore.p12 -srcstoretype pkcs12
       ```
 
   * Create a new *SignServer* *worker* with the cryptotoken information.
@@ -2272,6 +2272,63 @@ A *client* may or may not be an actual person.  Real people can have certificate
   * The public key (*may be distributed publically*) is in the newcerts directory
     * i.e.: `newcerts/CLIENT.FULL.NAME-Default.cert.pem`
 
+[Return to TOC](#toc)
+
+
+<a name="addpdfsigner"/></a>
+### Add a PDF signer to SignServer
+
+These instructions will explain how to add a new client to SignServer so they can sign PDFs.
+
+* First we must create a new client keypair (private key & public certificate) for this client.  
+  * This is already covered in another section of the [appendix](Track2-Install-Details-Part-3#createclientcert).
+    * Ensure to stick with the format of *CLIENT.FULL.NAME-Default* - where spaces in the clients full name are replaced with periods *AND* the text *-Default* is appended!
+      * i.e.,:  *William.Jefferson.Clinton-Default*
+* Add this keypair to the SignServer *cryptotoken*
+  * Put the keypair into a format which SignServer can understand/import.
+    * This will ask you for a password for the export.  Use the same password as the cryptotoken.
+      * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the value for the **_TPF-ESIGNVM-CRYPTOTOKENPASS_** setting.
+
+    ```sh
+    cd /home/caadmin/ca-tpf-esign
+    openssl pkcs12 -export -name default -in newcerts/CLIENT.FULL.NAME-Default.cert.pem -inkey private/CLIENT.FULL.NAME-Default.key.pem > private/CLIENT.FULL.NAME-Default.p12
+    ```
+
+  * Import that keypair into our SignServer cryptotoken:
+      * This will ask for the password for the cryptotoken and the export file.  These are both the same password.
+
+      ```sh
+      cd /opt/signserver/signserver/conf/keystore
+      keytool -importkeystore -srckeystore /home/caadmin/ca-tpf-esign/private/CLIENT.FULL.NAME-Default.p12 -destkeystore tpfKeystore.p12 -srcstoretype pkcs12
+      ```
+
+* Create a new *SignServer* *worker* used to sign PDFs with the new keypair.
+  * Create a new file named `/opt/signserver/signserver/conf/tpfPdf-CLIENT.FULL.NAME-Default.properties` with the following contents:
+
+      ```
+      # General properties
+      WORKERGENID1.TYPE=PROCESSABLE
+      WORKERGENID1.IMPLEMENTATION_CLASS=org.signserver.module.pdfsigner.PDFSigner
+      WORKERGENID1.NAME=PDFSigner-CLIENT.FULL.NAME-Default
+      WORKERGENID1.AUTHTYPE=NOAUTH
+      # Crypto token
+      WORKERGENID1.CRYPTOTOKEN=TPFCryptoToken
+      # default below references an alias/name in the above crypto token
+      WORKERGENID1.DEFAULTKEY=CLIENT.FULL.NAME-Default
+      # Signature Properties
+      WORKERGENID1.REASON=Officially issued document
+      WORKERGENID1.LOCATION=USA
+      WORKERGENID1.DIGESTALGORITHM=SHA1
+      # Signature Visibility
+      WORKERGENID1.ADD_VISIBLE_SIGNATURE = False
+      ```
+
+    * Make *SignServer* aware of this new worker and then activate it.
+
+      ```sh
+      /opt/signserver/signserver/bin/signserver setproperties /opt/signserver/signserver/conf/tpfPdf-CLIENT.FULL.NAME-Default.properties
+      /opt/signserver/signserver/bin/signserver reload PDFSigner-CLIENT.FULL.NAME-Default
+      ```
 
 
 [Return to TOC](#toc)
