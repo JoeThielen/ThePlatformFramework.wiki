@@ -5486,6 +5486,26 @@ The new private key and public certificates are now installed and available for 
       keytool -importkeystore -srckeystore /home/caadmin/ca-tpf-esign/private/TPF-Defaulte.p12 -destkeystore tpfKeystore.p12 -srcstoretype pkcs12
       ```
 
+  * Create a new *SignServer* *worker* with the cryptotoken information.
+    * Create a new file named `/opt/signserver/signserver/conf/tpfCryptoToken.properties` with the following contents:
+
+      ```
+      WORKERGENID1.TYPE=CRYPTO_WORKER
+      WORKERGENID1.IMPLEMENTATION_CLASS=org.signserver.server.signers.CryptoWorker
+      WORKERGENID1.CRYPTOTOKEN_IMPLEMENTATION_CLASS=org.signserver.server.cryptotokens.KeystoreCryptoToken
+      WORKERGENID1.KEYSTORETYPE=PKCS12
+      WORKERGENID1.NAME=TPFCryptoToken
+      WORKERGENID1.KEYSTOREPATH=/opt/signserver/signserver/conf/keystore/tpfKeystore.p12
+      ```
+
+    * Make *SignServer* aware of this new worker.
+      * After completion, this should note a new *worker number*, which in our case should be **1**.  Please make a note of it.  We will also be able to reference it by the name **TPFCryptoToken**.
+
+      ```sh
+      /opt/signserver/signserver/bin/signserver setproperties /opt/signserver/signserver/conf/tpfCryptoToken.properties
+      ```
+
+
 [Return to TOC](#toc)
 
 
