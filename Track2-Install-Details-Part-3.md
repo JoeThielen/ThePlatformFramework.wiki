@@ -988,10 +988,11 @@ The new private key and public certificates are now installed and available for 
       WORKERGENID1.ADD_VISIBLE_SIGNATURE = False
       ```
 
-    * Make *SignServer* aware of this new worker.
+    * Make *SignServer* aware of this new worker and then activate it.
 
       ```sh
       /opt/signserver/signserver/bin/signserver setproperties /opt/signserver/signserver/conf/tpfPdf-System-Default.properties
+      /opt/signserver/signserver/bin/signserver reload PDFSigner-System-Default
       ```
 
 
