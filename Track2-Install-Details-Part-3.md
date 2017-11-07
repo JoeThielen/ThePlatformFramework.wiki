@@ -2327,12 +2327,18 @@ These instructions will explain how to add a new client to SignServer so they ca
       WORKERGENID1.ADD_VISIBLE_SIGNATURE = False
       ```
 
-    * Make *SignServer* aware of this new worker and then activate it.
+  * Make *SignServer* aware of this new worker and then activate it.
+    * Be sure and replace **every single instance** of *CLIENT.FULL.NAME* below!
 
-      ```sh
-      /opt/signserver/signserver/bin/signserver setproperties /opt/signserver/signserver/conf/tpfPdf-CLIENT.FULL.NAME-Default.properties
-      /opt/signserver/signserver/bin/signserver reload PDFSigner-CLIENT.FULL.NAME-Default
-      ```
+    ```sh
+    /opt/signserver/signserver/bin/signserver setproperties /opt/signserver/signserver/conf/tpfPdf-CLIENT.FULL.NAME-Default.properties
+    /opt/signserver/signserver/bin/signserver reload PDFSigner-CLIENT.FULL.NAME-Default
+    ```
 
+The PDF signer should now be available in SignServer with a worker name of *PDFSigner-CLIENT.FULL.NAME-Default*.  This can be tested like this:
+
+  ```sh
+  /opt/signserver/signserver/bin/signclient signdocument -workername PDFSigner-CLIENT.FULL.NAME-Default -infile /opt/signserver/signserver/res/test/pdf/sample.pdf -outfile /tmp/sample_SIGNED_BY_CLIENT.FULL.NAME.pdf
+  ```
 
 [Return to TOC](#toc)
