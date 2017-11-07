@@ -944,7 +944,9 @@ The new private key and public certificates are now installed and available for 
 
   * Create a new *SignServer* *worker* with the cryptotoken information.
     * Create a new file named `/opt/signserver/signserver/conf/tpfCryptoToken.properties` with the following contents:
-
+      * Replace the value of **_TPF-ESIGNVM-CRYPTOTOKENPASS_** with the appropriate value below.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the value for the **_TPF-ESIGNVM-CRYPTOTOKENPASS_** setting.
+ 
       ```
       WORKERGENID1.TYPE=CRYPTO_WORKER
       WORKERGENID1.IMPLEMENTATION_CLASS=org.signserver.server.signers.CryptoWorker
@@ -964,9 +966,6 @@ The new private key and public certificates are now installed and available for 
       source /opt/signserver/setenvvars.sh
       /opt/signserver/signserver/bin/signserver setproperties /opt/signserver/signserver/conf/tpfCryptoToken.properties
       ```
-
-
-
 
 [Return to TOC](#toc)
 
