@@ -5380,10 +5380,25 @@ The new private key and public certificates are now installed and available for 
   firewall-cmd --add-port=8442/tcp --permanent
   firewall-cmd --add-port=8443/tcp
   firewall-cmd --add-port=8443/tcp --permanent
+  firewall-cmd --add-service https
+  firewall-cmd --add-service https --permanent
   ```
 
+* Set the system to redirect port 443 (*normal HTTPS*) to 8442 (SignServer HTTPS).  SignServer does not run as a privileged user (i.e., *root*), so it cannot run on a port lower than 1024.  But we don't want to be confused by messing with a strange *8442* port.
+  * Add this line to */etc/rc.local*
+
+    ```sh
+    iptables -t nat -A PREROUTING -p tcp --dport 443 -j REDIRECT --to-port 8442
+    ```
+
+  * Now execute */etc/rc.local* so the above command runs...
+
+    ```sh
+    /etc/rc.local
+    ```
+
 * At this point, you should be able to access the SignServer web interface by opening a web browser in *tpf-work* (or *tpf-admin* if remoted in via SSH with X forwarded) and go to the following URL:
-  * `https://esign.tpf.local:8442/signserver/`
+  * `https://esign.tpf.local/signserver/`
 
 [Return to TOC](#toc)
 
