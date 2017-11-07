@@ -2575,10 +2575,10 @@ The new private key and public certificates are now installed and available for 
         useradd -r -g keycloak -d /opt/keycloak -s /sbin/nologin keycloak
         ```
 
-    * Fix */etc/keycloak* file ownership/group
+    * Fix */opt/keycloak* file ownership/group
 
         ```sh
-        chown -R keycloak.keycloak /opt/keycloak*
+        chown -R keycloak:keycloak /opt/keycloak*
         ```
 
     * Configure *systemd*
