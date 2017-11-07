@@ -1,4 +1,4 @@
-cThese are part **3** of **3** of the detailed steps required to set up a track2 install.
+These are part **3** of **3** of the detailed steps required to set up a track2 install.
 
 
 ***
@@ -1008,6 +1008,15 @@ The new private key and public certificates are now installed and available for 
     * If you transfer this file to another computer, outside of IMSFAY (via *tpf-admin*), which has a working copy of *Adobe Acrobat PDF Reader*, then you should be able to verify the signature of this PDF.
       * First you will need to install the *TPF* Client CA chain certificate into *Adobe Acrobat PDF Reader*.  The instructions for doing this are in the [appendix](Track2-Install-Details-Part-3#certimport).
       * After that is done you can open the signed PDF in the PDF reader.  It should show you the signature is valid.  You may also open the *Signature Panel* and it will display further information regarding the signature!
+
+* Create a new directory for client signature pictures
+  * Pictures of client signatures should be placed here if you want them included visually on signed PDFs - for both *electronic signature* **AND** *digital signature*.
+
+  ```sh
+  mkdir /opt/signserver/signserver/conf/signatures
+  ```
+
+* At this point you can now add additional clients to SignServer at-will.  For instructions on how to do this, see the [appendix](Track2-Install-Details-Part-3#addpdfsigner).
 
 [Return to TOC](#toc)
 
