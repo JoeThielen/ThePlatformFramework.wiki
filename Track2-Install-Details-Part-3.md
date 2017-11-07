@@ -515,10 +515,10 @@ At the heart of our electronic/digital signature system lie our *certificate aut
 We now have a functional *TPF*-specific CA for specific use with creating user certs.  Those certs can then be used to sign and/or encrypt files.
 
 The first certificate you should create should be a default one for the *TPF* system.  Create this certificate now:
-* Reference the [Create a client certificate](#createclientcert) section in the appendix of this document.
+* Reference the [Create a client certificate](Track2-Install-Details-Part-3#createclientcert) section in the appendix of this document.
 * For every instance of *CLIENT.FULL.NAME* substitute `TPF` **OR** the name of your project/brand.  If your application will be signing documents using the default system certificate, enter the name as you would want it to be shown.  Replace spaces with periods where appropriate!
 
-**_IMPORTANT NOTE_** Now would be a good time to copy *ca-tpf-esign-chain.cert.pem* to *tpf-work* and likely *tpf-admin* too for easy access.  This file is meant for distribution outside of IMSFAY.  i.e., this is what should be imported into web browsers and other things like Acrobat PDF reader, as it's involved in verifying digital signatures.    For further information regarding importing these certificates see the [Importing SSL/TLS certificates](#certimport) section in the appendix to this document.
+**_IMPORTANT NOTE_** Now would be a good time to copy *ca-tpf-esign-chain.cert.pem* to *tpf-work* and likely *tpf-admin* too for easy access.  This file is meant for distribution outside of IMSFAY.  i.e., this is what should be imported into web browsers and other things like Acrobat PDF reader, as it's involved in verifying digital signatures.    For further information regarding importing these certificates see the [Importing SSL/TLS certificates](Track2-Install-Details-Part-3#certimport) section in the appendix to this document.
 
 This file can and likely should be renamed for distribution, something like *TPF_digital_signature_verification_cert.pem*.    Replace *TPF* with a short and/or abbreviated version of your project.  You may also put your organization name in there to add further significance.
 
