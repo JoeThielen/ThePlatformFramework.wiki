@@ -1,4 +1,4 @@
-These are part **1** of **2** of the detailed steps required to set up a track2 install.
+These are part **1** of **3** of the detailed steps required to set up a track2 install.
 
 
 ***
