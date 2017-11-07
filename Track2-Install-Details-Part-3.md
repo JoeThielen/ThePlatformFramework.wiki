@@ -2307,6 +2307,8 @@ These instructions will explain how to add a new client to SignServer so they ca
 
 * Create a new *SignServer* *worker* used to sign PDFs with the new keypair.
   * Be sure and replace **every single instance** of *CLIENT.FULL.NAME* below!  Including in the file name!
+    * **_IMPORTANT NOTE!_** There is one instance in the file below where it must be entered in ALL LOWER CASE!
+      * i.e.: william.jefferson.clinton-default
   * Create a new file named `/opt/signserver/signserver/conf/tpfPdf-CLIENT.FULL.NAME-Default.properties` with the following contents:
 
       ```
@@ -2318,7 +2320,8 @@ These instructions will explain how to add a new client to SignServer so they ca
       # Crypto token
       WORKERGENID1.CRYPTOTOKEN=TPFCryptoToken
       # default below references an alias/name in the above crypto token
-      WORKERGENID1.DEFAULTKEY=CLIENT.FULL.NAME-Default
+      #   IMPORTANT NOTE!  THIS MUST BE ALL LOWER-CASE!!!
+      WORKERGENID1.DEFAULTKEY=client.full.name-default
       # Signature Properties
       WORKERGENID1.REASON=Officially issued document
       WORKERGENID1.LOCATION=USA
