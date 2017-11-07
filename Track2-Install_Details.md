@@ -5468,6 +5468,22 @@ The new private key and public certificates are now installed and available for 
       keytool -delete -alias test -keystore tpfKeystore.p12
       ```
 
+  * Now import the first keypair we'll use for signing things.  This will be the *default* keypair for your application.  We created this already in a previous section where we created the new *TPF* client CA.  We created one for the *TPF* system (you might have named it for your particular project/brand).  There should be a private keyfile in `/home/caadmin/ca-tpf-esign/private/` named `TPF-Default.key.pem` (or whatever your project/brand is named) and its associated public cert in `/home/caadmin/ca-tpf-esign/newcerts/` named `TPF-Default.cert.pem`.
+    * First we must put the keypair into a format which SignServer can understand/import.
+
+      ```sh
+      cd /home/caadmin/ca-tpf-esign
+      openssl pkcs12 -export -name default -in newcerts/TPF-Default.cert.pem -inkey private/TPF-Default.key.pem > private/TPF-Default.p12
+      ```
+
+    * Next import that keypair into our SignServer cryptotoken:
+      * Don't forget to specify the password for the cryptotoken.
+
+      ```sh
+      cd /opt/signserver/signserver/conf/keystore
+      keytool -importkeystore -srckeystore /home/caadmin/ca-tpf-esign/outfile.p12 -destkeystore tpfKeystore.p12 -srcstoretype pkcs12
+      ```
+
 [Return to TOC](#toc)
 
 
