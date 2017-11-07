@@ -2353,7 +2353,7 @@ The new private key and public certificates are now installed and available for 
       * And change `127.0.0.1` to `0.0.0.0`.
   * Set up SSL for HTTPS
     * Here we're going to import the SSL/TLS certificate we created in a previous section for keycloak.tpf.local.
-    * Before we can import the certificates, we must put them in a format that Keycloak is capable of importing.
+    * Before we can import the certificates, we must put them in a format that Wildfly is capable of importing.
       * For the export password, create a password. Then enter it again.  This password will be used here as well as for the keystore we're going to create shortly.
         * 📝 If you're using the track2 settings cheat sheet, write this down for the TPF-KCVM-KCKEYSTOREPASS setting value.
 
@@ -2368,7 +2368,7 @@ The new private key and public certificates are now installed and available for 
       chmod 400 private/keycloak.tpf.local.p12
       ```
 
-    * Now move to the Keycloak configuration directory `/opt/keycloak/standalone/configuration` and create a new keystore by importing the SSL/TLS certs we just exported.
+    * Now move to the Wildfly configuration directory `/opt/keycloak/standalone/configuration` and create a new keystore by importing the SSL/TLS certs we just exported.
       * This will ask you for a new password for the keystore, then it will ask for the password of the file we just created.  Use the same password for all, as this is all for the same purpose.
 
       ```sh
@@ -5292,23 +5292,30 @@ The new private key and public certificates are now installed and available for 
       * ```mkdir /opt/signserver/wildfly/standalone/configuration/keystore```
     * For the keystore:
       * The first key created will be used for the Wildfly SSL cert.
+    * Here we're going to import the SSL/TLS certificate we created in a previous section for esign.tpf.local.
+    * Before we can import the certificates, we must put them in a format that Wildfly is capable of importing.
+      * For the export password, create a password. Then enter it again.  This password will be used here as well as for the keystore we're going to create shortly.
+        * 📝 If you're using the track2 settings cheat sheet, write this down for the **_TPF-ESIGNVM-KEYSTOREPASS_** setting value.
 
-        ```sh
-        keytool -genkey -alias localhost -keyalg RSA -keystore /opt/signserver/wildfly/standalone/configuration/keystore/keystore.jks  -validity 10950 -storetype PKCS12
-        ```
+      ```sh
+      cd /etc/pki/tls
+      openssl pkcs12 -export -name localhost -in certs/esign.tpf.local.cert.pem -inkey private/esign.tpf.local.key.pem > private/esign.tpf.local.p12
+      ```
 
-        * Answer the questions with the following data:
-          * For the keystore password, create a password.  Then enter it again.
-            * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), write this down for the **_TPF-ESIGNVM-KEYSTOREPASS_** setting value.
-          * What is your first and last name?
-            * This is the FQDN of the machine, i.e.,: `esign.tpf.local`
-          * What is the name of your organizational unit?
-            * `SignServer`
-          * What is the name of your organization?
-            * Your company name or your name if that is not applicable
-              * *This can, of course, be made up.*
-          * For City/State/Country either enter the address data for your company (or you) or make it up.
-          * It will then show you a string which includes your data and ask if this is correct, type `yes` and press ENTER.
+    * Fix the file permissions on this file.
+
+      ```sh
+      chmod 400 private/esign.tpf.local.p12
+      ```
+
+    * Now move to the Wildfly configuration directory `/opt/signserver/wildfly/standalone/configuration/keystore` and create a new keystore by importing the SSL/TLS certs we just exported.
+      * This will ask you for a new password for the keystore, then it will ask for the password of the file we just created.  Use the same password for all, as this is all for the same purpose.
+
+      ```sh
+      cd /opt/signserver/wildfly/standalone/configuration/keystore
+      keytool -importkeystore -srckeystore /etc/pki/tls/private/esign.tpf.local.p12 -destkeystore keystore.jks
+      ```
+
     * For the truststore:
 
       ```sh
