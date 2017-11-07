@@ -2305,6 +2305,12 @@ These instructions will explain how to add a new client to SignServer so they ca
     keytool -importkeystore -srckeystore /home/caadmin/ca-tpf-esign/private/CLIENT.FULL.NAME-Default.p12 -destkeystore tpfKeystore.p12 -srcstoretype pkcs12
     ```
 
+  * Reload the SignServer crypto token so the new keypair is available.
+
+    ```sh
+    /opt/signserver/signserver/bin/signserver reload TPFCryptoToken
+    ```
+
 * Create a new *SignServer* *worker* used to sign PDFs with the new keypair.
   * Be sure and replace **every single instance** of *CLIENT.FULL.NAME* below!  Including in the file name!
     * **_IMPORTANT NOTE!_** There is one instance in the file below where it must be entered in ALL LOWER CASE!
