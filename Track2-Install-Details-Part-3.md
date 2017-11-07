@@ -2287,23 +2287,26 @@ These instructions will explain how to add a new client to SignServer so they ca
       * i.e.,:  *William.Jefferson.Clinton-Default*
 * Add this keypair to the SignServer *cryptotoken*
   * Put the keypair into a format which SignServer can understand/import.
+    * Be sure and replace **every single instance** of *CLIENT.FULL.NAME* below!
     * This will ask you for a password for the export.  Use the same password as the cryptotoken.
       * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the value for the **_TPF-ESIGNVM-CRYPTOTOKENPASS_** setting.
 
     ```sh
     cd /home/caadmin/ca-tpf-esign
-    openssl pkcs12 -export -name default -in newcerts/CLIENT.FULL.NAME-Default.cert.pem -inkey private/CLIENT.FULL.NAME-Default.key.pem > private/CLIENT.FULL.NAME-Default.p12
+    openssl pkcs12 -export -name CLIENT.FULL.NAME-Default -in newcerts/CLIENT.FULL.NAME-Default.cert.pem -inkey private/CLIENT.FULL.NAME-Default.key.pem > private/CLIENT.FULL.NAME-Default.p12
     ```
 
   * Import that keypair into our SignServer cryptotoken:
-      * This will ask for the password for the cryptotoken and the export file.  These are both the same password.
+    * Be sure and replace **every single instance** of *CLIENT.FULL.NAME* below!
+    * This will ask for the password for the cryptotoken and the export file.  These are both the same password.
 
-      ```sh
-      cd /opt/signserver/signserver/conf/keystore
-      keytool -importkeystore -srckeystore /home/caadmin/ca-tpf-esign/private/CLIENT.FULL.NAME-Default.p12 -destkeystore tpfKeystore.p12 -srcstoretype pkcs12
-      ```
+    ```sh
+    cd /opt/signserver/signserver/conf/keystore
+    keytool -importkeystore -srckeystore /home/caadmin/ca-tpf-esign/private/CLIENT.FULL.NAME-Default.p12 -destkeystore tpfKeystore.p12 -srcstoretype pkcs12
+    ```
 
 * Create a new *SignServer* *worker* used to sign PDFs with the new keypair.
+  * Be sure and replace **every single instance** of *CLIENT.FULL.NAME* below!  Including in the file name!
   * Create a new file named `/opt/signserver/signserver/conf/tpfPdf-CLIENT.FULL.NAME-Default.properties` with the following contents:
 
       ```
