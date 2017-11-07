@@ -5494,16 +5494,22 @@ The new private key and public certificates are now installed and available for 
       WORKERGENID1.IMPLEMENTATION_CLASS=org.signserver.server.signers.CryptoWorker
       WORKERGENID1.CRYPTOTOKEN_IMPLEMENTATION_CLASS=org.signserver.server.cryptotokens.KeystoreCryptoToken
       WORKERGENID1.KEYSTORETYPE=PKCS12
+      WORKERGENID1.KEYSTOREPASSWORD=TPF-ESIGNVM-CRYPTOTOKENPASS
       WORKERGENID1.NAME=TPFCryptoToken
       WORKERGENID1.KEYSTOREPATH=/opt/signserver/signserver/conf/keystore/tpfKeystore.p12
+      WORKERGENID1.AUTHTYPE=NOAUTH
       ```
 
     * Make *SignServer* aware of this new worker.
+      * Before we do so we need to ensure we've got some necessary environmental variables set up.
       * After completion, this should note a new *worker number*, which in our case should be **1**.  Please make a note of it.  We will also be able to reference it by the name **TPFCryptoToken**.
 
       ```sh
+      source /opt/signserver/setenvvars.sh
       /opt/signserver/signserver/bin/signserver setproperties /opt/signserver/signserver/conf/tpfCryptoToken.properties
       ```
+
+
 
 
 [Return to TOC](#toc)
