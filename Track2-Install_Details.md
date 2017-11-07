@@ -5400,9 +5400,9 @@ The new private key and public certificates are now installed and available for 
 * Configure *systemd* - for SignServer automated startup/shutdown.
   * Create a directory named `/etc/signserver`
 
-          ```sh
-          mkdir /etc/signserver
-          ```
+    ```sh
+    mkdir /etc/signserver
+    ```
 
   * Create a file named `/etc/signserver/signserver.conf` and add the following contents:
 
