@@ -7,7 +7,7 @@ This page contains the most current information relating to *track2*.
   * A brief outline of the process necessary to get *track2* up and running.
 * [Track2-Install Details-Part 1](Track2-Install_Details)
   * Part 1 of 2 of the fully-detailed installation process to get *track2* up and running.
-* [Track2-Install Details-Part 2](Track2-Install_Details-Part_2)
+* [Track2-Install Details-Part 2](Track2-Install-Details-Part-2)
   * Part 2 of 2 of the fully-detailed installation process to get *track2* up and running.
 * [Track2-Settings Cheat Sheet](track2-settings_cheat_sheet) 
   * There are a lot of different important settings, IP addresses, and passwords involved in a *track2* setup.  This *cheat sheet* offers a helpful way to keep track of it.
