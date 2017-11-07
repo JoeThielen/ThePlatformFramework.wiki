@@ -1527,6 +1527,8 @@ The *ca-org-root.cert.pem* file is for the *top-level* organization root CA.  Th
 
 The *ca-tpf-server-chain.cert.pem* file has the public certs for all three CAs.  This will likely only be needed by *TPF* VMs for intra-*TPF* communications.
 
+Now would be a good time to install the *ca-tpf-server-chain.cert.pem* certificate in the *Firefox* web browser in *tpf-work*!  That will let the browser know any HTTPS web server within *TPF* is properly secured and not to issue those annoying warning messages.  See the [Importing SSL/TLS certificates](#certimport) in the appendix for generic instructions on installing a certificate.
+
 [Return to TOC](#toc)
 
 
