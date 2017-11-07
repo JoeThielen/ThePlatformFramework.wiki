@@ -995,6 +995,18 @@ The new private key and public certificates are now installed and available for 
       /opt/signserver/signserver/bin/signserver reload PDFSigner-System-Default
       ```
 
+* Finally we can test all this out by signing a sample PDF with our *TPF* default PDF signer keypair!
+  * Run the following command to create a signed version of a sample PDF included with *SignServer*.
+    * Note that this command can be used to sign (*in theory*) any PDF you supply it!
+
+    ```sh
+    /opt/signserver/signserver/bin/signclient signdocument -workername PDFSigner-System-Default -infile /opt/signserver/signserver/res/test/pdf/sample.pdf -outfile /tmp/sample_SIGNED_BY_TPF.pdf
+    ```
+
+  * There should now be a file named `/tmp/sample_SIGNED_BY_TPF.pdf`.
+    * If you transfer this file to another computer, outside of IMSFAY (via *tpf-admin*), which has a working copy of *Adobe Acrobat PDF Reader*, then you should be able to verify the signature of this PDF.
+      * First you will need to install the *TPF* Client CA chain certificate into *Adobe Acrobat PDF Reader*.  The instructions for doing this are in the [appendix](Track2-Install-Details-Part-3#certimport).
+      * After that is done you can open the signed PDF in the PDF reader.  It should show you the signature is valid.  You may also open the *Signature Panel* and it will display further information regarding the signature!
 
 [Return to TOC](#toc)
 
