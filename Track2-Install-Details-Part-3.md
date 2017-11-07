@@ -46,6 +46,7 @@ tpf
 * [APPENDIX](#appendix)
   * [Importing SSL/TLS certificates](#certimport)
   * [Create a client certificate](#createclientcert)
+  * [Add a PDF signer to SignServer](#addpdfsigner)
 
 
 <a name="tpfesign"/></a>
