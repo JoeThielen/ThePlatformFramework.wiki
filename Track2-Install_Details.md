@@ -5443,6 +5443,31 @@ The new private key and public certificates are now installed and available for 
 * At this point, you should be able to access the SignServer web interface by opening a web browser in *tpf-work* (or *tpf-admin* if remoted in via SSH with X forwarded) and go to the following URL:
   * `https://esign.tpf.local/signserver/`
 
+* Now we need to set up SignServer so it can actually sign things.
+  * We need to setup a new/blank *cryptotoken*.
+    * Create a new directory for it named `/opt/signserver/signserver/conf/keystore`.
+
+      ```sh
+      mkdir /opt/signserver/signserver/conf/keystore
+      ```
+
+    * Move to the new directory and create a new keystore named *tpfKeystore.p12*.
+      * This will ask you for a password for the keystore/cryptotoken.
+        * 📝 If you're using the [track2 settings cheat sheet](track2-settings_cheat_sheet), this is the value for the **_TPF-ESIGNVM-CRYPTOTOKENPASS_** setting.
+        * For the next 6 questions just press `ENTER`.  These are for an initial key that will be deleted in the next step.
+        * Answer `yes` to the final question.
+
+      ```sh
+      cd /opt/signserver/signserver/conf/keystore
+      keytool -genkey -alias test -keyalg RSA -keystore tpfKeystore.p12 -validity 10950 -storetype PKCS12
+      ```
+
+    * Delete the initial key in the keystore we just created so we have a new/blank cryptotoken.
+
+      ```sh
+      keytool -delete -alias test -keystore tpfKeystore.p12
+      ```
+
 [Return to TOC](#toc)
 
 
