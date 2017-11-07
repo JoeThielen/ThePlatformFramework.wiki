@@ -4,7 +4,7 @@ These are part **2** of **3** of the detailed steps required to set up a track2 
 ***
 ⚠ **_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.**
 ***
-
+tpf
 **Legend:**
 * The ⛔ symbol indicates a very important warning, something you must not ignore.
 * The ⚠ symbol indicates an important note or warning, something you should pay attention to. 
@@ -966,6 +966,34 @@ The new private key and public certificates are now installed and available for 
       source /opt/signserver/setenvvars.sh
       /opt/signserver/signserver/bin/signserver setproperties /opt/signserver/signserver/conf/tpfCryptoToken.properties
       ```
+
+  * Next we will create a new *SignServer* *worker* used to sign PDFs with the default project keypair.
+    * Create a new file named `/opt/signserver/signserver/conf/tpfPdf-System-Default.properties` with the following contents:
+
+      ```
+      # General properties
+      WORKERGENID1.TYPE=PROCESSABLE
+      WORKERGENID1.IMPLEMENTATION_CLASS=org.signserver.module.pdfsigner.PDFSigner
+      WORKERGENID1.NAME=PDFSigner-System-Default
+      WORKERGENID1.AUTHTYPE=NOAUTH
+      # Crypto token
+      WORKERGENID1.CRYPTOTOKEN=TPFCryptoToken
+      # default below references an alias/name in the above crypto token
+      WORKERGENID1.DEFAULTKEY=default
+      # Signature Properties
+      WORKERGENID1.REASON=Officially issued document
+      WORKERGENID1.LOCATION=USA
+      WORKERGENID1.DIGESTALGORITHM=SHA1
+      # Signature Visibility
+      WORKERGENID1.ADD_VISIBLE_SIGNATURE = False
+      ```
+
+    * Make *SignServer* aware of this new worker.
+
+      ```sh
+      /opt/signserver/signserver/bin/signserver setproperties /opt/signserver/signserver/conf/tpfPdf-System-Default.properties
+      ```
+
 
 [Return to TOC](#toc)
 
