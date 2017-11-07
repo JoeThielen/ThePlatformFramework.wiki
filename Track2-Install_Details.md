@@ -5397,6 +5397,49 @@ The new private key and public certificates are now installed and available for 
     /etc/rc.local
     ```
 
+* Configure *systemd* - for SignServer automated startup/shutdown.
+  * Create a directory named `/etc/signserver`
+
+          ```sh
+          mkdir /etc/signserver
+          ```
+
+  * Create a file named `/etc/signserver/signserver.conf` and add the following contents:
+
+    ```sh
+    APPSRV_HOME=/opt/signserver/wildfly
+    SIGNSERVER_NODEID=node1
+    SIGNSERVER_HOME=/opt/signserver/signserver
+    ```
+
+  * Create a file named `/etc/systemd/system/signserver.service` and add the following contents:
+
+    ```sh
+    [Unit]
+    Description=SignServer
+    After=syslog.target network.target
+    Before=httpd.service
+
+    [Service]
+    Environment=LAUNCH_JBOSS_IN_BACKGROUND=1
+    EnvironmentFile=-/etc/signserver/signserver.conf
+    User=signserver
+    LimitNOFILE=102642
+    PIDFile=/var/run/signserver/signserver.pid
+    ExecStart=/opt/signserver/wildfly/bin/standalone.sh
+    StandardOutput=null
+
+    [Install]
+    WantedBy=multi-user.target
+    ```
+
+  * Enable & start the signserver service
+
+    ```sh
+    systemctl enable signserver.service
+    systemctl start signserver.service
+    ```
+
 * At this point, you should be able to access the SignServer web interface by opening a web browser in *tpf-work* (or *tpf-admin* if remoted in via SSH with X forwarded) and go to the following URL:
   * `https://esign.tpf.local/signserver/`
 
