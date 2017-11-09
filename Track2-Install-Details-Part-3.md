@@ -1249,6 +1249,36 @@ For our file storage server we're going to use *NFS*.  NFS enables us to easily 
   firewall-cmd --add-service=rpc-bind --permanent
   ```
 
+* Finally, restart the NFS server:
+
+  ```sh
+  systemctl restart nfs-server
+  ```
+
+* Next we need to set up access to NFS from our clients.  These instructions need to be run on both *tpf-primary* **AND** *tpf-esign* (if you're using digital signatures), as well as any other VMs which need access to shared file storage.
+  * Open a terminal in the target VM and become the root user...
+  * Run these commands to install the NFS software, create a mount point, and automate the connection upon reboot.
+
+    ```sh
+    yum -y install nfs-utils nfs-utils-lib
+    mkdir -p /mnt/nfsshare
+    ```
+
+  * Edit the file `/etc/nfstab` and add the following line to the end of the file:
+
+    ```
+    files:/var/nfsshare                       /mnt/nfsshare           nfs     defaults        0 0
+    ```
+
+  * Now mount the new NFS connection
+
+    ```sh
+    mount -a
+    ```
+
+* You should now be able to create a file in the */mnt/nfsshare* directory then log into *tpf-files* and see it in the */var/nfsshare* directory!
+* Repeat this process for all target VMs you wish to enable shared files with. 
+
 
 [Return to TOC](#toc)
 
