@@ -1264,7 +1264,7 @@ For our file storage server we're going to use *NFS*.  NFS enables us to easily 
     mkdir -p /mnt/nfsshare
     ```
 
-  * Edit the file `/etc/nfstab` and add the following line to the end of the file:
+  * Edit the file `/etc/fstab` and add the following line to the end of the file:
 
     ```
     files:/var/nfsshare                       /mnt/nfsshare           nfs     defaults        0 0
