@@ -1238,6 +1238,14 @@ For our file storage server we're going to use *NFS*.  NFS enables us to easily 
       * *primary.tpf.local* - Our primary project server.
       * *esign.tpf.local* - (*if applicable*) Our digital signature server, for signing files.
 
+* Edit the file `/etc/idmapd.conf` and uncomment the following lines in the *[Mapping]* section...
+  * Uncomment them by removing the *pound sign/hashtag* (*#*) from in front of them.
+
+  ```
+  Nobody-User = nobody
+  Nobody-Group = nobody
+  ```
+
 * Open the necessary ports on the firewall:
 
   ```sh
@@ -1268,6 +1276,20 @@ For our file storage server we're going to use *NFS*.  NFS enables us to easily 
 
     ```
     files:/var/nfsshare                       /mnt/nfsshare           nfs     defaults        0 0
+    ```
+
+  * Edit the file `/etc/idmapd.conf` and uncomment the following lines in the *[Mapping]* section...
+    * Uncomment them by removing the *pound sign/hashtag* (*#*) from in front of them.
+
+    ```
+    Nobody-User = nobody
+    Nobody-Group = nobody
+    ```
+
+  * If this client is a webserver then run this command to tell SELinux to allow the *httpd* process to use NFS.
+
+    ```sh
+    setsebool -P httpd_use_nfs=1
     ```
 
   * Now mount the new NFS connection
