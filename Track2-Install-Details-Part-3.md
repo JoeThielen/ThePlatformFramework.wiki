@@ -1221,6 +1221,11 @@ For our file storage server we're going to use *NFS*.  NFS enables us to easily 
   ```
 
 * Now create a file named `/etc/exports` and add the following contents:
+
+  ```sh
+  /var/nfsshare     -sync,rw,all_squash primary.tpf.local esign.tpf.local
+  ```
+
   * This specifies the following:
     * That we're exporting the */var/nfsshare* directory
     * We're requesting the following options for all servers on this line:
@@ -1233,10 +1238,16 @@ For our file storage server we're going to use *NFS*.  NFS enables us to easily 
       * *primary.tpf.local* - Our primary project server.
       * *esign.tpf.local* - (*if applicable*) Our digital signature server, for signing files.
 
-  ```sh
-  /var/nfsshare     -sync,rw,all_squash primary.tpf.local esign.tpf.local
-  ```
+* Open the necessary ports on the firewall:
 
+  ```sh
+  firewall-cmd --add-service=nfs
+  firewall-cmd --add-service=nfs --permanent 
+  firewall-cmd --add-service=mountd
+  firewall-cmd --add-service=mountd --permanent 
+  firewall-cmd --add-service=rpc-bind
+  firewall-cmd --add-service=rpc-bind --permanent
+  ```
 
 
 [Return to TOC](#toc)
