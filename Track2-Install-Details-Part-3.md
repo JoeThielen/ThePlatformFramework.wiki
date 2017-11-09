@@ -4,7 +4,7 @@ These are part **3** of **3** of the detailed steps required to set up a track2 
 ***
 ⚠ **_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.**
 ***
-tpf
+
 **Legend:**
 * The ⛔ symbol indicates a very important warning, something you must not ignore.
 * The ⚠ symbol indicates an important note or warning, something you should pay attention to. 
