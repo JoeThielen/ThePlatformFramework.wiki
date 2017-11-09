@@ -1195,7 +1195,53 @@ Because this VM is custom we need a custom way to have it automatically start on
 
 ⛔⚠ **_IMPORTANT NOTE!_**  This section is NOT complete!!!
 
+For our file storage server we're going to use *NFS*.  NFS enables us to easily set up sharable directories between our VMs.
+
+* Start a terminal in *tpf-files* as the root user.
+* Run these commands to install and enable NFS:
+
+  ```sh
+  yum -y install nfs-utils nfs-utils-lib
+  systemctl enable rpcbind
+  systemctl enable nfs-server
+  systemctl enable nfs-lock
+  systemctl enable nfs-idmap
+  systemctl start rpcbind
+  systemctl start nfs-server
+  systemctl start nfs-lock
+  systemctl start nfs-idmap
+  ```
+
+* Run the following commands to create and setup the `/var/nfsshare` directory, which is the top-level directory where all shared directories will be stored.
+
+  ```sh
+  mkdir /var/nfsshare
+  chmod 777 /var/nfsshare
+  chown nfsnobody:nfsnobody /var/nfsshare
+  ```
+
+* Now create a file named `/etc/exports` and add the following contents:
+  * This specifies the following:
+    * That we're exporting the */var/nfsshare* directory
+    * We're requesting the following options for all servers on this line:
+      * **_NOTE:_**  The hyphen in this instances does not mean **NOT**, it simply means that we want everything that follows to be applied to the rest of the servers named on this line.
+      * *sync* - All transfers to disk are committed to disk before the request is completed.
+      * *rw* - Allow read/write access
+      * *all_squash* - Use a single user for all requests
+        * Why?  Because our file server is hidden from public view and is only allowed to be accessed from the VMs we've specified.  This is one of the benefits of using our *Qubes*-based VM approach!
+    * We want this applied to the following servers:
+      * *primary.tpf.local* - Our primary project server.
+      * *esign.tpf.local* - (*if applicable*) Our digital signature server, for signing files.
+
+  ```sh
+  /var/nfsshare     -sync,rw,all_squash primary.tpf.local esign.tpf.local
+  ```
+
+
+
 [Return to TOC](#toc)
+
+
 
 
 <a name="tpfbackups"/></a>
