@@ -43,6 +43,9 @@ These are part **3** of **3** of the detailed steps required to set up a track2 
   * [Backup *tpf-db*](#tpfbackups_db)
     * [*tpf-db* prerequisite work](#tpfdb_db_prereq)
     * [DB backup](#tpfbackups_db_backup)
+  * [Backup *tpf-esign*](#tpfbackups_esign)
+    * [*tpf-esign* prerequisite work](#tpfdb_esign_prereq)
+    * [eSign backup](#tpfbackups_esign_backup)
 * [APPENDIX](#appendix)
   * [Importing SSL/TLS certificates](#certimport)
   * [Create a client certificate](#createclientcert)
@@ -2287,6 +2290,235 @@ Your projects needs may differ.  For our purposes we're going to assume that you
 
 
 We should now have a script which runs once daily.  That script will make a backup of all the files and subdirectories in the */var/www* directory.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-db/uploads* directory.
+
+[Return to TOC](#toc)
+
+
+
+<a name="tpfbackups_esign"/></a>
+### Backup *tpf-esign* 
+
+On *tpf-esign* we're interested in backing up the *SignServer / Wildfly* application, the *Certificate Authority*, the *TPF* web server app, and the *TPF* eSign queue manager.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfbackups_esign_prereq"/></a>
+#### *tpf-esign* prerequisite work
+
+* Create *backup-esign* user on *tpf-admin*
+  * On *tpf-admin*, as the *root* user:
+
+    ```sh
+    useradd backup-esign -g sftponly -s /bin/false
+    chown -R root.sftponly /home/backup-esign/
+    chmod g+x /home/backup-esign/
+    mkdir /home/backup-esign/uploads
+    chown backup-esign.sftponly /home/backup-esign/uploads/
+    ```
+
+* Create *tpfbackup* user on *tpf-esign*
+  * On *tpf-esign*, as the *root* user:
+
+    ```sh
+    useradd tpfbackup
+    ```
+
+* Install the *fwknop* software:
+  * `yum -y install fwknop`
+* Now we need to create a *fwknop* key to enable *tpf-esign* to access *tpf-admin*.
+  * We want to do this as the new *tpfbackup* user, so let's become that user:
+    * `su tpfbackup`
+  * Execute this commands:
+    * Don't forget to replace the values for **TPF-ESIGNVM-IP** below!
+      * `fwknop -A tcp/22 -a TPF-ESIGNVM-IP -D admin --key-gen --use-hmac --save-rc-stanza`
+  * The keys are saved in */home/tpfbackup/.fwknoprc* in the `KEY_BASE64` and `HMAC_KEY_BASE64` lines.
+  * These lines now need to be copied and added to the file */etc/fwknop/access.conf* on *tpf-admin*.
+    * This procedure is covered in a previous section.  If you do not recall how to do this, please see the appropriate section above.
+    * Don't forget to restart the *fwknopd* service afterwards!
+* Set up SSH keys for password-less login from *tpfbackup* user on *tpf-esign* to *backup-esign* user on *tpf-admin*.
+  * First generate key on *tpf-esign*, still as the *tpfbackup* user.
+    * `mkdir ~/.ssh;chmod 700 ~/.ssh;ssh-keygen -t rsa -f ~/.ssh/id_rsa -P ""`
+  * Unfortunately we can not use the *ssh-copy-id* program to copy our key to *tpf-admin*.  We set up the *backup-esign* user on *tpf-admin* to use *sftp* only, and severely restricted what this user can do.
+    * However, we can manually copy the key.
+      * Still on *tpf-esign*, edit the file *~/.ssh/id_rsa.pub*, and copy it's contents.
+      * Next log into *tpf-admin* as the *root* user.
+        * This procedure has been covered in previous sections above.  You can use the *fwknop* knock and log in as the *tpf* user, then *su* to become *root*, or you can use whatever other method you prefer.
+      * Issue these commands:
+
+        ```sh
+        mkdir /home/backup-esign/.ssh
+        touch /home/backup-esign/.ssh/authorized_keys
+        chown -R backup-esign.sftponly /home/backup-esign/.ssh
+        ```
+
+      * Edit the file */home/backup-esign/.ssh/authorized_keys* and paste the contents of the *id_rsa* file we just copied from *tpf-esign*.
+    * We should now be able to *sftp* (**NOT SSH *NOR* SCP!**)without a password from the *tpfbackup* user on *tpf-esign* to *tpf-admin* as the *backup-esign* user.
+      * On *tpf-esign* as the *tpfbackup* user:
+
+        ```sh
+        fwknop -n admin
+        sftp backup-esign@admin
+        ```
+
+      * Another test:
+
+        ```sh
+        date > test
+        fwknop -n admin
+        echo "mput test" | sftp backup-esign@admin
+        ```
+
+        * After running this test, the file *test* should now be on *tpf-admin* in the */home/backup-esign/uploads* directory.
+
+
+* **NOTES:** 
+  * As mentioned above, you can not use *SSH* nor *SCP* for the *backup-esign* user on *tpf-admin*.  
+    * You may only use *SFTP*!
+  * You must use *fwknop* to send a *knock* to *tpf-admin* before attempting to *sftp*.
+  * *SFTP* on *tpf-admin* has been restricted to the users *uploads* subdirectory.
+    * The user is automatically placed in this directory upon login (*/home/backup-cidme/uploads*)
+
+* Next let's create an automated method of transferring files from *tpf-esign* to *tpf-admin*.
+  * On *tpf-esign* as the *tpfbackup* user:
+
+    ```sh
+    cd
+    mkdir upload_ready upload_temp
+    chmod 700 upload_ready upload_temp
+    ```
+
+ * Create a new new script named */home/tpfbackup/tpfbackup.sh* and add the following contents to it:
+
+    ```
+    #!/bin/bash
+    
+    tpfbkdir="/home/tpfbackup/upload_ready"
+    
+    if test -d $tpfbkdir
+    then
+        cd $tpfbkdir
+    
+        fl=`ls -c1d * 2>/dev/null`
+        for fn in $fl
+        do
+            # Echo date for logging purposes.
+            date
+    
+            # FILES
+            if test -f $fn
+            then
+                # Send a "knock", then wait a couple of seconds to ensure it worked.
+                fwknop -n admin
+                sleep 5
+    
+                echo "mput ""$fn" | sftp backup-esign@admin
+                if test $? -eq 0
+                then
+                    \rm -f "$tpfbkdir""/""$fn"
+                fi
+            fi
+    
+            # DIRECTORIES
+            # Due to strange sftp issue, directories can not be recursively
+            # transferred unless the directory already exists on the other
+            # end!  But subdirectories will copy OK... weird.
+            if test -d $fn
+            then
+                # Send a "knock", then wait a couple of seconds to ensure it worked.
+                fwknop -n admin
+                sleep 5
+    
+                echo "mkdir ""$fn" | sftp backup-esign@admin
+                echo "mput -r ""$fn" | sftp backup-esign@admin
+                if test $? -eq 0
+                then
+                    \rm -rf "$tpfbkdir""/""$fn""/"
+                fi
+            fi
+        done
+    fi
+    ```
+
+  * Make the file executable
+    * `chmod 700 /home/tpfbackup/tpfbackup.sh`
+  * We want to automate it so this script runs every hour via *cron*.
+    * `crontab -e`
+    * This will open a text editor.
+    * Add this line:
+    
+      ```
+      55 * * * * /home/tpfbackup/tpfbackup.sh 1>>/home/tpfbackup/tpfbackup.log 2>>/home/tpfbackup/tpfbackup.log
+      ```
+    * Save the file.
+
+[Return to TOC](#toc)
+
+
+<a name="tpfbackups_esign_backup"/></a>
+#### eSign backup
+
+Now that we have an automated process in place to get the backup files on *tpf-esign* to *tpf-admin*, we can create a method to backup your project eSign data on *tpf-esign*.
+
+* On *tpf-esign* as the *root* user:
+  * Create a directory named */home/backup* and give it the appropriate permissions:
+
+    ```sh
+    mkdir /home/backup
+    chown root:root /home/backup
+    chmod 700 /home/backup
+    ```
+
+  * Create a file named */home/backup/backup.sh* and add the following contents:
+
+
+    ```sh
+    #!/bin/bash
+    
+    # Init vars.
+    bkupdir='/home/tpfbackup/upload_temp/'
+    dbbkupfile="$bkupdir"'tpfdbbackup_db_'`date +%Y%m%d%H%M%S`
+    neobkupfile="$bkupdir"'tpfdbbackup_neo4j_'`date +%Y%m%d%H%M%S`
+   
+    # Back up Neo4j.  This can not be done while it is running so we must shut it down temporarily to do so.
+    systemctl stop neo4j
+    sleep 5
+    neo4j-admin dump --to="$neobkupfile"
+    systemctl start neo4j
+    gzip "$neobkupfile"
+    \rm -f "$neobkupfile"
+
+    # Backup the relevant MySQL databases.  
+    # IF THERE ARE NONE TO BACK UP THEN THIS SECTION CAN BE SKIPPED!!!
+    # IF THERE ARE MORE THAN ONE TO BACK UP THEN THIS NEEDS TO BE RUN MULTIPLE TIMES, ONCE
+    # PER DATABASE!  EACH DATABASE NEEDS A DIFFERENT FILE NAME!!!
+    #mysqldump -u tpfbackup -pTPF-DBVM-BKUPMYSQLPASS MYSQL_DB_NAME_GOES_HERE > $dbbkupfile
+    #gzip $dbbkupfile
+
+    # Move the backup file from the upload_temp to upload_ready directory.
+    mv /home/tpfbackup/upload_temp/* /home/tpfbackup/upload_ready/
+    # Fix the permissions on the tpfbackup files.
+    chown -R tpfbackup:tpfbackup /home/tpfbackup/upload_ready/*
+    ```
+
+  * Make the file executable
+    * `chmod 700 /home/backup/dbbackup.sh`
+
+  * Make sure this script runs every morning.
+    * Add the following to */etc/crontab*:
+
+      ```
+      00 01 *  *  * root /home/backup/dbbackup.sh
+      ```
+
+    * Now restart crond
+
+      ```sh
+      systemctl restart crond
+      ```
+
+
+We should now have a script which runs once daily.  That script will make a backup of all the files and subdirectories in the */var/www* directory.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-esign/uploads* directory.
 
 [Return to TOC](#toc)
 
