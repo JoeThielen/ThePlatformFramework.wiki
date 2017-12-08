@@ -5,7 +5,7 @@ These are part **3** of **3** of the detailed steps required to set up a track2 
 ⚠ **_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.**
 ***
 
-**Legend:**
+**Legend:**d
 * The ⛔ symbol indicates a very important warning, something you must not ignore.
 * The ⚠ symbol indicates an important note or warning, something you should pay attention to. 
 * The 📝 symbol indicates a reference to a setting in the [Track2-Settings Cheat Sheet](track2-settings_cheat_sheet).
@@ -2543,13 +2543,13 @@ Now that we have an automated process in place to get the backup files on *tpf-e
     ```
 
   * Make the file executable
-    * `chmod 700 /home/backup/dbbackup.sh`
+    * `chmod 700 /home/backup/backup.sh`
 
   * Make sure this script runs every morning.
     * Add the following to */etc/crontab*:
 
       ```
-      00 01 *  *  * root /home/backup/dbbackup.sh
+      00 01 *  *  * root /home/backup/backup.sh
       ```
 
     * Now restart crond
