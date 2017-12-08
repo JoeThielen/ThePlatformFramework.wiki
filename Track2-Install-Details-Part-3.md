@@ -1404,6 +1404,14 @@ On *tpf-keycloak* we're interested in backing up the Keycloak DB.  Keycloak prov
         ```
 
       * Edit the file */home/backup-keycloak/.ssh/authorized_keys* and paste the contents of the *id_rsa* file we just copied from *tpf-keycloak*.
+    * Before we can continue we must make sure this VM has the *tpf-admin* VMs SSH key fingerprint, otherwise the next step will not work.  To do so we're going to attempt to SSH to *tpf-admin*, but we're not going to complete the process.  Simply run the commands below, then, when it asks *Are you sure you want to continue connecting*, type in `yes` and press `ENTER`.
+
+        ```sh
+        cd
+        fwknop -n admin        
+        ssh tpf@admin
+        ```
+
     * We should now be able to *sftp* (**NOT SSH *NOR* SCP!**)without a password from the *tpfbackup* user on *tpf-keycloak* to *tpf-admin* as the *backup-keycloak* user.
       * On *tpf-keycloak* as the *tpfbackup* user:
 
@@ -1669,6 +1677,14 @@ On *tpf-primary* we're interested in backing up the */var/www* directory, as you
         ```
 
       * Edit the file */home/backup-primary/.ssh/authorized_keys* and paste the contents of the *id_rsa* file we just copied from *tpf-primary*.
+    * Before we can continue we must make sure this VM has the *tpf-admin* VMs SSH key fingerprint, otherwise the next step will not work.  To do so we're going to attempt to SSH to *tpf-admin*, but we're not going to complete the process.  Simply run the commands below, then, when it asks *Are you sure you want to continue connecting*, type in `yes` and press `ENTER`.
+
+        ```sh
+        cd
+        fwknop -n admin        
+        ssh tpf@admin
+        ```
+
     * We should now be able to *sftp* (**NOT SSH *NOR* SCP!**)without a password from the *tpfbackup* user on *tpf-primary* to *tpf-admin* as the *backup-primary* user.
       * On *tpf-primary* as the *tpfbackup* user:
 
@@ -1896,6 +1912,15 @@ On *tpf-cidme* we're interested in backing up the */var/www/html/cidme* director
         ```
 
       * Edit the file */home/backup-cidme/.ssh/authorized_keys* and paste the contents of the *id_rsa* file we just copied from *tpf-cidme*.
+
+    * Before we can continue we must make sure this VM has the *tpf-admin* VMs SSH key fingerprint, otherwise the next step will not work.  To do so we're going to attempt to SSH to *tpf-admin*, but we're not going to complete the process.  Simply run the commands below, then, when it asks *Are you sure you want to continue connecting*, type in `yes` and press `ENTER`.
+
+        ```sh
+        cd
+        fwknop -n admin        
+        ssh tpf@admin
+        ```
+
     * We should now be able to *sftp* (**NOT SSH *NOR* SCP!**)without a password from the *tpfbackup* user on *tpf-cidme* to *tpf-admin* as the *backup-cidme* user.
       * On *tpf-cidme* as the *tpfbackup* user:
 
@@ -2121,6 +2146,14 @@ On *tpf-db* we're interested in backing up the *Neo4j* and *MySQL* databases.
         ```
 
       * Edit the file */home/backup-db/.ssh/authorized_keys* and paste the contents of the *id_rsa* file we just copied from *tpf-db*.
+    * Before we can continue we must make sure this VM has the *tpf-admin* VMs SSH key fingerprint, otherwise the next step will not work.  To do so we're going to attempt to SSH to *tpf-admin*, but we're not going to complete the process.  Simply run the commands below, then, when it asks *Are you sure you want to continue connecting*, type in `yes` and press `ENTER`.
+
+        ```sh
+        cd
+        fwknop -n admin        
+        ssh tpf@admin
+        ```
+
     * We should now be able to *sftp* (**NOT SSH *NOR* SCP!**)without a password from the *tpfbackup* user on *tpf-db* to *tpf-admin* as the *backup-db* user.
       * On *tpf-db* as the *tpfbackup* user:
 
@@ -2353,6 +2386,14 @@ On *tpf-esign* we're interested in backing up the *SignServer / Wildfly* applica
         ```
 
       * Edit the file */home/backup-esign/.ssh/authorized_keys* and paste the contents of the *id_rsa* file we just copied from *tpf-esign*.
+    * Before we can continue we must make sure this VM has the *tpf-admin* VMs SSH key fingerprint, otherwise the next step will not work.  To do so we're going to attempt to SSH to *tpf-admin*, but we're not going to complete the process.  Simply run the commands below, then, when it asks *Are you sure you want to continue connecting*, type in `yes` and press `ENTER`.
+
+        ```sh
+        cd
+        fwknop -n admin        
+        ssh tpf@admin
+        ```
+
     * We should now be able to *sftp* (**NOT SSH *NOR* SCP!**)without a password from the *tpfbackup* user on *tpf-esign* to *tpf-admin* as the *backup-esign* user.
       * On *tpf-esign* as the *tpfbackup* user:
 
