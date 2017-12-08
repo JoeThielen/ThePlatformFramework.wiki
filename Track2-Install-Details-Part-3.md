@@ -5,7 +5,7 @@ These are part **3** of **3** of the detailed steps required to set up a track2 
 ⚠ **_IMPORTANT NOTE!_ These instructions are currently in _DRAFT_ form.  These may change significantly until they are stabilized.**
 ***
 
-**Legend:**d
+**Legend:**
 * The ⛔ symbol indicates a very important warning, something you must not ignore.
 * The ⚠ symbol indicates an important note or warning, something you should pay attention to. 
 * The 📝 symbol indicates a reference to a setting in the [Track2-Settings Cheat Sheet](track2-settings_cheat_sheet).
@@ -2331,7 +2331,7 @@ We should now have a script which runs once daily.  That script will make a back
 <a name="tpfbackups_esign"/></a>
 ### Backup *tpf-esign* 
 
-On *tpf-esign* we're interested in backing up the *SignServer / Wildfly* application, the *Certificate Authority*, the *TPF* web server app, and the *TPF* eSign queue manager.
+On *tpf-esign* we're interested in backing up the *SignServer / Wildfly* application and its associated MySQL DB, the *Certificate Authority*, and the *TPF* web server app (which includes the *TPF* eSign queue manager).
 
 [Return to TOC](#toc)
 
@@ -2537,7 +2537,7 @@ Now that we have an automated process in place to get the backup files on *tpf-e
 
     # Backup the keycloak MySQL database
     bkupfile="$bkupdir"'tpfesign_signserverdbbackup_'`date +%Y%m%d%H%M%S`'.sql'
-    mysqldump -u tpfbackup -pChuk4ESIGNChuk1n. signserver > $bkupfile
+    mysqldump -u tpfbackup -pTPF-ESIGNVM-BKUPMYSQLPASS signserver > $bkupfile
     gzip $bkupfile
 
     # Move the backup file from the upload_temp to upload_ready directory.
@@ -2563,7 +2563,7 @@ Now that we have an automated process in place to get the backup files on *tpf-e
       ```
 
 
-We should now have a script which runs once daily.  That script will make a backup of all the files and subdirectories in the */var/www* directory.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-esign/uploads* directory.
+We should now have a script which runs once daily.  Then, at 55 minutes past the hour, that backup file should be automatically moved to the *tpf-admin* VM in the */home/backup-esign/uploads* directory.
 
 [Return to TOC](#toc)
 
