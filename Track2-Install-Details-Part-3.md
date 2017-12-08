@@ -2515,26 +2515,30 @@ Now that we have an automated process in place to get the backup files on *tpf-e
 
     ```sh
     #!/bin/bash
-    
+
     # Init vars.
     bkupdir='/home/tpfbackup/upload_temp/'
-    dbbkupfile="$bkupdir"'tpfdbbackup_db_'`date +%Y%m%d%H%M%S`
-    neobkupfile="$bkupdir"'tpfdbbackup_neo4j_'`date +%Y%m%d%H%M%S`
-   
-    # Back up Neo4j.  This can not be done while it is running so we must shut it down temporarily to do so.
-    systemctl stop neo4j
-    sleep 5
-    neo4j-admin dump --to="$neobkupfile"
-    systemctl start neo4j
-    gzip "$neobkupfile"
-    \rm -f "$neobkupfile"
 
-    # Backup the relevant MySQL databases.  
-    # IF THERE ARE NONE TO BACK UP THEN THIS SECTION CAN BE SKIPPED!!!
-    # IF THERE ARE MORE THAN ONE TO BACK UP THEN THIS NEEDS TO BE RUN MULTIPLE TIMES, ONCE
-    # PER DATABASE!  EACH DATABASE NEEDS A DIFFERENT FILE NAME!!!
-    #mysqldump -u tpfbackup -pTPF-DBVM-BKUPMYSQLPASS MYSQL_DB_NAME_GOES_HERE > $dbbkupfile
-    #gzip $dbbkupfile
+    # Backup the /var/www/tpfesign directory.
+    bkupfile="$bkupdir"'tpfesign_wwwbackup_'`date +%Y%m%d%H%M%S`'.tar.gz'
+    tar -czvf $bkupfile /var/www/tpfesign
+
+    # Backup the /home/caadmin/ directory.
+    bkupfile="$bkupdir"'tpfesign_cabackup_'`date +%Y%m%d%H%M%S`'.tar.gz'
+    tar -czvf $bkupfile /home/caadmin
+    
+    # Backup the /home/backup/ directory.
+    bkupfile="$bkupdir"'tpfesign_backup_'`date +%Y%m%d%H%M%S`'.tar.gz'
+    tar -czvf $bkupfile /home/backup
+
+    # Backup the /opt/signserver directory.
+    bkupfile="$bkupdir"'tpfesign_signserverbackup_'`date +%Y%m%d%H%M%S`'.tar.gz'
+    tar -czvf $bkupfile /opt/signserver
+
+    # Backup the keycloak MySQL database
+    bkupfile="$bkupdir"'tpfesign_signserverdbbackup_'`date +%Y%m%d%H%M%S`'.sql'
+    mysqldump -u tpfbackup -pChuk4ESIGNChuk1n. signserver > $bkupfile
+    gzip $bkupfile
 
     # Move the backup file from the upload_temp to upload_ready directory.
     mv /home/tpfbackup/upload_temp/* /home/tpfbackup/upload_ready/
