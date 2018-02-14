@@ -78,7 +78,7 @@ Now, finally, we're might get to do something fun.  We're going to tie everythin
 
       ```sh
       yum -y install https://centos7.iuscommunity.org/ius-release.rpm
-      yum -y install php71u php71u-cli php71u-json php71u-devel pear1u libuuid-devel gcc
+      yum -y install php71u php71u-cli php71u-json php71u-devel php71u-xml pear1u libuuid-devel gcc
       ```
 
   * Install the PECL UUID PHP extension
