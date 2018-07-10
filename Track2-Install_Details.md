@@ -1,3 +1,13 @@
+---
+
+---
+
+# *IMPORTANT NOTE!!!* - THIS PROJECT IS NOT CURRENTLY UNDER ACTIVE DEVELOPMENT!
+
+---
+
+---
+
 These are part **1** of **3** of the detailed steps required to set up a track2 install.
 
 
